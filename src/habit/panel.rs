@@ -1,0 +1,472 @@
+//! The Habit tab: daily/periodic habits with streaks, checklists, categories,
+//! reminders, frequencies and icons.
+
+use std::path::PathBuf;
+
+use super::{ChecklistItem, Frequency, Habit, HabitType, ICONS, MOST, effective_day};
+use crate::calendar::remind;
+use crate::clipboard::panel::{now_unix_ms, tick_ms};
+use crate::config::{Rgba, data_dir};
+use crate::events::AppEvent;
+use crate::i18n::{tr, trf};
+use crate::kept;
+use crate::layout::RectF;
+use crate::log;
+use crate::panels::{Ctx, Panel, PanelId};
+use crate::ui::field::Field;
+use crate::ui::hit::{Action, HitRegion};
+use crate::ui::painter::{Align, Painter, TextStyle};
+
+const HEAD_H: f32 = 30.0;
+const ROW_H: f32 = 44.0;
+const CHECK_H: f32 = 22.0;
+const GAP: f32 = 6.0;
+const WHEEL_STEP: f32 = 32.0;
+const GLYPH_ADD: char = '\u{E710}';
+const GLYPH_TICKED: char = '\u{E73A}';
+const GLYPH_OPEN: char = '\u{E739}';
+const GLYPH_REMOVE: char = '\u{E711}';
+const GLYPH_EDIT: char = '\u{E70F}';
+const GLYPH_BACK: char = '\u{E72B}';
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum HabitAction {
+    Write,
+    Toggle(usize),
+    ToggleYesterday(usize),
+    Select(usize),
+    Remove(usize),
+    SkipMissed,
+    SkipToday,
+    TogglePause,
+    ToggleShowPaused,
+    Back,
+    CycleType,
+    CycleFrequency,
+    CycleIcon,
+    CycleCategory,
+    ToggleReminder,
+    ToggleChecklist(usize, usize),
+    AddChecklist,
+}
+
+const CONFIRM_MS: u64 = 3000;
+const DANGER: Rgba = Rgba(0xFF, 0x6B, 0x62, 0xFF);
+const CATEGORIES: [&str; 5] = ["General", "Health", "Focus", "Fitness", "Learning"];
+
+#[derive(Default)]
+pub struct HabitPanel {
+    items: Vec<Habit>,
+    file: Option<PathBuf>,
+    field: Field,
+    /// When `Some(i)`, shows the detail/editor view for habit `i`.
+    selected: Option<usize>,
+    /// Delete confirmation `(index, armed_at_ms)`.
+    confirm_delete: Option<(usize, u64)>,
+    show_paused: bool,
+    rollover_hour: u8,
+    scroll: f32,
+    list: RectF,
+    over_list: bool,
+}
+
+fn faint(c: Rgba, a: u8) -> Rgba {
+    Rgba(c.0, c.1, c.2, a)
+}
+
+fn today_day(rollover_hour: u8) -> i64 {
+    effective_day(remind::now(), rollover_hour)
+}
+
+impl HabitPanel {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    fn load(&mut self, file: PathBuf) {
+        self.items = kept::load::<Vec<Habit>>(&file);
+        self.file = Some(file);
+    }
+
+    fn save(&self) {
+        let Some(file) = &self.file else { return };
+        if let Err(e) = kept::save(file, &self.items) {
+            log::debug(&format!("keeping habits failed: {e}"));
+        }
+    }
+
+    fn add(&mut self, name: &str) -> bool {
+        let name = name.trim();
+        if name.is_empty() || self.items.len() >= MOST {
+            return false;
+        }
+        let added_ms = now_unix_ms() as u64;
+        self.items.insert(0, Habit::new(name, added_ms));
+        self.save();
+        true
+    }
+
+    fn draw_list(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
+        let theme = p.theme.clone();
+        let write = RectF { h: HEAD_H, ..area };
+        p.round_rect(write, write.h / 2.0, faint(theme.text, if self.field.active() { 0x2A } else { 0x17 }));
+        p.icon(GLYPH_ADD, RectF { x: write.x + 10.0, w: 14.0, ..write }, 10.0, theme.accent);
+        self.field.draw(p, RectF { x: write.x + 30.0, w: write.w - 40.0, ..write }, tr("Add a habit, e.g. Drink water"), 12.5);
+        hits.push(HitRegion { rect: write, action: Action::Habit(HabitAction::Write), drag: false });
+
+        let today = today_day(self.rollover_hour);
+        let has_missed = self.items.iter().any(|h| !h.paused && !h.missed_days(today, 7).is_empty());
+        let mut list = RectF { y: area.y + HEAD_H + GAP, h: area.h - HEAD_H - GAP, ..area };
+        if has_missed {
+            let banner = RectF { h: 24.0, ..list };
+            p.round_rect(banner, 8.0, faint(theme.accent, 0x22));
+            p.text(tr("Missed days found — click to mark skipped"), banner, &TextStyle { size: 11.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
+            hits.push(HitRegion { rect: banner, action: Action::Habit(HabitAction::SkipMissed), drag: false });
+            list = RectF { y: list.y + 28.0, h: (list.h - 28.0).max(0.0), ..list };
+        }
+        self.list = list;
+        if self.items.is_empty() {
+            let st = TextStyle { size: 12.5, color: theme.subtext, align: Align::Center, ..TextStyle::default() };
+            p.text(tr("No habits yet"), RectF { h: 28.0, ..list }, &st);
+            return;
+        }
+        let visible: Vec<usize> = self.items.iter().enumerate().filter(|(_, h)| !h.paused || self.show_paused).map(|(i, _)| i).collect();
+        let paused_count = self.items.iter().filter(|h| h.paused).count();
+        let total = visible.len() as f32 * (ROW_H + GAP) + if paused_count > 0 { 26.0 } else { 0.0 };
+        self.scroll = self.scroll.min(total - list.h).max(0.0);
+        crate::ui::scroll::report(list, self.scroll, total, false, WHEEL_STEP);
+        p.push_clip(list);
+        for (k, &i) in visible.iter().enumerate() {
+            let h = &self.items[i];
+            let row = RectF { y: list.y + k as f32 * (ROW_H + GAP) - self.scroll, h: ROW_H, ..list };
+            if row.y + row.h <= list.y || row.y >= list.y + list.h {
+                continue;
+            }
+            let top = row.y.max(list.y);
+            let seen_h = (row.y + row.h).min(list.y + list.h) - top;
+            let done = h.done_on(today);
+            p.round_rect(row, 10.0, faint(theme.text, if done { 0x18 } else { 0x10 }));
+
+            let tick = RectF { w: 32.0, ..row };
+            p.icon(if done { GLYPH_TICKED } else { h.icon }, tick, 14.0, if done { theme.accent } else { theme.text });
+
+            let armed = self.confirm_delete.is_some_and(|(di, at)| di == i && tick_ms().saturating_sub(at) <= CONFIRM_MS);
+            let remove = RectF { x: row.x + row.w - 26.0, w: 26.0, ..row };
+            p.icon(GLYPH_REMOVE, remove, 10.0, if armed { DANGER } else { theme.subtext });
+            let edit = RectF { x: remove.x - 26.0, w: 26.0, ..row };
+            p.icon(GLYPH_EDIT, edit, 11.0, theme.subtext);
+            let yest_done = h.done_on(today - 1);
+            let yest = RectF { x: edit.x - 38.0, y: row.y + 11.0, w: 34.0, h: 22.0 };
+            p.round_rect(yest, 6.0, faint(if yest_done { theme.accent } else { theme.text }, 0x18));
+            p.text(tr("Yest"), yest, &TextStyle { size: 10.0, weight: 600, color: if yest_done { theme.accent } else { theme.subtext }, align: Align::Center, ..TextStyle::default() });
+
+            let streak = h.streak(today);
+            let streak_text = if h.paused {
+                tr("Paused").into()
+            } else if h.skipped_on(today) {
+                tr("Skipped").into()
+            } else if streak > 0 {
+                trf("{}d streak", &[&streak])
+            } else {
+                h.frequency.summary()
+            };
+            let streak_st = TextStyle { size: 11.0, weight: 600, color: if streak > 0 && !h.paused { theme.accent } else { theme.subtext }, align: Align::Right, ..TextStyle::default() };
+            let sw = p.text_width(&streak_text, &streak_st).ceil() + 8.0;
+            p.text(&streak_text, RectF { x: yest.x - sw - 4.0, w: sw, ..row }, &streak_st);
+
+            let tx = row.x + 34.0;
+            let tw = yest.x - sw - tx - 8.0;
+            let title_st = TextStyle { size: 13.0, weight: 600, color: theme.text, ..TextStyle::default() };
+            p.text(&h.name, RectF { x: tx, y: row.y + 5.0, w: tw, h: 18.0 }, &title_st);
+            let meta = if h.description.is_empty() {
+                format!("{} · {}", h.category, h.habit_type.label())
+            } else {
+                format!("{} · {}", h.category, h.description)
+            };
+            let sub_st = TextStyle { size: 11.0, color: theme.subtext, ..TextStyle::default() };
+            p.text(&meta, RectF { x: tx, y: row.y + 23.0, w: tw, h: 16.0 }, &sub_st);
+
+            let clip = |r: RectF| RectF { y: top, h: seen_h, ..r };
+            hits.push(HitRegion { rect: clip(RectF { w: yest.x - row.x, ..row }), action: Action::Habit(HabitAction::Toggle(i)), drag: false });
+            hits.push(HitRegion { rect: clip(yest), action: Action::Habit(HabitAction::ToggleYesterday(i)), drag: false });
+            hits.push(HitRegion { rect: clip(edit), action: Action::Habit(HabitAction::Select(i)), drag: false });
+            hits.push(HitRegion { rect: clip(remove), action: Action::Habit(HabitAction::Remove(i)), drag: false });
+        }
+        if paused_count > 0 {
+            let py = list.y + visible.len() as f32 * (ROW_H + GAP) - self.scroll;
+            if py + 24.0 > list.y && py < list.y + list.h {
+                let pr = RectF { y: py, h: 24.0, ..list };
+                let label = if self.show_paused { tr("Hide paused") } else { tr("Show paused") };
+                p.text(label, pr, &TextStyle { size: 11.5, color: theme.subtext, ..TextStyle::default() });
+                hits.push(HitRegion { rect: pr, action: Action::Habit(HabitAction::ToggleShowPaused), drag: false });
+            }
+        }
+        p.pop_clip();
+    }
+
+    fn draw_detail(&mut self, p: &mut Painter, area: RectF, idx: usize, hits: &mut Vec<HitRegion>) {
+        let Some(h) = self.items.get(idx) else {
+            self.selected = None;
+            return;
+        };
+        let theme = p.theme.clone();
+        let head = RectF { h: 28.0, ..area };
+        let back = RectF { w: 28.0, ..head };
+        p.icon(GLYPH_BACK, back, 12.0, theme.text);
+        hits.push(HitRegion { rect: back, action: Action::Habit(HabitAction::Back), drag: false });
+
+        let title_st = TextStyle { size: 14.0, weight: 700, color: theme.text, ..TextStyle::default() };
+        p.text(&h.name, RectF { x: head.x + 32.0, w: head.w - 64.0, ..head }, &title_st);
+        let icon_btn = RectF { x: head.x + head.w - 28.0, w: 28.0, ..head };
+        p.round_rect(icon_btn, 8.0, faint(theme.text, 0x14));
+        p.icon(h.icon, icon_btn, 13.0, theme.accent);
+        hits.push(HitRegion { rect: icon_btn, action: Action::Habit(HabitAction::CycleIcon), drag: false });
+
+        let today = today_day(self.rollover_hour);
+        let chips: [(&str, String, HabitAction); 6] = [
+            (tr("Type"), h.habit_type.label().into(), HabitAction::CycleType),
+            (tr("Freq"), h.frequency.summary(), HabitAction::CycleFrequency),
+            (tr("Category"), h.category.clone(), HabitAction::CycleCategory),
+            (tr("Reminder"), h.reminder.clone().unwrap_or_else(|| tr("Off").into()), HabitAction::ToggleReminder),
+            (tr("Today"), tr(if h.skipped_on(today) { "Skipped" } else { "Skip" }).into(), HabitAction::SkipToday),
+            (tr("Status"), tr(if h.paused { "Resume" } else { "Pause" }).into(), HabitAction::TogglePause),
+        ];
+        let mut cy = head.y + head.h + GAP;
+        let cw = (area.w - GAP) / 2.0;
+        for (k, (label, val, act)) in chips.into_iter().enumerate() {
+            let r = RectF { x: area.x + (k % 2) as f32 * (cw + GAP), y: cy + (k / 2) as f32 * 28.0, w: cw, h: 24.0 };
+            p.round_rect(r, 8.0, faint(theme.text, 0x14));
+            let st = TextStyle { size: 11.5, color: theme.text, ..TextStyle::default() };
+            let txt = format!("{label}: {val}");
+            p.text(&txt, RectF { x: r.x + 10.0, w: r.w - 20.0, ..r }, &st);
+            hits.push(HitRegion { rect: r, action: Action::Habit(act), drag: false });
+        }
+        cy += 3.0 * 28.0 + 4.0;
+        let desc = if h.description.is_empty() { tr("Checklist") } else { h.description.as_str() };
+        p.text(desc, RectF { y: cy, h: 18.0, ..area }, &TextStyle { size: 11.5, weight: 600, color: theme.subtext, ..TextStyle::default() });
+        cy += 20.0;
+
+        for (ci, item) in h.checklist.iter().enumerate() {
+            if cy + CHECK_H > area.y + area.h - 26.0 {
+                break;
+            }
+            let r = RectF { y: cy, h: CHECK_H, ..area };
+            p.icon(if item.done { GLYPH_TICKED } else { GLYPH_OPEN }, RectF { w: 22.0, ..r }, 12.0, if item.done { theme.accent } else { theme.text });
+            p.text(&item.text, RectF { x: r.x + 24.0, w: r.w - 26.0, ..r }, &TextStyle { size: 12.0, color: theme.text, ..TextStyle::default() });
+            hits.push(HitRegion { rect: r, action: Action::Habit(HabitAction::ToggleChecklist(idx, ci)), drag: false });
+            cy += CHECK_H + 2.0;
+        }
+        let add_r = RectF { y: cy, h: 24.0, w: 140.0, ..area };
+        p.round_rect(add_r, 8.0, faint(theme.text, 0x16));
+        p.text(tr("+ Checklist step"), add_r, &TextStyle { size: 11.5, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() });
+        hits.push(HitRegion { rect: add_r, action: Action::Habit(HabitAction::AddChecklist), drag: false });
+    }
+}
+
+impl Panel for HabitPanel {
+    fn id(&self) -> PanelId {
+        PanelId::Habits
+    }
+
+    fn on_open(&mut self, ctx: &mut Ctx) {
+        self.rollover_hour = ctx.cfg.habit.rollover_hour;
+        if self.file.is_none() {
+            self.load(data_dir().join("habits.json"));
+        }
+    }
+
+    fn on_close(&mut self, _ctx: &mut Ctx) {
+        self.field.release();
+        self.confirm_delete = None;
+        self.scroll = 0.0;
+    }
+
+    fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
+        if let Some(idx) = self.selected {
+            self.draw_detail(p, area, idx, hits);
+        } else {
+            self.draw_list(p, area, hits);
+        }
+    }
+
+    fn on_action(&mut self, a: &Action, ctx: &mut Ctx) -> bool {
+        let Action::Habit(a) = a else { return false };
+        match *a {
+            HabitAction::Write => self.field.focus(ctx.hwnd),
+            HabitAction::Toggle(i) => {
+                let today = today_day(self.rollover_hour);
+                if let Some(h) = self.items.get_mut(i) {
+                    h.toggle_day(today);
+                    self.save();
+                }
+            }
+            HabitAction::ToggleYesterday(i) => {
+                let yest = today_day(self.rollover_hour) - 1;
+                if let Some(h) = self.items.get_mut(i) {
+                    h.toggle_day(yest);
+                    self.save();
+                }
+            }
+            HabitAction::Select(i) => {
+                if i < self.items.len() {
+                    self.selected = Some(i);
+                }
+            }
+            HabitAction::Remove(i) => {
+                let now = tick_ms();
+                let armed = self.confirm_delete.is_some_and(|(di, at)| di == i && now.saturating_sub(at) <= CONFIRM_MS);
+                if !armed {
+                    self.confirm_delete = Some((i, now));
+                } else if i < self.items.len() {
+                    self.confirm_delete = None;
+                    self.items.remove(i);
+                    self.save();
+                }
+            }
+            HabitAction::SkipMissed => {
+                let today = today_day(self.rollover_hour);
+                for h in &mut self.items {
+                    if !h.paused {
+                        for d in h.missed_days(today, 7) {
+                            h.toggle_skip(d);
+                        }
+                    }
+                }
+                self.save();
+            }
+            HabitAction::SkipToday => {
+                let today = today_day(self.rollover_hour);
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    h.toggle_skip(today);
+                    self.save();
+                }
+            }
+            HabitAction::TogglePause => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    h.paused = !h.paused;
+                    self.save();
+                }
+            }
+            HabitAction::ToggleShowPaused => self.show_paused = !self.show_paused,
+            HabitAction::Back => self.selected = None,
+            HabitAction::CycleType => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    h.habit_type = h.habit_type.next();
+                    self.save();
+                }
+            }
+            HabitAction::CycleFrequency => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    h.frequency = h.frequency.next_kind();
+                    self.save();
+                }
+            }
+            HabitAction::CycleIcon => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    let pos = ICONS.iter().position(|&c| c == h.icon).unwrap_or(0);
+                    h.icon = ICONS[(pos + 1) % ICONS.len()];
+                    self.save();
+                }
+            }
+            HabitAction::CycleCategory => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    let pos = CATEGORIES.iter().position(|&c| c == h.category).unwrap_or(0);
+                    h.category = CATEGORIES[(pos + 1) % CATEGORIES.len()].into();
+                    self.save();
+                }
+            }
+            HabitAction::ToggleReminder => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    h.reminder = if h.reminder.is_some() { None } else { Some("08:00".into()) };
+                    self.save();
+                }
+            }
+            HabitAction::ToggleChecklist(hi, ci) => {
+                if let Some(item) = self.items.get_mut(hi).and_then(|h| h.checklist.get_mut(ci)) {
+                    item.done = !item.done;
+                    self.save();
+                }
+            }
+            HabitAction::AddChecklist => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    let n = h.checklist.len() + 1;
+                    h.checklist.push(ChecklistItem { text: format!("Step {n}"), done: false });
+                    self.save();
+                }
+            }
+        }
+        true
+    }
+
+    fn on_event(&mut self, _e: &AppEvent, _ctx: &mut Ctx) -> bool {
+        false
+    }
+
+    fn on_char(&mut self, c: char, _ctx: &mut Ctx) -> bool {
+        if !self.field.active() {
+            return false;
+        }
+        match c {
+            '\r' => {
+                let text = self.field.text.clone();
+                if self.add(&text) {
+                    self.field.text.clear();
+                }
+            }
+            '\u{1b}' if self.field.text.is_empty() => self.field.release(),
+            c => self.field.type_char(c),
+        }
+        true
+    }
+
+    fn on_hover(&mut self, x: f32, y: f32) {
+        self.over_list = self.list.contains(x, y);
+    }
+
+    fn holds_open(&self) -> bool {
+        self.field.has_keyboard()
+    }
+
+    fn smooth_wheel(&self) -> bool {
+        true
+    }
+
+    fn set_scroll(&mut self, v: f32) {
+        self.scroll = v;
+    }
+
+    fn on_wheel(&mut self, delta: i32) -> bool {
+        if !self.over_list {
+            return false;
+        }
+        self.scroll -= delta as f32 / 120.0 * WHEEL_STEP;
+        true
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    #[ignore = "a picture for the README"]
+    fn picture_habits() {
+        let today = today_day(0);
+        let mut p = HabitPanel::new();
+        let mut h1 = Habit::new("Morning meditation", 3);
+        h1.description = "10 min breathing".into();
+        h1.category = "Health".into();
+        h1.frequency = Frequency::TimeOfDay { part: super::super::TimeOfDay::Morning };
+        h1.reminder = Some("07:30".into());
+        h1.completions = vec![today - 4, today - 3, today - 2, today - 1, today];
+        let mut h2 = Habit::new("Deep focus block", 2);
+        h2.category = "Focus".into();
+        h2.frequency = Frequency::Daily;
+        h2.completions = vec![today - 2, today - 1];
+        let mut h3 = Habit::new("Read 20 pages", 1);
+        h3.category = "Learning".into();
+        h3.frequency = Frequency::Days { days: vec![0, 2, 4] };
+        p.items = vec![h1, h2, h3];
+        crate::ui::painter::shot::tab(PanelId::Habits, |painter, area, hits| p.draw(painter, area, hits));
+    }
+}
