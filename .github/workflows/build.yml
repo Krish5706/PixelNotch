@@ -38,30 +38,11 @@ jobs:
       - name: Verify specs, run cargo test, build release, and check <3 MB exe
         run: python scripts/verify.py --build
 
-      - name: Code-sign pixelnotch.exe (Publisher PixelNotch Dev)
-        shell: pwsh
-        run: |
-          $kits = @('E:\Windows Kits\10\bin', 'C:\Program Files (x86)\Windows Kits\10\bin') | Where-Object { Test-Path $_ }
-          $bin = $kits | ForEach-Object { Get-ChildItem $_ -Directory } | Where-Object { Test-Path (Join-Path $_.FullName 'x64\signtool.exe') } |
-            Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
-          if (-not $bin) { throw 'Windows SDK (signtool.exe) not found' }
-          $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject 'CN=PixelNotch Dev' -FriendlyName 'PixelNotch Dev' `
-            -NotAfter (Get-Date).AddYears(20) -CertStoreLocation Cert:\CurrentUser\My
-          try {
-            & (Join-Path $bin.FullName 'x64\signtool.exe') sign /fd SHA256 /sha1 $cert.Thumbprint /s My /d 'PixelNotch' 'target/release/pixelnotch.exe'
-            if ($LASTEXITCODE -ne 0) { throw 'signtool failed for pixelnotch.exe' }
-            Export-Certificate -Cert $cert -FilePath 'target/release/pixelnotch-dev.cer' | Out-Null
-          } finally {
-            Remove-Item "Cert:\CurrentUser\My\$($cert.Thumbprint)" -DeleteKey
-          }
-
       - name: Upload pixelnotch.exe artifact
         uses: actions/upload-artifact@v4
         with:
           name: pixelnotch-windows-x64
-          path: |
-            target/release/pixelnotch.exe
-            target/release/pixelnotch-dev.cer
+          path: target/release/pixelnotch.exe
           if-no-files-found: error
 
       - name: Upload PixelNotch MSIX packages and certificates
