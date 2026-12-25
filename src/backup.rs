@@ -353,7 +353,7 @@ mod tests {
     fn fill(dir: &Path, settings: &str, note: &str) {
         std::fs::write(dir.join(SETTINGS), settings).unwrap();
         kept::save(&dir.join(NOTES), &[Note { text: note.into(), at_ms: 5 }]).unwrap();
-        kept::save(&dir.join(TASKS), &[Todo { text: "rent".into(), due: Some(9), status: crate::todo::TaskStatus::Planned, added_ms: 1 }]).unwrap();
+        kept::save(&dir.join(TASKS), &[Todo { text: "rent".into(), due: Some(9), status: crate::todo::TaskStatus::Planned, start_time: None, end_time: None, reminder: None, checklist: Vec::new(), added_ms: 1 }]).unwrap();
     }
 
     /// No process has this id: they are multiples of four.

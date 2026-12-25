@@ -11,7 +11,7 @@ use crate::ui::painter::Painter;
 /// Embedded SVG markup for the selectable app logos.
 pub fn app_logo_svg(logo: AppLogo) -> &'static str {
     match logo {
-        AppLogo::Light => include_str!("../../res/pixelnotch-island.svg"),
+        AppLogo::Auto | AppLogo::Light => include_str!("../../res/pixelnotch-island.svg"),
         AppLogo::Dark => include_str!("../../res/pixelnotch-island-dark.svg"),
     }
 }

@@ -818,3 +818,4 @@ Alarm	Alarm
 Overdue	Overdue
 Step or 09:00-09:30 / 08:00	Step or 09:00-09:30 / 08:00
 Skip	Skip
+Auto (Theme)	Auto (Theme)

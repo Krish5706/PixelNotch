@@ -52,6 +52,8 @@ pub enum TodoAction {
     Write,
     /// Cycle a task's status: Planned -> InProgress -> Completed -> Planned.
     Cycle(usize),
+    /// Toggle a task's status between open and Skipped.
+    Skip(usize),
     /// Edit a task's text and due date in the inline field.
     Edit(usize),
     /// Open detail view (duration, alarm, checklist).
@@ -203,6 +205,7 @@ impl TodoPanel {
                 TaskStatus::Planned => BAR_PLANNED,
                 TaskStatus::InProgress => BAR_PROGRESS,
                 TaskStatus::Completed => BAR_DONE,
+                TaskStatus::Skipped => Rgba(0x9A, 0xA0, 0xA6, 0xC0),
             };
             p.round_rect(RectF { x: row.x, y: row.y + 4.0, w: 3.0, h: row.h - 8.0 }, 1.5, bar_col);
         }
@@ -212,6 +215,7 @@ impl TodoPanel {
                 TaskStatus::Planned => (GLYPH_OPEN, theme.text),
                 TaskStatus::InProgress => (GLYPH_PROGRESS, theme.accent),
                 TaskStatus::Completed => (GLYPH_TICKED, theme.accent),
+                TaskStatus::Skipped => (GLYPH_REMOVE, theme.subtext),
             }
         } else if done {
             (GLYPH_TICKED, theme.accent)
@@ -225,11 +229,23 @@ impl TodoPanel {
         p.icon(GLYPH_MORE, more, 10.5, theme.subtext);
         let edit = RectF { x: more.x - REMOVE_W, w: REMOVE_W, ..row };
         p.icon(GLYPH_EDIT, edit, 10.5, if self.editing == Some(i) { theme.accent } else { theme.subtext });
+        let skip_left = if self.statuses {
+            let skip_w = 34.0;
+            let skip_r = RectF { x: edit.x - skip_w - 2.0, y: row.y + 5.0, w: skip_w, h: row.h - 10.0 };
+            let is_skip = t.status == TaskStatus::Skipped;
+            p.round_rect(skip_r, skip_r.h / 2.0, faint(if is_skip { Rgba(0xF5, 0xA6, 0x23, 0xFF) } else { theme.text }, 0x16));
+            p.text(tr("Skip"), skip_r, &TextStyle { size: 10.0, weight: 600, color: if is_skip { Rgba(0xF5, 0xA6, 0x23, 0xFF) } else { theme.subtext }, align: Align::Center, ..TextStyle::default() });
+            hits.push(HitRegion { rect: RectF { y: seen.y, h: seen.h, ..skip_r }, action: Action::Todo(TodoAction::Skip(i)), drag: false });
+            skip_r.x
+        } else {
+            edit.x
+        };
         let badge_left = if self.statuses {
             let status_label = match t.status {
                 TaskStatus::Planned => tr("Planned"),
                 TaskStatus::InProgress => tr("In progress"),
                 TaskStatus::Completed => tr("Completed"),
+                TaskStatus::Skipped => tr("Skipped"),
             };
             let badge_st = TextStyle {
                 size: 10.5,
@@ -239,12 +255,12 @@ impl TodoPanel {
                 ..TextStyle::default()
             };
             let badge_w = p.text_width(status_label, &badge_st).ceil() + 14.0;
-            let badge = RectF { x: edit.x - badge_w - 4.0, y: row.y + 5.0, w: badge_w, h: row.h - 10.0 };
+            let badge = RectF { x: skip_left - badge_w - 4.0, y: row.y + 5.0, w: badge_w, h: row.h - 10.0 };
             p.round_rect(badge, badge.h / 2.0, faint(if t.status == TaskStatus::InProgress { theme.accent } else { theme.text }, 0x18));
             p.text(status_label, badge, &badge_st);
             badge.x
         } else {
-            edit.x
+            skip_left
         };
         let late = overdue(t, now);
         let mut meta_parts: Vec<String> = Vec::new();
@@ -266,7 +282,7 @@ impl TodoPanel {
         let due_w = due.as_ref().map_or(0.0, |d| (p.text_width(d, &due_st).ceil() + 8.0).min(DUE_W + 40.0));
         let text_x = tick.x + BOX_W + 4.0;
         let text_w = (badge_left - text_x - due_w - 6.0).max(40.0);
-        let st = TextStyle { size: 13.0, color: if done { theme.subtext } else { theme.text }, strike: done && self.statuses, ..TextStyle::default() };
+        let st = TextStyle { size: 13.0, color: if done { theme.subtext } else { theme.text }, ..TextStyle::default() };
         p.text(&t.text, RectF { x: text_x, w: text_w, ..row }, &st);
         if let Some(d) = &due {
             p.text(d, RectF { x: badge_left - due_w - 4.0, w: due_w, ..row }, &due_st);
@@ -303,6 +319,7 @@ impl TodoPanel {
             TaskStatus::Planned => tr("Planned"),
             TaskStatus::InProgress => tr("In progress"),
             TaskStatus::Completed => tr("Completed"),
+            TaskStatus::Skipped => tr("Skipped"),
         };
         let chips: [(&str, String, TodoAction); 4] = [
             (tr("Status"), status_label.into(), TodoAction::Cycle(idx)),
@@ -343,7 +360,7 @@ impl TodoPanel {
             p.icon(if item.done { GLYPH_TICKED } else { GLYPH_OPEN }, RectF { w: 22.0, ..r }, 12.0, if item.done { theme.accent } else { theme.text });
             let del_r = RectF { x: r.x + r.w - 22.0, w: 22.0, ..r };
             p.icon(GLYPH_REMOVE, del_r, 9.5, theme.subtext);
-            p.text(&item.text, RectF { x: r.x + 22.0, w: (r.w - 44.0).max(20.0), ..r }, &TextStyle { size: 11.5, color: theme.text, strike: item.done, ..TextStyle::default() });
+            p.text(&item.text, RectF { x: r.x + 22.0, w: (r.w - 44.0).max(20.0), ..r }, &TextStyle { size: 11.5, color: if item.done { theme.subtext } else { theme.text }, ..TextStyle::default() });
             hits.push(HitRegion { rect: RectF { w: r.w - 22.0, ..r }, action: Action::Todo(TodoAction::ToggleChecklist(idx, ci)), drag: false });
             hits.push(HitRegion { rect: del_r, action: Action::Todo(TodoAction::RemoveChecklist(idx, ci)), drag: false });
             ry += CHECK_H + 3.0;
@@ -409,7 +426,7 @@ impl TodoPanel {
         }
         let in_prog: Vec<usize> = (0..self.items.len()).filter(|&i| self.items[i].status == TaskStatus::InProgress).collect();
         let planned: Vec<usize> = (0..self.items.len()).filter(|&i| self.items[i].status == TaskStatus::Planned).collect();
-        let completed: Vec<usize> = (0..self.items.len()).filter(|&i| self.items[i].status == TaskStatus::Completed).collect();
+        let completed: Vec<usize> = (0..self.items.len()).filter(|&i| self.items[i].status.is_done()).collect();
         let mut rows: Vec<RowKind> = Vec::new();
         rows.push(RowKind::Head(tr("Planned"), BAR_PLANNED, planned.len(), false));
         rows.extend(planned.into_iter().map(RowKind::Task));
@@ -500,6 +517,12 @@ impl Panel for TodoPanel {
                 self.field.focus(ctx.hwnd);
             }
             TodoAction::Cycle(i) => self.cycle(*i),
+            TodoAction::Skip(i) => {
+                if let Some(t) = self.items.get_mut(*i) {
+                    t.status = if t.status == TaskStatus::Skipped { TaskStatus::Planned } else { TaskStatus::Skipped };
+                    self.changed();
+                }
+            }
             TodoAction::Edit(i) => {
                 if let Some(t) = self.items.get(*i) {
                     let now = remind::now();

@@ -42,6 +42,7 @@ Apps, Windows settings and your files, by name
 Area
 Assistants
 Auto
+Auto (Theme)
 Auto-hide
 Automatic
 Background

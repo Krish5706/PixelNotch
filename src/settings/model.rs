@@ -158,8 +158,9 @@ pub fn pages() -> Vec<Page> {
                     Control::Choice {
                         table: "general",
                         key: "logo",
-                        options: &[("light", k!("Island (Light)")), ("dark", k!("Island (Dark)"))],
+                        options: &[("auto", k!("Auto (Theme)")), ("light", k!("Island (Light)")), ("dark", k!("Island (Dark)"))],
                         get: |c| match c.general.logo {
+                            AppLogo::Auto => "auto",
                             AppLogo::Light => "light",
                             AppLogo::Dark => "dark",
                         },

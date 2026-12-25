@@ -29,6 +29,11 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: Build PixelNotch MSIX identity packages and certificates
+        run: |
+          powershell -ExecutionPolicy Bypass -File scripts/make-package.ps1
+          powershell -ExecutionPolicy Bypass -File scripts/make-package.ps1 -Others
+
       - name: Verify specs, run cargo test, build release, and check <3 MB exe
         run: python scripts/verify.py --build
 
@@ -37,4 +42,13 @@ jobs:
         with:
           name: pixelnotch-windows-x64
           path: target/release/pixelnotch.exe
+          if-no-files-found: error
+
+      - name: Upload PixelNotch MSIX packages and certificates
+        uses: actions/upload-artifact@v4
+        with:
+          name: pixelnotch-packages
+          path: |
+            package/pixelnotch*.msix
+            package/pixelnotch*.cer
           if-no-files-found: error

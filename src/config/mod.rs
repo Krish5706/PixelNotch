@@ -138,6 +138,7 @@ pub enum SortBy {
 #[serde(rename_all = "lowercase")]
 pub enum AppLogo {
     #[default]
+    Auto,
     #[serde(alias = "classic")]
     Light,
     Dark,

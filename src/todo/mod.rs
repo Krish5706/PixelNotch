@@ -19,6 +19,7 @@ pub enum TaskStatus {
     #[default]
     Planned,
     Completed,
+    Skipped,
 }
 
 impl TaskStatus {
@@ -26,12 +27,12 @@ impl TaskStatus {
         match self {
             TaskStatus::Planned => TaskStatus::InProgress,
             TaskStatus::InProgress => TaskStatus::Completed,
-            TaskStatus::Completed => TaskStatus::Planned,
+            TaskStatus::Completed | TaskStatus::Skipped => TaskStatus::Planned,
         }
     }
 
     pub fn is_done(self) -> bool {
-        self == TaskStatus::Completed
+        matches!(self, TaskStatus::Completed | TaskStatus::Skipped)
     }
 }
 

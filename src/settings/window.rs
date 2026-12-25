@@ -1118,6 +1118,12 @@ thread_local! {
 
 /// The app's name over "Settings", beside its SVG logo.
 fn draw_brand(p: &mut Painter, logo: crate::config::AppLogo) {
+    let logo = match logo {
+        crate::config::AppLogo::Auto => {
+            if widgets::is_light() { crate::config::AppLogo::Light } else { crate::config::AppLogo::Dark }
+        }
+        other => other,
+    };
     if cfg!(test) {
         if let Ok(doc) = p.load_svg(crate::ui::brand::app_logo_svg(logo)) {
             p.svg(&doc, RectF { x: 20.0, y: 24.0, w: 28.0, h: 28.0 });

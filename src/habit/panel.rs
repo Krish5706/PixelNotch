@@ -365,7 +365,7 @@ impl HabitPanel {
             p.icon(if item.done { GLYPH_TICKED } else { GLYPH_OPEN }, RectF { w: 22.0, ..r }, 12.0, if item.done { theme.accent } else { theme.text });
             let del_r = RectF { x: r.x + r.w - 22.0, w: 22.0, ..r };
             p.icon(GLYPH_REMOVE, del_r, 9.5, theme.subtext);
-            p.text(&item.text, RectF { x: r.x + 22.0, w: (r.w - 44.0).max(20.0), ..r }, &TextStyle { size: 11.5, color: theme.text, strike: item.done, ..TextStyle::default() });
+            p.text(&item.text, RectF { x: r.x + 22.0, w: (r.w - 44.0).max(20.0), ..r }, &TextStyle { size: 11.5, color: if item.done { theme.subtext } else { theme.text }, ..TextStyle::default() });
             hits.push(HitRegion { rect: RectF { w: r.w - 22.0, ..r }, action: Action::Habit(HabitAction::ToggleChecklist(idx, ci)), drag: false });
             hits.push(HitRegion { rect: del_r, action: Action::Habit(HabitAction::RemoveChecklist(idx, ci)), drag: false });
             ry += CHECK_H + 3.0;

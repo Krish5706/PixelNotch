@@ -37,24 +37,24 @@ struct Signed {
 /// so that nobody on Windows 11 is asked for an administrator again.
 fn ours() -> &'static Signed {
     #[cfg(target_arch = "aarch64")]
-    return &Signed { package: include_bytes!("../../package/pixelperch-arm64.msix"), certificate: include_bytes!("../../package/pixelperch-others.cer") };
+    return &Signed { package: include_bytes!("../../package/pixelnotch-arm64.msix"), certificate: include_bytes!("../../package/pixelnotch-others.cer") };
     #[cfg(not(target_arch = "aarch64"))]
     if crate::winver::is_11() {
-        &Signed { package: include_bytes!("../../package/pixelperch.msix"), certificate: include_bytes!("../../package/pixelperch.cer") }
+        &Signed { package: include_bytes!("../../package/pixelnotch.msix"), certificate: include_bytes!("../../package/pixelnotch.cer") }
     } else {
-        &Signed { package: include_bytes!("../../package/pixelperch-win10.msix"), certificate: include_bytes!("../../package/pixelperch-others.cer") }
+        &Signed { package: include_bytes!("../../package/pixelnotch-win10.msix"), certificate: include_bytes!("../../package/pixelnotch-others.cer") }
     }
 }
 
 /// As in package\content\AppxManifest.xml, the same for all.
-const NAME: &str = "PixelPerch.Personal";
-const PUBLISHER: &str = "CN=PixelPerch Dev";
+const NAME: &str = "PixelNotch.Personal";
+const PUBLISHER: &str = "CN=PixelNotch Dev";
 const VERSION: (u16, u16, u16, u16) = (1, 0, 2, 0);
 /// Part of the certificate's subject.
-const SUBJECT: PCWSTR = w!("PixelPerch Dev");
+const SUBJECT: PCWSTR = w!("PixelNotch Dev");
 
 /// In front of the name in the manifest, and the two ends it can have.
-const NAMED: &[u8] = b"packageName=\"PixelPerch.";
+const NAMED: &[u8] = b"packageName=\"PixelNotch.";
 const APP: &[u8; 8] = b"Personal";
 const SETUP: &[u8; 8] = b"SetupApp";
 
