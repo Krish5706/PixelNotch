@@ -769,6 +769,7 @@ Wi-Fi is off	Wi-Fi está desactivado
 Wi-Fi or cable; a click shows how fast it is	Wi-Fi o cable. Haz clic para ver la velocidad de la red
 Wider while music plays, with the title and artist beside the cover	Más ancha mientras suena música, con el título y el artista junto a la portada
 Widgets	Widgets
+Window	Window
 Windows	Windows
 Windows Security	Seguridad de Windows
 Windows Update	Windows Update

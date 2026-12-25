@@ -769,6 +769,7 @@ Wi-Fi is off	Wi-Fi đang tắt
 Wi-Fi or cable; a click shows how fast it is	Wi-Fi hoặc cáp; nhấp để xem tốc độ
 Wider while music plays, with the title and artist beside the cover	Rộng hơn khi phát nhạc, có tên bài và nghệ sĩ cạnh ảnh bìa
 Widgets	Tiện ích
+Window	Window
 Windows	Windows
 Windows Security	Bảo mật Windows
 Windows Update	Windows Update

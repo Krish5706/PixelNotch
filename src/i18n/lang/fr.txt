@@ -769,6 +769,7 @@ Wi-Fi is off	Wi-Fi désactivé
 Wi-Fi or cable; a click shows how fast it is	Wi-Fi ou câble. Cliquez pour voir le débit du réseau
 Wider while music plays, with the title and artist beside the cover	Plus large pendant la musique, avec le titre et l'artiste à côté de la pochette
 Widgets	Widgets
+Window	Window
 Windows	Windows
 Windows Security	Sécurité Windows
 Windows Update	Windows Update

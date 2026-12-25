@@ -108,9 +108,8 @@ pub enum AppEvent {
     /// For the Tools tab.
     Tool(crate::tools::News),
     Shelf(crate::shelf::News),
-    /// Take a screenshot once the island is out of the way: of the whole
-    /// screen, or of what is picked.
-    Screenshot { whole: bool },
+    /// Take a screenshot once the island is out of the way (`Area`, `Window`, or `Screen`).
+    Screenshot(crate::tools::capture::ShotMode),
     /// The open tab is done (something was opened from it).
     CloseIsland,
     /// What looking for an update has found.

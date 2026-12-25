@@ -123,6 +123,14 @@ impl Shot {
     }
 }
 
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub enum ShotMode {
+    #[default]
+    Area,
+    Window,
+    Screen,
+}
+
 /// Every window on view, the front one first, as its edges look (without
 /// the invisible borders and shadows).
 pub fn windows() -> Vec<RectI> {
@@ -137,6 +145,30 @@ pub fn windows() -> Vec<RectI> {
         let _ = EnumWindows(Some(each), LPARAM(&raw mut out as isize));
     }
     out
+}
+
+/// The frontmost non-desktop, non-island window rectangle.
+pub fn front_window(skip: HWND) -> Option<RectI> {
+    struct State {
+        skip: HWND,
+        found: Option<RectI>,
+    }
+    unsafe extern "system" fn each(h: HWND, lp: LPARAM) -> BOOL {
+        let st = unsafe { &mut *(lp.0 as *mut State) };
+        if h == st.skip {
+            return BOOL(1);
+        }
+        if let Some(r) = edges(h) {
+            st.found = Some(r);
+            return BOOL(0);
+        }
+        BOOL(1)
+    }
+    let mut st = State { skip, found: None };
+    unsafe {
+        let _ = EnumWindows(Some(each), LPARAM(&raw mut st as isize));
+    }
+    st.found
 }
 
 fn edges(h: HWND) -> Option<RectI> {
@@ -158,12 +190,18 @@ fn edges(h: HWND) -> Option<RectI> {
     }
 }
 
+/// App-local screenshots folder used automatically when Controlled Folder Access
+/// blocks writes to `Pictures\Screenshots`.
+pub fn fallback_folder() -> PathBuf {
+    crate::config::data_dir().join("screenshots")
+}
+
 /// Windows' own Screenshots folder (Pictures\Screenshots), where Snipping
 /// Tool and Win+PrtScn save theirs: one place for all, nothing twice (#22).
 /// The data folder only if Windows can't say where that is.
 pub fn folder() -> PathBuf {
     let windows = crate::setup::install::known(&windows::Win32::UI::Shell::FOLDERID_Screenshots);
-    windows.unwrap_or_else(|| crate::config::data_dir().join("screenshots"))
+    windows.unwrap_or_else(fallback_folder)
 }
 
 /// "Screenshot 2026-12-07 at 03.45.12"
@@ -181,8 +219,20 @@ fn keep(shot: &Shot, dir: &Path) -> std::result::Result<Saved, String> {
 }
 
 /// Keeps a screenshot in the background; `News::Shot` says how it went.
+/// Falls back to `data_dir()\screenshots` if Controlled Folder Access blocks `Pictures\Screenshots`.
 pub fn save(shot: Shot, tx: EventSender) {
-    net::spawn("screenshot", move || tx.send(AppEvent::Tool(News::Shot(keep(&shot, &folder())))));
+    net::spawn("screenshot", move || {
+        let primary = folder();
+        let res = keep(&shot, &primary).or_else(|e| {
+            let fb = fallback_folder();
+            if fb != primary {
+                keep(&shot, &fb)
+            } else {
+                Err(e)
+            }
+        });
+        tx.send(AppEvent::Tool(News::Shot(res)));
+    });
 }
 
 /// The newest of `files` (with when they were changed) first, pictures only.
@@ -195,14 +245,29 @@ fn newest(mut files: Vec<(PathBuf, std::time::SystemTime)>) -> Vec<PathBuf> {
 /// Looks at the last screenshots kept; answers with `News::Shots`.
 pub fn look(tx: EventSender) {
     net::spawn("screenshots", move || {
-        // No folder yet: no screenshots.
-        let files = std::fs::read_dir(folder()).map(|d| d.flatten().filter_map(|e| Some((e.path(), e.metadata().ok()?.modified().ok()?))).collect());
+        let mut all: Vec<(PathBuf, std::time::SystemTime)> = Vec::new();
+        let primary = folder();
+        let fb = fallback_folder();
+        for dir in [&primary, &fb] {
+            if dir == &fb && fb == primary {
+                continue;
+            }
+            if let Ok(entries) = std::fs::read_dir(dir) {
+                for e in entries.flatten() {
+                    if let Ok(m) = e.metadata()
+                        && let Ok(t) = m.modified()
+                    {
+                        all.push((e.path(), t));
+                    }
+                }
+            }
+        }
         let small = |file: PathBuf| -> Result<Thumb> {
             let wic = picture::factory()?;
             let (w, h, px) = picture::pixels(&wic, &picture::open(&wic, &file)?, THUMB_PX)?;
             Ok(Thumb { file, size: (w, h), px })
         };
-        let list = newest(files.unwrap_or_default()).into_iter().take(SHOWN).filter_map(|f| small(f).ok()).collect();
+        let list = newest(all).into_iter().take(SHOWN).filter_map(|f| small(f).ok()).collect();
         tx.send(AppEvent::Tool(News::Shots(list)));
     });
 }

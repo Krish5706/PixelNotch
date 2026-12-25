@@ -762,6 +762,7 @@ Wi-Fi is off
 Wi-Fi or cable; a click shows how fast it is
 Wider while music plays, with the title and artist beside the cover
 Widgets
+Window
 Windows
 Windows Security
 Windows Update

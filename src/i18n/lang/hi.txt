@@ -769,6 +769,7 @@ Wi-Fi is off	Wi-Fi बंद है
 Wi-Fi or cable; a click shows how fast it is	Wi-Fi या केबल कनेक्शन की गति देखने के लिए क्लिक करें
 Wider while music plays, with the title and artist beside the cover	संगीत चलते समय चौड़ा, कवर के पास गाने का नाम और कलाकार के साथ
 Widgets	विजेट
+Window	Window
 Windows	Windows
 Windows Security	Windows सुरक्षा
 Windows Update	Windows अपडेट

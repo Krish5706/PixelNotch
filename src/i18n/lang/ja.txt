@@ -769,6 +769,7 @@ Wi-Fi is off	Wi-Fi はオフです
 Wi-Fi or cable; a click shows how fast it is	Wi-Fi または有線の接続を表示し、クリックで通信速度を表示します
 Wider while music plays, with the title and artist beside the cover	音楽の再生中は幅を広げ、ジャケットの横に曲名とアーティストを表示
 Widgets	ウィジェット
+Window	Window
 Windows	Windows
 Windows Security	Windows セキュリティ
 Windows Update	Windows Update

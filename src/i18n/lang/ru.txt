@@ -769,6 +769,7 @@ Wi-Fi is off	Wi-Fi выключен
 Wi-Fi or cable; a click shows how fast it is	Wi-Fi или кабель. Щёлкните, чтобы увидеть скорость сети
 Wider while music plays, with the title and artist beside the cover	Шире, пока играет музыка: название и исполнитель рядом с обложкой
 Widgets	Виджеты
+Window	Window
 Windows	Windows
 Windows Security	Безопасность Windows
 Windows Update	Центр обновления Windows

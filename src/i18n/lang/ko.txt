@@ -769,6 +769,7 @@ Wi-Fi is off	Wi-Fi가 꺼져 있음
 Wi-Fi or cable; a click shows how fast it is	Wi-Fi 또는 유선 연결을 표시합니다. 클릭하면 네트워크 속도가 표시됩니다
 Wider while music plays, with the title and artist beside the cover	음악이 재생되는 동안 넓어지며 커버 옆에 제목과 아티스트를 표시
 Widgets	위젯
+Window	Window
 Windows	Windows
 Windows Security	Windows 보안
 Windows Update	Windows 업데이트

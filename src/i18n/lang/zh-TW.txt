@@ -769,6 +769,7 @@ Wi-Fi is off	Wi-Fi 已關閉
 Wi-Fi or cable; a click shows how fast it is	顯示 Wi-Fi 或有線連線，按一下可檢視網速
 Wider while music plays, with the title and artist beside the cover	播放音樂時變寬，在封面旁顯示歌名和歌手
 Widgets	小工具
+Window	Window
 Windows	Windows
 Windows Security	Windows 安全性
 Windows Update	Windows 更新

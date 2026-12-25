@@ -241,8 +241,8 @@ pub struct App {
     refused: Refused,
     preview: Option<Preview>,
     picker: Option<Picker>,
-    /// The screenshot waiting for the island to close is of the whole screen.
-    shot_whole: bool,
+    /// The screenshot mode waiting for the island to close.
+    shot_mode: capture::ShotMode,
     /// The wallpaper section a new picture comes from every day.
     daily_from: Option<crate::wallpaper::sources::Section>,
     /// The calendar was opened for want of music, not picked.
@@ -576,7 +576,7 @@ impl App {
             refused: Refused::default(),
             preview: None,
             picker: None,
-            shot_whole: false,
+            shot_mode: capture::ShotMode::Area,
             daily_from: None,
             stood_in: false,
             tray,
@@ -730,17 +730,21 @@ impl App {
     }
 
     /// The screenshot key, or the Tools tab once the island has closed.
-    fn take_shot(&mut self, whole: bool) {
+    fn take_shot(&mut self, mode: capture::ShotMode) {
         // Pressed again: never mind.
         if self.picker.take().is_some() {
             return;
         }
-        let at = if whole { self.monitor.rect } else { capture::whole() };
+        let at = match mode {
+            capture::ShotMode::Area => capture::whole(),
+            capture::ShotMode::Window => capture::front_window(self.hwnd()).unwrap_or(self.monitor.rect),
+            capture::ShotMode::Screen => self.monitor.rect,
+        };
         let grabbed = capture::grab(at).and_then(|shot| {
-            if whole {
-                capture::save(shot, self.tx.clone());
-            } else {
+            if mode == capture::ShotMode::Area {
                 self.picker = Some(Picker::open(shot, self.hwnd(), &self.dev, &self.text, self.cfg.current.active_theme())?);
+            } else {
+                capture::save(shot, self.tx.clone());
             }
             Ok(())
         });
@@ -1667,9 +1671,9 @@ impl App {
                 self.on_shelf(&n);
                 self.route_to_panels(&AppEvent::Shelf(n));
             }
-            AppEvent::Screenshot { whole } => {
+            AppEvent::Screenshot(mode) => {
                 self.collapse();
-                self.shot_whole = whole;
+                self.shot_mode = mode;
                 unsafe {
                     SetTimer(Some(self.hwnd()), TIMER_SHOT, SHOT_WAIT_MS, None);
                 }
@@ -2488,7 +2492,7 @@ impl App {
                 unsafe {
                     let _ = KillTimer(Some(self.hwnd()), TIMER_SHOT);
                 }
-                self.take_shot(self.shot_whole);
+                self.take_shot(self.shot_mode);
                 Some(LRESULT(0))
             }
             WM_TIMER if wparam.0 == TIMER_PREVIEW => {
@@ -2500,7 +2504,7 @@ impl App {
             WM_HOTKEY => {
                 match Job::from_id(wparam.0) {
                     Some(Job::Search) if self.picker.is_none() => self.toggle_search(),
-                    Some(Job::Screenshot) => self.take_shot(false),
+                    Some(Job::Screenshot) => self.take_shot(capture::ShotMode::Area),
                     Some(Job::ToggleIsland) if self.picker.is_none() => self.toggle_island(),
                     _ => {}
                 }
