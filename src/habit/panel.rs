@@ -8,7 +8,7 @@ use windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION;
 
 use super::{
     ChecklistItem, Frequency, Habit, HabitType, ICONS, MOST, TimeOfDay, apply_detail_input, duration_text, effective_day, extract_time_meta, flip_ampm, fmt_12h, fmt_hhmm, local_hhmm,
-    next_end_time, next_time_slot, parse_hhmm,
+    next_end_time, next_time_slot, parse_hhmm, weekday_initial,
 };
 use crate::todo::TaskStatus;
 use crate::calendar::remind;
@@ -35,6 +35,8 @@ const GLYPH_OPEN: char = '\u{E739}';
 const GLYPH_REMOVE: char = '\u{E711}';
 const GLYPH_EDIT: char = '\u{E70F}';
 const GLYPH_BACK: char = '\u{E72B}';
+const GLYPH_BELL: char = '\u{EA8F}';
+const AMBER: Rgba = Rgba(0xF5, 0xA6, 0x23, 0xFF);
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum HabitAction {
@@ -44,6 +46,7 @@ pub enum HabitAction {
     /// Cycle an earlier day in the last 7 days: Done -> Skipped -> Unmarked.
     ToggleWeekDay(usize, i64),
     Select(usize),
+    EditDetailTitle,
     Remove(usize),
     SkipMissed,
     SkipToday,
@@ -55,11 +58,12 @@ pub enum HabitAction {
     CycleType,
     CycleTarget,
     CycleFrequency,
+    SetFrequency(Frequency),
     ToggleDay(u8),
     CycleIcon,
     CycleCategory,
-    CycleTimeOfDay,
-    CycleTodayStatus,
+    SetTimeOfDay(TimeOfDay),
+    SetTodayStatus(TaskStatus),
     CycleStartTime,
     FlipStartAmPm,
     CycleEndTime,
@@ -84,6 +88,7 @@ pub struct HabitPanel {
     field: Field,
     /// When `Some(i)`, shows the detail/editor view for habit `i`.
     selected: Option<usize>,
+    editing_title: bool,
     /// Delete confirmation `(index, armed_at_ms)`.
     confirm_delete: Option<(usize, u64)>,
     show_paused: bool,
@@ -138,7 +143,7 @@ impl HabitPanel {
     fn draw_list(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
         let theme = p.theme.clone();
         let all_paused = !self.items.is_empty() && self.items.iter().all(|h| h.paused);
-        let vac_w = if self.items.is_empty() { 0.0 } else { 78.0 };
+        let vac_w = if self.items.is_empty() { 0.0 } else { 92.0 };
         let write = RectF { w: (area.w - vac_w - if vac_w > 0.0 { 6.0 } else { 0.0 }).max(120.0), h: HEAD_H, ..area };
         p.round_rect(write, write.h / 2.0, faint(theme.text, if self.field.active() { 0x2A } else { 0x17 }));
         p.icon(GLYPH_ADD, RectF { x: write.x + 10.0, w: 14.0, ..write }, 10.0, theme.accent);
@@ -147,7 +152,7 @@ impl HabitPanel {
         if vac_w > 0.0 {
             let vac = RectF { x: write.x + write.w + 6.0, y: write.y, w: vac_w, h: HEAD_H };
             p.round_rect(vac, vac.h / 2.0, faint(if all_paused { theme.accent } else { theme.text }, 0x1A));
-            p.text(tr(if all_paused { "Resume all" } else { "Vacation" }), vac, &TextStyle { size: 11.0, weight: 600, color: if all_paused { theme.accent } else { theme.subtext }, align: Align::Center, ..TextStyle::default() });
+            p.text(tr(if all_paused { "Vacation: On" } else { "Vacation: Off" }), vac, &TextStyle { size: 10.5, weight: 600, color: if all_paused { theme.accent } else { theme.subtext }, align: Align::Center, ..TextStyle::default() });
             hits.push(HitRegion { rect: vac, action: Action::Habit(HabitAction::ToggleVacation), drag: false });
         }
 
@@ -185,7 +190,12 @@ impl HabitPanel {
             p.round_rect(row, 10.0, faint(theme.text, if done { 0x18 } else { 0x10 }));
 
             let tick = RectF { w: 32.0, ..row };
-            p.icon(if done { GLYPH_TICKED } else { h.icon }, tick, 14.0, if done { theme.accent } else { theme.text });
+            if done {
+                p.icon(GLYPH_TICKED, tick, 15.0, theme.accent);
+            } else {
+                let c = RectF { x: tick.x + 9.0, y: tick.y + (tick.h - 14.0) / 2.0, w: 14.0, h: 14.0 };
+                p.round_rect_stroke(c, 7.0, 1.5, theme.subtext);
+            }
 
             let armed = self.confirm_delete.is_some_and(|(di, at)| di == i && tick_ms().saturating_sub(at) <= CONFIRM_MS);
             let remove = RectF { x: row.x + row.w - 26.0, w: 26.0, ..row };
@@ -194,33 +204,34 @@ impl HabitPanel {
             p.icon(GLYPH_EDIT, edit, 11.0, theme.subtext);
             let skipped_today = h.skipped_on(today);
             let skip_r = RectF { x: edit.x - 36.0, y: row.y + 11.0, w: 32.0, h: 22.0 };
-            p.round_rect(skip_r, 6.0, faint(if skipped_today { Rgba(0xF5, 0xA6, 0x23, 0xFF) } else { theme.text }, 0x18));
-            p.text(tr("Skip"), skip_r, &TextStyle { size: 10.0, weight: 600, color: if skipped_today { Rgba(0xF5, 0xA6, 0x23, 0xFF) } else { theme.subtext }, align: Align::Center, ..TextStyle::default() });
+            p.round_rect(skip_r, 6.0, faint(if skipped_today { AMBER } else { theme.text }, 0x18));
+            p.text(tr("Skip"), skip_r, &TextStyle { size: 10.0, weight: 600, color: if skipped_today { AMBER } else { theme.subtext }, align: Align::Center, ..TextStyle::default() });
             let yest_done = h.done_on(today - 1);
-            let yest = RectF { x: skip_r.x - 38.0, y: row.y + 11.0, w: 34.0, h: 22.0 };
+            let yest_w = if row.w >= 480.0 { 56.0 } else { 34.0 };
+            let yest = RectF { x: skip_r.x - yest_w - 4.0, y: row.y + 11.0, w: yest_w, h: 22.0 };
             p.round_rect(yest, 6.0, faint(if yest_done { theme.accent } else { theme.text }, 0x18));
-            p.text(tr("Yest"), yest, &TextStyle { size: 10.0, weight: 600, color: if yest_done { theme.accent } else { theme.subtext }, align: Align::Center, ..TextStyle::default() });
+            p.text(if row.w >= 480.0 { tr("Yesterday") } else { tr("Yest") }, yest, &TextStyle { size: 10.0, weight: 600, color: if yest_done { theme.accent } else { theme.subtext }, align: Align::Center, ..TextStyle::default() });
 
             let streak = h.streak(today);
             let st_today = h.status_on(today);
             let streak_text = if h.paused {
                 trf("Paused · {}d", &[&streak])
             } else if st_today == TaskStatus::InProgress {
-                if streak > 0 { format!("{} · {}d", tr("In progress"), streak) } else { tr("In progress").into() }
+                format!("{} · {streak}d", tr("In progress"))
             } else if st_today == TaskStatus::Skipped {
                 tr("Skipped").into()
             } else if h.habit_type == HabitType::Measure {
                 format!("{}/{} · {}d", h.count_on(today), h.target.max(1), streak)
             } else if streak >= 30 {
-                tr("30-Day").into()
+                format!("{streak}d · {}", tr("30-Day"))
             } else if streak >= 14 {
-                tr("Steady").into()
+                format!("{streak}d · {}", tr("Steady"))
             } else if streak >= 7 {
-                tr("7-Day").into()
+                format!("{streak}d · {}", tr("7-Day"))
             } else if streak >= 3 {
-                tr("Spark").into()
+                format!("{streak}d · {}", tr("Spark"))
             } else if streak > 0 {
-                trf("{}d streak", &[&streak])
+                format!("{streak}d")
             } else {
                 h.frequency.summary()
             };
@@ -228,24 +239,34 @@ impl HabitPanel {
             let sw = p.text_width(&streak_text, &streak_st).ceil() + 8.0;
             p.text(&streak_text, RectF { x: yest.x - sw - 4.0, w: sw, ..row }, &streak_st);
 
-            // 7-day dot strip when there is horizontal room (clickable to fix earlier days).
-            let dots_w = 7.0 * 9.0;
-            let dots_x = yest.x - sw - dots_w - 10.0;
-            let show_dots = !h.paused && dots_x > row.x + 150.0;
+            // 7-day strip: weekday initials + distinct done/skipped/missed/unscheduled/today states, 24px+ click targets.
+            let day_step = 24.0;
+            let dots_w = 7.0 * day_step;
+            let dots_x = yest.x - sw - dots_w - 8.0;
+            let show_dots = !h.paused && dots_x > row.x + 140.0;
             if show_dots {
                 let cy = row.y + row.h / 2.0;
                 for (d_idx, day) in ((today - 6)..=today).enumerate() {
-                    let cx = dots_x + d_idx as f32 * 9.0 + 3.0;
-                    if h.done_on(day) {
-                        p.circle(cx, cy, 3.0, theme.accent);
+                    let cx = dots_x + d_idx as f32 * day_step + day_step / 2.0;
+                    let pill = RectF { x: cx - 10.0, y: cy - 10.0, w: 20.0, h: 20.0 };
+                    let letter = weekday_initial(day);
+                    let l_col = if h.done_on(day) {
+                        p.circle(cx, cy, 10.0, theme.accent);
+                        Rgba(0x12, 0x12, 0x18, 0xFF)
                     } else if h.skipped_on(day) {
-                        p.circle(cx, cy, 2.5, Rgba(0xF5, 0xA6, 0x23, 0xD0));
+                        p.round_rect_stroke(pill, 10.0, 1.5, AMBER);
+                        AMBER
                     } else if !h.due_on(day) {
-                        p.round_rect(RectF { x: cx - 2.5, y: cy - 0.75, w: 5.0, h: 1.5 }, 0.75, faint(theme.subtext, 0x60));
+                        faint(theme.subtext, 0x55)
+                    } else if day == today {
+                        p.round_rect_stroke(pill, 10.0, 1.5, theme.accent);
+                        theme.text
                     } else {
-                        p.circle(cx, cy, 2.5, faint(theme.subtext, 0x50));
-                    }
-                    let dot_r = RectF { x: cx - 4.5, y: top, w: 9.0, h: seen_h };
+                        p.round_rect_stroke(pill, 10.0, 1.0, faint(theme.subtext, 0x55));
+                        theme.subtext
+                    };
+                    p.text(letter, pill, &TextStyle { size: 10.0, weight: 700, color: l_col, align: Align::Center, ..TextStyle::default() });
+                    let dot_r = RectF { x: cx - 12.0, y: top, w: 24.0, h: seen_h };
                     hits.push(HitRegion { rect: dot_r, action: Action::Habit(HabitAction::ToggleWeekDay(i, day)), drag: false });
                 }
             }
@@ -267,12 +288,21 @@ impl HabitPanel {
             if let Some(brk) = &h.break_time {
                 parts.push(format!("{} {}", tr("Break"), fmt_12h(brk)));
             }
-            if let Some(rem) = &h.reminder {
-                parts.push(format!("\u{E7F4} {}", fmt_12h(rem)));
-            }
             let meta = parts.join(" · ");
             let sub_st = TextStyle { size: 11.0, color: theme.subtext, ..TextStyle::default() };
-            p.text(&meta, RectF { x: tx, y: row.y + 23.0, w: tw, h: 16.0 }, &sub_st);
+            let alarm_w = if let Some(rem) = &h.reminder {
+                let rem_s = fmt_12h(rem);
+                let rw = p.text_width(&rem_s, &sub_st).ceil() + 4.0;
+                let mw = (tw - rw - 18.0).max(20.0);
+                p.text(&meta, RectF { x: tx, y: row.y + 23.0, w: mw, h: 16.0 }, &sub_st);
+                p.icon(GLYPH_BELL, RectF { x: tx + mw + 2.0, y: row.y + 23.0, w: 13.0, h: 16.0 }, 10.5, theme.subtext);
+                p.text(&rem_s, RectF { x: tx + mw + 16.0, y: row.y + 23.0, w: rw, h: 16.0 }, &sub_st);
+                rw
+            } else {
+                p.text(&meta, RectF { x: tx, y: row.y + 23.0, w: tw, h: 16.0 }, &sub_st);
+                0.0
+            };
+            let _ = alarm_w;
 
             let clip = |r: RectF| RectF { y: top, h: seen_h, ..r };
             hits.push(HitRegion { rect: clip(RectF { w: right_bound - row.x, ..row }), action: Action::Habit(HabitAction::Toggle(i)), drag: false });
@@ -304,117 +334,202 @@ impl HabitPanel {
         p.icon(GLYPH_BACK, back, 12.0, theme.text);
         hits.push(HitRegion { rect: back, action: Action::Habit(HabitAction::Back), drag: false });
 
-        let title_st = TextStyle { size: 14.0, weight: 700, color: theme.text, ..TextStyle::default() };
-        p.text(&h.name, RectF { x: head.x + 32.0, w: head.w - 64.0, ..head }, &title_st);
+        let saved_r = RectF { x: head.x + head.w - 82.0, y: head.y + 4.0, w: 48.0, h: 20.0 };
+        p.round_rect(saved_r, 10.0, faint(theme.text, 0x10));
+        p.text(tr("Saved"), saved_r, &TextStyle { size: 10.0, weight: 600, color: theme.subtext, align: Align::Center, ..TextStyle::default() });
+        let title_r = RectF { x: head.x + 32.0, w: head.w - 118.0, ..head };
+        if self.editing_title {
+            p.round_rect(title_r, 6.0, faint(theme.text, 0x1E));
+            self.field.draw(p, RectF { x: title_r.x + 6.0, w: title_r.w - 12.0, ..title_r }, tr("Habit name"), 13.0);
+        } else {
+            p.text(&h.name, title_r, &TextStyle { size: 14.0, weight: 700, color: theme.text, ..TextStyle::default() });
+            hits.push(HitRegion { rect: title_r, action: Action::Habit(HabitAction::EditDetailTitle), drag: false });
+        }
         let icon_btn = RectF { x: head.x + head.w - 28.0, w: 28.0, ..head };
         p.round_rect(icon_btn, 8.0, faint(theme.text, 0x14));
         p.icon(h.icon, icon_btn, 13.0, theme.accent);
         hits.push(HitRegion { rect: icon_btn, action: Action::Habit(HabitAction::CycleIcon), drag: false });
 
         let today = today_day(self.rollover_hour);
-        let best = h.best_streak(today);
-        let streak = h.streak(today);
-        let left_w = (area.w * 0.54).max(180.0);
+        let left_w = (area.w * 0.56).max(190.0);
         let right_x = area.x + left_w + GAP;
         let right_w = (area.x + area.w - right_x).max(110.0);
         let left_clip = RectF { x: area.x, y: head.y + head.h + GAP, w: left_w, h: (area.h - head.h - GAP).max(40.0) };
         self.list = left_clip;
 
-        let today_label = match h.status_on(today) {
-            TaskStatus::Planned => tr("Planned"),
-            TaskStatus::InProgress => tr("In progress"),
-            TaskStatus::Completed => tr("Completed"),
-            TaskStatus::Skipped => tr("Skipped"),
-        };
-        let mut chips: Vec<(&str, String, HabitAction)> = vec![
-            (tr("Type"), h.type_label().into(), HabitAction::CycleType),
-            (tr("Category"), h.category.clone(), HabitAction::CycleCategory),
-            (tr("Freq"), h.frequency.summary(), HabitAction::CycleFrequency),
-            (tr("Time"), tr(h.time_of_day.label()).into(), HabitAction::CycleTimeOfDay),
-            (tr("Today"), today_label.into(), HabitAction::CycleTodayStatus),
-            (tr("Status"), tr(if h.paused { "Resume" } else { "Pause" }).into(), HabitAction::TogglePause),
-        ];
-        if h.habit_type == HabitType::Measure {
-            chips.push((tr("Goal"), format!("{}/day", h.target.max(1)), HabitAction::CycleTarget));
-        }
-        let time_rows: [(&str, Option<&str>, HabitAction, HabitAction); 4] = [
-            (tr("Start"), h.start_time.as_deref(), HabitAction::CycleStartTime, HabitAction::FlipStartAmPm),
-            (tr("End"), h.end_time.as_deref(), HabitAction::CycleEndTime, HabitAction::FlipEndAmPm),
-            (tr("Break"), h.break_time.as_deref(), HabitAction::CycleBreakTime, HabitAction::FlipBreakAmPm),
-            (tr("Alarm"), h.reminder.as_deref(), HabitAction::ToggleReminder, HabitAction::FlipAlarmAmPm),
-        ];
-        let chip_rows = chips.len().div_ceil(2);
-        let days_h = if matches!(h.frequency, Frequency::Days { .. }) { 22.0 } else { 0.0 };
-        let total_left_h = chip_rows as f32 * 25.0 + 4.0 + time_rows.len() as f32 * 25.0 + days_h + 22.0;
+        let days_h = if matches!(h.frequency, Frequency::Days { .. }) { 24.0 } else { 0.0 };
+        let goal_h = if h.habit_type == HabitType::Measure { 28.0 } else { 0.0 };
+        let total_left_h = 310.0 + days_h + goal_h;
         self.scroll = self.scroll.min(total_left_h - left_clip.h).max(0.0);
         crate::ui::scroll::report(left_clip, self.scroll, total_left_h, false, WHEEL_STEP);
 
         p.push_clip(left_clip);
         let mut cy = left_clip.y - self.scroll;
-        let cw = (left_w - GAP) / 2.0;
-        for (k, (label, val, act)) in chips.into_iter().enumerate() {
-            let r = RectF { x: area.x + (k % 2) as f32 * (cw + GAP), y: cy + (k / 2) as f32 * 25.0, w: cw, h: 22.0 };
-            if r.y + r.h > left_clip.y && r.y < left_clip.y + left_clip.h {
-                p.round_rect(r, 7.0, faint(theme.text, 0x14));
-                let txt = format!("{label}: {val}");
-                p.text(&txt, RectF { x: r.x + 8.0, w: r.w - 16.0, ..r }, &TextStyle { size: 11.0, color: theme.text, ..TextStyle::default() });
-                let top = r.y.max(left_clip.y);
-                hits.push(HitRegion { rect: RectF { y: top, h: (r.y + r.h).min(left_clip.y + left_clip.h) - top, ..r }, action: Action::Habit(act), drag: false });
+        let vis = |y: f32, h: f32| y + h > left_clip.y && y < left_clip.y + left_clip.h;
+        let clip_hit = |y: f32, h: f32, r: RectF| RectF { y: y.max(left_clip.y), h: (y + h).min(left_clip.y + left_clip.h) - y.max(left_clip.y), ..r };
+
+        if vis(cy, 16.0) {
+            p.text(tr("Basics"), RectF { x: area.x, y: cy, w: left_w, h: 16.0 }, &TextStyle { size: 10.5, weight: 700, color: theme.subtext, ..TextStyle::default() });
+        }
+        cy += 18.0;
+        if vis(cy, 24.0) {
+            let cw = (left_w - GAP) / 2.0;
+            let r1 = RectF { x: area.x, y: cy, w: cw, h: 24.0 };
+            let r2 = RectF { x: area.x + cw + GAP, y: cy, w: cw, h: 24.0 };
+            p.round_rect(r1, 6.0, faint(theme.text, 0x14));
+            p.text(&format!("{}: {}", tr("Type"), h.type_label()), RectF { x: r1.x + 8.0, w: r1.w - 16.0, ..r1 }, &TextStyle { size: 11.0, color: theme.text, ..TextStyle::default() });
+            hits.push(HitRegion { rect: clip_hit(cy, 24.0, r1), action: Action::Habit(HabitAction::CycleType), drag: false });
+            p.round_rect(r2, 6.0, faint(theme.text, 0x14));
+            p.text(&format!("{}: {}", tr("Category"), h.category), RectF { x: r2.x + 8.0, w: r2.w - 16.0, ..r2 }, &TextStyle { size: 11.0, color: theme.text, ..TextStyle::default() });
+            hits.push(HitRegion { rect: clip_hit(cy, 24.0, r2), action: Action::Habit(HabitAction::CycleCategory), drag: false });
+        }
+        cy += 28.0;
+        if vis(cy, 24.0) {
+            let cur_st = h.status_on(today);
+            let statuses = [
+                (tr("Planned"), TaskStatus::Planned),
+                (tr("In progress"), TaskStatus::InProgress),
+                (tr("Done"), TaskStatus::Completed),
+                (tr("Skip"), TaskStatus::Skipped),
+            ];
+            let sw = (left_w - 12.0) / 4.0;
+            for (k, (lbl, st)) in statuses.into_iter().enumerate() {
+                let r = RectF { x: area.x + k as f32 * (sw + 4.0), y: cy, w: sw, h: 24.0 };
+                let on = cur_st == st;
+                p.round_rect(r, 6.0, faint(if on { theme.accent } else { theme.text }, if on { 0x33 } else { 0x12 }));
+                p.text(lbl, r, &TextStyle { size: 10.5, weight: 600, color: if on { theme.accent } else { theme.text }, align: Align::Center, ..TextStyle::default() });
+                hits.push(HitRegion { rect: clip_hit(cy, 24.0, r), action: Action::Habit(HabitAction::SetTodayStatus(st)), drag: false });
             }
         }
-        cy += chip_rows as f32 * 25.0 + 4.0;
-        for (label, val_opt, act, flip_act) in time_rows {
-            let r = RectF { x: area.x, y: cy, w: left_w - 42.0, h: 22.0 };
-            let ap = RectF { x: r.x + r.w + 4.0, y: cy, w: 38.0, h: 22.0 };
-            if r.y + r.h > left_clip.y && r.y < left_clip.y + left_clip.h {
-                let top = r.y.max(left_clip.y);
-                let seen_h = (r.y + r.h).min(left_clip.y + left_clip.h) - top;
-                p.round_rect(r, 7.0, faint(theme.text, 0x14));
-                let shown = val_opt.map(fmt_12h).unwrap_or_else(|| tr("Off").into());
-                p.text(&format!("{label}: {shown}"), RectF { x: r.x + 8.0, w: r.w - 14.0, ..r }, &TextStyle { size: 11.0, color: theme.text, ..TextStyle::default() });
-                hits.push(HitRegion { rect: RectF { y: top, h: seen_h, ..r }, action: Action::Habit(act), drag: false });
-                let ap_lbl = val_opt.and_then(|v| parse_hhmm(v)).map(|m| if m >= 12 * 60 { "PM" } else { "AM" }).unwrap_or("AM/PM");
-                p.round_rect(ap, 7.0, faint(if val_opt.is_some() { theme.accent } else { theme.text }, 0x18));
-                p.text(ap_lbl, ap, &TextStyle { size: 10.0, weight: 600, color: if val_opt.is_some() { theme.accent } else { theme.subtext }, align: Align::Center, ..TextStyle::default() });
-                hits.push(HitRegion { rect: RectF { y: top, h: seen_h, ..ap }, action: Action::Habit(flip_act), drag: false });
+        cy += 28.0;
+        if h.habit_type == HabitType::Measure {
+            if vis(cy, 24.0) {
+                let gr = RectF { x: area.x, y: cy, w: left_w, h: 24.0 };
+                p.round_rect(gr, 6.0, faint(theme.text, 0x14));
+                p.text(&format!("{}: {}/day", tr("Goal"), h.target.max(1)), RectF { x: gr.x + 8.0, w: gr.w - 16.0, ..gr }, &TextStyle { size: 11.0, color: theme.text, ..TextStyle::default() });
+                hits.push(HitRegion { rect: clip_hit(cy, 24.0, gr), action: Action::Habit(HabitAction::CycleTarget), drag: false });
             }
-            cy += 25.0;
+            cy += 28.0;
         }
+        if vis(cy, 16.0) {
+            p.text(tr("Schedule"), RectF { x: area.x, y: cy, w: left_w, h: 16.0 }, &TextStyle { size: 10.5, weight: 700, color: theme.subtext, ..TextStyle::default() });
+        }
+        cy += 18.0;
+        if vis(cy, 24.0) {
+            let freqs: [(&str, bool, HabitAction); 5] = [
+                (tr("Daily"), matches!(h.frequency, Frequency::Daily), HabitAction::SetFrequency(Frequency::Daily)),
+                (tr("Weekly"), matches!(h.frequency, Frequency::Weekly), HabitAction::SetFrequency(Frequency::Weekly)),
+                (tr("Monthly"), matches!(h.frequency, Frequency::Monthly), HabitAction::SetFrequency(Frequency::Monthly)),
+                (tr("Days"), matches!(h.frequency, Frequency::Days { .. }), HabitAction::SetFrequency(Frequency::Days { days: vec![0, 1, 2, 3, 4] })),
+                (tr("Every N"), matches!(h.frequency, Frequency::Interval { .. }), HabitAction::CycleFrequency),
+            ];
+            let fw = (left_w - 16.0) / 5.0;
+            for (k, (lbl, on, act)) in freqs.into_iter().enumerate() {
+                let r = RectF { x: area.x + k as f32 * (fw + 4.0), y: cy, w: fw, h: 24.0 };
+                p.round_rect(r, 6.0, faint(if on { theme.accent } else { theme.text }, if on { 0x33 } else { 0x12 }));
+                p.text(lbl, r, &TextStyle { size: 10.0, weight: 600, color: if on { theme.accent } else { theme.text }, align: Align::Center, ..TextStyle::default() });
+                hits.push(HitRegion { rect: clip_hit(cy, 24.0, r), action: Action::Habit(act), drag: false });
+            }
+        }
+        cy += 28.0;
         if let Frequency::Days { days } = &h.frequency {
-            const NAMES: [&str; 7] = ["M", "T", "W", "T", "F", "S", "S"];
-            if cy + 19.0 > left_clip.y && cy < left_clip.y + left_clip.h {
-                let top = cy.max(left_clip.y);
-                let seen_h = (cy + 19.0).min(left_clip.y + left_clip.h) - top;
+            if vis(cy, 20.0) {
+                const NAMES: [&str; 7] = ["M", "T", "W", "T", "F", "S", "S"];
                 for (wd, name) in NAMES.into_iter().enumerate() {
                     let on = days.contains(&(wd as u8));
-                    let r = RectF { x: area.x + wd as f32 * 25.0, y: cy, w: 22.0, h: 19.0 };
-                    p.round_rect(r, 5.0, faint(if on { theme.accent } else { theme.text }, if on { 0x33 } else { 0x12 }));
+                    let r = RectF { x: area.x + wd as f32 * 26.0, y: cy, w: 24.0, h: 20.0 };
+                    p.round_rect(r, 6.0, faint(if on { theme.accent } else { theme.text }, if on { 0x33 } else { 0x12 }));
                     p.text(name, r, &TextStyle { size: 10.0, weight: 600, color: if on { theme.accent } else { theme.subtext }, align: Align::Center, ..TextStyle::default() });
-                    hits.push(HitRegion { rect: RectF { y: top, h: seen_h, ..r }, action: Action::Habit(HabitAction::ToggleDay(wd as u8)), drag: false });
+                    hits.push(HitRegion { rect: clip_hit(cy, 20.0, r), action: Action::Habit(HabitAction::ToggleDay(wd as u8)), drag: false });
                 }
             }
-            cy += 22.0;
+            cy += 24.0;
         }
-        let dur = duration_text(h.start_time.as_deref(), h.end_time.as_deref());
-        let desc = match dur {
-            Some(w) => format!("{w} · {streak}d (Best {best}d)"),
-            None => format!("Streak {streak}d · Best {best}d"),
-        };
-        if cy + 16.0 > left_clip.y && cy < left_clip.y + left_clip.h {
-            p.text(&desc, RectF { x: area.x, y: cy, w: left_w, h: 16.0 }, &TextStyle { size: 11.0, weight: 600, color: theme.subtext, ..TextStyle::default() });
+        if vis(cy, 24.0) {
+            let times = [
+                (tr("Anytime"), TimeOfDay::Anytime),
+                (tr("Morning"), TimeOfDay::Morning),
+                (tr("Afternoon"), TimeOfDay::Afternoon),
+                (tr("Evening"), TimeOfDay::Evening),
+            ];
+            let tw = (left_w - 12.0) / 4.0;
+            for (k, (lbl, tod)) in times.into_iter().enumerate() {
+                let r = RectF { x: area.x + k as f32 * (tw + 4.0), y: cy, w: tw, h: 24.0 };
+                let on = h.time_of_day == tod;
+                p.round_rect(r, 6.0, faint(if on { theme.accent } else { theme.text }, if on { 0x33 } else { 0x12 }));
+                p.text(lbl, r, &TextStyle { size: 10.0, weight: 600, color: if on { theme.accent } else { theme.text }, align: Align::Center, ..TextStyle::default() });
+                hits.push(HitRegion { rect: clip_hit(cy, 24.0, r), action: Action::Habit(HabitAction::SetTimeOfDay(tod)), drag: false });
+            }
+        }
+        cy += 28.0;
+        if vis(cy, 16.0) {
+            p.text(tr("Reminders"), RectF { x: area.x, y: cy, w: left_w, h: 16.0 }, &TextStyle { size: 10.5, weight: 700, color: theme.subtext, ..TextStyle::default() });
+        }
+        cy += 18.0;
+        let time_rows: [(&str, &str, Option<&str>, HabitAction, HabitAction); 4] = [
+            (tr("Start"), tr("Add start time"), h.start_time.as_deref(), HabitAction::CycleStartTime, HabitAction::FlipStartAmPm),
+            (tr("End"), tr("Add end time"), h.end_time.as_deref(), HabitAction::CycleEndTime, HabitAction::FlipEndAmPm),
+            (tr("Break"), tr("Add break time"), h.break_time.as_deref(), HabitAction::CycleBreakTime, HabitAction::FlipBreakAmPm),
+            (tr("Alarm"), tr("Add alarm"), h.reminder.as_deref(), HabitAction::ToggleReminder, HabitAction::FlipAlarmAmPm),
+        ];
+        for (label, add_lbl, val_opt, act, flip_act) in time_rows {
+            if vis(cy, 24.0) {
+                let has_val = val_opt.is_some();
+                let r = RectF { x: area.x, y: cy, w: if has_val { left_w - 42.0 } else { left_w }, h: 24.0 };
+                p.round_rect(r, 6.0, faint(theme.text, 0x14));
+                let shown = match val_opt {
+                    Some(v) => format!("{label}: {}", fmt_12h(v)),
+                    None => add_lbl.to_string(),
+                };
+                p.text(&shown, RectF { x: r.x + 8.0, w: r.w - 14.0, ..r }, &TextStyle { size: 11.0, color: if has_val { theme.text } else { theme.subtext }, ..TextStyle::default() });
+                hits.push(HitRegion { rect: clip_hit(cy, 24.0, r), action: Action::Habit(act), drag: false });
+                if let Some(v) = val_opt {
+                    let ap = RectF { x: r.x + r.w + 4.0, y: cy, w: 38.0, h: 24.0 };
+                    let ap_lbl = parse_hhmm(v).map(|m| if m >= 12 * 60 { "PM" } else { "AM" }).unwrap_or("AM");
+                    p.round_rect(ap, 6.0, faint(theme.accent, 0x22));
+                    p.text(ap_lbl, ap, &TextStyle { size: 10.0, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
+                    hits.push(HitRegion { rect: clip_hit(cy, 24.0, ap), action: Action::Habit(flip_act), drag: false });
+                }
+            }
+            cy += 27.0;
+        }
+        if vis(cy, 24.0) {
+            let cw = (left_w - GAP) / 2.0;
+            let skip_b = RectF { x: area.x, y: cy, w: cw, h: 24.0 };
+            let paused_b = RectF { x: area.x + cw + GAP, y: cy, w: cw, h: 24.0 };
+            let is_skip = h.skipped_on(today);
+            p.round_rect(skip_b, 6.0, faint(if is_skip { AMBER } else { theme.text }, 0x1A));
+            p.text(tr(if is_skip { "Skipped" } else { "Skip" }), skip_b, &TextStyle { size: 11.0, weight: 600, color: if is_skip { AMBER } else { theme.text }, align: Align::Center, ..TextStyle::default() });
+            hits.push(HitRegion { rect: clip_hit(cy, 24.0, skip_b), action: Action::Habit(HabitAction::SkipToday), drag: false });
+            p.round_rect(paused_b, 6.0, faint(if h.paused { theme.accent } else { theme.text }, 0x1A));
+            p.text(tr(if h.paused { "Resume habit" } else { "Pause habit" }), paused_b, &TextStyle { size: 11.0, weight: 600, color: if h.paused { theme.accent } else { theme.text }, align: Align::Center, ..TextStyle::default() });
+            hits.push(HitRegion { rect: clip_hit(cy, 24.0, paused_b), action: Action::Habit(HabitAction::TogglePause), drag: false });
+        }
+        if total_left_h > left_clip.h {
+            if self.scroll + left_clip.h < total_left_h - 2.0 {
+                p.round_rect(RectF { x: left_clip.x, y: left_clip.y + left_clip.h - 14.0, w: left_clip.w - 4.0, h: 14.0 }, 0.0, faint(theme.bg, 0x90));
+            }
+            let thumb_h = (left_clip.h * left_clip.h / total_left_h).max(16.0);
+            let thumb_y = left_clip.y + (self.scroll / (total_left_h - left_clip.h)) * (left_clip.h - thumb_h);
+            p.round_rect(RectF { x: left_clip.x + left_clip.w - 3.0, y: thumb_y, w: 3.0, h: thumb_h }, 1.5, faint(theme.subtext, 0x70));
         }
         p.pop_clip();
 
-        // Right column: Custom input + Checklist (always visible & clickable inside area).
+        // Right column: Custom input + Checklist (hide (0/0), placeholder "Add a step").
         let mut ry = head.y + head.h + GAP;
         let done_c = h.checklist.iter().filter(|c| c.done).count();
-        p.text(&format!("Checklist ({done_c}/{})", h.checklist.len()), RectF { x: right_x, y: ry, w: right_w, h: 16.0 }, &TextStyle { size: 11.5, weight: 600, color: theme.subtext, ..TextStyle::default() });
+        let chk_title = if h.checklist.is_empty() { tr("Checklist").into() } else { format!("{} ({done_c}/{})", tr("Checklist"), h.checklist.len()) };
+        p.text(&chk_title, RectF { x: right_x, y: ry, w: right_w, h: 16.0 }, &TextStyle { size: 11.5, weight: 600, color: theme.subtext, ..TextStyle::default() });
         ry += 18.0;
-        let input_r = RectF { x: right_x, y: ry, w: right_w, h: 22.0 };
-        p.round_rect(input_r, 6.0, faint(theme.text, if self.field.active() { 0x28 } else { 0x16 }));
-        self.field.draw(p, RectF { x: input_r.x + 8.0, w: input_r.w - 16.0, ..input_r }, tr("Step or 09:00-09:30 / 08:00"), 11.0);
+        let input_r = RectF { x: right_x, y: ry, w: right_w, h: 24.0 };
+        p.round_rect(input_r, 6.0, faint(theme.text, if self.field.active() && !self.editing_title { 0x28 } else { 0x16 }));
+        if !self.editing_title {
+            self.field.draw(p, RectF { x: input_r.x + 8.0, w: input_r.w - 16.0, ..input_r }, tr("Add a step"), 11.0);
+        } else {
+            p.text(tr("Add a step"), RectF { x: input_r.x + 8.0, w: input_r.w - 16.0, ..input_r }, &TextStyle { size: 11.0, color: theme.subtext, ..TextStyle::default() });
+        }
         hits.push(HitRegion { rect: input_r, action: Action::Habit(HabitAction::Write), drag: false });
-        ry += 26.0;
+        ry += 28.0;
         let max_y = area.y + area.h - 26.0;
         for (ci, item) in h.checklist.iter().enumerate() {
             if ry + CHECK_H > max_y {
@@ -478,8 +593,18 @@ impl Panel for HabitPanel {
 
     fn on_action(&mut self, a: &Action, ctx: &mut Ctx) -> bool {
         let Action::Habit(a) = a else { return false };
-        match *a {
-            HabitAction::Write => self.field.focus(ctx.hwnd),
+        match a.clone() {
+            HabitAction::Write => {
+                self.editing_title = false;
+                self.field.focus(ctx.hwnd);
+            }
+            HabitAction::EditDetailTitle => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get(i)) {
+                    self.editing_title = true;
+                    self.field.text = h.name.clone();
+                    self.field.focus(ctx.hwnd);
+                }
+            }
             HabitAction::Toggle(i) => {
                 let today = today_day(self.rollover_hour);
                 if let Some(h) = self.items.get_mut(i) {
@@ -576,8 +701,15 @@ impl Panel for HabitPanel {
             }
             HabitAction::ToggleShowPaused => self.show_paused = !self.show_paused,
             HabitAction::Back => {
+                self.editing_title = false;
                 self.scroll = 0.0;
                 self.selected = None;
+            }
+            HabitAction::SetFrequency(freq) => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    h.frequency = freq.clone();
+                    self.save();
+                }
             }
             HabitAction::CycleType => {
                 let typed = self.field.text.trim().to_string();
@@ -645,22 +777,16 @@ impl Panel for HabitPanel {
                     self.save();
                 }
             }
-            HabitAction::CycleTimeOfDay => {
+            HabitAction::SetTimeOfDay(tod) => {
                 if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
-                    h.time_of_day = h.time_of_day.next();
+                    h.time_of_day = *tod;
                     self.save();
                 }
             }
-            HabitAction::CycleTodayStatus => {
+            HabitAction::SetTodayStatus(st) => {
                 let today = today_day(self.rollover_hour);
                 if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
-                    let next = match h.status_on(today) {
-                        TaskStatus::Planned => TaskStatus::InProgress,
-                        TaskStatus::InProgress => TaskStatus::Completed,
-                        TaskStatus::Completed => TaskStatus::Skipped,
-                        TaskStatus::Skipped => TaskStatus::Planned,
-                    };
-                    h.set_status_on(today, next);
+                    h.set_status_on(today, *st);
                     self.save();
                 }
             }
@@ -777,7 +903,18 @@ impl Panel for HabitPanel {
             '\r' => {
                 let text = self.field.text.clone();
                 if let Some(idx) = self.selected {
-                    if let Some(h) = self.items.get_mut(idx)
+                    if self.editing_title {
+                        let trimmed = text.trim();
+                        if !trimmed.is_empty()
+                            && let Some(h) = self.items.get_mut(idx)
+                        {
+                            h.name = trimmed.to_string();
+                            self.save();
+                        }
+                        self.editing_title = false;
+                        self.field.text.clear();
+                        self.field.release();
+                    } else if let Some(h) = self.items.get_mut(idx)
                         && apply_detail_input(&text, &mut h.start_time, &mut h.end_time, &mut h.reminder, &mut h.checklist)
                     {
                         self.field.text.clear();

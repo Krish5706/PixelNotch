@@ -16,9 +16,15 @@ Accessibility
 Activation
 Add a habit, e.g. Drink water
 Add a reminder, e.g. Meeting 15:30
+Add a step
 Add a task, e.g. Pay rent friday
 Add a time, like 6pm or tomorrow
+Add alarm
+Add break time
+Add end time
+Add start time
 Add your own
+Afternoon
 Airplane mode
 Alarm
 All
@@ -31,6 +37,7 @@ Always
 Always show clock in fullscreen
 Animation speed
 Anime
+Anytime
 App
 App logo
 Appearance
@@ -47,6 +54,7 @@ Auto-hide
 Automatic
 Background
 Backup
+Basics
 Battery opens
 Behaviour
 Black
@@ -75,6 +83,7 @@ Change
 Changing…
 Check for updates
 Checking the link…
+Checklist
 Choose files
 City
 Clear
@@ -139,15 +148,18 @@ Date and time
 Date on the island's clock
 Day and month
 Day rollover hour
+Days
 Default apps
 Delete it?
 Delete settings and history too
+Deleted · Undo
 Desktop PCs only
 Device Manager
 Disconnect
 Disconnected
 Disk Management
 Display
+Done
 Down and up beside the icon, every second
 Drag all
 Drag over an area, or click a window  ·  Enter takes everything  ·  Esc
@@ -156,6 +168,7 @@ Drives
 Drizzle
 Drop files here
 Drop pictures, videos or documents here
+Due
 Duplicate
 Dynamic Island and dock
 Edit task text or date, Enter to save
@@ -165,7 +178,9 @@ End task
 Energy saver
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes
 Environment variables
+Evening
 Events from the calendars you use
+Every N
 Every screen
 Export
 Extend
@@ -191,7 +206,6 @@ Force end
 Forest
 Found 1 event in {} ✓
 Found {} events in {} ✓
-Freq
 Frequent
 From the section you switch "Daily" on for in the Wallpapers tab
 From the top
@@ -213,6 +227,7 @@ Google Calendar, Outlook or Todoist, by their secret link
 Graphite
 Group Policy
 Habit
+Habit name
 Habit tracker
 Hang from the edge like the notch, or float above it
 Hanging
@@ -225,6 +240,7 @@ Hide in fullscreen
 Hide paused
 Hide the dock
 Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.
+High
 Hold it down and drag
 Hour when a new habit day starts (0 = midnight)
 Hover
@@ -298,6 +314,7 @@ Looking for apps on this PC…
 Looking outside…
 Looking…
 Looking… Windows may ask for your location first
+Low
 Lower shows more of what is behind the island and the dock
 Lyrics and colours while something plays
 Lyrics on closed island
@@ -307,6 +324,7 @@ Make it…
 Make them… (one PDF for all)
 Maximised and snapped windows stop below it
 Measuring…
+Med
 Memory
 Microphone
 Microphone in use
@@ -320,12 +338,14 @@ Mobile hotspot
 Mobile hotspot isn't available on this connection
 Mono
 Mono audio
+Monthly
 More Bluetooth settings
 More Wi-Fi settings
 More accessibility settings
 More apps
 More display settings
 More files
+Morning
 Mostly clear
 Mouse
 Move
@@ -368,6 +388,7 @@ No paired devices
 No place by that name
 No screenshot
 No sound device
+No tasks yet — try "Pay rent friday"
 No wireless displays found
 None. Use the bell-off button on a notification to mute its app.
 None. Use the button on a clipboard item to skip its app.
@@ -392,7 +413,6 @@ Nothing copied yet
 Nothing counted here yet
 Nothing on this day
 Nothing playing
-Nothing to do
 Notification access is off
 Notifications
 Notifications aren't set up: {}. You can do it later in the Notifications tab.
@@ -483,7 +503,6 @@ Power plans
 Press Enter to save
 Preview files with Space
 Printers and scanners
-Priority
 Privacy and security
 Programs and Features
 Project
@@ -500,6 +519,7 @@ Ready to paste; each one is saved in your Screenshots folder too
 Recent
 Recovery
 Reminder
+Reminders
 Remote Desktop
 Remove
 Remove PixelNotch
@@ -512,11 +532,13 @@ Restore and restart
 Right
 Rose
 Same as Windows
+Saved
 Saved as {}
 Saved just now
 Saved {} ago
 Saved. Anyone who has the file can read the notes in it.
 Say Yes when Windows asks
+Schedule
 Screen
 Screen time
 Screen {}
@@ -581,9 +603,7 @@ Start the next focus or break phase automatically
 Start with Windows
 Startup apps
 Startup, updates and where the island shows
-Status
 Steady
-Step or 09:00-09:30 / 08:00
 Sticky keys
 Sticky keys aren't available
 Stopped; the rest wasn't converted
@@ -598,6 +618,7 @@ Task Manager
 Task Manager order
 Task Manager rows
 Task statuses
+Task title
 Taskbar
 Taskbar settings
 Tasks
@@ -658,7 +679,6 @@ This is the newest
 This needs Microsoft Office or LibreOffice
 This replaces your settings, notes, tasks and reminders.
 Thunderstorm
-Time
 Time's up
 Timer
 To drag out again anywhere
@@ -698,6 +718,7 @@ Update ready
 Updated
 Updates
 Updates come from the Microsoft Store
+Urgent
 Use PixelNotch's taskbar
 Use Planned, In Progress and Completed in Todo
 VPN
@@ -716,6 +737,7 @@ Wallpapers
 Weather
 Website
 Weekday
+Weekly
 What drops down from the island
 What the closed island shows
 What you copy, kept for later
@@ -814,6 +836,5 @@ under 1 min
 {}, feels like {}
 {}: open the island and click Update
 {}d
-{}d streak
 {}h
 {}m

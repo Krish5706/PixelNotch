@@ -102,6 +102,9 @@ const REST_MS: u32 = 15_000;
 const ACCENT_WAIT_MS: u32 = 300;
 /// One-shot timer for the next synced lyric line on the closed island.
 const TIMER_LYRIC: usize = 18;
+/// One-shot timer for the earliest upcoming Task/Habit alarm.
+const TIMER_ALARM: usize = 19;
+const WM_TIMECHANGE: u32 = 0x001E;
 /// The pointer moving over a scrolling tab wakes its bar this often at most (ms).
 const BAR_WAKE_MS: u64 = 500;
 const AREA_AGAIN_MS: u32 = 400;
@@ -144,6 +147,7 @@ const FADE_IN_DELAY_MS: i64 = 90;
 
 pub struct App {
     pub cfg: ConfigHolder,
+    next_alarm: Option<(i64, String, String)>,
     started: std::time::Instant,
     /// The graphics device is gone, and a new start waits for one.
     gpu_lost: bool,
@@ -512,6 +516,7 @@ impl App {
             started: std::time::Instant::now(),
             gpu_lost: false,
             cfg: ConfigHolder { current: cfg },
+            next_alarm: None,
             config_text: read_config_text(),
             tx,
             rx,
@@ -594,6 +599,7 @@ impl App {
         }
         app.apply_autostart();
         app.look_at_wallpaper(false);
+        app.arm_alarm();
         match update::finish() {
             Some(Finished::New) => app.note(GLYPH_UPDATE, tr("Updated"), &trf("This is PixelNotch {}", &[&env!("CARGO_PKG_VERSION")])),
             Some(Finished::Not) => app.push_popup(PopupKind::Error(tr("The update couldn't be put in place. Nothing has changed.").into())),
@@ -755,6 +761,22 @@ impl App {
 
     fn note(&mut self, glyph: char, title: &str, detail: &str) {
         self.push_popup(PopupKind::Note { glyph, title: title.into(), detail: detail.into() });
+    }
+
+    /// Arms a single one-shot timer for the earliest upcoming Task/Habit alarm.
+    /// Does nothing and holds no data when both tabs are disabled.
+    fn arm_alarm(&mut self) {
+        let now = crate::calendar::remind::now();
+        self.next_alarm = crate::habit::next_alarm_event(&self.cfg.current, now);
+        unsafe {
+            if let Some((at, ..)) = &self.next_alarm {
+                let mins = (*at - now).max(1) as u64;
+                let wait_ms = mins.saturating_mul(60_000).min(u32::MAX as u64) as u32;
+                SetTimer(Some(self.hwnd()), TIMER_ALARM, wait_ms, None);
+            } else {
+                let _ = KillTimer(Some(self.hwnd()), TIMER_ALARM);
+            }
+        }
     }
 
     /// News for the Tools tab: what the island itself does about it.
@@ -2338,6 +2360,7 @@ impl App {
                 }
                 if self.size != SizeClass::Expanded {
                     self.dev.rest();
+                    self.arm_alarm();
                 }
                 Some(LRESULT(0))
             }
@@ -2379,6 +2402,23 @@ impl App {
                     let _ = KillTimer(Some(self.hwnd()), TIMER_CLIP);
                 }
                 self.route_to_panels(&AppEvent::ClipboardChanged);
+                Some(LRESULT(0))
+            }
+            WM_TIMER if wparam.0 == TIMER_ALARM => {
+                unsafe {
+                    let _ = KillTimer(Some(self.hwnd()), TIMER_ALARM);
+                }
+                if let Some((_, title, detail)) = self.next_alarm.take() {
+                    unsafe {
+                        let _ = windows::Win32::System::Diagnostics::Debug::MessageBeep(windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION);
+                    }
+                    self.note('\u{EA8F}', &title, &detail);
+                }
+                self.arm_alarm();
+                Some(LRESULT(0))
+            }
+            WM_TIMECHANGE => {
+                self.arm_alarm();
                 Some(LRESULT(0))
             }
             WM_CHAR if self.size == SizeClass::Expanded => {
@@ -2621,6 +2661,7 @@ impl App {
                     }
                     self.brightness_primed = true;
                 }
+                self.arm_alarm();
                 Some(LRESULT(1))
             }
             WM_LBUTTONUP if self.size.is_popup() => {

@@ -572,6 +572,59 @@ impl Habit {
     }
 }
 
+/// One-letter weekday initial (`M`, `T`, `W`, `T`, `F`, `S`, `S`) for an epoch day.
+pub fn weekday_initial(day: i64) -> &'static str {
+    const LETTERS: [&str; 7] = ["M", "T", "W", "T", "F", "S", "S"];
+    LETTERS[(day + 3).rem_euclid(7) as usize]
+}
+
+/// Earliest upcoming task or habit alarm at or after `now_min`: `(fire_at_min, title, detail)`.
+/// Returns `None` without touching disk if neither Task nor Habit tab is enabled.
+pub fn next_alarm_event(cfg: &crate::config::Config, now_min: i64) -> Option<(i64, String, String)> {
+    let want_todo = cfg.panels.iter().any(|p| p.eq_ignore_ascii_case("todo"));
+    let want_habit = cfg.panels.iter().any(|p| p.eq_ignore_ascii_case("habits"));
+    if !want_todo && !want_habit {
+        return None;
+    }
+    let dir = crate::config::data_dir();
+    let today = now_min.div_euclid(DAY_MIN);
+    let now_tod = now_min.rem_euclid(DAY_MIN) as i32;
+    let next_occ = |hhmm: &str| -> Option<i64> {
+        let m = parse_hhmm(hhmm)?;
+        let day = if m >= now_tod { today } else { today + 1 };
+        Some(day * DAY_MIN + i64::from(m))
+    };
+    let mut best: Option<(i64, String, String)> = None;
+    let mut consider = |at: i64, title: String, detail: String| {
+        if best.as_ref().is_none_or(|(b, ..)| at < *b) {
+            best = Some((at, title, detail));
+        }
+    };
+    if want_todo {
+        let tasks = crate::kept::load::<Vec<crate::todo::Todo>>(&dir.join("todos.json"));
+        for t in tasks {
+            if !t.status.is_done()
+                && let Some(rem) = &t.reminder
+                && let Some(at) = next_occ(rem)
+            {
+                consider(at, t.text, fmt_12h(rem));
+            }
+        }
+    }
+    if want_habit {
+        let habits = crate::kept::load::<Vec<Habit>>(&dir.join("habits.json"));
+        for h in habits {
+            if !h.paused
+                && let Some(rem) = &h.reminder
+                && let Some(at) = next_occ(rem)
+            {
+                consider(at, h.name, fmt_12h(rem));
+            }
+        }
+    }
+    best
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -694,7 +694,6 @@ Click one to show or hide it in the AI tab	어시스턴트를 클릭하면 AI �
 Click to add	클릭하여 추가
 It is in the AI tab already.	이미 AI 탭에 있는 어시스턴트입니다.
 No AI apps found on this PC.	이 PC에서 AI 앱을 찾지 못했습니다.
-Nothing to do	할 일이 없습니다
 Or copy a website's link or a program's path, then press Paste link.	또는 웹사이트 링크나 프로그램 경로를 복사한 다음 링크 붙여넣기를 누르세요.
 Other screen	다른 화면
 Player to follow	우선 표시할 플레이어
@@ -747,7 +746,6 @@ Category	Category
 Completed	Completed
 Day rollover hour	Day rollover hour
 Focus session length	Focus session length
-Freq	Freq
 Habit tracker	Habit tracker
 Hide paused	Hide paused
 Hour when a new habit day starts (0 = midnight)	Hour when a new habit day starts (0 = midnight)
@@ -766,13 +764,11 @@ Show paused	Show paused
 Show the Habits tab in the island	Show the Habits tab in the island
 Skipped	Skipped
 Start the next focus or break phase automatically	Start the next focus or break phase automatically
-Status	Status
 Task statuses	Task statuses
 Type	Type
 Use Planned, In Progress and Completed in Todo	Use Planned, In Progress and Completed in Todo
 Vector logo shown in Settings	Vector logo shown in Settings
 Yest	Yest
-{}d streak	{}d streak
 Goal	Goal
 Missed {} — Mark skipped	Missed {} — Mark skipped
 Edit task text or date, Enter to save	Edit task text or date, Enter to save
@@ -815,12 +811,37 @@ Task	Task
 Today {}/{}	Today {}/{}
 Alarm	Alarm
 Overdue	Overdue
-Step or 09:00-09:30 / 08:00	Step or 09:00-09:30 / 08:00
 Skip	Skip
 Auto (Theme)	Auto (Theme)
 Break	Break
 No date	No date
 Overdue alert	Overdue alert
-Priority	Priority
-Time	Time
 Tom	Tom
+Add a step	Add a step
+Add alarm	Add alarm
+Add break time	Add break time
+Add end time	Add end time
+Add start time	Add start time
+Afternoon	Afternoon
+Anytime	Anytime
+Basics	Basics
+Checklist	Checklist
+Days	Days
+Deleted · Undo	Deleted · Undo
+Done	Done
+Due	Due
+Evening	Evening
+Every N	Every N
+Habit name	Habit name
+High	High
+Low	Low
+Med	Med
+Monthly	Monthly
+Morning	Morning
+No tasks yet — try "Pay rent friday"	No tasks yet — try "Pay rent friday"
+Reminders	Reminders
+Saved	Saved
+Schedule	Schedule
+Task title	Task title
+Urgent	Urgent
+Weekly	Weekly
