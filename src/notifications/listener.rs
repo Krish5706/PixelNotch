@@ -18,8 +18,9 @@ use super::store::NotifItem;
 use crate::events::{AppEvent, EventSender};
 use crate::log;
 
-/// Fallback poll period when Windows won't send change events to this app.
-const POLL_MS: u64 = 3000;
+/// Fallback poll periods when Windows won't send change events to this app.
+const POLL_OPEN_MS: u64 = 5_000;
+const POLL_CLOSED_MS: u64 = 30_000;
 /// 100 ns ticks between 1601-01-01 and 1970-01-01.
 const EPOCH_DIFF_TICKS: i64 = 116_444_736_000_000_000;
 
@@ -43,8 +44,10 @@ pub fn split_text(lines: &[String]) -> (String, String) {
 }
 
 enum Cmd {
-    /// Island visible and not paused (poll) or not (sleep).
+    /// Island visible and not paused (slow poll) or not (sleep).
     Active(bool),
+    /// Notifications tab open (fast poll + immediate refresh) or closed.
+    Open(bool),
     Refresh,
     Dismiss(u32),
     DismissAll,
@@ -78,6 +81,10 @@ impl Listener {
 
     pub fn set_active(&self, on: bool) {
         let _ = self.cmd.send(Cmd::Active(on));
+    }
+
+    pub fn set_open(&self, open: bool) {
+        let _ = self.cmd.send(Cmd::Open(open));
     }
 
     pub fn dismiss(&self, id: u32) {
@@ -121,6 +128,7 @@ fn run(tx: &EventSender, rx: &Receiver<Cmd>, refresh: Sender<Cmd>) -> windows::c
 fn serve(l: &UserNotificationListener, tx: &EventSender, rx: &Receiver<Cmd>, events: bool) {
     log::debug(&format!("notifications: change events {}", if events { "on" } else { "off, polling" }));
     let mut active = true;
+    let mut open = false;
     let mut last = 0u64;
     let mut send = |l: &UserNotificationListener| match read_all(l) {
         Ok(items) => {
@@ -133,11 +141,25 @@ fn serve(l: &UserNotificationListener, tx: &EventSender, rx: &Receiver<Cmd>, eve
         Err(e) => log::debug(&format!("notifications read failed: {e}")),
     };
     send(l);
-    while let Some(cmd) = next(rx, (active && !events).then_some(Duration::from_millis(POLL_MS))) {
+    loop {
+        let wait = if events || (!active && !open) {
+            None
+        } else if open {
+            Some(Duration::from_millis(POLL_OPEN_MS))
+        } else {
+            Some(Duration::from_millis(POLL_CLOSED_MS))
+        };
+        let Some(cmd) = next(rx, wait) else { break };
         match cmd {
             Cmd::Active(on) => {
                 active = on;
                 if !on {
+                    continue;
+                }
+            }
+            Cmd::Open(is_open) => {
+                open = is_open;
+                if !is_open {
                     continue;
                 }
             }

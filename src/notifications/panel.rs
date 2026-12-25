@@ -288,12 +288,18 @@ impl Panel for NotifPanel {
     fn on_open(&mut self, _ctx: &mut Ctx) {
         self.is_open = true;
         self.unread = 0;
+        if let Some(l) = &self.listener {
+            l.set_open(true);
+        }
     }
 
     fn on_close(&mut self, _ctx: &mut Ctx) {
         self.is_open = false;
         self.clear_armed = None;
         self.swipe = None;
+        if let Some(l) = &self.listener {
+            l.set_open(false);
+        }
     }
 
     fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
