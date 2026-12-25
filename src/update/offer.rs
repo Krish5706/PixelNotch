@@ -42,7 +42,7 @@ pub struct Offer {
 }
 
 fn signed_text(r: &Raw) -> String {
-    format!("PixelNotch update\n{}\n{}\n{}", r.version, r.size, r.sha256)
+    format!("PixelPerch update\n{}\n{}\n{}", r.version, r.size, r.sha256)
 }
 
 fn unhex(s: &str) -> Option<Vec<u8>> {

@@ -494,6 +494,7 @@ mod tests {
     #[test]
     fn clearing_removes_only_done_tasks() {
         let mut t = panel("todo-clear");
+        t.statuses = true;
         for s in ["a", "b", "c"] {
             t.add(s, NOW);
         }

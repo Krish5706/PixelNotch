@@ -1113,16 +1113,18 @@ fn nav_item(p: &mut Painter, r: RectF, look: Look, on: bool, colour: Rgba, glyph
 }
 
 thread_local! {
-    static LOGO_SVG: std::cell::RefCell<Option<(crate::config::AppLogo, windows::Win32::Graphics::Direct2D::ID2D1SvgDocument)>> = const { std::cell::RefCell::new(None) };
+    static LOGO_SVG: std::cell::RefCell<Option<(usize, crate::config::AppLogo, windows::Win32::Graphics::Direct2D::ID2D1SvgDocument)>> = const { std::cell::RefCell::new(None) };
 }
 
 /// The app's name over "Settings", beside its SVG logo.
 fn draw_brand(p: &mut Painter, logo: crate::config::AppLogo) {
+    let ctx_key = p.ctx_key();
     LOGO_SVG.with_borrow_mut(|slot| {
-        if slot.as_ref().is_none_or(|(l, _)| *l != logo) {
-            *slot = p.load_svg(crate::ui::brand::app_logo_svg(logo)).ok().map(|doc| (logo, doc));
+        if slot.as_ref().is_none_or(|(k, l, _)| *k != ctx_key || *l != logo) {
+            *slot = p.load_svg(crate::ui::brand::app_logo_svg(logo)).ok().map(|doc| (ctx_key, logo, doc));
         }
-        if let Some((l, doc)) = slot
+        if let Some((k, l, doc)) = slot
+            && *k == ctx_key
             && *l == logo
         {
             p.svg(doc, RectF { x: 20.0, y: 24.0, w: 28.0, h: 28.0 });

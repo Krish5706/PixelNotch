@@ -564,6 +564,11 @@ impl Painter<'_> {
         }
     }
 
+    /// An opaque key for the underlying Direct2D context, for device-dependent caches.
+    pub fn ctx_key(&self) -> usize {
+        windows::core::Interface::as_raw(&self.ctx) as usize
+    }
+
     /// A drawing in SVG, 24 by 24 as icons are.
     pub fn load_svg(&self, xml: &str) -> Result<ID2D1SvgDocument> {
         unsafe {

@@ -775,106 +775,16 @@ Type	Type
 Use Planned, In Progress and Completed in Todo	Use Planned, In Progress and Completed in Todo
 Vector logo shown in Settings	Vector logo shown in Settings
 Yest	Yest
-] {
-        let mut from = 0;
-        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
-            from = at + marker.len();
-            // `str(`, `attr(`…: part of a longer name.
-            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
-                continue;
-            }
-            let rest = src[from..].trim_start();
-        let mut from = 0;
-        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
-            from = at + marker.len();
-            // `str(`, `attr(`…: part of a longer name.
-            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
-                continue;
-            }
-            let rest = src[from..].trim_start();
-            if let Some(lit) = rest.strip_prefix('
 {}d streak	{}d streak
 Best streak: {}d · Checklist	Best streak: {}d · Checklist
 Goal	Goal
 InProgress	InProgress
 Missed {} — Mark skipped	Missed {} — Mark skipped
-] {
-        let mut from = 0;
-        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
-            from = at + marker.len();
-            // `str(`, `attr(`…: part of a longer name.
-            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
-                continue;
-            }
-            let rest = src[from..].trim_start();
-        let mut from = 0;
-        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
-            from = at + marker.len();
-            // `str(`, `attr(`…: part of a longer name.
-            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
-                continue;
-            }
-            let rest = src[from..].trim_start();
-            if let Some(lit) = rest.strip_prefix('
-] {
-        let mut from = 0;
-        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
-            from = at + marker.len();
-            // `str(`, `attr(`…: part of a longer name.
-            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
-                continue;
-            }
-            let rest = src[from..].trim_start();
-        let mut from = 0;
-        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
-            from = at + marker.len();
-            // `str(`, `attr(`…: part of a longer name.
-            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
-                continue;
-            }
-            let rest = src[from..].trim_start();
-            if let Some(lit) = rest.strip_prefix('
 Edit task text or date, Enter to save	Edit task text or date, Enter to save
-] {
-        let mut from = 0;
-        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
-            from = at + marker.len();
-            // `str(`, `attr(`…: part of a longer name.
-            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
-                continue;
-            }
-            let rest = src[from..].trim_start();
-        let mut from = 0;
-        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
-            from = at + marker.len();
-            // `str(`, `attr(`…: part of a longer name.
-            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
-                continue;
-            }
-            let rest = src[from..].trim_start();
-            if let Some(lit) = rest.strip_prefix('
 Not saved. PixelNotch can't write to its folder: {}	Not saved. PixelNotch can't write to its folder: {}
 PixelNotch Settings	PixelNotch Settings
 Support PixelNotch	Support PixelNotch
 Use PixelNotch's taskbar	Use PixelNotch's taskbar
-] {
-        let mut from = 0;
-        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
-            from = at + marker.len();
-            // `str(`, `attr(`…: part of a longer name.
-            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
-                continue;
-            }
-            let rest = src[from..].trim_start();
-        let mut from = 0;
-        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
-            from = at + marker.len();
-            // `str(`, `attr(`…: part of a longer name.
-            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
-                continue;
-            }
-            let rest = src[from..].trim_start();
-            if let Some(lit) = rest.strip_prefix('
 Only read: PixelNotch never changes your calendar.	Only read: PixelNotch never changes your calendar.
 Open PixelNotch when you sign in	Open PixelNotch when you sign in
 PixelNotch Setup	PixelNotch Setup
@@ -892,42 +802,6 @@ This is PixelNotch {}	This is PixelNotch {}
 This is no PixelNotch backup, or it is damaged.	This is no PixelNotch backup, or it is damaged.
 Where PixelNotch goes	Where PixelNotch goes
 Windows asks once; PixelNotch then restarts	Windows asks once; PixelNotch then restarts
-] {
-        let mut from = 0;
-        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
-            from = at + marker.len();
-            // `str(`, `attr(`…: part of a longer name.
-            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
-                continue;
-            }
-            let rest = src[from..].trim_start();
-        let mut from = 0;
-        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
-            from = at + marker.len();
-            // `str(`, `attr(`…: part of a longer name.
-            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
-                continue;
-            }
-            let rest = src[from..].trim_start();
-            if let Some(lit) = rest.strip_prefix('
-] {
-        let mut from = 0;
-        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
-            from = at + marker.len();
-            // `str(`, `attr(`…: part of a longer name.
-            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
-                continue;
-            }
-            let rest = src[from..].trim_start();
-        let mut from = 0;
-        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
-            from = at + marker.len();
-            // `str(`, `attr(`…: part of a longer name.
-            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
-                continue;
-            }
-            let rest = src[from..].trim_start();
-            if let Some(lit) = rest.strip_prefix('
 Checking the link…	Checking the link…
 Copy “Secret address in iCal format”, then press Paste link.	Copy “Secret address in iCal format”, then press Paste link.
 Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	Find “Calendar Subscription URL” (or a project's “Project calendar feed”).
