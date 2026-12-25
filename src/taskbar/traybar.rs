@@ -261,7 +261,7 @@ impl Host {
         }
         let Some(anchor) = self.bars[i].part_on_screen(BarHit::Chevron) else { return };
         // Start sits above normal topmost windows; close it first so "^" opens in front (#357).
-        winwatch::close_shell_panel();
+        super::winwatch::close_shell_panel();
         self.tip.hide();
         let icons = self.tray_view.more.clone();
         let size = flyout::overflow_size(icons.len());

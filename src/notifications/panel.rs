@@ -540,8 +540,8 @@ mod tests {
             HitRegion { rect: RectF { y: 160.0, ..card }, action: Action::Notif(NotifAction::Open(2)), drag: false },
         ];
         clip_list_hits(&mut hits, list);
-        assert_eq!(crate::ui::hit::hit_test(&hits, clear.x + 10.0, clear.y + 10.0), Some(Action::Notif(NotifAction::DismissAll)));
-        assert_eq!(crate::ui::hit::hit_test(&hits, 50.0, list.y + 4.0), Some(Action::Notif(NotifAction::Open(1))));
+        assert_eq!(crate::ui::hit::hit_test(&hits, clear.x + 10.0, clear.y + 10.0).map(|h| h.action.clone()), Some(Action::Notif(NotifAction::DismissAll)));
+        assert_eq!(crate::ui::hit::hit_test(&hits, 50.0, list.y + 4.0).map(|h| h.action.clone()), Some(Action::Notif(NotifAction::Open(1))));
         assert_eq!(hits.iter().filter(|h| matches!(h.action, Action::Notif(NotifAction::Open(2)))).count(), 0);
     }
 

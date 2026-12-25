@@ -124,7 +124,7 @@ pub fn top_n(mut rows: Vec<AppRow>, sort: SortBy, n: usize) -> Vec<AppRow> {
     rows
 }
 
-const PROTECTED: [&str; 13] = [
+const PROTECTED: [&str; 14] = [
     "system",
     "registry",
     "smss.exe",
