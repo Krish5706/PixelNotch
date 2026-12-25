@@ -34,8 +34,8 @@ $made = foreach ($kind in $kinds) {
         if (-not $text.Contains($kind.From)) { throw "$($kind.From) isn't in the manifest" }
         [IO.File]::WriteAllText($xml, $text.Replace($kind.From, $kind.To))
         $msix = Join-Path $root "package\$($kind.File)"
-        & (Join-Path $bin.FullName 'x64\makeappx.exe') pack /d $from /p $msix /nv /o | Out-Null
-        if ($LASTEXITCODE -ne 0) { throw "makeappx failed ($($kind.File))" }
+        $out = & (Join-Path $bin.FullName 'x64\makeappx.exe') pack /d $from /p $msix /nv /o 2>&1
+        if ($LASTEXITCODE -ne 0) { throw "makeappx failed ($($kind.File)): $out" }
         $msix
     } finally { Remove-Item -Recurse -Force $from }
 }
