@@ -49,7 +49,7 @@ use crate::update::Status;
 use crate::ui::painter::{Align, Painter, TextCache, TextStyle, draw_on};
 use crate::ui::touch;
 
-const CLASS: PCWSTR = w!("PixelPerchSettings");
+const CLASS: PCWSTR = w!("PixelNotchSettings");
 const START_W: f32 = 940.0;
 const START_H: f32 = 660.0;
 const MIN_W: f32 = 780.0;
@@ -229,7 +229,7 @@ fn create(dev: &RenderDevice) -> Result<()> {
         let hwnd = CreateWindowExW(
             WS_EX_NOREDIRECTIONBITMAP,
             CLASS,
-            &HSTRING::from(tr("PixelPerch Settings")),
+            &HSTRING::from(tr("PixelNotch Settings")),
             WS_OVERLAPPEDWINDOW,
             CW_USEDEFAULT,
             CW_USEDEFAULT,
@@ -745,7 +745,7 @@ impl Win {
     /// The title bar, in the current language.
     fn retitle(&self) {
         unsafe {
-            let _ = SetWindowTextW(self.hwnd, &HSTRING::from(tr("PixelPerch Settings")));
+            let _ = SetWindowTextW(self.hwnd, &HSTRING::from(tr("PixelNotch Settings")));
         }
     }
 
@@ -796,7 +796,7 @@ impl View {
 
     /// The sidebar's Support link: a heart and its words, lit on hover.
     fn draw_support(&self, p: &mut Painter, r: RectF) {
-        nav_item(p, r, self.ptr.look(r), false, SUPPORT_PINK, '\u{EB52}', tr("Support PixelPerch"));
+        nav_item(p, r, self.ptr.look(r), false, SUPPORT_PINK, '\u{EB52}', tr("Support PixelNotch"));
     }
 
     /// One page in the sidebar: its icon in its colour and its name, on a
@@ -1116,30 +1116,20 @@ thread_local! {
     static LOGO_SVG: std::cell::RefCell<Option<(crate::config::AppLogo, windows::Win32::Graphics::Direct2D::ID2D1SvgDocument)>> = const { std::cell::RefCell::new(None) };
 }
 
-/// The app's name over "Settings", beside its little notch or chosen SVG logo.
+/// The app's name over "Settings", beside its SVG logo.
 fn draw_brand(p: &mut Painter, logo: crate::config::AppLogo) {
-    let drawn = LOGO_SVG.with_borrow_mut(|slot| {
+    LOGO_SVG.with_borrow_mut(|slot| {
         if slot.as_ref().is_none_or(|(l, _)| *l != logo) {
-            *slot = crate::ui::brand::app_logo_svg(logo)
-                .and_then(|svg| p.load_svg(svg).ok())
-                .map(|doc| (logo, doc));
+            *slot = p.load_svg(crate::ui::brand::app_logo_svg(logo)).ok().map(|doc| (logo, doc));
         }
         if let Some((l, doc)) = slot
             && *l == logo
         {
             p.svg(doc, RectF { x: 20.0, y: 24.0, w: 28.0, h: 28.0 });
-            true
-        } else {
-            false
         }
     });
-    if !drawn {
-        let accent = p.theme.accent;
-        p.round_rect(RectF { x: 20.0, y: 32.0, w: 26.0, h: 10.0 }, 5.0, Rgba(0, 0, 0, 0xFF));
-        p.circle(41.0, 37.0, 2.0, accent);
-    }
     let title = TextStyle { size: 14.0, weight: 600, color: ink(), ..TextStyle::default() };
-    p.text("PixelPerch", RectF { x: 56.0, y: 22.0, w: 160.0, h: 20.0 }, &title);
+    p.text("PixelNotch", RectF { x: 56.0, y: 22.0, w: 160.0, h: 20.0 }, &title);
     let sub = TextStyle { size: 12.0, color: faint(0xA8), ..TextStyle::default() };
     p.text(tr("Settings"), RectF { x: 56.0, y: 41.0, w: 160.0, h: 16.0 }, &sub);
 }
@@ -1148,7 +1138,7 @@ fn draw_brand(p: &mut Painter, logo: crate::config::AppLogo) {
 /// What the window says when a change couldn't be saved.
 fn why_unsaved(e: &SaveError) -> String {
     match e {
-        SaveError::Disk(_) => trf("Not saved. PixelPerch can't write to its folder: {}", &[&config::data_dir().display()]),
+        SaveError::Disk(_) => trf("Not saved. PixelNotch can't write to its folder: {}", &[&config::data_dir().display()]),
         SaveError::Refused(_) => tr("Not saved. There is a mistake in config.toml.").into(),
     }
 }
@@ -1331,7 +1321,7 @@ const BUTTON_ROW: f32 = 40.0;
 /// The buttons under the version.
 fn update_buttons(status: &Status) -> [(&'static str, Hit); 4] {
     let (_, label, hit) = update_words(status);
-    [(label, hit), (tr("Project page"), Hit::Project), ("YouTube", Hit::Channel), (tr("Support PixelPerch"), Hit::Support)]
+    [(label, hit), (tr("Project page"), Hit::Project), ("YouTube", Hit::Channel), (tr("Support PixelNotch"), Hit::Support)]
 }
 
 /// Which line each button goes on in a card `w` wide. The widths are
@@ -1463,7 +1453,7 @@ mod tests {
         assert!(why_unsaved(&SaveError::Disk("denied".into())).contains("folder"));
         assert!(why_unsaved(&SaveError::Refused("bad".into())).contains("config.toml"));
         let mut v = view("General", Pointer::default());
-        v.unsaved = Some("Not saved. PixelPerch can't write to its folder: C:\\Program Files\\PixelPerch\\data".into());
+        v.unsaved = Some("Not saved. PixelNotch can't write to its folder: C:\\Program Files\\PixelNotch\\data".into());
         crate::ui::painter::shot::take("settings-unsaved", 900, 300, |p| v.draw(p, true, &mut Vec::new()));
     }
 
@@ -1580,7 +1570,7 @@ mod tests {
 
     #[test]
     fn buttons_that_dont_fit_go_on_the_next_line() {
-        let labels = ["Check for updates", "Project page", "YouTube", "Support PixelPerch"];
+        let labels = ["Check for updates", "Project page", "YouTube", "Support PixelNotch"];
         assert_eq!(button_rows(&labels, 900.0), [0, 0, 0, 0]);
         assert_eq!(button_rows(&labels, 460.0), [0, 0, 0, 1]);
         assert_eq!(button_rows(&labels, 10.0), [0, 1, 2, 3], "one a line at worst, never an empty line");

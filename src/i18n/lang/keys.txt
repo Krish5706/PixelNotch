@@ -46,6 +46,7 @@ Background
 Backup
 Battery opens
 Behaviour
+Best streak: {}d · Checklist
 Black
 Bluetooth
 Bluetooth and devices
@@ -71,10 +72,8 @@ Change
 Changing…
 Check for updates
 Checking the link\u{2026}
-Checklist
 Choose files
 City
-Classic
 Clear
 Clear all
 Clear all?
@@ -156,6 +155,7 @@ Drop files here
 Drop pictures, videos or documents here
 Duplicate
 Dynamic Island and dock
+Edit task text or date, Enter to save
 Empty pill
 End
 End task
@@ -205,6 +205,7 @@ Getting today's pictures…
 Ghibli
 GitHub couldn't be asked
 Glass
+Goal
 Google Calendar, Outlook or Todoist, by their secret link
 Graphite
 Group Policy
@@ -240,6 +241,7 @@ Images
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes
 In progress
 In {} days
+InProgress
 Install
 Install and restart
 Install update
@@ -311,7 +313,7 @@ Microphone mute
 Microphone on the dock
 Minimal
 Mirror Windows notifications in the island
-Missed days found — click to mark skipped
+Missed {} — Mark skipped
 Mobile hotspot
 Mobile hotspot isn't available on this connection
 Mono
@@ -375,7 +377,7 @@ Not converted
 Not converted: {}
 Not converted: {} and {} more
 Not read yet
-Not saved. PixelPerch can't write to its folder: {}
+Not saved. PixelNotch can't write to its folder: {}
 Not saved. There is a mistake in config.toml.
 Not set up
 Not supported on this Windows build
@@ -412,13 +414,13 @@ On the left, under \u{201C}Settings for my calendars\u{201D}, pick a calendar.
 One moment
 Only icons on the buttons
 Only open apps
-Only read: PixelPerch never changes your calendar.
+Only read: PixelNotch never changes your calendar.
 Only that screen's
 Opacity
 Open
 Open Google Calendar's settings with the button below.
 Open Outlook's shared calendar settings with the button below.
-Open PixelPerch when you sign in
+Open PixelNotch when you sign in
 Open Todoist's integration settings with the button below.
 Open after hovering
 Open config file
@@ -449,16 +451,16 @@ Pick an area or a window, from any app
 Pin to taskbar
 Pinned
 Pinned items are always kept
-PixelPerch Settings
-PixelPerch Setup
-PixelPerch is removed
-PixelPerch is running
-PixelPerch is still in use: {}
-PixelPerch is still running and couldn't be closed: {}
-PixelPerch isn't in that folder any more
-PixelPerch needs Windows 11, or Windows 10 version 2004 or later.
-PixelPerch's controls on the island, or Windows' quick settings
-PixelPerch's own dock
+PixelNotch Settings
+PixelNotch Setup
+PixelNotch is removed
+PixelNotch is running
+PixelNotch is still in use: {}
+PixelNotch is still running and couldn't be closed: {}
+PixelNotch isn't in that folder any more
+PixelNotch needs Windows 11, or Windows 10 version 2004 or later.
+PixelNotch's controls on the island, or Windows' quick settings
+PixelNotch's own dock
 Planned
 Player doesn't report progress
 Player to follow
@@ -494,8 +496,8 @@ Recovery
 Reminder
 Remote Desktop
 Remove
-Remove PixelPerch
-Remove PixelPerch from this PC?
+Remove PixelNotch
+Remove PixelNotch from this PC?
 Removing. Windows may ask for your permission…
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.
 Restart
@@ -578,7 +580,7 @@ Sticky keys aren't available
 Stopped; the rest wasn't converted
 Storage
 Sunset
-Support PixelPerch
+Support PixelNotch
 Synced lyrics
 System properties
 Tabs
@@ -640,8 +642,8 @@ This file can't be made into that format
 This file can't be read: {}
 This file couldn't be converted
 This file isn't whole ({} names)
-This is PixelPerch {}
-This is no PixelPerch backup, or it is damaged.
+This is PixelNotch {}
+This is no PixelNotch backup, or it is damaged.
 This is the newest
 This needs Microsoft Office or LibreOffice
 This replaces your settings, notes, tasks and reminders.
@@ -684,7 +686,7 @@ Update ready
 Updated
 Updates
 Updates come from the Microsoft Store
-Use PixelPerch's taskbar
+Use PixelNotch's taskbar
 Use Planned, In Progress and Completed in Todo
 VPN
 Vector logo shown in Settings
@@ -710,7 +712,7 @@ Whatever you start shows up here
 When a network connects or disconnects
 When nothing is playing
 When several apps have music, the island shows this one
-Where PixelPerch goes
+Where PixelNotch goes
 Where things are kept, and the version
 Whether a Chinese, Japanese or Korean keyboard types its own letters or English
 Which assistants the AI tab shows
@@ -728,7 +730,7 @@ Windows Security
 Windows Update
 Windows accent colour
 Windows asks for your permission once
-Windows asks once; PixelPerch then restarts
+Windows asks once; PixelNotch then restarts
 Windows behind don't show through; music colours still do
 Windows blue
 Windows can't read that picture

@@ -1,4 +1,4 @@
-//! Which Windows this is. PixelPerch is made for Windows 11; on Windows 10
+//! Which Windows this is. PixelNotch is made for Windows 11; on Windows 10
 //! what only 11 has (Mica, blur behind a window, its fonts) is left out.
 
 use std::sync::OnceLock;

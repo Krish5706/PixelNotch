@@ -9,11 +9,10 @@ use crate::layout::RectF;
 use crate::ui::painter::Painter;
 
 /// Embedded SVG markup for the selectable app logos.
-pub fn app_logo_svg(logo: AppLogo) -> Option<&'static str> {
+pub fn app_logo_svg(logo: AppLogo) -> &'static str {
     match logo {
-        AppLogo::Classic => None,
-        AppLogo::Light => Some(include_str!("../../pixelperch-island.svg")),
-        AppLogo::Dark => Some(include_str!("../../pixelperch-island-dark.svg")),
+        AppLogo::Light => include_str!("../../res/pixelnotch-island.svg"),
+        AppLogo::Dark => include_str!("../../res/pixelnotch-island-dark.svg"),
     }
 }
 

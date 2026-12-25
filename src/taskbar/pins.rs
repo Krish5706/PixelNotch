@@ -475,7 +475,7 @@ mod tests {
     fn windows_own_file_explorer_pin_is_explorers() {
         use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx};
         let _ = unsafe { CoInitializeEx(None, COINIT_APARTMENTTHREADED) };
-        let file = std::env::temp_dir().join(format!("pixelperch-explorer-{}.lnk", std::process::id()));
+        let file = std::env::temp_dir().join(format!("pixelnotch-explorer-{}.lnk", std::process::id()));
         let path = file.to_string_lossy().into_owned();
         unsafe {
             let item: IShellItem = SHCreateItemFromParsingName(&HSTRING::from(format!("shell:{FILE_EXPLORER}")), None).unwrap();

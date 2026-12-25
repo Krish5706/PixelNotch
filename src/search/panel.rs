@@ -755,7 +755,7 @@ mod tests {
     fn a_running_app_lists_its_windows_and_offers_a_new_one() {
         let mut s = SearchPanel::new();
         s.apps = vec![AppItem { name: "Visual Studio Code".into(), id: "code".into() }, AppItem { name: "Visual Studio".into(), id: "vs".into() }];
-        s.windows.insert("code".into(), Open { running: true, listed: vec![(7, "main.rs - PixelPerch".into()), (8, String::new())] });
+        s.windows.insert("code".into(), Open { running: true, listed: vec![(7, "main.rs - PixelNotch".into()), (8, String::new())] });
         s.field.text = "visual".into();
         s.look();
         let at = s.found.iter().position(|f| f.target == Target::App("code".into())).unwrap();

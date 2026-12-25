@@ -3,6 +3,8 @@
 
 pub mod panel;
 
+use std::collections::BTreeMap;
+
 use serde::{Deserialize, Serialize};
 
 use crate::calendar::dates::Day;
@@ -150,6 +152,12 @@ pub struct Habit {
     pub category: String,
     #[serde(default = "default_icon")]
     pub icon: char,
+    /// Target count per day for `HabitType::Measure` (default 1).
+    #[serde(default = "default_target")]
+    pub target: u16,
+    /// Per-day progress counts for `HabitType::Measure`.
+    #[serde(default)]
+    pub counts: BTreeMap<i64, u16>,
     /// Epoch day numbers (`Day::number()`) when completed.
     #[serde(default)]
     pub completions: Vec<i64>,
@@ -166,6 +174,10 @@ fn default_icon() -> char {
     ICONS[0]
 }
 
+fn default_target() -> u16 {
+    1
+}
+
 impl Habit {
     pub fn new(name: impl Into<String>, added_ms: u64) -> Self {
         Self {
@@ -177,10 +189,39 @@ impl Habit {
             checklist: Vec::new(),
             category: "General".into(),
             icon: default_icon(),
+            target: 1,
+            counts: BTreeMap::new(),
             completions: Vec::new(),
             skipped: Vec::new(),
             paused: false,
             added_ms,
+        }
+    }
+
+    pub fn count_on(&self, day: i64) -> u16 {
+        if let Some(&c) = self.counts.get(&day) {
+            c
+        } else if self.done_on(day) {
+            self.target.max(1)
+        } else {
+            0
+        }
+    }
+
+    /// Increments a `Measure` habit up to `target`, or wraps back to 0 when already complete.
+    pub fn log_measure(&mut self, day: i64) {
+        let goal = self.target.max(1);
+        let next = self.count_on(day) + 1;
+        self.skipped.retain(|&d| d != day);
+        if next > goal {
+            self.counts.remove(&day);
+            self.completions.retain(|&d| d != day);
+        } else {
+            self.counts.insert(day, next);
+            if next >= goal && !self.completions.contains(&day) {
+                self.completions.push(day);
+                self.completions.sort_unstable();
+            }
         }
     }
 
@@ -235,6 +276,24 @@ impl Habit {
             cursor -= 1;
         }
         count
+    }
+
+    /// Longest consecutive scheduled-day streak achieved up to `today`.
+    pub fn best_streak(&self, today: i64) -> u32 {
+        let Some(&first) = self.completions.first() else { return 0 };
+        let mut best = 0u32;
+        let mut cur = 0u32;
+        for day in first..=today {
+            if self.done_on(day) {
+                cur += 1;
+                best = best.max(cur);
+            } else if self.skipped_on(day) || !self.due_on(day) {
+                // Preserves current run
+            } else {
+                cur = 0;
+            }
+        }
+        best
     }
 
     /// Scheduled days in `(today - lookback)..today` that have neither a
@@ -324,5 +383,29 @@ mod tests {
         let day_10_01am = 10 * DAY_MIN + 60;
         assert_eq!(effective_day(day_10_01am, 0), 10);
         assert_eq!(effective_day(day_10_01am, 3), 9);
+    }
+
+    #[test]
+    fn measure_target_increments_and_completes_at_goal() {
+        let mut h = Habit::new("Water", 1);
+        h.habit_type = HabitType::Measure;
+        h.target = 3;
+        h.log_measure(10);
+        assert_eq!((h.count_on(10), h.done_on(10)), (1, false));
+        h.log_measure(10);
+        h.log_measure(10);
+        assert_eq!((h.count_on(10), h.done_on(10)), (3, true));
+        h.log_measure(10);
+        assert_eq!((h.count_on(10), h.done_on(10)), (0, false));
+    }
+
+    #[test]
+    fn best_streak_tracks_longest_run() {
+        let mut h = Habit::new("Walk", 1);
+        for d in [10, 11, 12, 15, 16] {
+            h.toggle_day(d);
+        }
+        assert_eq!(h.best_streak(16), 3);
+        assert_eq!(h.streak(16), 2);
     }
 }

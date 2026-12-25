@@ -110,7 +110,7 @@ fn value_end(lines: &[String], i: usize) -> usize {
 /// Why a setting wasn't saved.
 #[derive(Debug)]
 pub enum SaveError {
-    /// The file can't be read or written: PixelPerch was put where only
+    /// The file can't be read or written: PixelNotch was put where only
     /// administrators may write, say (#279).
     Disk(String),
     /// The settings file would be wrong, or already is.

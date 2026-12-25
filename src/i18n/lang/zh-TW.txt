@@ -314,7 +314,6 @@ Not converted: {}	未轉換：{}
 Not converted: {} and {} more	未轉換：{} 及另外 {} 個
 Not read yet	尚未讀取
 Not set up	未設定
-Not saved. PixelPerch can't write to its folder: {}	未儲存。PixelPerch 無法寫入其資料夾：{}
 Not saved. There is a mistake in config.toml.	未儲存。config.toml 中有錯誤。
 Not supported on this Windows build	此 Windows 版本不支援
 Not there now	已不在原處
@@ -346,13 +345,11 @@ On the island, 10 minutes before each one starts	在每個活動開始前 10 分
 One moment	請稍候
 Only icons on the buttons	按鈕上僅顯示圖示
 Only open apps	僅已開啟的應用程式
-Only read: PixelPerch never changes your calendar.	唯讀：PixelPerch 絕不會更改你的行事曆。
 Only that screen's	僅該螢幕上的
 Opacity	不透明度
 Open	開啟
 Open Google Calendar's settings with the button below.	使用下方的按鈕開啟 Google 日曆的設定。
 Open Outlook's shared calendar settings with the button below.	使用下方的按鈕開啟 Outlook 的共用行事曆設定。
-Open PixelPerch when you sign in	登入時開啟 PixelPerch
 Open Todoist's integration settings with the button below.	使用下方的按鈕開啟 Todoist 的整合設定。
 Open after hovering	懸停後開啟
 Open config file	開啟設定檔
@@ -376,16 +373,6 @@ Photos	照片
 Pick an area or a window, from any app	在任何應用程式中選擇區域或視窗
 Pin to taskbar	固定到工作列
 Pinned items are always kept	已固定的項目始終保留
-PixelPerch Settings	PixelPerch 設定
-PixelPerch Setup	PixelPerch 安裝程式
-PixelPerch is removed	PixelPerch 已解除安裝
-PixelPerch is running	PixelPerch 正在執行
-PixelPerch is still in use: {}	PixelPerch 仍在使用中：{}
-PixelPerch is still running and couldn't be closed: {}	PixelPerch 仍在執行，無法關閉：{}
-PixelPerch isn't in that folder any more	PixelPerch 已不在該資料夾中
-PixelPerch needs Windows 11, or Windows 10 version 2004 or later.	PixelPerch 需要 Windows 11，或 Windows 10 版本 2004 或更新版本。
-PixelPerch's controls on the island, or Windows' quick settings	靈動島上的 PixelPerch 控制元件，或 Windows 快速設定
-PixelPerch's own dock	PixelPerch 自己的工作列
 Popup time	快顯視窗顯示時間
 Popups	快顯視窗
 Power and battery	電源和電池
@@ -406,8 +393,6 @@ Recovery	復原
 Reminder	提醒
 Remote Desktop	遠端桌面
 Remove	解除安裝
-Remove PixelPerch	解除安裝 PixelPerch
-Remove PixelPerch from this PC?	要從此電腦解除安裝 PixelPerch 嗎？
 Removing. Windows may ask for your permission…	正在解除安裝。Windows 可能會向你要求權限…
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	將指標停在螢幕頂部的靈動島上即可開啟。它會隨 Windows 啟動；此項及其他所有選項都在其設定中。
 Restart	重新啟動
@@ -521,7 +506,6 @@ This file can't be made into that format	此檔案無法轉換為該格式
 This file can't be read: {}	無法讀取此檔案：{}
 This file couldn't be converted	無法轉換此檔案
 This file isn't whole ({} names)	此檔案不完整（{} 個名稱）
-This is PixelPerch {}	這是 PixelPerch {}
 This is the newest	已是最新版本
 This needs Microsoft Office or LibreOffice	需要 Microsoft Office 或 LibreOffice
 Thunderstorm	雷雨
@@ -558,7 +542,6 @@ Update ready	更新已就緒
 Updated	已更新
 Updates	更新
 Updates come from the Microsoft Store	更新來自 Microsoft Store
-Use PixelPerch's taskbar	使用 PixelPerch 的工作列
 VPN	VPN
 Version {}	版本 {}
 Violet	紫羅蘭
@@ -574,7 +557,6 @@ What the closed island shows	靈動島收起時顯示的內容
 What you copy, kept for later	保留你複製的內容，供以後使用
 Whatever you start shows up here	你啟動的任何程式都會顯示在這裡
 When nothing is playing	未播放時
-Where PixelPerch goes	PixelPerch 的安裝位置
 Where things are kept, and the version	資料存放位置和版本
 Which monitor shows the island	在哪個顯示器上顯示靈動島
 Which tabs the open island has, and their keys	靈動島展開後的索引標籤及其快速鍵
@@ -587,7 +569,6 @@ Windows Security	Windows 安全性
 Windows Update	Windows 更新
 Windows accent colour	Windows 強調色
 Windows asks for your permission once	Windows 只會向你要求一次權限
-Windows asks once; PixelPerch then restarts	Windows 會詢問一次，隨後 PixelPerch 將重新啟動
 Windows behind don't show through; music colours still do	後方視窗不會透出；音樂顏色仍會顯示
 Windows can't read that picture	Windows 無法讀取該圖片
 Windows couldn't join {}	Windows 無法連線到 {}
@@ -726,7 +707,6 @@ When several apps have music, the island shows this one	多個應用程式同時
 Which assistants the AI tab shows	AI 索引標籤顯示哪些助手
 Pop up when Windows' banners are off	Windows 通知橫幅關閉時仍跳出提醒
 Turn off an app's banners in Windows to see it only here	在 Windows 中關閉該應用程式的通知橫幅，即可只在靈動島檢視提醒
-Support PixelPerch	支援 PixelPerch
 Start on the dock	在工作列上顯示“開始”
 Off: the Windows key still opens Start	關閉：仍可用 Windows 鍵開啟“開始”
 Todo	待辦
@@ -760,7 +740,6 @@ Restore and restart	還原並重新啟動
 Saved. Anyone who has the file can read the notes in it.	已儲存。拿到這個檔案的人都能看到裡面的筆記。
 This replaces your settings, notes, tasks and reminders.	這會替換你的設定、筆記、任務和提醒。
 The backup couldn't be saved.	無法儲存備份。
-This is no PixelPerch backup, or it is damaged.	這不是 PixelPerch 備份，或者檔案已損壞。
 The backup couldn't be restored. Nothing was changed.	無法還原備份。沒有任何更改。
 + Checklist step	+ Checklist step
 , 	, 
@@ -768,8 +747,6 @@ Add a habit, e.g. Drink water	Add a habit, e.g. Drink water
 App logo	App logo
 Category	Category
 Checking the link\u{2026}	Checking the link\u{2026}
-Checklist	Checklist
-Classic	Classic
 Completed	Completed
 Copy \u{201C}Secret address in iCal format\u{201D}, then press Paste link.	Copy \u{201C}Secret address in iCal format\u{201D}, then press Paste link.
 Day rollover hour	Day rollover hour
@@ -787,7 +764,6 @@ Island (Dark)	Island (Dark)
 Island (Light)	Island (Light)
 Long break after 4 focus sessions	Long break after 4 focus sessions
 Looking for apps on this PC\u{2026}	Looking for apps on this PC\u{2026}
-Missed days found — click to mark skipped	Missed days found — click to mark skipped
 No habits yet	No habits yet
 On the left, under \u{201C}Settings for my calendars\u{201D}, pick a calendar.	On the left, under \u{201C}Settings for my calendars\u{201D}, pick a calendar.
 Planned	Planned
@@ -819,7 +795,6 @@ Yest	Yest
                 continue;
             }
             let rest = src[from..].trim_start();
-            if let Some(lit) = rest.strip_prefix('	] {
         let mut from = 0;
         while let Some(at) = src[from..].find(marker).map(|i| i + from) {
             from = at + marker.len();
@@ -831,3 +806,138 @@ Yest	Yest
             if let Some(lit) = rest.strip_prefix('
 {}d streak	{}d streak
 …	…
+Best streak: {}d · Checklist	Best streak: {}d · Checklist
+Goal	Goal
+InProgress	InProgress
+Missed {} — Mark skipped	Missed {} — Mark skipped
+] {
+        let mut from = 0;
+        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
+            from = at + marker.len();
+            // `str(`, `attr(`…: part of a longer name.
+            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
+                continue;
+            }
+            let rest = src[from..].trim_start();
+        let mut from = 0;
+        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
+            from = at + marker.len();
+            // `str(`, `attr(`…: part of a longer name.
+            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
+                continue;
+            }
+            let rest = src[from..].trim_start();
+            if let Some(lit) = rest.strip_prefix('
+] {
+        let mut from = 0;
+        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
+            from = at + marker.len();
+            // `str(`, `attr(`…: part of a longer name.
+            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
+                continue;
+            }
+            let rest = src[from..].trim_start();
+        let mut from = 0;
+        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
+            from = at + marker.len();
+            // `str(`, `attr(`…: part of a longer name.
+            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
+                continue;
+            }
+            let rest = src[from..].trim_start();
+            if let Some(lit) = rest.strip_prefix('
+Edit task text or date, Enter to save	Edit task text or date, Enter to save
+] {
+        let mut from = 0;
+        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
+            from = at + marker.len();
+            // `str(`, `attr(`…: part of a longer name.
+            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
+                continue;
+            }
+            let rest = src[from..].trim_start();
+        let mut from = 0;
+        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
+            from = at + marker.len();
+            // `str(`, `attr(`…: part of a longer name.
+            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
+                continue;
+            }
+            let rest = src[from..].trim_start();
+            if let Some(lit) = rest.strip_prefix('
+Not saved. PixelNotch can't write to its folder: {}	Not saved. PixelNotch can't write to its folder: {}
+PixelNotch Settings	PixelNotch Settings
+Support PixelNotch	Support PixelNotch
+Use PixelNotch's taskbar	Use PixelNotch's taskbar
+] {
+        let mut from = 0;
+        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
+            from = at + marker.len();
+            // `str(`, `attr(`…: part of a longer name.
+            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
+                continue;
+            }
+            let rest = src[from..].trim_start();
+        let mut from = 0;
+        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
+            from = at + marker.len();
+            // `str(`, `attr(`…: part of a longer name.
+            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
+                continue;
+            }
+            let rest = src[from..].trim_start();
+            if let Some(lit) = rest.strip_prefix('
+Only read: PixelNotch never changes your calendar.	Only read: PixelNotch never changes your calendar.
+Open PixelNotch when you sign in	Open PixelNotch when you sign in
+PixelNotch Setup	PixelNotch Setup
+PixelNotch is removed	PixelNotch is removed
+PixelNotch is running	PixelNotch is running
+PixelNotch is still in use: {}	PixelNotch is still in use: {}
+PixelNotch is still running and couldn't be closed: {}	PixelNotch is still running and couldn't be closed: {}
+PixelNotch isn't in that folder any more	PixelNotch isn't in that folder any more
+PixelNotch needs Windows 11, or Windows 10 version 2004 or later.	PixelNotch needs Windows 11, or Windows 10 version 2004 or later.
+PixelNotch's controls on the island, or Windows' quick settings	PixelNotch's controls on the island, or Windows' quick settings
+PixelNotch's own dock	PixelNotch's own dock
+Remove PixelNotch	Remove PixelNotch
+Remove PixelNotch from this PC?	Remove PixelNotch from this PC?
+This is PixelNotch {}	This is PixelNotch {}
+This is no PixelNotch backup, or it is damaged.	This is no PixelNotch backup, or it is damaged.
+Where PixelNotch goes	Where PixelNotch goes
+Windows asks once; PixelNotch then restarts	Windows asks once; PixelNotch then restarts
+] {
+        let mut from = 0;
+        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
+            from = at + marker.len();
+            // `str(`, `attr(`…: part of a longer name.
+            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
+                continue;
+            }
+            let rest = src[from..].trim_start();
+        let mut from = 0;
+        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
+            from = at + marker.len();
+            // `str(`, `attr(`…: part of a longer name.
+            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
+                continue;
+            }
+            let rest = src[from..].trim_start();
+            if let Some(lit) = rest.strip_prefix('
+] {
+        let mut from = 0;
+        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
+            from = at + marker.len();
+            // `str(`, `attr(`…: part of a longer name.
+            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
+                continue;
+            }
+            let rest = src[from..].trim_start();
+            if let Some(lit) = rest.strip_prefix('	] {
+        let mut from = 0;
+        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
+            from = at + marker.len();
+            // `str(`, `attr(`…: part of a longer name.
+            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
+                continue;
+            }
+            let rest = src[from..].trim_start();
+            if let Some(lit) = rest.strip_prefix('

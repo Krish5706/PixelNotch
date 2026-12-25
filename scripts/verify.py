@@ -82,7 +82,7 @@ def check_pomodoro_spec():
 
 def check_logo_and_pictures():
     print("== Checking Vector SVG Logo & docs/pictures ==")
-    for svg in ["pixelperch-island.svg", "pixelperch-island-dark.svg"]:
+    for svg in ["res/pixelnotch-island.svg", "res/pixelnotch-island-dark.svg"]:
         p = os.path.join(ROOT, svg)
         check(os.path.isfile(p) and os.path.getsize(p) < 32 * 1024, f"{svg} exists and is lightweight (<32 KB)")
     brand = read("src/ui/brand.rs")
@@ -106,7 +106,7 @@ def check_cargo_and_exe(require_build):
     if not cargo and os.path.isfile(r"E:\Rust\cargo\bin\cargo.exe"):
         cargo = r"E:\Rust\cargo\bin\cargo.exe"
     if not cargo:
-        msg = "cargo not found on this machine; cannot compile pixelperch.exe here"
+        msg = "cargo not found on this machine; cannot compile pixelnotch.exe here"
         if require_build:
             raise RuntimeError(msg)
         print(f"  [SKIP] {msg}")
@@ -114,10 +114,10 @@ def check_cargo_and_exe(require_build):
     subprocess.run([cargo, "test", "--quiet"], cwd=ROOT, check=True)
     print("  [PASS] cargo test --quiet")
     subprocess.run([cargo, "build", "--release"], cwd=ROOT, check=True)
-    exe = os.path.join(ROOT, "target", "release", "pixelperch.exe")
+    exe = os.path.join(ROOT, "target", "release", "pixelnotch.exe")
     size = os.path.getsize(exe)
     mb = size / (1024 * 1024)
-    check(size < MAX_EXE_BYTES, f"target/release/pixelperch.exe is {mb:.2f} MB (< 3.00 MB)")
+    check(size < MAX_EXE_BYTES, f"target/release/pixelnotch.exe is {mb:.2f} MB (< 3.00 MB)")
 
 
 if __name__ == "__main__":

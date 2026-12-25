@@ -23,6 +23,7 @@ use windows::core::{HSTRING, w};
 
 use crate::calendar::remind::Reminder;
 use crate::config::data_dir;
+use crate::habit::Habit;
 use crate::notes::Note;
 use crate::todo::Todo;
 use crate::{kept, log};
@@ -30,13 +31,14 @@ use crate::{kept, log};
 const FORMAT: u32 = 1;
 /// Far more than 100 notes and 300 tasks need: no backup is larger.
 const MOST_BYTES: u64 = 20 * 1024 * 1024;
-const ABOUT: &str = "A PixelPerch backup. Anyone who has this file can read the notes, tasks and reminders in it.";
+const ABOUT: &str = "A PixelNotch backup. Anyone who has this file can read the notes, tasks and reminders in it.";
 
 const SETTINGS: &str = "config.toml";
 const NOTES: &str = "notes.json";
 const TASKS: &str = "todos.json";
 const REMINDERS: &str = "reminders.json";
-const FILES: [&str; 4] = [SETTINGS, NOTES, TASKS, REMINDERS];
+const HABITS: &str = "habits.json";
+const FILES: [&str; 5] = [SETTINGS, NOTES, TASKS, REMINDERS, HABITS];
 
 /// The backup that waits for the next start.
 const WAITING: &str = "restore.json";
@@ -58,6 +60,8 @@ pub struct Backup {
     notes: Vec<Note>,
     tasks: Vec<Todo>,
     reminders: Vec<Reminder>,
+    #[serde(default)]
+    habits: Vec<Habit>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -136,6 +140,7 @@ fn collect(dir: &Path) -> io::Result<Backup> {
         notes: list(dir.join(NOTES))?,
         tasks: list(dir.join(TASKS))?,
         reminders: list(dir.join(REMINDERS))?,
+        habits: list(dir.join(HABITS))?,
     })
 }
 
@@ -199,6 +204,7 @@ fn put(dir: &Path, b: &Backup) -> io::Result<()> {
     kept::save(&dir.join(NOTES), &b.notes)?;
     kept::save(&dir.join(TASKS), &b.tasks)?;
     kept::save(&dir.join(REMINDERS), &b.reminders)?;
+    kept::save(&dir.join(HABITS), &b.habits)?;
     kept::write_plain(&dir.join(SETTINGS), b.settings.as_bytes())
 }
 
@@ -270,7 +276,7 @@ pub fn choose() {
                 keep_chosen(Some(b));
                 State::Ready
             }
-            None => State::Trouble(k!("This is no PixelPerch backup, or it is damaged.")),
+            None => State::Trouble(k!("This is no PixelNotch backup, or it is damaged.")),
         }
     });
 }
@@ -316,11 +322,11 @@ fn pick(save: bool) -> Option<PathBuf> {
             let which = if save { &FileSaveDialog } else { &FileOpenDialog };
             let dialog: IFileDialog = CoCreateInstance(which, None, CLSCTX_INPROC_SERVER)?;
             dialog.SetOptions(dialog.GetOptions()? | FOS_FORCEFILESYSTEM)?;
-            dialog.SetFileTypes(&[COMDLG_FILTERSPEC { pszName: w!("PixelPerch"), pszSpec: w!("*.pixelperch") }])?;
-            dialog.SetDefaultExtension(w!("pixelperch"))?;
+            dialog.SetFileTypes(&[COMDLG_FILTERSPEC { pszName: w!("PixelNotch"), pszSpec: w!("*.pixelnotch") }])?;
+            dialog.SetDefaultExtension(w!("pixelnotch"))?;
             if save {
                 let t = windows::Win32::System::SystemInformation::GetLocalTime();
-                dialog.SetFileName(&HSTRING::from(format!("PixelPerch {:04}-{:02}-{:02}", t.wYear, t.wMonth, t.wDay)))?;
+                dialog.SetFileName(&HSTRING::from(format!("PixelNotch {:04}-{:02}-{:02}", t.wYear, t.wMonth, t.wDay)))?;
             }
             // Fails too when it is closed without a choice.
             dialog.Show(None)?;
@@ -338,7 +344,7 @@ mod tests {
     use super::*;
 
     fn folder(name: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("pixelperch-backup-{name}-{}", std::process::id()));
+        let d = std::env::temp_dir().join(format!("pixelnotch-backup-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         d
@@ -347,7 +353,7 @@ mod tests {
     fn fill(dir: &Path, settings: &str, note: &str) {
         std::fs::write(dir.join(SETTINGS), settings).unwrap();
         kept::save(&dir.join(NOTES), &[Note { text: note.into(), at_ms: 5 }]).unwrap();
-        kept::save(&dir.join(TASKS), &[Todo { text: "rent".into(), due: Some(9), done: false, added_ms: 1 }]).unwrap();
+        kept::save(&dir.join(TASKS), &[Todo { text: "rent".into(), due: Some(9), status: crate::todo::TaskStatus::Planned, added_ms: 1 }]).unwrap();
     }
 
     /// No process has this id: they are multiples of four.

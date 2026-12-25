@@ -595,7 +595,7 @@ impl App {
         app.apply_autostart();
         app.look_at_wallpaper(false);
         match update::finish() {
-            Some(Finished::New) => app.note(GLYPH_UPDATE, tr("Updated"), &trf("This is PixelPerch {}", &[&env!("CARGO_PKG_VERSION")])),
+            Some(Finished::New) => app.note(GLYPH_UPDATE, tr("Updated"), &trf("This is PixelNotch {}", &[&env!("CARGO_PKG_VERSION")])),
             Some(Finished::Not) => app.push_popup(PopupKind::Error(tr("The update couldn't be put in place. Nothing has changed.").into())),
             None => {}
         }
@@ -1497,7 +1497,7 @@ impl App {
         self.with_active(|p, ctx| p.on_close(ctx));
         self.glide = Default::default();
         self.stop_glide();
-        if !matches!(self.tab_drag, Some((_, _, true))) {
+        if !matches!(self.tab_drag, Some((_, _, true))) && crate::ui::hover::animations_on() {
             self.tab_slide.start(self.active, idx, Self::now_ms());
         }
         self.active = idx;
@@ -2042,8 +2042,8 @@ impl App {
             TrayCommand::Restart => self.restart(),
             TrayCommand::Quit => self.quit(),
             TrayCommand::Update => self.install_update(),
-            TrayCommand::ShowWindowsTaskbar | TrayCommand::UsePixelPerchTaskbar => {
-                let enabled = cmd == TrayCommand::UsePixelPerchTaskbar;
+            TrayCommand::ShowWindowsTaskbar | TrayCommand::UsePixelNotchTaskbar => {
+                let enabled = cmd == TrayCommand::UsePixelNotchTaskbar;
                 let value = if enabled { "true" } else { "false" };
                 let saved = if self.cfg.current.taskbar.preview {
                     crate::settings::edit::save_keys("taskbar", &[("preview", "false"), ("enabled", value)])
@@ -2807,7 +2807,7 @@ fn choose_monitor(cfg: &Config) -> Option<MonitorInfo> {
 fn open_settings_file() {
     let path = config::config_path();
     if !path.exists() {
-        let _ = std::fs::write(&path, "# PixelPerch settings. Empty = all defaults. See README for every option.\n");
+        let _ = std::fs::write(&path, "# PixelNotch settings. Empty = all defaults. See README for every option.\n");
     }
     unsafe {
         ShellExecuteW(None, w!("open"), &HSTRING::from(path.as_os_str()), None, None, SW_SHOWNORMAL);

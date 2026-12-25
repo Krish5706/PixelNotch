@@ -256,7 +256,7 @@ mod tests {
         bmp.extend(32u16.to_le_bytes());
         bmp.extend([0u8; 24]);
         bmp.extend((0..w * h).flat_map(|i| [(i % 251) as u8, (i / w % 253) as u8, (i % 97) as u8, 255]));
-        let file = std::env::temp_dir().join("pixelperch-test-4k.jpg");
+        let file = std::env::temp_dir().join("pixelnotch-test-4k.jpg");
         save_cut(&bmp, (w, h), &file).unwrap();
         drop(bmp);
         println!("before: {}", memory());
@@ -320,7 +320,7 @@ mod tests {
         bmp.extend([1, 0, 32, 0]);
         bmp.extend([0u8; 24]);
         bmp.extend(vec![0xFF; (n * n * 4) as usize]);
-        let file = std::env::temp_dir().join(format!("pixelperch-cut-{}.jpg", std::process::id()));
+        let file = std::env::temp_dir().join(format!("pixelnotch-cut-{}.jpg", std::process::id()));
         save_cut(&bmp, (16, 9), &file).expect("saved");
         let got = decode_pixels(&std::fs::read(&file).unwrap(), 100).unwrap();
         std::fs::remove_file(&file).unwrap();

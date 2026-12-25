@@ -34,15 +34,20 @@ pub enum HabitAction {
     Write,
     Toggle(usize),
     ToggleYesterday(usize),
+    /// Cycle an earlier day in the last 7 days: Done -> Skipped -> Unmarked.
+    ToggleWeekDay(usize, i64),
     Select(usize),
     Remove(usize),
     SkipMissed,
     SkipToday,
     TogglePause,
+    ToggleVacation,
     ToggleShowPaused,
     Back,
     CycleType,
+    CycleTarget,
     CycleFrequency,
+    ToggleDay(u8),
     CycleIcon,
     CycleCategory,
     ToggleReminder,
@@ -108,19 +113,27 @@ impl HabitPanel {
 
     fn draw_list(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
         let theme = p.theme.clone();
-        let write = RectF { h: HEAD_H, ..area };
+        let all_paused = !self.items.is_empty() && self.items.iter().all(|h| h.paused);
+        let vac_w = if self.items.is_empty() { 0.0 } else { 78.0 };
+        let write = RectF { w: (area.w - vac_w - if vac_w > 0.0 { 6.0 } else { 0.0 }).max(120.0), h: HEAD_H, ..area };
         p.round_rect(write, write.h / 2.0, faint(theme.text, if self.field.active() { 0x2A } else { 0x17 }));
         p.icon(GLYPH_ADD, RectF { x: write.x + 10.0, w: 14.0, ..write }, 10.0, theme.accent);
         self.field.draw(p, RectF { x: write.x + 30.0, w: write.w - 40.0, ..write }, tr("Add a habit, e.g. Drink water"), 12.5);
         hits.push(HitRegion { rect: write, action: Action::Habit(HabitAction::Write), drag: false });
+        if vac_w > 0.0 {
+            let vac = RectF { x: write.x + write.w + 6.0, y: write.y, w: vac_w, h: HEAD_H };
+            p.round_rect(vac, vac.h / 2.0, faint(if all_paused { theme.accent } else { theme.text }, 0x1A));
+            p.text(tr(if all_paused { "Resume all" } else { "Vacation" }), vac, &TextStyle { size: 11.0, weight: 600, color: if all_paused { theme.accent } else { theme.subtext }, align: Align::Center, ..TextStyle::default() });
+            hits.push(HitRegion { rect: vac, action: Action::Habit(HabitAction::ToggleVacation), drag: false });
+        }
 
         let today = today_day(self.rollover_hour);
-        let has_missed = self.items.iter().any(|h| !h.paused && !h.missed_days(today, 7).is_empty());
+        let missed_name = self.items.iter().find(|h| !h.paused && !h.missed_days(today, 7).is_empty()).map(|h| h.name.clone());
         let mut list = RectF { y: area.y + HEAD_H + GAP, h: area.h - HEAD_H - GAP, ..area };
-        if has_missed {
+        if let Some(name) = missed_name {
             let banner = RectF { h: 24.0, ..list };
             p.round_rect(banner, 8.0, faint(theme.accent, 0x22));
-            p.text(tr("Missed days found — click to mark skipped"), banner, &TextStyle { size: 11.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
+            p.text(&trf("Missed {} — Mark skipped", &[&name]), banner, &TextStyle { size: 11.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
             hits.push(HitRegion { rect: banner, action: Action::Habit(HabitAction::SkipMissed), drag: false });
             list = RectF { y: list.y + 28.0, h: (list.h - 28.0).max(0.0), ..list };
         }
@@ -165,6 +178,8 @@ impl HabitPanel {
                 tr("Paused").into()
             } else if h.skipped_on(today) {
                 tr("Skipped").into()
+            } else if h.habit_type == HabitType::Measure {
+                format!("{}/{} · {}d", h.count_on(today), h.target.max(1), streak)
             } else if streak > 0 {
                 trf("{}d streak", &[&streak])
             } else {
@@ -174,8 +189,31 @@ impl HabitPanel {
             let sw = p.text_width(&streak_text, &streak_st).ceil() + 8.0;
             p.text(&streak_text, RectF { x: yest.x - sw - 4.0, w: sw, ..row }, &streak_st);
 
+            // 7-day dot strip when there is horizontal room (clickable to fix earlier days).
+            let dots_w = 7.0 * 9.0;
+            let dots_x = yest.x - sw - dots_w - 10.0;
+            let show_dots = !h.paused && dots_x > row.x + 150.0;
+            if show_dots {
+                let cy = row.y + row.h / 2.0;
+                for (d_idx, day) in ((today - 6)..=today).enumerate() {
+                    let cx = dots_x + d_idx as f32 * 9.0 + 3.0;
+                    if h.done_on(day) {
+                        p.circle(cx, cy, 3.0, theme.accent);
+                    } else if h.skipped_on(day) {
+                        p.circle(cx, cy, 2.5, Rgba(0xF5, 0xA6, 0x23, 0xD0));
+                    } else if !h.due_on(day) {
+                        p.round_rect(RectF { x: cx - 2.5, y: cy - 0.75, w: 5.0, h: 1.5 }, 0.75, faint(theme.subtext, 0x60));
+                    } else {
+                        p.circle(cx, cy, 2.5, faint(theme.subtext, 0x50));
+                    }
+                    let dot_r = RectF { x: cx - 4.5, y: top, w: 9.0, h: seen_h };
+                    hits.push(HitRegion { rect: dot_r, action: Action::Habit(HabitAction::ToggleWeekDay(i, day)), drag: false });
+                }
+            }
+
             let tx = row.x + 34.0;
-            let tw = yest.x - sw - tx - 8.0;
+            let right_bound = if show_dots { dots_x - 8.0 } else { yest.x - sw - 8.0 };
+            let tw = (right_bound - tx).max(40.0);
             let title_st = TextStyle { size: 13.0, weight: 600, color: theme.text, ..TextStyle::default() };
             p.text(&h.name, RectF { x: tx, y: row.y + 5.0, w: tw, h: 18.0 }, &title_st);
             let meta = if h.description.is_empty() {
@@ -187,7 +225,7 @@ impl HabitPanel {
             p.text(&meta, RectF { x: tx, y: row.y + 23.0, w: tw, h: 16.0 }, &sub_st);
 
             let clip = |r: RectF| RectF { y: top, h: seen_h, ..r };
-            hits.push(HitRegion { rect: clip(RectF { w: yest.x - row.x, ..row }), action: Action::Habit(HabitAction::Toggle(i)), drag: false });
+            hits.push(HitRegion { rect: clip(RectF { w: right_bound - row.x, ..row }), action: Action::Habit(HabitAction::Toggle(i)), drag: false });
             hits.push(HitRegion { rect: clip(yest), action: Action::Habit(HabitAction::ToggleYesterday(i)), drag: false });
             hits.push(HitRegion { rect: clip(edit), action: Action::Habit(HabitAction::Select(i)), drag: false });
             hits.push(HitRegion { rect: clip(remove), action: Action::Habit(HabitAction::Remove(i)), drag: false });
@@ -223,7 +261,8 @@ impl HabitPanel {
         hits.push(HitRegion { rect: icon_btn, action: Action::Habit(HabitAction::CycleIcon), drag: false });
 
         let today = today_day(self.rollover_hour);
-        let chips: [(&str, String, HabitAction); 6] = [
+        let best = h.best_streak(today);
+        let mut chips: Vec<(&str, String, HabitAction)> = vec![
             (tr("Type"), h.habit_type.label().into(), HabitAction::CycleType),
             (tr("Freq"), h.frequency.summary(), HabitAction::CycleFrequency),
             (tr("Category"), h.category.clone(), HabitAction::CycleCategory),
@@ -231,8 +270,12 @@ impl HabitPanel {
             (tr("Today"), tr(if h.skipped_on(today) { "Skipped" } else { "Skip" }).into(), HabitAction::SkipToday),
             (tr("Status"), tr(if h.paused { "Resume" } else { "Pause" }).into(), HabitAction::TogglePause),
         ];
+        if h.habit_type == HabitType::Measure {
+            chips.push((tr("Goal"), format!("{}/day", h.target.max(1)), HabitAction::CycleTarget));
+        }
         let mut cy = head.y + head.h + GAP;
         let cw = (area.w - GAP) / 2.0;
+        let rows = chips.len().div_ceil(2);
         for (k, (label, val, act)) in chips.into_iter().enumerate() {
             let r = RectF { x: area.x + (k % 2) as f32 * (cw + GAP), y: cy + (k / 2) as f32 * 28.0, w: cw, h: 24.0 };
             p.round_rect(r, 8.0, faint(theme.text, 0x14));
@@ -241,9 +284,24 @@ impl HabitPanel {
             p.text(&txt, RectF { x: r.x + 10.0, w: r.w - 20.0, ..r }, &st);
             hits.push(HitRegion { rect: r, action: Action::Habit(act), drag: false });
         }
-        cy += 3.0 * 28.0 + 4.0;
-        let desc = if h.description.is_empty() { tr("Checklist") } else { h.description.as_str() };
-        p.text(desc, RectF { y: cy, h: 18.0, ..area }, &TextStyle { size: 11.5, weight: 600, color: theme.subtext, ..TextStyle::default() });
+        cy += rows as f32 * 28.0 + 4.0;
+        if let Frequency::Days { days } = &h.frequency {
+            const NAMES: [&str; 7] = ["M", "T", "W", "T", "F", "S", "S"];
+            for (wd, name) in NAMES.into_iter().enumerate() {
+                let on = days.contains(&(wd as u8));
+                let r = RectF { x: area.x + wd as f32 * 28.0, y: cy, w: 24.0, h: 20.0 };
+                p.round_rect(r, 6.0, faint(if on { theme.accent } else { theme.text }, if on { 0x33 } else { 0x12 }));
+                p.text(name, r, &TextStyle { size: 10.5, weight: 600, color: if on { theme.accent } else { theme.subtext }, align: Align::Center, ..TextStyle::default() });
+                hits.push(HitRegion { rect: r, action: Action::Habit(HabitAction::ToggleDay(wd as u8)), drag: false });
+            }
+            cy += 24.0;
+        }
+        let desc = if h.description.is_empty() {
+            trf("Best streak: {}d · Checklist", &[&best])
+        } else {
+            format!("{} · Best {}d", h.description, best)
+        };
+        p.text(&desc, RectF { y: cy, h: 18.0, ..area }, &TextStyle { size: 11.5, weight: 600, color: theme.subtext, ..TextStyle::default() });
         cy += 20.0;
 
         for (ci, item) in h.checklist.iter().enumerate() {
@@ -296,19 +354,41 @@ impl Panel for HabitPanel {
             HabitAction::Toggle(i) => {
                 let today = today_day(self.rollover_hour);
                 if let Some(h) = self.items.get_mut(i) {
-                    h.toggle_day(today);
+                    if h.habit_type == HabitType::Measure {
+                        h.log_measure(today);
+                    } else {
+                        h.toggle_day(today);
+                    }
                     self.save();
                 }
             }
             HabitAction::ToggleYesterday(i) => {
                 let yest = today_day(self.rollover_hour) - 1;
                 if let Some(h) = self.items.get_mut(i) {
-                    h.toggle_day(yest);
+                    if h.habit_type == HabitType::Measure {
+                        h.log_measure(yest);
+                    } else {
+                        h.toggle_day(yest);
+                    }
+                    self.save();
+                }
+            }
+            HabitAction::ToggleWeekDay(i, day) => {
+                if let Some(h) = self.items.get_mut(i) {
+                    if h.done_on(day) {
+                        h.toggle_day(day);
+                        h.toggle_skip(day);
+                    } else if h.skipped_on(day) {
+                        h.toggle_skip(day);
+                    } else {
+                        h.toggle_day(day);
+                    }
                     self.save();
                 }
             }
             HabitAction::Select(i) => {
                 if i < self.items.len() {
+                    self.confirm_delete = None;
                     self.selected = Some(i);
                 }
             }
@@ -319,9 +399,19 @@ impl Panel for HabitPanel {
                     self.confirm_delete = Some((i, now));
                 } else if i < self.items.len() {
                     self.confirm_delete = None;
+                    if self.selected == Some(i) {
+                        self.selected = None;
+                    }
                     self.items.remove(i);
                     self.save();
                 }
+            }
+            HabitAction::ToggleVacation => {
+                let all_paused = !self.items.is_empty() && self.items.iter().all(|h| h.paused);
+                for h in &mut self.items {
+                    h.paused = !all_paused;
+                }
+                self.save();
             }
             HabitAction::SkipMissed => {
                 let today = today_day(self.rollover_hour);
@@ -352,6 +442,25 @@ impl Panel for HabitPanel {
             HabitAction::CycleType => {
                 if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
                     h.habit_type = h.habit_type.next();
+                    self.save();
+                }
+            }
+            HabitAction::CycleTarget => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    h.target = if h.target >= 10 { 1 } else { h.target + 1 };
+                    self.save();
+                }
+            }
+            HabitAction::ToggleDay(wd) => {
+                if let Some(Frequency::Days { days }) = self.selected.and_then(|i| self.items.get_mut(i)).map(|h| &mut h.frequency) {
+                    if let Some(pos) = days.iter().position(|&d| d == wd) {
+                        if days.len() > 1 {
+                            days.remove(pos);
+                        }
+                    } else {
+                        days.push(wd);
+                        days.sort_unstable();
+                    }
                     self.save();
                 }
             }

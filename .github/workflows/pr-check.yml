@@ -4,6 +4,9 @@
 # messages; it never checks out or runs the PR's code.
 name: PR check
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 on:
   pull_request:
     types: [opened, edited, reopened, synchronize, ready_for_review]

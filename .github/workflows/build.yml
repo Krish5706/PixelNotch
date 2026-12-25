@@ -1,5 +1,8 @@
 name: Build and Verify
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 on:
   push:
     branches: [main]
@@ -29,9 +32,9 @@ jobs:
       - name: Verify specs, run cargo test, build release, and check <3 MB exe
         run: python scripts/verify.py --build
 
-      - name: Upload pixelperch.exe artifact
+      - name: Upload pixelnotch.exe artifact
         uses: actions/upload-artifact@v4
         with:
-          name: pixelperch-windows-x64
-          path: target/release/pixelperch.exe
+          name: pixelnotch-windows-x64
+          path: target/release/pixelnotch.exe
           if-no-files-found: error

@@ -805,7 +805,7 @@ mod tests {
         use windows::Win32::Graphics::DirectWrite::{DWRITE_FACTORY_TYPE_SHARED, DWriteCreateFactory};
         let dwrite: IDWriteFactory = unsafe { DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED) }.unwrap();
         assert!(has_font(&dwrite, w!("Segoe UI")), "every Windows has Segoe UI");
-        assert!(!has_font(&dwrite, w!("PixelPerch's own font")));
+        assert!(!has_font(&dwrite, w!("PixelNotch's own font")));
     }
 
     #[test]

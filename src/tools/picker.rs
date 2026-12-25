@@ -22,7 +22,7 @@ use crate::monitors::{self, MonitorInfo};
 use crate::render::device::RenderDevice;
 use crate::ui::painter::TextCache;
 
-const CLASS: PCWSTR = w!("PixelPerchPicker");
+const CLASS: PCWSTR = w!("PixelNotchPicker");
 
 /// Less movement than this (px) is a click, not an area.
 const CLICK: i32 = 4;
@@ -122,7 +122,7 @@ impl Picker {
             GetCursorPos(&mut pt)?;
             let ex = WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOREDIRECTIONBITMAP;
             let instance = GetModuleHandleW(None)?.into();
-            let hwnd = CreateWindowExW(ex, CLASS, w!("PixelPerch screenshot"), WS_POPUP, all.left, all.top, w, h, None, None, Some(instance), None)?;
+            let hwnd = CreateWindowExW(ex, CLASS, w!("PixelNotch screenshot"), WS_POPUP, all.left, all.top, w, h, None, None, Some(instance), None)?;
             let shade = Shade::new(dev, hwnd, &shot, scale, text, theme).inspect_err(|_| {
                 let _ = DestroyWindow(hwnd);
             })?;
@@ -274,7 +274,7 @@ mod tests {
         let (dev, text, theme) = (RenderDevice::new().unwrap(), TextCache::default(), Theme::default());
         let mut before = POINT::default();
         unsafe { GetCursorPos(&mut before).unwrap() };
-        let island = unsafe { CreateWindowExW(Default::default(), w!("Static"), w!("PixelPerch test"), WS_POPUP, 0, 0, 1, 1, None, None, None, None).unwrap() };
+        let island = unsafe { CreateWindowExW(Default::default(), w!("Static"), w!("PixelNotch test"), WS_POPUP, 0, 0, 1, 1, None, None, None, None).unwrap() };
         // NP_SIZE: as if the screens together were this large ("7680x2160").
         let all = std::env::var("NP_SIZE").ok().and_then(|s| s.split_once('x').map(|(w, h)| RectI { left: 0, top: 0, right: w.parse().unwrap(), bottom: h.parse().unwrap() }));
         let shot = crate::tools::capture::grab(all.unwrap_or_else(crate::tools::capture::whole)).unwrap();

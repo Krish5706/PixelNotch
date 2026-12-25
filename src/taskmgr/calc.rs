@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 
 use crate::config::SortBy;
+use crate::i18n::fold;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ProcId {
@@ -83,7 +84,7 @@ pub fn display_fallback(image: &str) -> String {
 /// start of one of its words, 2 anywhere, 3 its letters in order; None: not
 /// at all (#22).
 pub fn match_score(name: &str, typed: &str) -> Option<u8> {
-    let (name, q) = (name.to_lowercase(), typed.trim().to_lowercase());
+    let (name, q) = (fold(name), fold(typed.trim()));
     if q.is_empty() {
         return None;
     }
@@ -136,7 +137,8 @@ const PROTECTED: [&str; 13] = [
     "memory compression",
     "dwm.exe",
     "fontdrvhost.exe",
-    "pixelperch.exe",
+    "pixelnotch.exe",
+    "pixelnotch.exe",
 ];
 
 pub fn is_protected(image: &str) -> bool {
@@ -243,6 +245,7 @@ mod tests {
         assert_eq!(match_score("Google Chrome", "chr"), Some(1));
         assert_eq!(match_score("notepad.exe", "pad"), Some(2));
         assert_eq!(match_score("Visual Studio Code", "vsc"), Some(3));
+        assert_eq!(match_score("Işık", "ışık"), Some(0));
         assert_eq!(match_score("Spotify", "xyz"), None);
         assert_eq!(match_score("Spotify", ""), None);
     }
@@ -286,7 +289,7 @@ mod tests {
     #[test]
     fn protected_is_case_insensitive() {
         assert!(is_protected("CSRSS.EXE"));
-        assert!(is_protected("PixelPerch.exe"));
+        assert!(is_protected("PixelNotch.exe"));
         assert!(is_protected("Memory Compression"));
         assert!(!is_protected("chrome.exe"));
     }

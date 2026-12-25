@@ -105,7 +105,7 @@ fn task_lines(pinned: bool, windows: usize, end_task: bool) -> Vec<TaskLine> {
     v
 }
 
-/// A line of the dock's own right-click menu: PixelPerch's commands (also on
+/// A line of the dock's own right-click menu: PixelNotch's commands (also on
 /// the tray icon's menu, which can be hidden), with the dock's own between.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum DockLine {
@@ -195,7 +195,7 @@ fn windows_offers_end_task() -> bool {
 }
 
 /// The programs to end, each once, from the app's windows' (process id,
-/// program path). Never PixelPerch (`own`), and never Explorer: that would
+/// program path). Never PixelNotch (`own`), and never Explorer: that would
 /// take the desktop and taskbar down; its windows are closed instead.
 fn to_end(running: &[(u32, &str)], own: u32) -> Vec<u32> {
     let mut v: Vec<u32> = Vec::new();
@@ -569,7 +569,7 @@ impl Host {
     }
 
     /// Opens the app (a new window when it's running), or opens Settings
-    /// when the button belongs to PixelPerch itself (#223).
+    /// when the button belongs to PixelNotch itself (#223).
     pub(super) fn launch_group(&self, g: &Group) {
         let (own_exe, own_aumid) = own_identity();
         let pin_keys = self.pin_entry(g).map(|e| pins::keys_for(&e));
@@ -705,7 +705,7 @@ impl Host {
     }
 
     /// Right click on the dock itself, at (`x`, `y`) in bar `i` (client px).
-    /// PixelPerch's own commands are here as well as on the tray icon, so the
+    /// PixelNotch's own commands are here as well as on the tray icon, so the
     /// icon can be hidden without losing Settings, Pause, Restart and Quit.
     pub(super) fn dock_menu(&mut self, i: usize, x: i32, y: i32) {
         let hides = self.cfg.hiding() != BarHide::Off;
@@ -1173,7 +1173,7 @@ fn own_identity() -> &'static (String, Option<String>) {
     })
 }
 
-/// Whether a dock button's pin or open window belongs to this PixelPerch copy.
+/// Whether a dock button's pin or open window belongs to this PixelNotch copy.
 fn is_own_group(pin: Option<&PinKeys>, window: Option<&TaskWindow>, own_exe: &str, own_aumid: Option<&str>) -> bool {
     let own_win = TaskWindow { hwnd: 0, title: String::new(), aumid: own_aumid.map(str::to_string), exe: own_exe.to_string() };
     if pin.is_some_and(|p| matches_pin(&own_win, p)) {
@@ -1198,15 +1198,15 @@ mod tests {
 
     #[test]
     fn our_own_windows_take_the_icon_from_our_program() {
-        let own = r"E:\app\pixelperch.exe";
-        let pkg = r"shell:AppsFolder\PixelPerch!App".to_string();
+        let own = r"E:\app\pixelnotch.exe";
+        let pkg = r"shell:AppsFolder\PixelNotch!App".to_string();
         // Someone else's app: pin, then its app id, then its program.
         assert_eq!(
             icon_order(Some("pin".into()), Some(pkg.clone()), r"C:\x.exe", own, None, None),
             ["pin".to_string(), pkg.clone(), r"C:\x.exe".to_string()]
         );
         // Ours (any letter case): the program first.
-        assert_eq!(icon_order(None, Some(pkg), r"e:\APP\PixelPerch.exe", own, None, None)[0], r"e:\APP\PixelPerch.exe");
+        assert_eq!(icon_order(None, Some(pkg), r"e:\APP\PixelNotch.exe", own, None, None)[0], r"e:\APP\PixelNotch.exe");
     }
 
     #[test]
@@ -1221,7 +1221,7 @@ mod tests {
     #[test]
     fn a_custom_window_icon_comes_after_the_pin_and_before_the_program() {
         // As Windows' taskbar: a pinned app keeps its pin's icon (#63).
-        let own = r"E:\app\pixelperch.exe";
+        let own = r"E:\app\pixelnotch.exe";
         let v = icon_order(Some("pin".into()), Some("entry".into()), r"C:\files.exe", own, None, Some("window:7:9".into()));
         assert_eq!(v, ["pin", "window:7:9", "entry", r"C:\files.exe"]);
         let v = icon_order(None, Some("entry".into()), r"C:\files.exe", own, None, Some("window:7:9".into()));
@@ -1231,7 +1231,7 @@ mod tests {
     #[test]
     fn an_app_whose_program_has_no_icon_shows_its_windows_own() {
         // Avalonia apps set their icon on the window only (#49).
-        let own = r"E:\app\pixelperch.exe";
+        let own = r"E:\app\pixelnotch.exe";
         let v = icon_order(Some("pin".into()), Some("entry".into()), r"C:\game.exe", own, Some("window:7".into()), None);
         assert_eq!(v, ["window:7", "pin", "entry", r"C:\game.exe"]);
     }
@@ -1262,7 +1262,7 @@ mod tests {
     }
 
     #[test]
-    fn the_dock_menu_keeps_pixelperchs_commands_for_a_hidden_tray_icon() {
+    fn the_dock_menu_keeps_pixelnotchs_commands_for_a_hidden_tray_icon() {
         // No update ready, notch showing, auto-hide on, our bar replacing Windows'.
         assert_eq!(
             dock_lines(false, true, true, false),
@@ -1289,15 +1289,15 @@ mod tests {
     }
 
     #[test]
-    fn end_task_never_ends_pixelperch_or_explorer_and_ends_each_program_once() {
-        let running = [(10, "C:\\A\\app.exe"), (10, "C:\\A\\app.exe"), (11, "C:\\A\\app.exe"), (7, "C:\\Windows\\Explorer.EXE"), (5, "E:\\pp\\pixelperch.exe")];
+    fn end_task_never_ends_pixelnotch_or_explorer_and_ends_each_program_once() {
+        let running = [(10, "C:\\A\\app.exe"), (10, "C:\\A\\app.exe"), (11, "C:\\A\\app.exe"), (7, "C:\\Windows\\Explorer.EXE"), (5, "E:\\pp\\pixelnotch.exe")];
         assert_eq!(to_end(&running, 5), [10, 11]);
     }
 
     #[test]
-    fn pixelperchs_own_pin_or_window_is_recognised() {
-        let own_exe = r"C:\Users\me\AppData\Local\Programs\PixelPerch\pixelperch.exe";
-        let store_id = "Rover1218.PixelPerch_abc!PixelPerch";
+    fn pixelnotchs_own_pin_or_window_is_recognised() {
+        let own_exe = r"C:\Users\me\AppData\Local\Programs\PixelNotch\pixelnotch.exe";
+        let store_id = "Rover1218.PixelNotch_abc!PixelNotch";
         let exe_pin = PinKeys { aumid: None, exe: Some(own_exe.to_ascii_uppercase()) };
         let store_pin = PinKeys { aumid: Some(store_id.into()), exe: None };
         let other_pin = PinKeys { aumid: None, exe: Some(r"C:\Windows\notepad.exe".into()) };
@@ -1306,7 +1306,7 @@ mod tests {
         assert!(is_own_group(Some(&store_pin), None, own_exe, Some(store_id)));
         assert!(!is_own_group(Some(&other_pin), None, own_exe, Some(store_id)));
 
-        let own_win = TaskWindow { hwnd: 1, title: "PixelPerch Settings".into(), aumid: None, exe: own_exe.into() };
+        let own_win = TaskWindow { hwnd: 1, title: "PixelNotch Settings".into(), aumid: None, exe: own_exe.into() };
         let other_win = TaskWindow { hwnd: 2, title: "Notepad".into(), aumid: None, exe: r"C:\Windows\notepad.exe".into() };
         assert!(is_own_group(None, Some(&own_win), own_exe, None));
         assert!(!is_own_group(None, Some(&other_win), own_exe, None));

@@ -138,7 +138,7 @@ pub enum SortBy {
 #[serde(rename_all = "lowercase")]
 pub enum AppLogo {
     #[default]
-    Classic,
+    #[serde(alias = "classic")]
     Light,
     Dark,
 }
@@ -167,7 +167,7 @@ pub struct General {
 
 impl Default for General {
     fn default() -> Self {
-        Self { start_with_windows: true, updates: true, show_tray_icon: true, follow: FollowMode::Follow, fixed_monitor: None, language: crate::i18n::SYSTEM.to_string(), windows_accent: false, logo: AppLogo::Classic }
+        Self { start_with_windows: true, updates: true, show_tray_icon: true, follow: FollowMode::Follow, fixed_monitor: None, language: crate::i18n::SYSTEM.to_string(), windows_accent: false, logo: AppLogo::Light }
     }
 }
 
@@ -586,7 +586,7 @@ impl QuickButton {
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Deserialize, Default)]
 #[serde(rename_all = "lowercase")]
 pub enum StartLogo {
-    /// In the accent colour, like the rest of PixelPerch.
+    /// In the accent colour, like the rest of PixelNotch.
     #[default]
     Accent,
     /// Windows' own blue.

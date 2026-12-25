@@ -20,19 +20,19 @@ use crate::store::STORE;
 use crate::window::tray::TrayCommand;
 use offer::{Found, Offer};
 
-pub const PAGE: &str = "https://github.com/Rover1218/PixelPerch";
-/// The videos about PixelPerch.
+pub const PAGE: &str = "https://github.com/Rover1218/PixelNotch";
+/// The videos about PixelNotch.
 pub const CHANNEL: &str = "https://www.youtube.com/@Rover_Op";
 /// Where people can support the project with a coffee or a monthly amount.
 pub const SPONSOR: &str = "https://github.com/sponsors/Rover1218";
 /// Where the newest release keeps its files. Set while building to try
 /// updates without GitHub.
-const FEED: &str = match option_env!("PIXELPERCH_FEED") {
+const FEED: &str = match option_env!("PIXELNOTCH_FEED") {
     Some(f) => f,
-    None => "https://github.com/Rover1218/PixelPerch/releases/latest/download/",
+    None => "https://github.com/Rover1218/PixelNotch/releases/latest/download/",
 };
 /// Each kind of PC fetches its own; x64's names are the ones there always were.
-const SETUP: &str = if cfg!(target_arch = "aarch64") { "PixelPerch-Setup-arm64.exe" } else { "PixelPerch-Setup.exe" };
+const SETUP: &str = if cfg!(target_arch = "aarch64") { "PixelNotch-Setup-arm64.exe" } else { "PixelNotch-Setup.exe" };
 const OFFER: &str = if cfg!(target_arch = "aarch64") { "update-arm64.json" } else { "update.json" };
 const EVERY: Duration = Duration::from_secs(60 * 60);
 /// After signing in, the network takes a moment.
