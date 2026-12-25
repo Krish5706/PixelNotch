@@ -742,18 +742,12 @@ This replaces your settings, notes, tasks and reminders.	現在の設定、メ�
 The backup couldn't be saved.	バックアップを保存できませんでした。
 The backup couldn't be restored. Nothing was changed.	バックアップを復元できませんでした。何も変更されていません。
 + Checklist step	+ Checklist step
-, 	, 
 Add a habit, e.g. Drink water	Add a habit, e.g. Drink water
 App logo	App logo
 Category	Category
-Checking the link\u{2026}	Checking the link\u{2026}
 Completed	Completed
-Copy \u{201C}Secret address in iCal format\u{201D}, then press Paste link.	Copy \u{201C}Secret address in iCal format\u{201D}, then press Paste link.
 Day rollover hour	Day rollover hour
-Find \u{201C}Calendar Subscription URL\u{201D} (or a project's \u{201C}Project calendar feed\u{201D}).	Find \u{201C}Calendar Subscription URL\u{201D} (or a project's \u{201C}Project calendar feed\u{201D}).
 Focus session length	Focus session length
-Found 1 event in {} \u{2713}	Found 1 event in {} \u{2713}
-Found {} events in {} \u{2713}	Found {} events in {} \u{2713}
 Freq	Freq
 Habit tracker	Habit tracker
 Habits	Habits
@@ -763,16 +757,13 @@ In progress	In progress
 Island (Dark)	Island (Dark)
 Island (Light)	Island (Light)
 Long break after 4 focus sessions	Long break after 4 focus sessions
-Looking for apps on this PC\u{2026}	Looking for apps on this PC\u{2026}
 No habits yet	No habits yet
-On the left, under \u{201C}Settings for my calendars\u{201D}, pick a calendar.	On the left, under \u{201C}Settings for my calendars\u{201D}, pick a calendar.
 Planned	Planned
 Pomo	Pomo
 Pomodoro auto-start	Pomodoro auto-start
 Pomodoro focus	Pomodoro focus
 Pomodoro long break	Pomodoro long break
 Pomodoro short break	Pomodoro short break
-Say "hi"\u{2026}	Say "hi"\u{2026}
 Short break length	Short break length
 Show paused	Show paused
 Show the Habits tab in the island	Show the Habits tab in the island
@@ -781,10 +772,8 @@ Start the next focus or break phase automatically	Start the next focus or break 
 Status	Status
 Task statuses	Task statuses
 Type	Type
-Under \u{201C}Publish a calendar\u{201D}, pick a calendar and \u{201C}Can view all details\u{201D}, then Publish.	Under \u{201C}Publish a calendar\u{201D}, pick a calendar and \u{201C}Can view all details\u{201D}, then Publish.
 Use Planned, In Progress and Completed in Todo	Use Planned, In Progress and Completed in Todo
 Vector logo shown in Settings	Vector logo shown in Settings
-Volume {}%	Volume {}%
 Yest	Yest
 ] {
         let mut from = 0;
@@ -805,7 +794,6 @@ Yest	Yest
             let rest = src[from..].trim_start();
             if let Some(lit) = rest.strip_prefix('
 {}d streak	{}d streak
-…	…
 Best streak: {}d · Checklist	Best streak: {}d · Checklist
 Goal	Goal
 InProgress	InProgress
@@ -949,7 +937,6 @@ Windows asks once; PixelNotch then restarts	Windows asks once; PixelNotch then r
                 continue;
             }
             let rest = src[from..].trim_start();
-            if let Some(lit) = rest.strip_prefix('	] {
         let mut from = 0;
         while let Some(at) = src[from..].find(marker).map(|i| i + from) {
             from = at + marker.len();
@@ -959,3 +946,11 @@ Windows asks once; PixelNotch then restarts	Windows asks once; PixelNotch then r
             }
             let rest = src[from..].trim_start();
             if let Some(lit) = rest.strip_prefix('
+Checking the link…	Checking the link…
+Copy “Secret address in iCal format”, then press Paste link.	Copy “Secret address in iCal format”, then press Paste link.
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	Find “Calendar Subscription URL” (or a project's “Project calendar feed”).
+Found 1 event in {} ✓	Found 1 event in {} ✓
+Found {} events in {} ✓	Found {} events in {} ✓
+Looking for apps on this PC…	Looking for apps on this PC…
+On the left, under “Settings for my calendars”, pick a calendar.	On the left, under “Settings for my calendars”, pick a calendar.
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.

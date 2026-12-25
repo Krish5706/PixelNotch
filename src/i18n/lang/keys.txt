@@ -1,7 +1,6 @@
 + Checklist step
 +{} background
 +{} more
-, 
 0 min
 1 event
 7 days
@@ -71,7 +70,7 @@ Centred
 Change
 Changing…
 Check for updates
-Checking the link\u{2026}
+Checking the link…
 Choose files
 City
 Clear
@@ -113,11 +112,11 @@ Convert files
 Converted
 Copied, and kept in the Tools tab
 Copy
-Copy \u{201C}Secret address in iCal format\u{201D}, then press Paste link.
 Copy screenshots
 Copy text, links, pictures or files and they show up here
 Copy the ICS link, then press Paste link.
 Copy the link, then press Paste link.
+Copy “Secret address in iCal format”, then press Paste link.
 Couldn't be opened
 Couldn't keep a copy of your own wallpaper, so nothing was changed
 Couldn't save the picture
@@ -169,8 +168,8 @@ Extend
 Fetched from LRCLIB using only the song title and artist
 File shelf
 Files
-Find \u{201C}Calendar Subscription URL\u{201D} (or a project's \u{201C}Project calendar feed\u{201D}).
 Find an app
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).
 Fit
 Fitted to its apps, or along the whole edge like Windows' taskbar
 Floating
@@ -186,8 +185,8 @@ Fonts
 For the weather in the Widgets tab
 Force end
 Forest
-Found 1 event in {} \u{2713}
-Found {} events in {} \u{2713}
+Found 1 event in {} ✓
+Found {} events in {} ✓
 Freq
 Frequent
 From the section you switch "Daily" on for in the Wallpapers tab
@@ -292,7 +291,7 @@ Location
 Lock screen
 Long break after 4 focus sessions
 Look for updates
-Looking for apps on this PC\u{2026}
+Looking for apps on this PC…
 Looking outside…
 Looking…
 Looking… Windows may ask for your location first
@@ -410,7 +409,7 @@ On
 On GitHub, every hour; they are installed when you say so
 On the closed island, between the cover and the bars
 On the island, 10 minutes before each one starts
-On the left, under \u{201C}Settings for my calendars\u{201D}, pick a calendar.
+On the left, under “Settings for my calendars”, pick a calendar.
 One moment
 Only icons on the buttons
 Only open apps
@@ -510,7 +509,6 @@ Saved as {}
 Saved just now
 Saved {} ago
 Saved. Anyone who has the file can read the notes in it.
-Say "hi"\u{2026}
 Say Yes when Windows asks
 Screen
 Screen time
@@ -673,8 +671,8 @@ Turn on the color filter shortcut in Settings once
 Type
 Type your town to see it here
 Typing
-Under \u{201C}Publish a calendar\u{201D}, pick a calendar and \u{201C}Can view all details\u{201D}, then Publish.
 Under the record: the apps' icons, without their names
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.
 Unknown title
 Unpin from taskbar
 Unread badges
@@ -697,7 +695,6 @@ Volume
 Volume mixer
 Volume per app
 Volume with the wheel
-Volume {}%
 Volume, Wi-Fi and more in one click
 Wait for this one first
 Wallpaper
@@ -770,16 +767,6 @@ Your calendars
 Your info
 Your {} minute timer
 Yours
-] {
-        let mut from = 0;
-        while let Some(at) = src[from..].find(marker).map(|i| i + from) {
-            from = at + marker.len();
-            // `str(`, `attr(`…: part of a longer name.
-            if at > 0 && (bytes[at - 1].is_ascii_alphanumeric() || bytes[at - 1] == b'_') {
-                continue;
-            }
-            let rest = src[from..].trim_start();
-            if let Some(lit) = rest.strip_prefix('
 admin
 min
 not on this PC yet
@@ -816,4 +803,3 @@ under 1 min
 {}d streak
 {}h
 {}m
-…
