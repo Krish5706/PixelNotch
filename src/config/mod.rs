@@ -319,7 +319,7 @@ pub const PANELS: [&str; 16] = [
 pub const PANELS_VERSION: u32 = 3;
 
 /// Tabs that came later, and with which version.
-const LATER_PANELS: [(&str, u32); 3] = [("notes", 1), ("shelf", 1), ("screentime", 1)];
+const LATER_PANELS: [(&str, u32); 5] = [("notes", 1), ("shelf", 1), ("screentime", 1), ("todo", 2), ("habits", 3)];
 
 /// `list` with the tab `name` after the one it usually comes after (or the
 /// next one before that which is there).
@@ -994,7 +994,7 @@ impl Default for Config {
             island: IslandCfg::default(),
             theme: "glass".into(),
             themes: BTreeMap::new(),
-            panels: PANELS.iter().copied().filter(|&p| p != "todo" && p != "habits").map(String::from).collect(),
+            panels: PANELS.map(String::from).to_vec(),
             panels_version: 0,
             popups: PopupsCfg::default(),
             music: MusicCfg::default(),
@@ -1338,8 +1338,7 @@ speed = \"quick\"
     #[test]
     fn empty_text_gives_defaults() {
         let c = parse("").unwrap();
-        let expected: Vec<&str> = PANELS.iter().copied().filter(|&p| p != "todo" && p != "habits").collect();
-        assert_eq!(c.panels, expected);
+        assert_eq!(c.panels, PANELS);
         assert_eq!(c.theme, "glass");
         assert!(!c.music.lyrics);
         assert_eq!(c.clipboard.max_items, 200);
@@ -1350,10 +1349,10 @@ speed = \"quick\"
     #[test]
     fn new_tabs_join_an_older_list_once() {
         let panels = |text: &str| parse(text).unwrap().panels;
-        assert_eq!(panels("panels = [\"controls\", \"calendar\", \"clipboard\"]"), ["controls", "calendar", "notes", "shelf", "screentime", "clipboard"]);
-        assert_eq!(panels("panels = [\"music\", \"tools\"]"), ["music", "notes", "tools", "shelf", "screentime"]);
-        assert_eq!(panels("panels = [\"music\", \"tools\"]\npanels_version = 1"), ["music", "tools"]);
-        assert_eq!(panels("panels = [\"music\", \"tools\"]\npanels_version = 2"), ["music", "tools"]);
+        assert_eq!(panels("panels = [\"controls\", \"calendar\", \"clipboard\"]"), ["controls", "calendar", "todo", "habits", "notes", "shelf", "screentime", "clipboard"]);
+        assert_eq!(panels("panels = [\"music\", \"tools\"]"), ["music", "todo", "habits", "notes", "tools", "shelf", "screentime"]);
+        assert_eq!(panels("panels = [\"music\", \"tools\"]\npanels_version = 1"), ["music", "todo", "habits", "tools"]);
+        assert_eq!(panels("panels = [\"music\", \"tools\"]\npanels_version = 2"), ["music", "habits", "tools"]);
         assert_eq!(panels("panels = [\"music\", \"tools\"]\npanels_version = 3"), ["music", "tools"]);
     }
 
