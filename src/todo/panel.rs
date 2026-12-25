@@ -7,7 +7,6 @@ use windows::Win32::System::Diagnostics::Debug::MessageBeep;
 use windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION;
 
 use super::{MOST, TaskPriority, TaskStatus, Todo, daily_streak, ordered, overdue, parse};
-use crate::calendar::dates::Day;
 use crate::calendar::remind::{self, when_text};
 use crate::calendar::words::DAY_MIN;
 use crate::clipboard::panel::now_unix_ms;
