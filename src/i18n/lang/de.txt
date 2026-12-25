@@ -775,7 +775,6 @@ Yest	Yest
 {}d streak	{}d streak
 Best streak: {}d · Checklist	Best streak: {}d · Checklist
 Goal	Goal
-InProgress	InProgress
 Missed {} — Mark skipped	Missed {} — Mark skipped
 Edit task text or date, Enter to save	Edit task text or date, Enter to save
 Not saved. PixelNotch can't write to its folder: {}	Not saved. PixelNotch can't write to its folder: {}
@@ -815,3 +814,7 @@ Spark	Spark
 Steady	Steady
 Task	Task
 Today {}/{}	Today {}/{}
+Alarm	Alarm
+Overdue	Overdue
+Step or 09:00-09:30 / 08:00	Step or 09:00-09:30 / 08:00
+Skip	Skip

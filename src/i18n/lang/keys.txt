@@ -20,6 +20,7 @@ Add a task, e.g. Pay rent friday
 Add a time, like 6pm or tomorrow
 Add your own
 Airplane mode
+Alarm
 All
 All apps
 All day
@@ -242,7 +243,6 @@ Images
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes
 In progress
 In {} days
-InProgress
 Install
 Install and restart
 Install update
@@ -439,6 +439,7 @@ Opens the Search tab from any app
 Or copy a website's link or a program's path, then press Paste link.
 Other screen
 Over maximised windows
+Overdue
 PC screen only
 Paired
 Partly cloudy
@@ -553,6 +554,7 @@ Shrink to a thin line so it never covers tabs
 Side
 Sign-in options
 Size
+Skip
 Skipped
 Snow
 Solid when closed
@@ -577,6 +579,7 @@ Startup apps
 Startup, updates and where the island shows
 Status
 Steady
+Step or 09:00-09:30 / 08:00
 Sticky keys
 Sticky keys aren't available
 Stopped; the rest wasn't converted

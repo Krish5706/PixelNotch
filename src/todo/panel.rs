@@ -3,11 +3,15 @@
 
 use std::path::PathBuf;
 
+use windows::Win32::System::Diagnostics::Debug::MessageBeep;
+use windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION;
+
 use super::{MOST, TaskStatus, Todo, ordered, overdue, parse};
 use crate::calendar::remind::{self, when_text};
 use crate::clipboard::panel::now_unix_ms;
 use crate::config::{Rgba, data_dir};
 use crate::events::AppEvent;
+use crate::habit::{ChecklistItem, apply_detail_input, duration_text, extract_time_meta, fmt_hhmm, local_hhmm, next_end_time, next_time_slot, parse_hhmm};
 use crate::i18n::{tr, trf};
 use crate::kept;
 use crate::layout::RectF;
@@ -38,6 +42,9 @@ const GLYPH_EDIT: char = '\u{E70F}';
 const GLYPH_REMOVE: char = '\u{E711}';
 const GLYPH_FOLDED: char = '\u{E76C}';
 const GLYPH_UNFOLDED: char = '\u{E70D}';
+const GLYPH_BACK: char = '\u{E72B}';
+const GLYPH_MORE: char = '\u{E712}';
+const CHECK_H: f32 = 22.0;
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum TodoAction {
@@ -47,6 +54,15 @@ pub enum TodoAction {
     Cycle(usize),
     /// Edit a task's text and due date in the inline field.
     Edit(usize),
+    /// Open detail view (duration, alarm, checklist).
+    Select(usize),
+    Back,
+    CycleStartTime,
+    CycleEndTime,
+    ToggleReminder,
+    ToggleChecklist(usize, usize),
+    RemoveChecklist(usize, usize),
+    AddChecklist,
     Remove(usize),
     /// Fold or unfold the done ones.
     ShowDone,
@@ -62,6 +78,8 @@ pub struct TodoPanel {
     field: Field,
     /// When `Some(i)`, `field` is editing task `i` (Enter saves, Esc cancels).
     editing: Option<usize>,
+    /// When `Some(i)`, shows detail view (start/end duration, alarm, checklist).
+    selected: Option<usize>,
     show_done: bool,
     /// When false, renders standard checked/unchecked mode while preserving `status` in storage.
     statuses: bool,
@@ -69,6 +87,7 @@ pub struct TodoPanel {
     /// The list as drawn last, to know what the wheel is over.
     list: RectF,
     over_list: bool,
+    last_alarm_min: i64,
 }
 
 fn faint(c: Rgba, a: u8) -> Rgba {
@@ -95,10 +114,11 @@ impl TodoPanel {
 
     /// False when nothing was typed, or no more fit.
     fn add(&mut self, text: &str, now: i64) -> bool {
-        let Some((text, due)) = parse(text, now).filter(|_| self.items.len() < MOST) else { return false };
+        let (clean, start_time, end_time, reminder) = extract_time_meta(text);
+        let Some((text, due)) = parse(&clean, now).filter(|_| self.items.len() < MOST) else { return false };
         // The newest wins ties, also when added within the same millisecond.
         let added_ms = (now_unix_ms() as u64).max(self.items.iter().map(|t| t.added_ms + 1).max().unwrap_or(0));
-        self.items.push(Todo { text, due, status: TaskStatus::Planned, added_ms });
+        self.items.push(Todo { text, due, status: TaskStatus::Planned, start_time, end_time, reminder, checklist: Vec::new(), added_ms });
         self.changed();
         true
     }
@@ -201,7 +221,9 @@ impl TodoPanel {
         p.icon(glyph, tick, 14.0, color);
         let remove = RectF { x: row.x + row.w - REMOVE_W, w: REMOVE_W, ..row };
         p.icon(GLYPH_REMOVE, remove, 10.0, theme.subtext);
-        let edit = RectF { x: remove.x - REMOVE_W, w: REMOVE_W, ..row };
+        let more = RectF { x: remove.x - REMOVE_W, w: REMOVE_W, ..row };
+        p.icon(GLYPH_MORE, more, 10.5, theme.subtext);
+        let edit = RectF { x: more.x - REMOVE_W, w: REMOVE_W, ..row };
         p.icon(GLYPH_EDIT, edit, 10.5, if self.editing == Some(i) { theme.accent } else { theme.subtext });
         let badge_left = if self.statuses {
             let status_label = match t.status {
@@ -225,21 +247,111 @@ impl TodoPanel {
             edit.x
         };
         let late = overdue(t, now);
-        let due = t.due.filter(|_| !done).map(|at| when_text(at, now));
-        let due_st = TextStyle { size: 11.5, color: if late { DANGER } else { theme.subtext }, align: Align::Right, ..TextStyle::default() };
-        let due_w = due.as_ref().map_or(0.0, |d| (p.text_width(d, &due_st).ceil() + 8.0).min(DUE_W));
+        let mut meta_parts: Vec<String> = Vec::new();
+        if let Some(d) = t.due.filter(|_| !done).map(|at| when_text(at, now)) {
+            meta_parts.push(if late { format!("{} · {d}", tr("Overdue")) } else { d });
+        }
+        if let Some(win) = duration_text(t.start_time.as_deref(), t.end_time.as_deref()) {
+            meta_parts.push(win);
+        }
+        if let Some(rem) = &t.reminder {
+            meta_parts.push(format!("\u{E7F4} {rem}"));
+        }
+        if !t.checklist.is_empty() {
+            let dc = t.checklist.iter().filter(|c| c.done).count();
+            meta_parts.push(format!("{dc}/{}", t.checklist.len()));
+        }
+        let due = (!meta_parts.is_empty()).then(|| meta_parts.join(" · "));
+        let due_st = TextStyle { size: 11.0, color: if late { DANGER } else { theme.subtext }, align: Align::Right, ..TextStyle::default() };
+        let due_w = due.as_ref().map_or(0.0, |d| (p.text_width(d, &due_st).ceil() + 8.0).min(DUE_W + 40.0));
         let text_x = tick.x + BOX_W + 4.0;
-        let text_w = badge_left - text_x - due_w - 6.0;
-        let st = TextStyle { size: 13.0, color: if done { theme.subtext } else { theme.text }, ..TextStyle::default() };
+        let text_w = (badge_left - text_x - due_w - 6.0).max(40.0);
+        let st = TextStyle { size: 13.0, color: if done { theme.subtext } else { theme.text }, strike: done && self.statuses, ..TextStyle::default() };
         p.text(&t.text, RectF { x: text_x, w: text_w, ..row }, &st);
         if let Some(d) = &due {
             p.text(d, RectF { x: badge_left - due_w - 4.0, w: due_w, ..row }, &due_st);
         }
-        // The text and the box both cycle status; only the parts on view are clickable.
+        // Checkbox & status pill cycle status; title/meta opens detail (duration, alarm, checklist).
         let clip = |r: RectF| RectF { y: seen.y, h: seen.h, ..r };
-        hits.push(HitRegion { rect: clip(RectF { w: edit.x - row.x, ..row }), action: Action::Todo(TodoAction::Cycle(i)), drag: false });
+        hits.push(HitRegion { rect: clip(RectF { x: row.x, w: tick.x + BOX_W - row.x, ..row }), action: Action::Todo(TodoAction::Cycle(i)), drag: false });
+        hits.push(HitRegion { rect: clip(RectF { x: text_x, w: (badge_left - text_x).max(0.0), ..row }), action: Action::Todo(TodoAction::Select(i)), drag: false });
+        if self.statuses {
+            hits.push(HitRegion { rect: clip(RectF { x: badge_left, w: edit.x - badge_left, ..row }), action: Action::Todo(TodoAction::Cycle(i)), drag: false });
+        }
         hits.push(HitRegion { rect: clip(edit), action: Action::Todo(TodoAction::Edit(i)), drag: false });
+        hits.push(HitRegion { rect: clip(more), action: Action::Todo(TodoAction::Select(i)), drag: false });
         hits.push(HitRegion { rect: clip(remove), action: Action::Todo(TodoAction::Remove(i)), drag: false });
+    }
+
+    fn draw_detail(&mut self, p: &mut Painter, area: RectF, idx: usize, hits: &mut Vec<HitRegion>) {
+        let Some(t) = self.items.get(idx) else {
+            self.selected = None;
+            return;
+        };
+        let theme = p.theme.clone();
+        let head = RectF { h: 28.0, ..area };
+        let back = RectF { w: 28.0, ..head };
+        p.icon(GLYPH_BACK, back, 12.0, theme.text);
+        hits.push(HitRegion { rect: back, action: Action::Todo(TodoAction::Back), drag: false });
+        p.text(&t.text, RectF { x: head.x + 32.0, w: head.w - 36.0, ..head }, &TextStyle { size: 14.0, weight: 700, color: theme.text, ..TextStyle::default() });
+
+        let left_w = (area.w * 0.50).max(160.0);
+        let right_x = area.x + left_w + GAP;
+        let right_w = (area.x + area.w - right_x).max(110.0);
+
+        let status_label = match t.status {
+            TaskStatus::Planned => tr("Planned"),
+            TaskStatus::InProgress => tr("In progress"),
+            TaskStatus::Completed => tr("Completed"),
+        };
+        let chips: [(&str, String, TodoAction); 4] = [
+            (tr("Status"), status_label.into(), TodoAction::Cycle(idx)),
+            (tr("Alarm"), t.reminder.clone().unwrap_or_else(|| tr("Off").into()), TodoAction::ToggleReminder),
+            (tr("Start"), t.start_time.clone().unwrap_or_else(|| tr("Off").into()), TodoAction::CycleStartTime),
+            (tr("End"), t.end_time.clone().unwrap_or_else(|| tr("Off").into()), TodoAction::CycleEndTime),
+        ];
+        let mut cy = head.y + head.h + GAP;
+        let cw = (left_w - GAP) / 2.0;
+        for (k, (label, val, act)) in chips.into_iter().enumerate() {
+            let r = RectF { x: area.x + (k % 2) as f32 * (cw + GAP), y: cy + (k / 2) as f32 * 28.0, w: cw, h: 24.0 };
+            p.round_rect(r, 7.0, faint(theme.text, 0x14));
+            p.text(&format!("{label}: {val}"), RectF { x: r.x + 8.0, w: r.w - 16.0, ..r }, &TextStyle { size: 11.0, color: theme.text, ..TextStyle::default() });
+            hits.push(HitRegion { rect: r, action: Action::Todo(act), drag: false });
+        }
+        cy += 60.0;
+        if let Some(win) = duration_text(t.start_time.as_deref(), t.end_time.as_deref()) {
+            p.text(&win, RectF { x: area.x, y: cy, w: left_w, h: 18.0 }, &TextStyle { size: 11.5, weight: 600, color: theme.accent, ..TextStyle::default() });
+        }
+
+        // Right column: Custom input + Checklist (always visible & clickable).
+        let mut ry = head.y + head.h + GAP;
+        let done_c = t.checklist.iter().filter(|c| c.done).count();
+        p.text(&format!("Checklist ({done_c}/{})", t.checklist.len()), RectF { x: right_x, y: ry, w: right_w, h: 16.0 }, &TextStyle { size: 11.5, weight: 600, color: theme.subtext, ..TextStyle::default() });
+        ry += 18.0;
+        let input_r = RectF { x: right_x, y: ry, w: right_w, h: 22.0 };
+        p.round_rect(input_r, 6.0, faint(theme.text, if self.field.active() { 0x28 } else { 0x16 }));
+        self.field.draw(p, RectF { x: input_r.x + 8.0, w: input_r.w - 16.0, ..input_r }, tr("Step or 09:00-09:30 / 08:00"), 11.0);
+        hits.push(HitRegion { rect: input_r, action: Action::Todo(TodoAction::Write), drag: false });
+        ry += 26.0;
+        let max_y = area.y + area.h - 26.0;
+        for (ci, item) in t.checklist.iter().enumerate() {
+            if ry + CHECK_H > max_y {
+                break;
+            }
+            let r = RectF { x: right_x, y: ry, w: right_w, h: CHECK_H };
+            p.round_rect(r, 6.0, faint(theme.text, 0x0E));
+            p.icon(if item.done { GLYPH_TICKED } else { GLYPH_OPEN }, RectF { w: 22.0, ..r }, 12.0, if item.done { theme.accent } else { theme.text });
+            let del_r = RectF { x: r.x + r.w - 22.0, w: 22.0, ..r };
+            p.icon(GLYPH_REMOVE, del_r, 9.5, theme.subtext);
+            p.text(&item.text, RectF { x: r.x + 22.0, w: (r.w - 44.0).max(20.0), ..r }, &TextStyle { size: 11.5, color: theme.text, strike: item.done, ..TextStyle::default() });
+            hits.push(HitRegion { rect: RectF { w: r.w - 22.0, ..r }, action: Action::Todo(TodoAction::ToggleChecklist(idx, ci)), drag: false });
+            hits.push(HitRegion { rect: del_r, action: Action::Todo(TodoAction::RemoveChecklist(idx, ci)), drag: false });
+            ry += CHECK_H + 3.0;
+        }
+        let add_r = RectF { x: right_x, y: ry.min(max_y), w: right_w, h: 22.0 };
+        p.round_rect(add_r, 7.0, faint(theme.accent, 0x24));
+        p.text(tr("+ Checklist step"), add_r, &TextStyle { size: 11.0, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
+        hits.push(HitRegion { rect: add_r, action: Action::Todo(TodoAction::AddChecklist), drag: false });
     }
 
     fn draw_done_line(&self, p: &mut Painter, row: RectF, seen: RectF, hits: &mut Vec<HitRegion>) {
@@ -292,25 +404,19 @@ impl TodoPanel {
         }
         #[derive(Clone, Copy)]
         enum RowKind {
-            Head(&'static str, usize, bool),
+            Head(&'static str, Rgba, usize, bool),
             Task(usize),
         }
         let in_prog: Vec<usize> = (0..self.items.len()).filter(|&i| self.items[i].status == TaskStatus::InProgress).collect();
         let planned: Vec<usize> = (0..self.items.len()).filter(|&i| self.items[i].status == TaskStatus::Planned).collect();
         let completed: Vec<usize> = (0..self.items.len()).filter(|&i| self.items[i].status == TaskStatus::Completed).collect();
         let mut rows: Vec<RowKind> = Vec::new();
-        if !planned.is_empty() {
-            rows.push(RowKind::Head(tr("Planned"), planned.len(), false));
-            rows.extend(planned.into_iter().map(RowKind::Task));
-        }
-        if !in_prog.is_empty() {
-            rows.push(RowKind::Head(tr("InProgress"), in_prog.len(), false));
-            rows.extend(in_prog.into_iter().map(RowKind::Task));
-        }
-        if !completed.is_empty() {
-            rows.push(RowKind::Head(tr("Completed"), completed.len(), true));
-            rows.extend(completed.into_iter().map(RowKind::Task));
-        }
+        rows.push(RowKind::Head(tr("Planned"), BAR_PLANNED, planned.len(), false));
+        rows.extend(planned.into_iter().map(RowKind::Task));
+        rows.push(RowKind::Head(tr("In progress"), BAR_PROGRESS, in_prog.len(), false));
+        rows.extend(in_prog.into_iter().map(RowKind::Task));
+        rows.push(RowKind::Head(tr("Completed"), BAR_DONE, completed.len(), !completed.is_empty()));
+        rows.extend(completed.into_iter().map(RowKind::Task));
         let all = rows.len() as f32 * (ROW_H + ROW_GAP) - ROW_GAP;
         self.scroll = self.scroll.min(all - list.h).max(0.0);
         crate::ui::scroll::report(list, self.scroll, all, false, WHEEL_STEP);
@@ -323,9 +429,14 @@ impl TodoPanel {
             let top = row.y.max(list.y);
             let seen = RectF { y: top, h: (row.y + row.h).min(list.y + list.h) - top, ..row };
             match *what {
-                RowKind::Head(title, count, can_clear) => {
-                    let st = TextStyle { size: 11.5, weight: 600, color: theme.subtext, ..TextStyle::default() };
-                    p.text(&format!("{title}  {count}"), RectF { x: row.x + 4.0, w: row.w - 80.0, ..row }, &st);
+                RowKind::Head(title, dot_col, count, can_clear) => {
+                    p.circle(row.x + 10.0, row.y + row.h / 2.0, 4.5, dot_col);
+                    let st = TextStyle { size: 12.0, weight: 700, color: theme.text, ..TextStyle::default() };
+                    let tw = p.text_width(title, &st).ceil();
+                    p.text(title, RectF { x: row.x + 20.0, w: tw + 4.0, ..row }, &st);
+                    let pill = RectF { x: row.x + 26.0 + tw, y: row.y + 5.0, w: 22.0, h: row.h - 10.0 };
+                    p.round_rect(pill, pill.h / 2.0, faint(theme.text, 0x18));
+                    p.text(&count.to_string(), pill, &TextStyle { size: 10.5, weight: 600, color: theme.subtext, align: Align::Center, ..TextStyle::default() });
                     if can_clear {
                         let b = RectF { x: row.x + row.w - 66.0, y: row.y + 4.0, w: 62.0, h: row.h - 8.0 };
                         p.round_rect(b, b.h / 2.0, faint(theme.text, 0x1C));
@@ -354,6 +465,7 @@ impl Panel for TodoPanel {
 
     fn on_close(&mut self, _ctx: &mut Ctx) {
         self.editing = None;
+        self.selected = None;
         self.field.release();
         self.scroll = 0.0;
         self.items.clear();
@@ -363,9 +475,21 @@ impl Panel for TodoPanel {
 
     fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
         let now = remind::now();
-        self.draw_write(p, RectF { h: WRITE_H, ..area }, now, hits);
-        let list = RectF { y: area.y + WRITE_H + GAP, h: area.h - WRITE_H - GAP, ..area };
-        self.draw_list(p, list, now, hits);
+        if self.last_alarm_min != now {
+            let hhmm = local_hhmm(now);
+            let due = self.items.iter().any(|t| !t.status.is_done() && t.reminder.as_deref() == Some(hhmm.as_str()));
+            self.last_alarm_min = now;
+            if due {
+                unsafe { let _ = MessageBeep(MB_ICONINFORMATION); }
+            }
+        }
+        if let Some(idx) = self.selected {
+            self.draw_detail(p, area, idx, hits);
+        } else {
+            self.draw_write(p, RectF { h: WRITE_H, ..area }, now, hits);
+            let list = RectF { y: area.y + WRITE_H + GAP, h: area.h - WRITE_H - GAP, ..area };
+            self.draw_list(p, list, now, hits);
+        }
     }
 
     fn on_action(&mut self, a: &Action, ctx: &mut Ctx) -> bool {
@@ -388,7 +512,81 @@ impl Panel for TodoPanel {
                     self.field.focus(ctx.hwnd);
                 }
             }
-            TodoAction::Remove(i) => self.remove(*i),
+            TodoAction::Select(i) => {
+                if *i < self.items.len() {
+                    self.editing = None;
+                    self.selected = Some(*i);
+                }
+            }
+            TodoAction::Back => self.selected = None,
+            TodoAction::CycleStartTime => {
+                if let Some(t) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    if let Some(m) = parse_hhmm(&self.field.text) {
+                        t.start_time = Some(fmt_hhmm(m));
+                        self.field.text.clear();
+                    } else {
+                        t.start_time = next_time_slot(t.start_time.as_deref());
+                        if t.start_time.is_none() {
+                            t.end_time = None;
+                        }
+                    }
+                    self.changed();
+                }
+            }
+            TodoAction::CycleEndTime => {
+                if let Some(t) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    if let Some(m) = parse_hhmm(&self.field.text) {
+                        t.end_time = Some(fmt_hhmm(m));
+                        self.field.text.clear();
+                    } else {
+                        let (s, e) = next_end_time(t.start_time.as_deref(), t.end_time.as_deref());
+                        t.start_time = s;
+                        t.end_time = e;
+                    }
+                    self.changed();
+                }
+            }
+            TodoAction::ToggleReminder => {
+                if let Some(t) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    if let Some(m) = parse_hhmm(&self.field.text) {
+                        t.reminder = Some(fmt_hhmm(m));
+                        self.field.text.clear();
+                    } else {
+                        t.reminder = next_time_slot(t.reminder.as_deref());
+                    }
+                    self.changed();
+                }
+            }
+            TodoAction::ToggleChecklist(ti, ci) => {
+                if let Some(item) = self.items.get_mut(*ti).and_then(|t| t.checklist.get_mut(*ci)) {
+                    item.done = !item.done;
+                    self.changed();
+                }
+            }
+            TodoAction::RemoveChecklist(ti, ci) => {
+                if let Some(t) = self.items.get_mut(*ti)
+                    && *ci < t.checklist.len()
+                {
+                    t.checklist.remove(*ci);
+                    self.changed();
+                }
+            }
+            TodoAction::AddChecklist => {
+                if let Some(t) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    let n = t.checklist.len() + 1;
+                    let text = self.field.text.trim();
+                    let label = if text.is_empty() { format!("Step {n}") } else { text.to_string() };
+                    t.checklist.push(ChecklistItem { text: label, done: false });
+                    self.field.text.clear();
+                    self.changed();
+                }
+            }
+            TodoAction::Remove(i) => {
+                if self.selected == Some(*i) {
+                    self.selected = None;
+                }
+                self.remove(*i);
+            }
             TodoAction::ShowDone => self.show_done = !self.show_done,
             TodoAction::ClearDone => self.clear_done(),
         }
@@ -406,14 +604,23 @@ impl Panel for TodoPanel {
         match c {
             '\r' => {
                 let text = self.field.text.clone();
-                let ok = match self.editing {
-                    Some(i) => self.save_edit(i, &text, remind::now()),
-                    None => self.add(&text, remind::now()),
-                };
-                if ok {
-                    self.field.text.clear();
-                    if self.editing.is_none() {
-                        self.field.release();
+                if let Some(idx) = self.selected {
+                    if let Some(t) = self.items.get_mut(idx)
+                        && apply_detail_input(&text, &mut t.start_time, &mut t.end_time, &mut t.reminder, &mut t.checklist)
+                    {
+                        self.field.text.clear();
+                        self.changed();
+                    }
+                } else {
+                    let ok = match self.editing {
+                        Some(i) => self.save_edit(i, &text, remind::now()),
+                        None => self.add(&text, remind::now()),
+                    };
+                    if ok {
+                        self.field.text.clear();
+                        if self.editing.is_none() {
+                            self.field.release();
+                        }
                     }
                 }
             }
@@ -421,6 +628,10 @@ impl Panel for TodoPanel {
                 self.editing = None;
                 self.field.text.clear();
                 self.field.release();
+            }
+            '\u{1b}' if self.field.text.is_empty() && self.selected.is_some() => {
+                self.field.release();
+                self.selected = None;
             }
             '\u{1b}' if self.field.text.is_empty() => self.field.release(),
             c => self.field.type_char(c),
@@ -523,7 +734,7 @@ mod tests {
     #[test]
     fn no_more_than_the_most_are_taken() {
         let mut t = TodoPanel::new();
-        t.items = (0..MOST).map(|i| Todo { text: i.to_string(), due: None, status: TaskStatus::Planned, added_ms: 0 }).collect();
+        t.items = (0..MOST).map(|i| Todo { text: i.to_string(), due: None, status: TaskStatus::Planned, start_time: None, end_time: None, reminder: None, checklist: Vec::new(), added_ms: 0 }).collect();
         assert!(!t.add("one too many", NOW));
     }
 
@@ -535,11 +746,11 @@ mod tests {
         t.statuses = true;
         let ms = now_unix_ms() as u64;
         t.items = ordered(&[
-            Todo { text: "Pay rent".into(), due: Some(now + 3 * DAY_MIN), status: TaskStatus::InProgress, added_ms: ms },
-            Todo { text: "Call the dentist".into(), due: Some(now - 60), status: TaskStatus::Planned, added_ms: ms },
-            Todo { text: "Buy a birthday present for Mira".into(), due: None, status: TaskStatus::Planned, added_ms: ms },
-            Todo { text: "Water the plants".into(), due: None, status: TaskStatus::Completed, added_ms: ms },
-            Todo { text: "Send the report".into(), due: None, status: TaskStatus::Completed, added_ms: ms },
+            Todo { text: "Pay rent".into(), due: Some(now + 3 * DAY_MIN), status: TaskStatus::InProgress, start_time: Some("09:00".into()), end_time: Some("09:30".into()), reminder: Some("08:55".into()), checklist: Vec::new(), added_ms: ms },
+            Todo { text: "Call the dentist".into(), due: Some(now - 60), status: TaskStatus::Planned, start_time: None, end_time: None, reminder: None, checklist: Vec::new(), added_ms: ms },
+            Todo { text: "Buy a birthday present for Mira".into(), due: None, status: TaskStatus::Planned, start_time: None, end_time: None, reminder: None, checklist: Vec::new(), added_ms: ms },
+            Todo { text: "Water the plants".into(), due: None, status: TaskStatus::Completed, start_time: None, end_time: None, reminder: None, checklist: Vec::new(), added_ms: ms },
+            Todo { text: "Send the report".into(), due: None, status: TaskStatus::Completed, start_time: None, end_time: None, reminder: None, checklist: Vec::new(), added_ms: ms },
         ]);
         crate::ui::painter::shot::tab(PanelId::Todo, |p, area, hits| t.draw(p, area, hits));
     }

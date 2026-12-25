@@ -3,7 +3,12 @@
 
 use std::path::PathBuf;
 
-use super::{ChecklistItem, Frequency, Habit, HabitType, ICONS, MOST, effective_day};
+use windows::Win32::System::Diagnostics::Debug::MessageBeep;
+use windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION;
+
+use super::{
+    ChecklistItem, Frequency, Habit, HabitType, ICONS, MOST, apply_detail_input, duration_text, effective_day, extract_time_meta, fmt_hhmm, local_hhmm, next_end_time, next_time_slot, parse_hhmm,
+};
 use crate::calendar::remind;
 use crate::clipboard::panel::{now_unix_ms, tick_ms};
 use crate::config::{Rgba, data_dir};
@@ -40,6 +45,7 @@ pub enum HabitAction {
     Remove(usize),
     SkipMissed,
     SkipToday,
+    SkipRow(usize),
     TogglePause,
     ToggleVacation,
     ToggleShowPaused,
@@ -50,8 +56,11 @@ pub enum HabitAction {
     ToggleDay(u8),
     CycleIcon,
     CycleCategory,
+    CycleStartTime,
+    CycleEndTime,
     ToggleReminder,
     ToggleChecklist(usize, usize),
+    RemoveChecklist(usize, usize),
     AddChecklist,
 }
 
@@ -73,6 +82,7 @@ pub struct HabitPanel {
     scroll: f32,
     list: RectF,
     over_list: bool,
+    last_alarm_min: i64,
 }
 
 fn faint(c: Rgba, a: u8) -> Rgba {
@@ -105,8 +115,13 @@ impl HabitPanel {
         if name.is_empty() || self.items.len() >= MOST {
             return false;
         }
+        let (clean, start_time, end_time, reminder) = extract_time_meta(name);
         let added_ms = now_unix_ms() as u64;
-        self.items.insert(0, Habit::new(name, added_ms));
+        let mut h = Habit::new(clean, added_ms);
+        h.start_time = start_time;
+        h.end_time = end_time;
+        h.reminder = reminder;
+        self.items.insert(0, h);
         self.save();
         true
     }
@@ -168,8 +183,12 @@ impl HabitPanel {
             p.icon(GLYPH_REMOVE, remove, 10.0, if armed { DANGER } else { theme.subtext });
             let edit = RectF { x: remove.x - 26.0, w: 26.0, ..row };
             p.icon(GLYPH_EDIT, edit, 11.0, theme.subtext);
+            let skipped_today = h.skipped_on(today);
+            let skip_r = RectF { x: edit.x - 36.0, y: row.y + 11.0, w: 32.0, h: 22.0 };
+            p.round_rect(skip_r, 6.0, faint(if skipped_today { Rgba(0xF5, 0xA6, 0x23, 0xFF) } else { theme.text }, 0x18));
+            p.text(tr("Skip"), skip_r, &TextStyle { size: 10.0, weight: 600, color: if skipped_today { Rgba(0xF5, 0xA6, 0x23, 0xFF) } else { theme.subtext }, align: Align::Center, ..TextStyle::default() });
             let yest_done = h.done_on(today - 1);
-            let yest = RectF { x: edit.x - 38.0, y: row.y + 11.0, w: 34.0, h: 22.0 };
+            let yest = RectF { x: skip_r.x - 38.0, y: row.y + 11.0, w: 34.0, h: 22.0 };
             p.round_rect(yest, 6.0, faint(if yest_done { theme.accent } else { theme.text }, 0x18));
             p.text(tr("Yest"), yest, &TextStyle { size: 10.0, weight: 600, color: if yest_done { theme.accent } else { theme.subtext }, align: Align::Center, ..TextStyle::default() });
 
@@ -224,17 +243,25 @@ impl HabitPanel {
             let tw = (right_bound - tx).max(40.0);
             let title_st = TextStyle { size: 13.0, weight: 600, color: theme.text, ..TextStyle::default() };
             p.text(&h.name, RectF { x: tx, y: row.y + 5.0, w: tw, h: 18.0 }, &title_st);
-            let meta = if h.description.is_empty() {
-                format!("{} · {}", h.category, h.habit_type.label())
+            let mut parts = vec![h.category.clone()];
+            if let Some(win) = duration_text(h.start_time.as_deref(), h.end_time.as_deref()) {
+                parts.push(win);
+            } else if !h.description.is_empty() {
+                parts.push(h.description.clone());
             } else {
-                format!("{} · {}", h.category, h.description)
-            };
+                parts.push(h.habit_type.label().into());
+            }
+            if let Some(rem) = &h.reminder {
+                parts.push(format!("\u{E7F4} {rem}"));
+            }
+            let meta = parts.join(" · ");
             let sub_st = TextStyle { size: 11.0, color: theme.subtext, ..TextStyle::default() };
             p.text(&meta, RectF { x: tx, y: row.y + 23.0, w: tw, h: 16.0 }, &sub_st);
 
             let clip = |r: RectF| RectF { y: top, h: seen_h, ..r };
             hits.push(HitRegion { rect: clip(RectF { w: right_bound - row.x, ..row }), action: Action::Habit(HabitAction::Toggle(i)), drag: false });
             hits.push(HitRegion { rect: clip(yest), action: Action::Habit(HabitAction::ToggleYesterday(i)), drag: false });
+            hits.push(HitRegion { rect: clip(skip_r), action: Action::Habit(HabitAction::SkipRow(i)), drag: false });
             hits.push(HitRegion { rect: clip(edit), action: Action::Habit(HabitAction::Select(i)), drag: false });
             hits.push(HitRegion { rect: clip(remove), action: Action::Habit(HabitAction::Remove(i)), drag: false });
         }
@@ -270,11 +297,17 @@ impl HabitPanel {
 
         let today = today_day(self.rollover_hour);
         let best = h.best_streak(today);
+        let left_w = (area.w * 0.54).max(180.0);
+        let right_x = area.x + left_w + GAP;
+        let right_w = (area.x + area.w - right_x).max(110.0);
+
         let mut chips: Vec<(&str, String, HabitAction)> = vec![
             (tr("Type"), h.habit_type.label().into(), HabitAction::CycleType),
             (tr("Freq"), h.frequency.summary(), HabitAction::CycleFrequency),
+            (tr("Start"), h.start_time.clone().unwrap_or_else(|| tr("Off").into()), HabitAction::CycleStartTime),
+            (tr("End"), h.end_time.clone().unwrap_or_else(|| tr("Off").into()), HabitAction::CycleEndTime),
+            (tr("Alarm"), h.reminder.clone().unwrap_or_else(|| tr("Off").into()), HabitAction::ToggleReminder),
             (tr("Category"), h.category.clone(), HabitAction::CycleCategory),
-            (tr("Reminder"), h.reminder.clone().unwrap_or_else(|| tr("Off").into()), HabitAction::ToggleReminder),
             (tr("Today"), tr(if h.skipped_on(today) { "Skipped" } else { "Skip" }).into(), HabitAction::SkipToday),
             (tr("Status"), tr(if h.paused { "Resume" } else { "Pause" }).into(), HabitAction::TogglePause),
         ];
@@ -282,49 +315,64 @@ impl HabitPanel {
             chips.push((tr("Goal"), format!("{}/day", h.target.max(1)), HabitAction::CycleTarget));
         }
         let mut cy = head.y + head.h + GAP;
-        let cw = (area.w - GAP) / 2.0;
+        let cw = (left_w - GAP) / 2.0;
         let rows = chips.len().div_ceil(2);
         for (k, (label, val, act)) in chips.into_iter().enumerate() {
-            let r = RectF { x: area.x + (k % 2) as f32 * (cw + GAP), y: cy + (k / 2) as f32 * 28.0, w: cw, h: 24.0 };
-            p.round_rect(r, 8.0, faint(theme.text, 0x14));
-            let st = TextStyle { size: 11.5, color: theme.text, ..TextStyle::default() };
+            let r = RectF { x: area.x + (k % 2) as f32 * (cw + GAP), y: cy + (k / 2) as f32 * 25.0, w: cw, h: 22.0 };
+            p.round_rect(r, 7.0, faint(theme.text, 0x14));
+            let st = TextStyle { size: 11.0, color: theme.text, ..TextStyle::default() };
             let txt = format!("{label}: {val}");
-            p.text(&txt, RectF { x: r.x + 10.0, w: r.w - 20.0, ..r }, &st);
+            p.text(&txt, RectF { x: r.x + 8.0, w: r.w - 16.0, ..r }, &st);
             hits.push(HitRegion { rect: r, action: Action::Habit(act), drag: false });
         }
-        cy += rows as f32 * 28.0 + 4.0;
+        cy += rows as f32 * 25.0 + 4.0;
         if let Frequency::Days { days } = &h.frequency {
             const NAMES: [&str; 7] = ["M", "T", "W", "T", "F", "S", "S"];
             for (wd, name) in NAMES.into_iter().enumerate() {
                 let on = days.contains(&(wd as u8));
-                let r = RectF { x: area.x + wd as f32 * 28.0, y: cy, w: 24.0, h: 20.0 };
-                p.round_rect(r, 6.0, faint(if on { theme.accent } else { theme.text }, if on { 0x33 } else { 0x12 }));
-                p.text(name, r, &TextStyle { size: 10.5, weight: 600, color: if on { theme.accent } else { theme.subtext }, align: Align::Center, ..TextStyle::default() });
+                let r = RectF { x: area.x + wd as f32 * 25.0, y: cy, w: 22.0, h: 19.0 };
+                p.round_rect(r, 5.0, faint(if on { theme.accent } else { theme.text }, if on { 0x33 } else { 0x12 }));
+                p.text(name, r, &TextStyle { size: 10.0, weight: 600, color: if on { theme.accent } else { theme.subtext }, align: Align::Center, ..TextStyle::default() });
                 hits.push(HitRegion { rect: r, action: Action::Habit(HabitAction::ToggleDay(wd as u8)), drag: false });
             }
-            cy += 24.0;
+            cy += 22.0;
         }
-        let desc = if h.description.is_empty() {
-            trf("Best streak: {}d · Checklist", &[&best])
-        } else {
-            format!("{} · Best {}d", h.description, best)
+        let dur = duration_text(h.start_time.as_deref(), h.end_time.as_deref());
+        let desc = match (dur, h.description.is_empty()) {
+            (Some(w), _) => format!("{w} · Best {best}d"),
+            (None, true) => trf("Best streak: {}d · Checklist", &[&best]),
+            (None, false) => format!("{} · Best {best}d", h.description),
         };
-        p.text(&desc, RectF { y: cy, h: 18.0, ..area }, &TextStyle { size: 11.5, weight: 600, color: theme.subtext, ..TextStyle::default() });
-        cy += 20.0;
+        p.text(&desc, RectF { x: area.x, y: cy, w: left_w, h: 16.0 }, &TextStyle { size: 11.0, weight: 600, color: theme.subtext, ..TextStyle::default() });
 
+        // Right column: Custom input + Checklist (always visible & clickable inside area).
+        let mut ry = head.y + head.h + GAP;
+        let done_c = h.checklist.iter().filter(|c| c.done).count();
+        p.text(&format!("Checklist ({done_c}/{})", h.checklist.len()), RectF { x: right_x, y: ry, w: right_w, h: 16.0 }, &TextStyle { size: 11.5, weight: 600, color: theme.subtext, ..TextStyle::default() });
+        ry += 18.0;
+        let input_r = RectF { x: right_x, y: ry, w: right_w, h: 22.0 };
+        p.round_rect(input_r, 6.0, faint(theme.text, if self.field.active() { 0x28 } else { 0x16 }));
+        self.field.draw(p, RectF { x: input_r.x + 8.0, w: input_r.w - 16.0, ..input_r }, tr("Step or 09:00-09:30 / 08:00"), 11.0);
+        hits.push(HitRegion { rect: input_r, action: Action::Habit(HabitAction::Write), drag: false });
+        ry += 26.0;
+        let max_y = area.y + area.h - 26.0;
         for (ci, item) in h.checklist.iter().enumerate() {
-            if cy + CHECK_H > area.y + area.h - 26.0 {
+            if ry + CHECK_H > max_y {
                 break;
             }
-            let r = RectF { y: cy, h: CHECK_H, ..area };
+            let r = RectF { x: right_x, y: ry, w: right_w, h: CHECK_H };
+            p.round_rect(r, 6.0, faint(theme.text, 0x0E));
             p.icon(if item.done { GLYPH_TICKED } else { GLYPH_OPEN }, RectF { w: 22.0, ..r }, 12.0, if item.done { theme.accent } else { theme.text });
-            p.text(&item.text, RectF { x: r.x + 24.0, w: r.w - 26.0, ..r }, &TextStyle { size: 12.0, color: theme.text, ..TextStyle::default() });
-            hits.push(HitRegion { rect: r, action: Action::Habit(HabitAction::ToggleChecklist(idx, ci)), drag: false });
-            cy += CHECK_H + 2.0;
+            let del_r = RectF { x: r.x + r.w - 22.0, w: 22.0, ..r };
+            p.icon(GLYPH_REMOVE, del_r, 9.5, theme.subtext);
+            p.text(&item.text, RectF { x: r.x + 22.0, w: (r.w - 44.0).max(20.0), ..r }, &TextStyle { size: 11.5, color: theme.text, strike: item.done, ..TextStyle::default() });
+            hits.push(HitRegion { rect: RectF { w: r.w - 22.0, ..r }, action: Action::Habit(HabitAction::ToggleChecklist(idx, ci)), drag: false });
+            hits.push(HitRegion { rect: del_r, action: Action::Habit(HabitAction::RemoveChecklist(idx, ci)), drag: false });
+            ry += CHECK_H + 3.0;
         }
-        let add_r = RectF { y: cy, h: 24.0, w: 140.0, ..area };
-        p.round_rect(add_r, 8.0, faint(theme.text, 0x16));
-        p.text(tr("+ Checklist step"), add_r, &TextStyle { size: 11.5, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() });
+        let add_r = RectF { x: right_x, y: ry.min(max_y), w: right_w, h: 22.0 };
+        p.round_rect(add_r, 7.0, faint(theme.accent, 0x24));
+        p.text(tr("+ Checklist step"), add_r, &TextStyle { size: 11.0, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
         hits.push(HitRegion { rect: add_r, action: Action::Habit(HabitAction::AddChecklist), drag: false });
     }
 }
@@ -352,6 +400,15 @@ impl Panel for HabitPanel {
     }
 
     fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
+        let now = remind::now();
+        if self.last_alarm_min != now {
+            let hhmm = local_hhmm(now);
+            let due = self.items.iter().any(|h| !h.paused && h.reminder.as_deref() == Some(hhmm.as_str()));
+            self.last_alarm_min = now;
+            if due {
+                unsafe { let _ = MessageBeep(MB_ICONINFORMATION); }
+            }
+        }
         if let Some(idx) = self.selected {
             self.draw_detail(p, area, idx, hits);
         } else {
@@ -443,6 +500,13 @@ impl Panel for HabitPanel {
                     self.save();
                 }
             }
+            HabitAction::SkipRow(i) => {
+                let today = today_day(self.rollover_hour);
+                if let Some(h) = self.items.get_mut(i) {
+                    h.toggle_skip(today);
+                    self.save();
+                }
+            }
             HabitAction::TogglePause => {
                 if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
                     h.paused = !h.paused;
@@ -496,9 +560,41 @@ impl Panel for HabitPanel {
                     self.save();
                 }
             }
+            HabitAction::CycleStartTime => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    if let Some(m) = parse_hhmm(&self.field.text) {
+                        h.start_time = Some(fmt_hhmm(m));
+                        self.field.text.clear();
+                    } else {
+                        h.start_time = next_time_slot(h.start_time.as_deref());
+                        if h.start_time.is_none() {
+                            h.end_time = None;
+                        }
+                    }
+                    self.save();
+                }
+            }
+            HabitAction::CycleEndTime => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    if let Some(m) = parse_hhmm(&self.field.text) {
+                        h.end_time = Some(fmt_hhmm(m));
+                        self.field.text.clear();
+                    } else {
+                        let (s, e) = next_end_time(h.start_time.as_deref(), h.end_time.as_deref());
+                        h.start_time = s;
+                        h.end_time = e;
+                    }
+                    self.save();
+                }
+            }
             HabitAction::ToggleReminder => {
                 if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
-                    h.reminder = if h.reminder.is_some() { None } else { Some("08:00".into()) };
+                    if let Some(m) = parse_hhmm(&self.field.text) {
+                        h.reminder = Some(fmt_hhmm(m));
+                        self.field.text.clear();
+                    } else {
+                        h.reminder = next_time_slot(h.reminder.as_deref());
+                    }
                     self.save();
                 }
             }
@@ -508,10 +604,21 @@ impl Panel for HabitPanel {
                     self.save();
                 }
             }
+            HabitAction::RemoveChecklist(hi, ci) => {
+                if let Some(h) = self.items.get_mut(hi)
+                    && ci < h.checklist.len()
+                {
+                    h.checklist.remove(ci);
+                    self.save();
+                }
+            }
             HabitAction::AddChecklist => {
                 if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
                     let n = h.checklist.len() + 1;
-                    h.checklist.push(ChecklistItem { text: format!("Step {n}"), done: false });
+                    let text = self.field.text.trim();
+                    let label = if text.is_empty() { format!("Step {n}") } else { text.to_string() };
+                    h.checklist.push(ChecklistItem { text: label, done: false });
+                    self.field.text.clear();
                     self.save();
                 }
             }
@@ -530,9 +637,20 @@ impl Panel for HabitPanel {
         match c {
             '\r' => {
                 let text = self.field.text.clone();
-                if self.add(&text) {
+                if let Some(idx) = self.selected {
+                    if let Some(h) = self.items.get_mut(idx)
+                        && apply_detail_input(&text, &mut h.start_time, &mut h.end_time, &mut h.reminder, &mut h.checklist)
+                    {
+                        self.field.text.clear();
+                        self.save();
+                    }
+                } else if self.add(&text) {
                     self.field.text.clear();
                 }
+            }
+            '\u{1b}' if self.field.text.is_empty() && self.selected.is_some() => {
+                self.field.release();
+                self.selected = None;
             }
             '\u{1b}' if self.field.text.is_empty() => self.field.release(),
             c => self.field.type_char(c),

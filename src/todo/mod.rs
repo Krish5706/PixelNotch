@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::calendar::dates::Day;
 use crate::calendar::words::{self, DAY_MIN};
+use crate::habit::ChecklistItem;
 
 /// The most tasks there are; more are not taken.
 pub const MOST: usize = 300;
@@ -42,6 +43,14 @@ struct TodoWire {
     status: Option<TaskStatus>,
     #[serde(default)]
     done: bool,
+    #[serde(default)]
+    start_time: Option<String>,
+    #[serde(default)]
+    end_time: Option<String>,
+    #[serde(default)]
+    reminder: Option<String>,
+    #[serde(default)]
+    checklist: Vec<ChecklistItem>,
     added_ms: u64,
 }
 
@@ -52,13 +61,30 @@ pub struct Todo {
     /// Minutes of local time since 1970, as in the calendar's reminders.
     pub due: Option<i64>,
     pub status: TaskStatus,
+    #[serde(default)]
+    pub start_time: Option<String>,
+    #[serde(default)]
+    pub end_time: Option<String>,
+    #[serde(default)]
+    pub reminder: Option<String>,
+    #[serde(default)]
+    pub checklist: Vec<ChecklistItem>,
     pub added_ms: u64,
 }
 
 impl From<TodoWire> for Todo {
     fn from(w: TodoWire) -> Self {
         let status = w.status.unwrap_or(if w.done { TaskStatus::Completed } else { TaskStatus::Planned });
-        Self { text: w.text, due: w.due, status, added_ms: w.added_ms }
+        Self {
+            text: w.text,
+            due: w.due,
+            status,
+            start_time: w.start_time,
+            end_time: w.end_time,
+            reminder: w.reminder,
+            checklist: w.checklist,
+            added_ms: w.added_ms,
+        }
     }
 }
 
@@ -105,7 +131,7 @@ mod tests {
     }
 
     fn task(text: &str, due: Option<i64>, status: TaskStatus, added_ms: u64) -> Todo {
-        Todo { text: text.into(), due, status, added_ms }
+        Todo { text: text.into(), due, status, start_time: None, end_time: None, reminder: None, checklist: Vec::new(), added_ms }
     }
 
     #[test]

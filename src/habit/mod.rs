@@ -145,6 +145,10 @@ pub struct Habit {
     #[serde(default)]
     pub frequency: Frequency,
     #[serde(default)]
+    pub start_time: Option<String>,
+    #[serde(default)]
+    pub end_time: Option<String>,
+    #[serde(default)]
     pub reminder: Option<String>,
     #[serde(default)]
     pub checklist: Vec<ChecklistItem>,
@@ -178,6 +182,139 @@ fn default_target() -> u16 {
     1
 }
 
+/// Parses `"HH:MM"` into minutes since midnight (`0..1440`).
+pub fn parse_hhmm(s: &str) -> Option<i32> {
+    let (h, m) = s.trim().split_once(':')?;
+    let (h, m): (i32, i32) = (h.parse().ok()?, m.parse().ok()?);
+    ((0..24).contains(&h) && (0..60).contains(&m)).then_some(h * 60 + m)
+}
+
+/// Formats minutes since midnight (`0..1440`) as `"HH:MM"`.
+pub fn fmt_hhmm(mins: i32) -> String {
+    let m = mins.rem_euclid(24 * 60);
+    format!("{:02}:{:02}", m / 60, m % 60)
+}
+
+/// Adds `delta` minutes to an `"HH:MM"` string.
+pub fn add_minutes(s: &str, delta: i32) -> Option<String> {
+    parse_hhmm(s).map(|m| fmt_hhmm(m + delta))
+}
+
+/// Cycles a time slot (`Off -> 07:00 -> 08:00 -> 09:00 -> 12:00 -> 14:00 -> 18:00 -> 20:00 -> 21:00 -> Off`).
+pub fn next_time_slot(cur: Option<&str>) -> Option<String> {
+    const SLOTS: [&str; 8] = ["07:00", "08:00", "09:00", "12:00", "14:00", "18:00", "20:00", "21:00"];
+    match cur {
+        None => Some(SLOTS[0].into()),
+        Some(v) => {
+            let idx = SLOTS.iter().position(|&s| s == v);
+            match idx {
+                Some(i) if i + 1 < SLOTS.len() => Some(SLOTS[i + 1].into()),
+                Some(_) => None,
+                None => Some(SLOTS[0].into()),
+            }
+        }
+    }
+}
+
+/// Cycles duration from `start_time` (`15m -> 30m -> 45m -> 1h -> 1h 30m -> Off`).
+pub fn next_end_time(start: Option<&str>, end: Option<&str>) -> (Option<String>, Option<String>) {
+    let s = start.unwrap_or("09:00").to_string();
+    let cur_dur = parse_hhmm(&s).zip(end.and_then(parse_hhmm)).map(|(a, b)| if b > a { b - a } else { b + 1440 - a });
+    let next_dur = match cur_dur {
+        None => Some(15),
+        Some(d) if d < 30 => Some(30),
+        Some(d) if d < 45 => Some(45),
+        Some(d) if d < 60 => Some(60),
+        Some(d) if d < 90 => Some(90),
+        Some(_) => None,
+    };
+    (Some(s.clone()), next_dur.and_then(|d| add_minutes(&s, d)))
+}
+
+/// Human-readable `"HH:MM–HH:MM (30m)"` window when start/end are set.
+pub fn duration_text(start: Option<&str>, end: Option<&str>) -> Option<String> {
+    match (start, end) {
+        (Some(s), Some(e)) => {
+            let (a, b) = (parse_hhmm(s)?, parse_hhmm(e)?);
+            let mins = if b > a { b - a } else { b + 1440 - a };
+            let dur = if mins >= 60 && mins % 60 == 0 {
+                format!("{}h", mins / 60)
+            } else if mins >= 60 {
+                format!("{}h {}m", mins / 60, mins % 60)
+            } else {
+                format!("{mins}m")
+            };
+            Some(format!("{s}–{e} ({dur})"))
+        }
+        (Some(s), None) => Some(s.to_string()),
+        (None, Some(e)) => Some(format!("–{e}")),
+        (None, None) => None,
+    }
+}
+
+/// Local `"HH:MM"` string for `now` (minutes since Unix epoch).
+pub fn local_hhmm(now_min: i64) -> String {
+    fmt_hhmm(now_min.rem_euclid(24 * 60) as i32)
+}
+
+/// Parses `"HH:MM-HH:MM"` or `"HH:MM–HH:MM"` into normalized `(start, end)`.
+pub fn parse_time_range(s: &str) -> Option<(String, String)> {
+    let s = s.trim();
+    let (a, b) = s.split_once('-').or_else(|| s.split_once('–'))?;
+    Some((fmt_hhmm(parse_hhmm(a)?), fmt_hhmm(parse_hhmm(b)?)))
+}
+
+/// Applies typed detail input: `"HH:MM-HH:MM"` sets start/end, `"HH:MM"` sets
+/// alarm, and any other non-empty text adds a checklist step.
+pub fn apply_detail_input(
+    text: &str,
+    start: &mut Option<String>,
+    end: &mut Option<String>,
+    reminder: &mut Option<String>,
+    checklist: &mut Vec<ChecklistItem>,
+) -> bool {
+    let trimmed = text.trim();
+    if trimmed.is_empty() {
+        return false;
+    }
+    if let Some((s, e)) = parse_time_range(trimmed) {
+        *start = Some(s);
+        *end = Some(e);
+    } else if let Some(m) = parse_hhmm(trimmed) {
+        *reminder = Some(fmt_hhmm(m));
+    } else {
+        checklist.push(ChecklistItem { text: trimmed.to_string(), done: false });
+    }
+    true
+}
+
+/// Extracts inline `HH:MM-HH:MM` (start/end) and standalone `HH:MM` (alarm)
+/// tokens from a quick-add line, returning the cleaned title.
+pub fn extract_time_meta(raw: &str) -> (String, Option<String>, Option<String>, Option<String>) {
+    let (mut start, mut end, mut reminder) = (None, None, None);
+    let mut kept_words = Vec::new();
+    for word in raw.split_whitespace() {
+        if start.is_none()
+            && let Some((s, e)) = parse_time_range(word)
+        {
+            start = Some(s);
+            end = Some(e);
+        } else if reminder.is_none()
+            && let Some(m) = parse_hhmm(word)
+        {
+            reminder = Some(fmt_hhmm(m));
+        } else {
+            kept_words.push(word);
+        }
+    }
+    let clean = kept_words.join(" ");
+    if clean.is_empty() {
+        (raw.trim().to_string(), None, None, None)
+    } else {
+        (clean, start, end, reminder)
+    }
+}
+
 impl Habit {
     pub fn new(name: impl Into<String>, added_ms: u64) -> Self {
         Self {
@@ -185,6 +322,8 @@ impl Habit {
             description: String::new(),
             habit_type: HabitType::Build,
             frequency: Frequency::Daily,
+            start_time: None,
+            end_time: None,
             reminder: None,
             checklist: Vec::new(),
             category: "General".into(),
