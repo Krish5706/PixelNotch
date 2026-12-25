@@ -214,16 +214,22 @@ impl TodoPanel {
         let theme = p.theme.clone();
         p.round_rect(r, r.h / 2.0, faint(theme.text, if self.field.active() { 0x2A } else { 0x17 }));
         p.icon(GLYPH_ADD, RectF { x: r.x + 10.0, w: 14.0, ..r }, 10.0, theme.accent);
-        // While typing, preview parsed due date and alarm; otherwise show Today X/Y + streak.
-        let (_, _, _, typed_rem) = extract_time_meta(&self.field.text);
-        let parsed_due = parse(&self.field.text, now).and_then(|(_, due)| due);
+        // While typing, preview parsed due date, time window, and alarm; otherwise show Today X/Y + streak.
+        let (clean_for_due, typed_start, typed_end, typed_rem) = extract_time_meta(&self.field.text);
+        let parsed_due = parse(&clean_for_due, now).and_then(|(_, due)| due);
+        let typed_win = duration_text(typed_start.as_deref(), typed_end.as_deref());
         let when = if self.field.active() {
-            match (parsed_due, typed_rem.as_deref()) {
-                (Some(at), Some(rem)) => Some(format!("{} {} · {} {}", tr("Due"), when_text(at, now), tr("Alarm"), fmt_12h(rem))),
-                (Some(at), None) => Some(format!("{} {}", tr("Due"), when_text(at, now))),
-                (None, Some(rem)) => Some(format!("{} {}", tr("Alarm"), fmt_12h(rem))),
-                (None, None) => None,
+            let mut parts: Vec<String> = Vec::new();
+            if let Some(at) = parsed_due {
+                parts.push(format!("{} {}", tr("Due"), when_text(at, now)));
             }
+            if let Some(w) = typed_win {
+                parts.push(w);
+            }
+            if let Some(rem) = typed_rem.as_deref() {
+                parts.push(format!("{} {}", tr("Alarm"), fmt_12h(rem)));
+            }
+            if parts.is_empty() { None } else { Some(parts.join(" · ")) }
         } else {
             None
         };
@@ -360,168 +366,198 @@ impl TodoPanel {
             hits.push(HitRegion { rect: title_r, action: Action::Todo(TodoAction::EditDetailTitle), drag: false });
         }
 
-        // 3-column landscape layout: Basics | Schedule & Reminders | Checklist (all fit without scroll).
-        let top_y = head.y + head.h + 4.0;
-        let col1_w = (area.w * 0.32).max(140.0);
-        let col2_x = area.x + col1_w + GAP;
-        let col2_w = (area.w * 0.36).max(150.0);
-        let col3_x = col2_x + col2_w + GAP;
-        let col3_w = (area.x + area.w - col3_x).max(110.0);
-        self.list = RectF::default();
-        self.scroll = 0.0;
+        let body = RectF { x: area.x, y: head.y + head.h + 8.0, w: area.w, h: (area.y + area.h - (head.y + head.h + 8.0)).max(40.0) };
+        self.list = body;
+        let cw = (body.w - 10.0).max(200.0);
+        let row_h = 26.0;
+        let sec_h = 16.0;
+        let mut y = body.y - self.scroll;
+        let push_hit = |hits: &mut Vec<HitRegion>, r: RectF, action: Action| {
+            let top = r.y.max(body.y);
+            let bot = (r.y + r.h).min(body.y + body.h);
+            if bot > top {
+                hits.push(HitRegion { rect: RectF { y: top, h: bot - top, ..r }, action, drag: false });
+            }
+        };
 
-        // Column 1: Basics (Status, Priority, Category, Overdue alert, Skip)
-        let mut c1y = top_y;
-        p.text(tr("Basics"), RectF { x: area.x, y: c1y, w: col1_w, h: 14.0 }, &TextStyle { size: 10.0, weight: 700, color: theme.subtext, ..TextStyle::default() });
-        c1y += 16.0;
+        p.push_clip(body);
+
+        // Section 1: Basics
+        p.text(tr("Basics"), RectF { x: body.x, y, w: cw, h: sec_h }, &TextStyle { size: 11.5, weight: 700, color: theme.subtext, ..TextStyle::default() });
+        y += sec_h + 4.0;
         let statuses = [
             (tr("Planned"), TaskStatus::Planned),
             (tr("In progress"), TaskStatus::InProgress),
-            (tr("Done"), TaskStatus::Completed),
-            (tr("Skip"), TaskStatus::Skipped),
+            (tr("Completed"), TaskStatus::Completed),
+            (tr("Skipped"), TaskStatus::Skipped),
         ];
-        let sw = (col1_w - 9.0) / 4.0;
+        let sw = (cw - 12.0) / 4.0;
         for (k, (lbl, st)) in statuses.into_iter().enumerate() {
-            let r = RectF { x: area.x + k as f32 * (sw + 3.0), y: c1y, w: sw, h: 22.0 };
+            let r = RectF { x: body.x + k as f32 * (sw + 4.0), y, w: sw, h: row_h };
             let on = t.status == st;
-            p.round_rect(r, 6.0, faint(if on { theme.accent } else { theme.text }, if on { 0x33 } else { 0x12 }));
-            p.text(lbl, r, &TextStyle { size: 9.5, weight: 600, color: if on { theme.accent } else { theme.text }, align: Align::Center, ..TextStyle::default() });
-            hits.push(HitRegion { rect: r, action: Action::Todo(TodoAction::SetStatus(st)), drag: false });
+            p.round_rect(r, 7.0, faint(if on { theme.accent } else { theme.text }, if on { 0x33 } else { 0x12 }));
+            p.text(lbl, r, &TextStyle { size: 11.0, weight: 600, color: if on { theme.accent } else { theme.text }, align: Align::Center, ..TextStyle::default() });
+            push_hit(hits, r, Action::Todo(TodoAction::SetStatus(st)));
         }
-        c1y += 26.0;
+        y += row_h + 6.0;
+
         let prios = [
             (tr("Low"), TaskPriority::Low),
-            (tr("Med"), TaskPriority::Medium),
+            (tr("Medium"), TaskPriority::Medium),
             (tr("High"), TaskPriority::High),
             (tr("Urgent"), TaskPriority::Urgent),
         ];
         for (k, (lbl, pr)) in prios.into_iter().enumerate() {
-            let r = RectF { x: area.x + k as f32 * (sw + 3.0), y: c1y, w: sw, h: 22.0 };
+            let r = RectF { x: body.x + k as f32 * (sw + 4.0), y, w: sw, h: row_h };
             let on = t.priority == pr;
-            p.round_rect(r, 6.0, faint(if on { theme.accent } else { theme.text }, if on { 0x33 } else { 0x12 }));
-            p.text(lbl, r, &TextStyle { size: 9.5, weight: 600, color: if on { theme.accent } else { theme.text }, align: Align::Center, ..TextStyle::default() });
-            hits.push(HitRegion { rect: r, action: Action::Todo(TodoAction::SetPriority(pr)), drag: false });
+            p.round_rect(r, 7.0, faint(if on { theme.accent } else { theme.text }, if on { 0x33 } else { 0x12 }));
+            p.text(lbl, r, &TextStyle { size: 11.0, weight: 600, color: if on { theme.accent } else { theme.text }, align: Align::Center, ..TextStyle::default() });
+            push_hit(hits, r, Action::Todo(TodoAction::SetPriority(pr)));
         }
-        c1y += 26.0;
-        let cat_r = RectF { x: area.x, y: c1y, w: col1_w, h: 22.0 };
-        p.round_rect(cat_r, 6.0, faint(theme.text, 0x14));
-        p.text(&format!("{}: {}", tr("Category"), t.category), RectF { x: cat_r.x + 8.0, w: cat_r.w - 16.0, ..cat_r }, &TextStyle { size: 10.5, color: theme.text, ..TextStyle::default() });
-        hits.push(HitRegion { rect: cat_r, action: Action::Todo(TodoAction::CycleCategory), drag: false });
-        c1y += 26.0;
-        let ov_w = (col1_w - 4.0) * 0.62;
-        let sk_w = col1_w - ov_w - 4.0;
-        let ov_r = RectF { x: area.x, y: c1y, w: ov_w, h: 22.0 };
-        p.round_rect(ov_r, 6.0, faint(if t.overdue_alert { theme.accent } else { theme.text }, if t.overdue_alert { 0x22 } else { 0x14 }));
-        p.text(&format!("{}: {}", tr("Overdue alert"), tr(if t.overdue_alert { "On" } else { "Off" })), RectF { x: ov_r.x + 6.0, w: ov_r.w - 12.0, ..ov_r }, &TextStyle { size: 10.0, color: theme.text, ..TextStyle::default() });
-        hits.push(HitRegion { rect: ov_r, action: Action::Todo(TodoAction::ToggleOverdueAlert), drag: false });
-        let sk_r = RectF { x: ov_r.x + ov_w + 4.0, y: c1y, w: sk_w, h: 22.0 };
-        let is_skip = t.status == TaskStatus::Skipped;
-        p.round_rect(sk_r, 6.0, faint(if is_skip { AMBER } else { theme.text }, 0x1A));
-        p.text(tr(if is_skip { "Skipped" } else { "Skip" }), sk_r, &TextStyle { size: 10.0, weight: 600, color: if is_skip { AMBER } else { theme.text }, align: Align::Center, ..TextStyle::default() });
-        hits.push(HitRegion { rect: sk_r, action: Action::Todo(TodoAction::Skip(idx)), drag: false });
-        if let Some(win) = duration_text(t.start_time.as_deref(), t.end_time.as_deref()) {
-            p.text(&win, RectF { x: area.x, y: c1y + 26.0, w: col1_w, h: 16.0 }, &TextStyle { size: 10.5, weight: 600, color: theme.accent, ..TextStyle::default() });
-        }
+        y += row_h + 6.0;
 
-        // Column 2: Schedule & Reminders (Time of Day, Due Date, Start, End, Break, Alarm)
-        let mut c2y = top_y;
-        p.text(&format!("{} · {}", tr("Schedule"), tr("Reminders")), RectF { x: col2_x, y: c2y, w: col2_w, h: 14.0 }, &TextStyle { size: 10.0, weight: 700, color: theme.subtext, ..TextStyle::default() });
-        c2y += 16.0;
+        let half_w = (cw - 6.0) / 2.0;
+        let cat_r = RectF { x: body.x, y, w: half_w, h: row_h };
+        p.round_rect(cat_r, 7.0, faint(theme.text, 0x14));
+        p.text(&format!("{}: {}", tr("Category"), t.category), RectF { x: cat_r.x + 10.0, w: cat_r.w - 20.0, ..cat_r }, &TextStyle { size: 11.5, color: theme.text, ..TextStyle::default() });
+        push_hit(hits, cat_r, Action::Todo(TodoAction::CycleCategory));
+        let ov_r = RectF { x: body.x + half_w + 6.0, y, w: half_w, h: row_h };
+        p.round_rect(ov_r, 7.0, faint(if t.overdue_alert { theme.accent } else { theme.text }, if t.overdue_alert { 0x22 } else { 0x14 }));
+        p.text(&format!("{}: {}", tr("Overdue alert"), tr(if t.overdue_alert { "On" } else { "Off" })), RectF { x: ov_r.x + 10.0, w: ov_r.w - 20.0, ..ov_r }, &TextStyle { size: 11.5, color: theme.text, ..TextStyle::default() });
+        push_hit(hits, ov_r, Action::Todo(TodoAction::ToggleOverdueAlert));
+        y += row_h + 12.0;
+
+        // Section 2: Schedule
+        p.text(tr("Schedule"), RectF { x: body.x, y, w: cw, h: sec_h }, &TextStyle { size: 11.5, weight: 700, color: theme.subtext, ..TextStyle::default() });
+        y += sec_h + 4.0;
         let times = [
             (tr("Anytime"), TimeOfDay::Anytime),
             (tr("Morning"), TimeOfDay::Morning),
             (tr("Afternoon"), TimeOfDay::Afternoon),
             (tr("Evening"), TimeOfDay::Evening),
         ];
-        let tw = (col2_w - 9.0) / 4.0;
         for (k, (lbl, tod)) in times.into_iter().enumerate() {
-            let r = RectF { x: col2_x + k as f32 * (tw + 3.0), y: c2y, w: tw, h: 22.0 };
+            let r = RectF { x: body.x + k as f32 * (sw + 4.0), y, w: sw, h: row_h };
             let on = t.time_of_day == tod;
-            p.round_rect(r, 6.0, faint(if on { theme.accent } else { theme.text }, if on { 0x33 } else { 0x12 }));
-            p.text(lbl, r, &TextStyle { size: 9.5, weight: 600, color: if on { theme.accent } else { theme.text }, align: Align::Center, ..TextStyle::default() });
-            hits.push(HitRegion { rect: r, action: Action::Todo(TodoAction::SetTimeOfDay(tod)), drag: false });
+            p.round_rect(r, 7.0, faint(if on { theme.accent } else { theme.text }, if on { 0x33 } else { 0x12 }));
+            p.text(lbl, r, &TextStyle { size: 11.0, weight: 600, color: if on { theme.accent } else { theme.text }, align: Align::Center, ..TextStyle::default() });
+            push_hit(hits, r, Action::Todo(TodoAction::SetTimeOfDay(tod)));
         }
-        c2y += 25.0;
+        y += row_h + 6.0;
+
         let now = remind::now();
         let due_lbl = t.due.map(|d| when_text(d, now)).unwrap_or_else(|| tr("No date").into());
         let btns: [(&str, f32, TodoAction); 5] = [
-            (tr("Today"), 38.0, TodoAction::SetDueToday),
-            (tr("Tom"), 30.0, TodoAction::SetDueTomorrow),
-            ("-", 18.0, TodoAction::ShiftDueDays(-1)),
-            (&due_lbl, (col2_w - 116.0).max(40.0), TodoAction::ClearDue),
-            ("+", 18.0, TodoAction::ShiftDueDays(1)),
+            (tr("Today"), 64.0, TodoAction::SetDueToday),
+            (tr("Tomorrow"), 76.0, TodoAction::SetDueTomorrow),
+            ("-", 28.0, TodoAction::ShiftDueDays(-1)),
+            (&due_lbl, (cw - 212.0).max(80.0), TodoAction::ClearDue),
+            ("+", 28.0, TodoAction::ShiftDueDays(1)),
         ];
-        let mut dx = col2_x;
+        let mut dx = body.x;
         for (lbl, bw, act) in btns {
-            let r = RectF { x: dx, y: c2y, w: bw, h: 22.0 };
-            p.round_rect(r, 6.0, faint(theme.text, 0x14));
-            p.text(lbl, r, &TextStyle { size: 10.0, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() });
-            hits.push(HitRegion { rect: r, action: Action::Todo(act), drag: false });
-            dx += bw + 3.0;
+            let r = RectF { x: dx, y, w: bw, h: row_h };
+            p.round_rect(r, 7.0, faint(theme.text, 0x14));
+            p.text(lbl, r, &TextStyle { size: 11.0, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() });
+            push_hit(hits, r, Action::Todo(act));
+            dx += bw + 4.0;
         }
-        c2y += 25.0;
-        let time_rows: [(&str, &str, Option<&str>, TodoAction, TodoAction); 4] = [
+        y += row_h + 6.0;
+
+        let sched_rows: [(&str, &str, Option<&str>, TodoAction, TodoAction); 3] = [
             (tr("Start"), tr("Add start time"), t.start_time.as_deref(), TodoAction::CycleStartTime, TodoAction::FlipStartAmPm),
             (tr("End"), tr("Add end time"), t.end_time.as_deref(), TodoAction::CycleEndTime, TodoAction::FlipEndAmPm),
             (tr("Break"), tr("Add break time"), t.break_time.as_deref(), TodoAction::CycleBreakTime, TodoAction::FlipBreakAmPm),
-            (tr("Alarm"), tr("Add alarm"), t.reminder.as_deref(), TodoAction::ToggleReminder, TodoAction::FlipAlarmAmPm),
         ];
-        for (label, add_lbl, val_opt, act, flip_act) in time_rows {
+        for (label, add_lbl, val_opt, act, flip_act) in sched_rows {
             let has_val = val_opt.is_some();
-            let r = RectF { x: col2_x, y: c2y, w: if has_val { col2_w - 38.0 } else { col2_w }, h: 21.0 };
-            p.round_rect(r, 6.0, faint(theme.text, 0x14));
+            let r = RectF { x: body.x, y, w: if has_val { cw - 48.0 } else { cw }, h: row_h };
+            p.round_rect(r, 7.0, faint(theme.text, 0x14));
             let txt = match val_opt {
                 Some(v) => format!("{label}: {}", fmt_12h(v)),
                 None => add_lbl.to_string(),
             };
-            p.text(&txt, RectF { x: r.x + 8.0, w: r.w - 14.0, ..r }, &TextStyle { size: 10.5, color: if has_val { theme.text } else { theme.subtext }, ..TextStyle::default() });
-            hits.push(HitRegion { rect: r, action: Action::Todo(act), drag: false });
+            p.text(&txt, RectF { x: r.x + 10.0, w: r.w - 20.0, ..r }, &TextStyle { size: 11.5, color: if has_val { theme.text } else { theme.subtext }, ..TextStyle::default() });
+            push_hit(hits, r, Action::Todo(act));
             if let Some(v) = val_opt {
-                let ap = RectF { x: r.x + r.w + 3.0, y: c2y, w: 35.0, h: 21.0 };
+                let ap = RectF { x: r.x + r.w + 4.0, y, w: 44.0, h: row_h };
                 let ap_lbl = parse_hhmm(v).map(|m| if m >= 12 * 60 { "PM" } else { "AM" }).unwrap_or("AM");
-                p.round_rect(ap, 6.0, faint(theme.accent, 0x22));
-                p.text(ap_lbl, ap, &TextStyle { size: 9.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
-                hits.push(HitRegion { rect: ap, action: Action::Todo(flip_act), drag: false });
+                p.round_rect(ap, 7.0, faint(theme.accent, 0x22));
+                p.text(ap_lbl, ap, &TextStyle { size: 10.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
+                push_hit(hits, ap, Action::Todo(flip_act));
             }
-            c2y += 24.0;
+            y += row_h + 6.0;
         }
+        if let Some(win) = duration_text(t.start_time.as_deref(), t.end_time.as_deref()) {
+            p.text(&win, RectF { x: body.x, y, w: cw, h: 18.0 }, &TextStyle { size: 11.5, weight: 600, color: theme.accent, ..TextStyle::default() });
+            y += 22.0;
+        }
+        y += 6.0;
 
-        // Column 3: Checklist (hide (0/0), placeholder "Add a step")
-        let right_x = col3_x;
-        let right_w = col3_w;
-        let mut ry = top_y;
+        // Section 3: Reminders
+        p.text(tr("Reminders"), RectF { x: body.x, y, w: cw, h: sec_h }, &TextStyle { size: 11.5, weight: 700, color: theme.subtext, ..TextStyle::default() });
+        y += sec_h + 4.0;
+        let has_alarm = t.reminder.is_some();
+        let alarm_r = RectF { x: body.x, y, w: if has_alarm { cw - 48.0 } else { cw }, h: row_h };
+        p.round_rect(alarm_r, 7.0, faint(theme.text, 0x14));
+        let alarm_txt = match t.reminder.as_deref() {
+            Some(v) => format!("{}: {}", tr("Alarm"), fmt_12h(v)),
+            None => tr("Add alarm").to_string(),
+        };
+        p.text(&alarm_txt, RectF { x: alarm_r.x + 10.0, w: alarm_r.w - 20.0, ..alarm_r }, &TextStyle { size: 11.5, color: if has_alarm { theme.text } else { theme.subtext }, ..TextStyle::default() });
+        push_hit(hits, alarm_r, Action::Todo(TodoAction::ToggleReminder));
+        if let Some(v) = t.reminder.as_deref() {
+            let ap = RectF { x: alarm_r.x + alarm_r.w + 4.0, y, w: 44.0, h: row_h };
+            let ap_lbl = parse_hhmm(v).map(|m| if m >= 12 * 60 { "PM" } else { "AM" }).unwrap_or("AM");
+            p.round_rect(ap, 7.0, faint(theme.accent, 0x22));
+            p.text(ap_lbl, ap, &TextStyle { size: 10.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
+            push_hit(hits, ap, Action::Todo(TodoAction::FlipAlarmAmPm));
+        }
+        y += row_h + 12.0;
+
+        // Section 4: Checklist
         let done_c = t.checklist.iter().filter(|c| c.done).count();
         let chk_title = if t.checklist.is_empty() { tr("Checklist").into() } else { format!("{} ({done_c}/{})", tr("Checklist"), t.checklist.len()) };
-        p.text(&chk_title, RectF { x: right_x, y: ry, w: right_w, h: 14.0 }, &TextStyle { size: 10.0, weight: 700, color: theme.subtext, ..TextStyle::default() });
-        ry += 16.0;
-        let input_r = RectF { x: right_x, y: ry, w: right_w, h: 22.0 };
-        p.round_rect(input_r, 6.0, faint(theme.text, if self.field.active() && !self.editing_title { 0x28 } else { 0x16 }));
+        p.text(&chk_title, RectF { x: body.x, y, w: cw, h: sec_h }, &TextStyle { size: 11.5, weight: 700, color: theme.subtext, ..TextStyle::default() });
+        y += sec_h + 4.0;
+
+        let add_btn_w = 112.0;
+        let input_r = RectF { x: body.x, y, w: (cw - add_btn_w - 6.0).max(120.0), h: row_h };
+        p.round_rect(input_r, 7.0, faint(theme.text, if self.field.active() && !self.editing_title { 0x28 } else { 0x16 }));
         if !self.editing_title {
-            self.field.draw(p, RectF { x: input_r.x + 8.0, w: input_r.w - 16.0, ..input_r }, tr("Add a step"), 10.5);
+            self.field.draw(p, RectF { x: input_r.x + 10.0, w: input_r.w - 20.0, ..input_r }, tr("Add a step"), 11.5);
         } else {
-            p.text(tr("Add a step"), RectF { x: input_r.x + 8.0, w: input_r.w - 16.0, ..input_r }, &TextStyle { size: 10.5, color: theme.subtext, ..TextStyle::default() });
+            p.text(tr("Add a step"), RectF { x: input_r.x + 10.0, w: input_r.w - 20.0, ..input_r }, &TextStyle { size: 11.5, color: theme.subtext, ..TextStyle::default() });
         }
-        hits.push(HitRegion { rect: input_r, action: Action::Todo(TodoAction::Write), drag: false });
-        ry += 25.0;
-        let max_y = area.y + area.h - 26.0;
-        for (ci, item) in t.checklist.iter().enumerate() {
-            if ry + CHECK_H > max_y {
-                break;
-            }
-            let r = RectF { x: right_x, y: ry, w: right_w, h: CHECK_H };
-            p.round_rect(r, 6.0, faint(theme.text, 0x0E));
-            p.icon(if item.done { GLYPH_TICKED } else { GLYPH_OPEN }, RectF { w: 22.0, ..r }, 12.0, if item.done { theme.accent } else { theme.text });
-            let del_r = RectF { x: r.x + r.w - 22.0, w: 22.0, ..r };
-            p.icon(GLYPH_REMOVE, del_r, 9.5, theme.subtext);
-            p.text(&item.text, RectF { x: r.x + 22.0, w: (r.w - 44.0).max(20.0), ..r }, &TextStyle { size: 11.5, color: if item.done { theme.subtext } else { theme.text }, ..TextStyle::default() });
-            hits.push(HitRegion { rect: RectF { w: r.w - 22.0, ..r }, action: Action::Todo(TodoAction::ToggleChecklist(idx, ci)), drag: false });
-            hits.push(HitRegion { rect: del_r, action: Action::Todo(TodoAction::RemoveChecklist(idx, ci)), drag: false });
-            ry += CHECK_H + 3.0;
-        }
-        let add_r = RectF { x: right_x, y: ry.min(max_y), w: right_w, h: 22.0 };
+        push_hit(hits, input_r, Action::Todo(TodoAction::Write));
+        let add_r = RectF { x: input_r.x + input_r.w + 6.0, y, w: add_btn_w, h: row_h };
         p.round_rect(add_r, 7.0, faint(theme.accent, 0x24));
         p.text(tr("+ Checklist step"), add_r, &TextStyle { size: 11.0, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
-        hits.push(HitRegion { rect: add_r, action: Action::Todo(TodoAction::AddChecklist), drag: false });
+        push_hit(hits, add_r, Action::Todo(TodoAction::AddChecklist));
+        y += row_h + 6.0;
+
+        for (ci, item) in t.checklist.iter().enumerate() {
+            let r = RectF { x: body.x, y, w: cw, h: CHECK_H };
+            p.round_rect(r, 7.0, faint(theme.text, 0x0E));
+            p.icon(if item.done { GLYPH_TICKED } else { GLYPH_OPEN }, RectF { w: 26.0, ..r }, 13.0, if item.done { theme.accent } else { theme.text });
+            let del_r = RectF { x: r.x + r.w - 26.0, w: 26.0, ..r };
+            p.icon(GLYPH_REMOVE, del_r, 10.0, theme.subtext);
+            p.text(&item.text, RectF { x: r.x + 26.0, w: (r.w - 52.0).max(20.0), ..r }, &TextStyle { size: 12.0, color: if item.done { theme.subtext } else { theme.text }, ..TextStyle::default() });
+            push_hit(hits, RectF { w: r.w - 26.0, ..r }, Action::Todo(TodoAction::ToggleChecklist(idx, ci)));
+            push_hit(hits, del_r, Action::Todo(TodoAction::RemoveChecklist(idx, ci)));
+            y += CHECK_H + 4.0;
+        }
+
+        p.pop_clip();
+
+        let total_h = (y + self.scroll) - body.y;
+        self.scroll = self.scroll.min((total_h - body.h).max(0.0)).max(0.0);
+        crate::ui::scroll::report(body, self.scroll, total_h, false, WHEEL_STEP);
+        if total_h > body.h {
+            let thumb_h = (body.h * body.h / total_h).max(22.0);
+            let thumb_y = body.y + (body.h - thumb_h) * (self.scroll / (total_h - body.h));
+            p.round_rect(RectF { x: body.x + body.w - 4.0, y: thumb_y, w: 3.0, h: thumb_h }, 1.5, faint(theme.text, 0x44));
+        }
     }
 
     fn draw_done_line(&self, p: &mut Painter, row: RectF, seen: RectF, hits: &mut Vec<HitRegion>) {
@@ -937,11 +973,21 @@ impl Panel for TodoPanel {
                         self.editing_title = false;
                         self.field.text.clear();
                         self.field.release();
-                    } else if let Some(t) = self.items.get_mut(idx)
-                        && apply_detail_input(&text, &mut t.start_time, &mut t.end_time, &mut t.reminder, &mut t.checklist)
-                    {
-                        self.field.text.clear();
-                        self.changed();
+                    } else if let Some(t) = self.items.get_mut(idx) {
+                        let now = remind::now();
+                        let today = crate::calendar::dates::Day::from_number(now.div_euclid(DAY_MIN));
+                        let trimmed = text.trim();
+                        if !trimmed.is_empty()
+                            && let Ok((rest, at)) = crate::calendar::words::read(trimmed, today, now)
+                            && rest.trim().is_empty()
+                        {
+                            t.due = Some(at);
+                            self.field.text.clear();
+                            self.changed();
+                        } else if apply_detail_input(&text, &mut t.start_time, &mut t.end_time, &mut t.reminder, &mut t.checklist) {
+                            self.field.text.clear();
+                            self.changed();
+                        }
                     }
                 } else {
                     let ok = match self.editing {

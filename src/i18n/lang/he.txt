@@ -1,16 +1,19 @@
-# PixelPerch translations: עברית (Hebrew) (he)
 #
-# One entry per line: the English text, exactly as in keys.txt, then ONE TAB, then the translation.
-# Keep every {} : a number or a name goes there. You may move it within the sentence,
-# or write {0}, {1}... to put the values in another order.
-# Lines starting with # are comments. Text with no line here shows in English.
 # Don't translate PixelPerch, Windows, or names of other products.
+# Keep every {} : a number or a name goes there. You may move it within the sentence,
+# Lines starting with # are comments. Text with no line here shows in English.
+# One entry per line: the English text, exactly as in keys.txt, then ONE TAB, then the translation.
+# PixelPerch translations: עברית (Hebrew) (he)
 # Terms follow Windows 11 in Hebrew. The island is "האי", the dock is "תחנת העגינה".
+# or write {0}, {1}... to put the values in another order.
++ Checklist step	+ Checklist step
 +{} background	+{} ברקע
 +{} more	+{} נוספים
 0 min	0 דק'
 1 event	אירוע אחד
+30-Day	30-Day
 7 days	7 ימים
+7-Day	7-Day
 A note before events	תזכורת לפני אירועים
 A thin strip at the end of the dock	פס דק בקצה תחנת העגינה
 AI	בינה מלאכותית
@@ -19,21 +22,32 @@ About this PC	אודות
 Accent colour	צבע הדגשה
 Accessibility	נגישות
 Activation	הפעלה
+Add a habit, e.g. Drink water	Add a habit, e.g. Drink water
 Add a reminder, e.g. Meeting 15:30	הוסף תזכורת, לדוגמה פגישה 15:30
+Add a step	Add a step
 Add a task, e.g. Pay rent friday	הוסף משימה, לדוגמה Pay rent friday
 Add a time, like 6pm or tomorrow	הוסף שעה, כמו 6pm או tomorrow
+Add alarm	Add alarm
+Add break time	Add break time
+Add end time	Add end time
+Add start time	Add start time
 Add your own	הוסף משלך
+Afternoon	Afternoon
 Airplane mode	מצב טיסה
+Alarm	Alarm
 All	הכול
 All apps	כל היישומים
 All day	כל היום
 Allow it in Windows Settings › Privacy & security › Notifications	אפשר זאת בהגדרות Windows › פרטיות ואבטחה › הודעות
-Alt+`	Alt+`
 Alt+Space	Alt+רווח
+Alt+`	Alt+`
 Always	תמיד
+Always show clock in fullscreen	הצג שעון תמיד במסך מלא
 Animation speed	מהירות הנפשה
 Anime	אנימה
+Anytime	Anytime
 App	יישום
+App logo	App logo
 Appearance	מראה
 Apps listed in the Task Manager tab	היישומים שמוצגים בכרטיסיית מנהל המשימות
 Apps not kept	יישומים שלא נשמרים
@@ -43,9 +57,12 @@ Apps, Windows settings and your files, by name	יישומים, הגדרות Wind
 Area	אזור
 Assistants	עוזרים
 Auto	אוטומטי
+Auto (Theme)	Auto (Theme)
 Auto-hide	הסתרה אוטומטית
 Automatic	אוטומטי
 Background	רקע
+Backup	גיבוי
+Basics	Basics
 Battery opens	לחיצה על הסוללה פותחת
 Behaviour	התנהגות
 Black	שחור
@@ -55,11 +72,11 @@ Bluetooth devices	התקני Bluetooth
 Bluetooth devices disconnecting	ניתוק התקני Bluetooth
 Bluetooth is off	Bluetooth כבוי
 Bottom	למטה
+Break	Break
 Brightness	בהירות
 Brightness can't be changed on this screen	לא ניתן לשנות את הבהירות במסך זה
 Built-in screen	מסך מובנה
 Busy	תפוס
-Click	לחיצה
 CPU	CPU
 Calendar	לוח שנה
 Calm	רגוע
@@ -68,9 +85,13 @@ Can't be read	לא ניתן לקרוא
 Cancel	ביטול
 Caps Lock	Caps Lock
 Cast	העברה
+Category	Category
+Centred	ממורכז
 Change	שנה
 Changing…	משנה…
 Check for updates	בדוק אם יש עדכונים
+Checking the link…	Checking the link…
+Checklist	Checklist
 Choose files	בחר קבצים
 City	עיר
 Clear	נקה
@@ -79,6 +100,7 @@ Clear all?	לנקות הכול?
 Clear sky	שמיים בהירים
 Clear unpinned?	לנקות את מה שלא הוצמד?
 Clear?	לנקות?
+Click	לחיצה
 Click one to show or hide it in the AI tab	לחץ על אחד כדי להציג או להסתיר אותו בכרטיסיית הבינה המלאכותית
 Click to add	לחץ כדי להוסיף
 Clicking an item also pastes it where you were typing	לחיצה על פריט גם מדביקה אותו במקום שבו הקלדת
@@ -88,6 +110,7 @@ Clipboard history, screenshots and wallpapers	היסטוריית לוח ההעת
 Clipboard settings	הגדרות לוח ההעתקה
 Clock	שעון
 Clock on the dock	שעון בתחנת העגינה
+Clock size	גודל השעון
 Clock while music plays	שעון בזמן נגינת מוזיקה
 Close	סגור
 Close after leaving	סגירה אחרי יציאה
@@ -95,13 +118,13 @@ Close all windows	סגור את כל החלונות
 Close window	סגור חלון
 Closed corners	פינות במצב סגור
 Closed height	גובה במצב סגור
-Clock size	גודל השעון
 Closed width	רוחב במצב סגור
 Closing…	סוגר…
 Cloudy	מעונן
 Color filters	מסנני צבע
 Colors	צבעים
 Colours of the island	צבעי האי
+Completed	Completed
 Connect	התחבר
 Connected	מחובר
 Connected, secured	מחובר, מאובטח
@@ -114,6 +137,7 @@ Copy screenshots	העתק צילומי מסך
 Copy text, links, pictures or files and they show up here	העתק טקסט, קישורים, תמונות או קבצים והם יופיעו כאן
 Copy the ICS link, then press Paste link.	העתק את קישור ה-ICS ולאחר מכן לחץ על "הדבק קישור".
 Copy the link, then press Paste link.	העתק את הקישור ולאחר מכן לחץ על "הדבק קישור".
+Copy “Secret address in iCal format”, then press Paste link.	Copy “Secret address in iCal format”, then press Paste link.
 Couldn't be opened	לא ניתן היה לפתוח
 Couldn't keep a copy of your own wallpaper, so nothing was changed	לא ניתן היה לשמור עותק של תמונת הרקע שלך, ולכן לא שונה דבר
 Couldn't save the picture	לא ניתן היה לשמור את התמונה
@@ -129,9 +153,14 @@ Data & about	נתונים ואודות
 Data folder	תיקיית הנתונים
 Data usage	שימוש בנתונים
 Date and time	תאריך ושעה
+Date on the island's clock	התאריך בשעון האי
+Day and month	יום וחודש
+Day rollover hour	Day rollover hour
+Days	Days
 Default apps	יישומי ברירת מחדל
 Delete it?	למחוק?
 Delete settings and history too	מחק גם הגדרות והיסטוריה
+Deleted · Undo	Deleted · Undo
 Desktop PCs only	למחשבים שולחניים בלבד
 Device Manager	מנהל ההתקנים
 Disconnect	התנתק
@@ -146,25 +175,32 @@ Drives	כוננים
 Drizzle	טפטוף
 Drop files here	שחרר קבצים כאן
 Drop pictures, videos or documents here	שחרר כאן תמונות, סרטונים או מסמכים
+Due	Due
 Duplicate	שכפל
 Dynamic Island and dock	אי דינמי ותחנת עגינה
+Edit task text or date, Enter to save	Edit task text or date, Enter to save
 Empty pill	גלולה ריקה
 End	סיים
 End task	סיים משימה
 Energy saver	חיסכון באנרגיה
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter פותח  ·  Ctrl+Enter מציג את התיקייה  ·  Esc סוגר
 Environment variables	משתני סביבה
+Evening	Evening
 Events from the calendars you use	אירועים מלוחות השנה שבהם אתה משתמש
+Every N days	Every N days
 Every screen	כל המסכים
+Export	ייצוא
 Extend	הרחב
 Fetched from LRCLIB using only the song title and artist	מתקבלות מ-LRCLIB לפי שם השיר והאמן בלבד
 File shelf	מדף קבצים
 Files	קבצים
 Find an app	חפש יישום
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	Find “Calendar Subscription URL” (or a project's “Project calendar feed”).
 Fit	מותאם
 Fitted to its apps, or along the whole edge like Windows' taskbar	לפי היישומים, או לאורך כל הקצה כמו ב-Windows
 Floating	צף
 Floating shape only	בצורה צפה בלבד
+Focus session length	Focus session length
 Fog	ערפל
 Folder	תיקייה
 Folder with 1 item	תיקייה עם פריט אחד
@@ -175,8 +211,11 @@ Fonts	גופנים
 For the weather in the Widgets tab	למזג האוויר בכרטיסיית הווידג'טים
 Force end	סיים בכוח
 Forest	יער
+Found 1 event in {} ✓	Found 1 event in {} ✓
+Found {} events in {} ✓	Found {} events in {} ✓
 Frequent	תכופים
 From the section you switch "Daily" on for in the Wallpapers tab	מהקטגוריה שבה הפעלת "יומי" בכרטיסיית תמונות הרקע
+From the top	מלמעלה
 Full over maximised windows	מלא מעל חלונות מוגדלים
 Full width	רוחב מלא
 GPU	GPU
@@ -190,9 +229,13 @@ Getting today's pictures…	מוריד את התמונות של היום…
 Ghibli	ג'יבלי
 GitHub couldn't be asked	לא ניתן היה לפנות ל-GitHub
 Glass	זכוכית
+Goal	Goal
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, ‏Outlook או Todoist, לפי הקישור הסודי שלהם
 Graphite	גרפיט
 Group Policy	מדיניות קבוצתית
+Habit	Habit
+Habit name	Habit name
+Habit tracker	Habit tracker
 Hang from the edge like the notch, or float above it	תלויה מהקצה כמו האי, או צפה מעליו
 Hanging	תלוי
 Hanging joins the top edge like a laptop notch	תלוי מתחבר לקצה העליון כמו מגרעת במסך של מחשב נייד
@@ -201,9 +244,12 @@ Hidden	מוסתר
 Hidden (password). Click to copy it again.	מוסתר (סיסמה). לחץ כדי להעתיק שוב.
 Hidden on screen and encrypted for your Windows account	מוסתרים במסך ומוצפנים עבור חשבון Windows שלך
 Hide in fullscreen	הסתר במסך מלא
+Hide paused	Hide paused
 Hide the dock	הסתר את תחנת העגינה
 Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	מסתיר את שורת המשימות של Windows. לחיצה ימנית על תחנת העגינה מציגה אותה.
+High	High
 Hold it down and drag	החזק לחוץ וגרור
+Hour when a new habit day starts (0 = midnight)	Hour when a new habit day starts (0 = midnight)
 Hover	ריחוף
 How fast the dock moves	באיזו מהירות תחנת העגינה זזה
 How large the app icons are	גודל סמלי היישומים
@@ -212,11 +258,14 @@ How long volume, caps lock… popups stay	כמה זמן נשארים חלונו�
 How quickly the island opens and closes	באיזו מהירות האי נפתח ונסגר
 How thick the dock is	עובי תחנת העגינה
 How thick the line is over maximised windows	עובי הקו מעל חלונות מוגדלים
+IME mode	מצב IME
 Icon size	גודל סמלים
 Icon zoom	הגדלת סמלים
 Icons grow under the pointer	סמלים גדלים מתחת למצביע
+Icons on a side dock	סמלים בדוק צדדי
 Images	תמונות
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes	בסייר הקבצים ובשולחן העבודה; מקשי החצים עוברים הלאה, רווח או Esc סוגרים
+In progress	In progress
 In {} days	בעוד {} ימים
 Install	התקן
 Install and restart	התקן והפעל מחדש
@@ -227,6 +276,8 @@ Installing…	מתקין…
 Into Word it needs Office or LibreOffice	להמרה ל-Word נדרש Office או LibreOffice
 Into another format	לפורמט אחר
 Island	אי
+Island (Dark)	Island (Dark)
+Island (Light)	Island (Light)
 Island in the music's colour	האי בצבע המוזיקה
 It couldn't be put in that folder: {}	לא ניתן היה להתקין בתיקייה זו: {}
 It couldn't be saved	לא ניתן היה לשמור
@@ -244,6 +295,7 @@ Keep password copies	שמור העתקות של סיסמאות
 Keep pill	השאר גלולה
 Keep room for the island	שמור מקום לאי
 Keep what you copy	שמור את מה שאתה מעתיק
+Keeps the clock pill visible even when a fullscreen app is open	שומר את גלולת השעון גלויה גם כשיישום במסך מלא פתוח
 Kept in the Tools tab	נשמר בכרטיסיית הכלים
 Keyboard language	שפת המקלדת
 Language	שפה
@@ -263,18 +315,23 @@ Loading controls…	טוען פקדים…
 Local Security Policy	מדיניות אבטחה מקומית
 Location	מיקום
 Lock screen	מסך נעילה
+Long break after 4 focus sessions	Long break after 4 focus sessions
 Look for updates	חפש עדכונים
+Looking for apps on this PC…	Looking for apps on this PC…
 Looking outside…	בודק מה קורה בחוץ…
 Looking…	מחפש…
 Looking… Windows may ask for your location first	מחפש… ייתכן ש-Windows יבקש קודם את המיקום שלך
+Low	Low
 Lower shows more of what is behind the island and the dock	ערך נמוך יותר מראה יותר ממה שמאחורי האי ותחנת העגינה
 Lyrics and colours while something plays	מילים וצבעים בזמן שמשהו מתנגן
+Lyrics on closed island	מילים באי הסגורה
 Magnifier	זכוכית מגדלת
 Main screen	המסך הראשי
 Make it…	המר ל…
 Make them… (one PDF for all)	המר ל… (PDF אחד לכולם)
 Maximised and snapped windows stop below it	חלונות מוגדלים ומוצמדים נעצרים מתחתיו
 Measuring…	מודד…
+Medium	Medium
 Memory	זיכרון
 Microphone	מיקרופון
 Microphone in use	המיקרופון בשימוש
@@ -283,16 +340,19 @@ Microphone mute	השתקת מיקרופון
 Microphone on the dock	מיקרופון בתחנת העגינה
 Minimal	מינימליסטי
 Mirror Windows notifications in the island	שיקוף הודעות Windows באי
+Missed {} — Mark skipped	Missed {} — Mark skipped
 Mobile hotspot	נקודה חמה לנייד
 Mobile hotspot isn't available on this connection	נקודה חמה לנייד אינה זמינה בחיבור זה
 Mono	מונוכרום
 Mono audio	שמע מונו
+Monthly	Monthly
 More Bluetooth settings	הגדרות Bluetooth נוספות
 More Wi-Fi settings	הגדרות Wi-Fi נוספות
 More accessibility settings	הגדרות נגישות נוספות
 More apps	יישומים נוספים
 More display settings	הגדרות תצוגה נוספות
 More files	קבצים נוספים
+Morning	Morning
 Mostly clear	בהיר ברובו
 Mouse	עכבר
 Move	העבר
@@ -324,6 +384,8 @@ No AI apps found on this PC.	לא נמצאו יישומי בינה מלאכות�
 No Wi-Fi adapter	אין מתאם Wi-Fi
 No app is playing sound	אף יישום לא משמיע קול
 No app matches	אין יישום מתאים
+No date	No date
+No habits yet	No habits yet
 No lyrics for this track	אין מילים לשיר הזה
 No matches	אין תוצאות
 No more fit	אין מקום ליותר
@@ -333,6 +395,7 @@ No paired devices	אין התקנים מותאמים
 No place by that name	אין מקום בשם הזה
 No screenshot	אין צילום מסך
 No sound device	אין התקן קול
+No tasks yet — try "Pay rent friday"	No tasks yet — try "Pay rent friday"
 No wireless displays found	לא נמצאו צגים אלחוטיים
 None. Use the bell-off button on a notification to mute its app.	אין. השתמש בלחצן הפעמון המושתק בהודעה כדי להשתיק את היישום שלה.
 None. Use the button on a clipboard item to skip its app.	אין. השתמש בלחצן שבפריט בלוח ההעתקה כדי לדלג על היישום שלו.
@@ -345,8 +408,9 @@ Not converted	לא הומר
 Not converted: {}	לא הומר: {}
 Not converted: {} and {} more	לא הומרו: {} ועוד {}
 Not read yet	עדיין לא נקרא
-Not set up	לא הוגדר
+Not saved. PixelNotch can't write to its folder: {}	Not saved. PixelNotch can't write to its folder: {}
 Not saved. There is a mistake in config.toml.	לא נשמר. יש שגיאה ב-config.toml.
+Not set up	לא הוגדר
 Not supported on this Windows build	לא נתמך בגרסת Windows זו
 Not there now	לא נמצא כרגע
 Notch	מגרעת
@@ -376,29 +440,36 @@ On	מופעל
 On GitHub, every hour; they are installed when you say so	ב-GitHub, כל שעה; הם מותקנים רק כשתבקש
 On the closed island, between the cover and the bars	באי הסגור, בין העטיפה לפסים
 On the island, 10 minutes before each one starts	באי, 10 דקות לפני תחילת כל אחד
+On the left, under “Settings for my calendars”, pick a calendar.	On the left, under “Settings for my calendars”, pick a calendar.
 One moment	רגע אחד
 Only icons on the buttons	סמלים בלבד על הלחצנים
+Only open apps	פתוחים בלבד
+Only read: PixelNotch never changes your calendar.	Only read: PixelNotch never changes your calendar.
 Only that screen's	רק של אותו מסך
 Opacity	אטימות
 Open	פתח
 Open Google Calendar's settings with the button below.	פתח את ההגדרות של Google Calendar באמצעות הלחצן שלמטה.
-Open island	פתח אי
-Open island key	מקש לפתיחת האי
 Open Outlook's shared calendar settings with the button below.	פתח את הגדרות לוחות השנה המשותפים של Outlook באמצעות הלחצן שלמטה.
+Open PixelNotch when you sign in	Open PixelNotch when you sign in
 Open Todoist's integration settings with the button below.	פתח את הגדרות השילוב של Todoist באמצעות הלחצן שלמטה.
 Open after hovering	פתיחה אחרי ריחוף
 Open config file	פתח את קובץ התצורה
 Open corners	פינות במצב פתוח
 Open data folder	פתח את תיקיית הנתונים
 Open height	גובה במצב פתוח
+Open island	פתח אי
+Open island key	מקש לפתיחת האי
 Open network	רשת פתוחה
 Open width	רוחב במצב פתוח
 Open {}	פתח את {}
-Opens or closes the island from any app	פותח או סוגר את האי מכל אפליקציה
 Opens Windows' search	פותח את החיפוש של Windows
+Opens or closes the island from any app	פותח או סוגר את האי מכל אפליקציה
 Opens the Search tab from any app	פותח את כרטיסיית החיפוש מכל יישום
 Or copy a website's link or a program's path, then press Paste link.	או העתק קישור לאתר או נתיב של תוכנה, ולאחר מכן לחץ על "הדבק קישור".
+Other screen	מסך אחר
 Over maximised windows	מעל חלונות מוגדלים
+Overdue	Overdue
+Overdue alert	Overdue alert
 PC screen only	מסך המחשב בלבד
 Paired	מותאם
 Partly cloudy	מעונן חלקית
@@ -406,14 +477,31 @@ Paste link	הדבק קישור
 Paste on click	הדבקה בלחיצה
 Pause notch	השהה את האי
 Paused	מושהה
+Paused · {}d	Paused · {}d
 Permission wasn't given	ההרשאה לא ניתנה
 Photos	תמונות
 Pick an area or a window, from any app	בחר אזור או חלון, מכל יישום
 Pin to taskbar	הצמד לשורת המשימות
 Pinned	מוצמד
 Pinned items are always kept	פריטים מוצמדים נשמרים תמיד
+PixelNotch Settings	PixelNotch Settings
+PixelNotch Setup	PixelNotch Setup
+PixelNotch is removed	PixelNotch is removed
+PixelNotch is running	PixelNotch is running
+PixelNotch is still in use: {}	PixelNotch is still in use: {}
+PixelNotch is still running and couldn't be closed: {}	PixelNotch is still running and couldn't be closed: {}
+PixelNotch isn't in that folder any more	PixelNotch isn't in that folder any more
+PixelNotch needs Windows 11, or Windows 10 version 2004 or later.	PixelNotch needs Windows 11, or Windows 10 version 2004 or later.
+PixelNotch's controls on the island, or Windows' quick settings	PixelNotch's controls on the island, or Windows' quick settings
+PixelNotch's own dock	PixelNotch's own dock
+Planned	Planned
+Player doesn't report progress	הנגן אינו מדווח על התקדמות
 Player to follow	נגן למעקב
 Point at the closed island, or click it	הצבע על האי הסגור, או לחץ עליו
+Pomodoro auto-start	Pomodoro auto-start
+Pomodoro focus	Pomodoro focus
+Pomodoro long break	Pomodoro long break
+Pomodoro short break	Pomodoro short break
 Pop up when Windows' banners are off	הצג גם כשהבאנרים של Windows כבויים
 Popup time	משך החלון הקופץ
 Popups	חלונות קופצים
@@ -438,18 +526,26 @@ Ready to paste; each one is saved in your Screenshots folder too	מוכן להד
 Recent	אחרונים
 Recovery	שחזור
 Reminder	תזכורת
+Reminders	Reminders
 Remote Desktop	שולחן עבודה מרוחק
 Remove	הסר
+Remove PixelNotch	Remove PixelNotch
+Remove PixelNotch from this PC?	Remove PixelNotch from this PC?
 Removing. Windows may ask for your permission…	מסיר. ייתכן ש-Windows יבקש את הרשאתך…
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	השאר את המצביע על האי בראש המסך כדי לפתוח אותו. הוא מופעל עם Windows; את זה ואת כל השאר אפשר לשנות בהגדרות שלו.
 Restart	הפעל מחדש
+Restore	שחזור
+Restore and restart	שחזור והפעלה מחדש
 Right	ימין
 Rose	ורד
 Same as Windows	כמו ב-Windows
+Saved	Saved
 Saved as {}	נשמר בשם {}
 Saved just now	נשמר כרגע
 Saved {} ago	נשמר לפני {}
+Saved. Anyone who has the file can read the notes in it.	נשמר. כל מי שהקובץ אצלו יכול לקרוא את הפתקים שבו.
 Say Yes when Windows asks	לחץ "כן" כש-Windows ישאל
+Schedule	Schedule
 Screen	מסך
 Screen time	זמן מסך
 Screen {}	מסך {}
@@ -469,7 +565,9 @@ Setting up	מגדיר
 Settings	הגדרות
 Settings and clipboard history live here	ההגדרות והיסטוריית לוח ההעתקה נשמרות כאן
 Settings error	שגיאה בהגדרות
+Settings, notes, tasks and reminders in one file	הגדרות, פתקים, משימות ותזכורות בקובץ אחד
 Shape	צורה
+Short break length	Short break length
 Show Windows taskbar	הצג את שורת המשימות של Windows
 Show Windows' taskbar	הצג את שורת המשימות של Windows
 Show desktop	הצג את שולחן העבודה
@@ -477,14 +575,20 @@ Show hidden icons	הצג סמלים מוסתרים
 Show it	הצג
 Show notch	הצג את האי
 Show notifications	הצג הודעות
+Show paused	Show paused
+Show the Habits tab in the island	Show the Habits tab in the island
+Show the current line on the closed island while playing	הצגת השורה הנוכחית באי הסגורה בזמן הניגון
 Show tray icon	הצג סמל במגש המערכת
 Showers	ממטרים
+Shown beside the time; Windows means your short date	מוצג לצד השעה; Windows פירושו התאריך הקצר שלך
 Shown when you have more than one; a click switches	מוצגת כשיש יותר משפה אחת; לחיצה מחליפה
 Shows when it's muted or in use; a click opens its settings	מוצג כשהוא מושתק או בשימוש; לחיצה פותחת את ההגדרות שלו
 Shrink to a thin line so it never covers tabs	התכווץ לקו דק כדי לא להסתיר כרטיסיות
 Side	צד
 Sign-in options	אפשרויות כניסה
 Size	גודל
+Skip	Skip
+Skipped	Skipped
 Snow	שלג
 Solid when closed	אטום במצב סגור
 Some files are still in use: {}	חלק מהקבצים עדיין בשימוש: {}
@@ -495,25 +599,33 @@ Sound on the dock	קול בתחנת העגינה
 Sound output	פלט קול
 Space	חלל
 Space between an island dock and the screen edge	המרווח בין תחנת עגינה צפה לקצה המסך
+Spark	Spark
 Speakers	רמקולים
 Start	התחל
+Start at the top and add below, or centred along the side	להתחיל מלמעלה ולהוסיף מתחת, או למרכז לאורך הצד
 Start button	לחצן התחל
 Start on the dock	התחל בתחנת העגינה
 Start settings	הגדרות התחל
+Start the next focus or break phase automatically	Start the next focus or break phase automatically
 Start with Windows	הפעל עם Windows
 Startup apps	יישומי אתחול
 Startup, updates and where the island shows	הפעלה, עדכונים והמקום שבו האי מוצג
+Steady	Steady
 Sticky keys	מקשים דביקים
 Sticky keys aren't available	מקשים דביקים אינם זמינים
 Stopped; the rest wasn't converted	נעצר; השאר לא הומר
 Storage	אחסון
 Sunset	שקיעה
+Support PixelNotch	Support PixelNotch
 Synced lyrics	מילים מסונכרנות
 System properties	מאפייני מערכת
 Tabs	כרטיסיות
+Task	Task
 Task Manager	מנהל המשימות
 Task Manager order	סדר במנהל המשימות
 Task Manager rows	שורות במנהל המשימות
+Task statuses	Task statuses
+Task title	Task title
 Taskbar	שורת המשימות
 Taskbar settings	הגדרות שורת המשימות
 Tasks	משימות
@@ -535,6 +647,8 @@ That picture couldn't be written	לא ניתן היה לשמור את התמונ
 That time is over	הזמן הזה כבר עבר
 The AI tab is full: hide one to add another.	כרטיסיית הבינה המלאכותית מלאה: הסתר אחד כדי להוסיף אחר.
 The Windows logo in your accent colour, or in Windows' blue	הסמל של Windows בצבע ההדגשה שלך, או בכחול של Windows
+The backup couldn't be restored. Nothing was changed.	לא ניתן היה לשחזר את הגיבוי. דבר לא השתנה.
+The backup couldn't be saved.	לא ניתן היה לשמור את הגיבוי.
 The clipboard has no link or program path.	אין בלוח ההעתקה קישור או נתיב של תוכנה.
 The closed island stays a thin line; hover it to see the music	האי הסגור נשאר קו דק; רחף מעליו כדי לראות את המוזיקה
 The dock sits in the middle of this edge	תחנת העגינה ממוקמת באמצע הקצה הזה
@@ -566,8 +680,11 @@ This file can't be made into that format	לא ניתן להמיר את הקוב�
 This file can't be read: {}	לא ניתן לקרוא את הקובץ: {}
 This file couldn't be converted	לא ניתן היה להמיר את הקובץ
 This file isn't whole ({} names)	הקובץ אינו שלם ({} שמות)
+This is PixelNotch {}	This is PixelNotch {}
+This is no PixelNotch backup, or it is damaged.	This is no PixelNotch backup, or it is damaged.
 This is the newest	זו הגרסה העדכנית ביותר
 This needs Microsoft Office or LibreOffice	לשם כך נדרש Microsoft Office או LibreOffice
+This replaces your settings, notes, tasks and reminders.	הפעולה מחליפה את ההגדרות, הפתקים, המשימות והתזכורות שלך.
 Thunderstorm	סופת רעמים
 Time's up	הזמן נגמר
 Timer	טיימר
@@ -575,6 +692,7 @@ To drag out again anywhere	כדי לגרור החוצה שוב לכל מקום
 To {}  ·  {}%	ל-{}  ·  {}%
 Today	היום
 Today {} to {}	היום {} עד {}
+Today {}/{}	Today {}/{}
 Today's	של היום
 Tomorrow	מחר
 Tools	כלים
@@ -590,9 +708,11 @@ Turn auto-hide on	הפעל הסתרה אוטומטית
 Turn off an app's banners in Windows to see it only here	כבה את הבאנרים של יישום ב-Windows כדי לראות אותו כאן בלבד
 Turn on location for desktop apps to see networks	הפעל מיקום עבור יישומי שולחן עבודה כדי לראות רשתות
 Turn on the color filter shortcut in Settings once	הפעל פעם אחת את קיצור הדרך למסנן הצבע בהגדרות
+Type	Type
 Type your town to see it here	הקלד את שם היישוב שלך כדי לראות אותו כאן
 Typing	הקלדה
 Under the record: the apps' icons, without their names	מתחת לתקליט: סמלי היישומים, ללא שמותיהם
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.
 Unknown title	כותרת לא ידועה
 Unpin from taskbar	בטל הצמדה משורת המשימות
 Unread badges	סימוני הודעות שלא נקראו
@@ -604,7 +724,11 @@ Update ready	העדכון מוכן
 Updated	עודכן
 Updates	עדכונים
 Updates come from the Microsoft Store	העדכונים מגיעים מ-Microsoft Store
+Urgent	Urgent
+Use PixelNotch's taskbar	Use PixelNotch's taskbar
+Use Planned, In Progress and Completed in Todo	Use Planned, In Progress and Completed in Todo
 VPN	VPN
+Vector logo shown in Settings	Vector logo shown in Settings
 Version {}	גרסה {}
 Violet	סגול
 Voice access	גישה קולית
@@ -618,6 +742,8 @@ Wallpaper	תמונת רקע
 Wallpapers	תמונות רקע
 Weather	מזג אוויר
 Website	אתר אינטרנט
+Weekday	יום בשבוע
+Weekly	Weekly
 What drops down from the island	מה יורד מהאי
 What the closed island shows	מה האי הסגור מציג
 What you copy, kept for later	מה שאתה מעתיק, שמור לאחר כך
@@ -625,9 +751,12 @@ Whatever you start shows up here	כל מה שתפעיל יופיע כאן
 When a network connects or disconnects	כשרשת מתחברת או מתנתקת
 When nothing is playing	כששום דבר לא מתנגן
 When several apps have music, the island shows this one	כשכמה יישומים מנגנים מוזיקה, האי מציג את זה
+Where PixelNotch goes	Where PixelNotch goes
 Where things are kept, and the version	איפה הדברים נשמרים, והגרסה
+Whether a Chinese, Japanese or Korean keyboard types its own letters or English	האם מקלדת סינית, יפנית או קוריאנית כותבת באותיות שלה או באנגלית
 Which assistants the AI tab shows	אילו עוזרים מוצגים בכרטיסיית הבינה המלאכותית
 Which monitor shows the island	באיזה צג האי מוצג
+Which one?	איזה מהם?
 Which tabs the open island has, and their keys	אילו כרטיסיות יש באי הפתוח, ומקשי הקיצור שלהן
 While something plays	בזמן שמשהו מתנגן
 Wi-Fi	Wi-Fi
@@ -640,6 +769,7 @@ Windows Security	אבטחת Windows
 Windows Update	Windows Update
 Windows accent colour	צבע ההדגשה של Windows
 Windows asks for your permission once	Windows מבקש את הרשאתך פעם אחת
+Windows asks once; PixelNotch then restarts	Windows asks once; PixelNotch then restarts
 Windows behind don't show through; music colours still do	חלונות מאחור לא נראים דרכו; צבעי המוזיקה עדיין כן
 Windows blue	כחול של Windows
 Windows can't read that picture	Windows לא יכול לקרוא את התמונה
@@ -672,6 +802,7 @@ Without it, the strip lights up only under the pointer	בלעדיו, הפס מו
 Working on it…	עובד על זה…
 Write something down…	רשום משהו…
 W{}	שבוע {}
+Yest	Yest
 Yesterday	אתמול
 You're all caught up	אין הודעות חדשות
 Your calendars	לוחות השנה שלך
@@ -713,136 +844,3 @@ under 1 min	פחות מדקה
 {}d	{} ימ'
 {}h	{} שע'
 {}m	{} דק'
-Centred	ממורכז
-From the top	מלמעלה
-Icons on a side dock	סמלים בדוק צדדי
-Start at the top and add below, or centred along the side	להתחיל מלמעלה ולהוסיף מתחת, או למרכז לאורך הצד
-Player doesn't report progress	הנגן אינו מדווח על התקדמות
-Date on the island's clock	התאריך בשעון האי
-Day and month	יום וחודש
-Only open apps	פתוחים בלבד
-Other screen	מסך אחר
-Shown beside the time; Windows means your short date	מוצג לצד השעה; Windows פירושו התאריך הקצר שלך
-Weekday	יום בשבוע
-Lyrics on closed island	מילים באי הסגורה
-Show the current line on the closed island while playing	הצגת השורה הנוכחית באי הסגורה בזמן הניגון
-Always show clock in fullscreen	הצג שעון תמיד במסך מלא
-Keeps the clock pill visible even when a fullscreen app is open	שומר את גלולת השעון גלויה גם כשיישום במסך מלא פתוח
-IME mode	מצב IME
-Whether a Chinese, Japanese or Korean keyboard types its own letters or English	האם מקלדת סינית, יפנית או קוריאנית כותבת באותיות שלה או באנגלית
-Which one?	איזה מהם?
-Backup	גיבוי
-Settings, notes, tasks and reminders in one file	הגדרות, פתקים, משימות ותזכורות בקובץ אחד
-Export	ייצוא
-Restore	שחזור
-Restore and restart	שחזור והפעלה מחדש
-Saved. Anyone who has the file can read the notes in it.	נשמר. כל מי שהקובץ אצלו יכול לקרוא את הפתקים שבו.
-This replaces your settings, notes, tasks and reminders.	הפעולה מחליפה את ההגדרות, הפתקים, המשימות והתזכורות שלך.
-The backup couldn't be saved.	לא ניתן היה לשמור את הגיבוי.
-The backup couldn't be restored. Nothing was changed.	לא ניתן היה לשחזר את הגיבוי. דבר לא השתנה.
-+ Checklist step	+ Checklist step
-Add a habit, e.g. Drink water	Add a habit, e.g. Drink water
-App logo	App logo
-Category	Category
-Completed	Completed
-Day rollover hour	Day rollover hour
-Focus session length	Focus session length
-Habit tracker	Habit tracker
-Hide paused	Hide paused
-Hour when a new habit day starts (0 = midnight)	Hour when a new habit day starts (0 = midnight)
-In progress	In progress
-Island (Dark)	Island (Dark)
-Island (Light)	Island (Light)
-Long break after 4 focus sessions	Long break after 4 focus sessions
-No habits yet	No habits yet
-Planned	Planned
-Pomodoro auto-start	Pomodoro auto-start
-Pomodoro focus	Pomodoro focus
-Pomodoro long break	Pomodoro long break
-Pomodoro short break	Pomodoro short break
-Short break length	Short break length
-Show paused	Show paused
-Show the Habits tab in the island	Show the Habits tab in the island
-Skipped	Skipped
-Start the next focus or break phase automatically	Start the next focus or break phase automatically
-Task statuses	Task statuses
-Type	Type
-Use Planned, In Progress and Completed in Todo	Use Planned, In Progress and Completed in Todo
-Vector logo shown in Settings	Vector logo shown in Settings
-Yest	Yest
-Goal	Goal
-Missed {} — Mark skipped	Missed {} — Mark skipped
-Edit task text or date, Enter to save	Edit task text or date, Enter to save
-Not saved. PixelNotch can't write to its folder: {}	Not saved. PixelNotch can't write to its folder: {}
-PixelNotch Settings	PixelNotch Settings
-Support PixelNotch	Support PixelNotch
-Use PixelNotch's taskbar	Use PixelNotch's taskbar
-Only read: PixelNotch never changes your calendar.	Only read: PixelNotch never changes your calendar.
-Open PixelNotch when you sign in	Open PixelNotch when you sign in
-PixelNotch Setup	PixelNotch Setup
-PixelNotch is removed	PixelNotch is removed
-PixelNotch is running	PixelNotch is running
-PixelNotch is still in use: {}	PixelNotch is still in use: {}
-PixelNotch is still running and couldn't be closed: {}	PixelNotch is still running and couldn't be closed: {}
-PixelNotch isn't in that folder any more	PixelNotch isn't in that folder any more
-PixelNotch needs Windows 11, or Windows 10 version 2004 or later.	PixelNotch needs Windows 11, or Windows 10 version 2004 or later.
-PixelNotch's controls on the island, or Windows' quick settings	PixelNotch's controls on the island, or Windows' quick settings
-PixelNotch's own dock	PixelNotch's own dock
-Remove PixelNotch	Remove PixelNotch
-Remove PixelNotch from this PC?	Remove PixelNotch from this PC?
-This is PixelNotch {}	This is PixelNotch {}
-This is no PixelNotch backup, or it is damaged.	This is no PixelNotch backup, or it is damaged.
-Where PixelNotch goes	Where PixelNotch goes
-Windows asks once; PixelNotch then restarts	Windows asks once; PixelNotch then restarts
-Checking the link…	Checking the link…
-Copy “Secret address in iCal format”, then press Paste link.	Copy “Secret address in iCal format”, then press Paste link.
-Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	Find “Calendar Subscription URL” (or a project's “Project calendar feed”).
-Found 1 event in {} ✓	Found 1 event in {} ✓
-Found {} events in {} ✓	Found {} events in {} ✓
-Looking for apps on this PC…	Looking for apps on this PC…
-On the left, under “Settings for my calendars”, pick a calendar.	On the left, under “Settings for my calendars”, pick a calendar.
-Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.
-30-Day	30-Day
-7-Day	7-Day
-Habit	Habit
-Paused · {}d	Paused · {}d
-Spark	Spark
-Steady	Steady
-Task	Task
-Today {}/{}	Today {}/{}
-Alarm	Alarm
-Overdue	Overdue
-Skip	Skip
-Auto (Theme)	Auto (Theme)
-Break	Break
-No date	No date
-Overdue alert	Overdue alert
-Tom	Tom
-Add a step	Add a step
-Add alarm	Add alarm
-Add break time	Add break time
-Add end time	Add end time
-Add start time	Add start time
-Afternoon	Afternoon
-Anytime	Anytime
-Basics	Basics
-Checklist	Checklist
-Days	Days
-Deleted · Undo	Deleted · Undo
-Done	Done
-Due	Due
-Evening	Evening
-Every N	Every N
-Habit name	Habit name
-High	High
-Low	Low
-Med	Med
-Monthly	Monthly
-Morning	Morning
-No tasks yet — try "Pay rent friday"	No tasks yet — try "Pay rent friday"
-Reminders	Reminders
-Saved	Saved
-Schedule	Schedule
-Task title	Task title
-Urgent	Urgent
-Weekly	Weekly

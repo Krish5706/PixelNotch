@@ -159,7 +159,6 @@ Disconnect
 Disconnected
 Disk Management
 Display
-Done
 Down and up beside the icon, every second
 Drag all
 Drag over an area, or click a window  ·  Enter takes everything  ·  Esc
@@ -180,7 +179,7 @@ Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes
 Environment variables
 Evening
 Events from the calendars you use
-Every N
+Every N days
 Every screen
 Export
 Extend
@@ -324,7 +323,7 @@ Make it…
 Make them… (one PDF for all)
 Maximised and snapped windows stop below it
 Measuring…
-Med
+Medium
 Memory
 Microphone
 Microphone in use
@@ -687,7 +686,6 @@ Today
 Today {} to {}
 Today {}/{}
 Today's
-Tom
 Tomorrow
 Tools
 Top
