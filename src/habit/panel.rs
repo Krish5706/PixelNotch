@@ -752,14 +752,14 @@ impl Panel for HabitPanel {
             }
             HabitAction::SetTimeOfDay(tod) => {
                 if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
-                    h.time_of_day = *tod;
+                    h.time_of_day = tod;
                     self.save();
                 }
             }
             HabitAction::SetTodayStatus(st) => {
                 let today = today_day(self.rollover_hour);
                 if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
-                    h.set_status_on(today, *st);
+                    h.set_status_on(today, st);
                     self.save();
                 }
             }
