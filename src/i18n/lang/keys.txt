@@ -65,6 +65,7 @@ Bluetooth devices disconnecting
 Bluetooth is off
 Bottom
 Break
+Break time
 Brightness
 Brightness can't be changed on this screen
 Built-in screen
@@ -168,12 +169,15 @@ Drizzle
 Drop files here
 Drop pictures, videos or documents here
 Due
+Due date
 Duplicate
 Dynamic Island and dock
+Edit step
 Edit task text or date, Enter to save
 Empty pill
 End
 End task
+End time
 Energy saver
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes
 Environment variables
@@ -599,6 +603,7 @@ Start button
 Start on the dock
 Start settings
 Start the next focus or break phase automatically
+Start time
 Start with Windows
 Startup apps
 Startup, updates and where the island shows
@@ -701,6 +706,7 @@ Turn off an app's banners in Windows to see it only here
 Turn on location for desktop apps to see networks
 Turn on the color filter shortcut in Settings once
 Type
+Type date (e.g. tomorrow, friday 6pm)
 Type your town to see it here
 Typing
 Under the record: the apps' icons, without their names
@@ -802,6 +808,9 @@ Your info
 Your {} minute timer
 Yours
 admin
+e.g. 15m, 1:30
+e.g. 8:00 am, 20:30
+e.g. 9:30 am, 14:00
 min
 not on this PC yet
 now

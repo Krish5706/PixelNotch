@@ -73,13 +73,30 @@ pub enum HabitAction {
     ToggleReminder,
     FlipAlarmAmPm,
     ToggleChecklist(usize, usize),
+    EditChecklist(usize),
     RemoveChecklist(usize, usize),
     AddChecklist,
+    EditStartTime,
+    EditEndTime,
+    EditBreakTime,
+    EditAlarm,
 }
 
 const CONFIRM_MS: u64 = 3000;
 const DANGER: Rgba = Rgba(0xFF, 0x6B, 0x62, 0xFF);
 const CATEGORIES: [&str; 5] = ["General", "Health", "Focus", "Fitness", "Learning"];
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+enum DetailField {
+    #[default]
+    Checklist,
+    Title,
+    Start,
+    End,
+    Break,
+    Alarm,
+    EditChecklist(usize),
+}
 
 #[derive(Default)]
 pub struct HabitPanel {
@@ -88,7 +105,7 @@ pub struct HabitPanel {
     field: Field,
     /// When `Some(i)`, shows the detail/editor view for habit `i`.
     selected: Option<usize>,
-    editing_title: bool,
+    detail_field: DetailField,
     /// Delete confirmation `(index, armed_at_ms)`.
     confirm_delete: Option<(usize, u64)>,
     show_paused: bool,
@@ -357,7 +374,7 @@ impl HabitPanel {
         p.round_rect(saved_r, 10.0, faint(theme.text, 0x10));
         p.text(tr("Saved"), saved_r, &TextStyle { size: 10.0, weight: 600, color: theme.subtext, align: Align::Center, ..TextStyle::default() });
         let title_r = RectF { x: head.x + 32.0, w: head.w - 118.0, ..head };
-        if self.editing_title {
+        if self.detail_field == DetailField::Title {
             p.round_rect(title_r, 6.0, faint(theme.text, 0x1E));
             self.field.draw(p, RectF { x: title_r.x + 6.0, w: title_r.w - 12.0, ..title_r }, tr("Habit name"), 13.0);
         } else {
@@ -482,27 +499,39 @@ impl HabitPanel {
         }
         y += row_h + 6.0;
 
-        let sched_rows: [(&str, &str, Option<&str>, HabitAction, HabitAction); 3] = [
-            (tr("Start"), tr("Add start time"), h.start_time.as_deref(), HabitAction::CycleStartTime, HabitAction::FlipStartAmPm),
-            (tr("End"), tr("Add end time"), h.end_time.as_deref(), HabitAction::CycleEndTime, HabitAction::FlipEndAmPm),
-            (tr("Break"), tr("Add break time"), h.break_time.as_deref(), HabitAction::CycleBreakTime, HabitAction::FlipBreakAmPm),
+        let sched_rows: [(&str, &str, Option<&str>, DetailField, HabitAction, HabitAction, HabitAction); 3] = [
+            (tr("Start time"), tr("Add start time"), h.start_time.as_deref(), DetailField::Start, HabitAction::EditStartTime, HabitAction::CycleStartTime, HabitAction::FlipStartAmPm),
+            (tr("End time"), tr("Add end time"), h.end_time.as_deref(), DetailField::End, HabitAction::EditEndTime, HabitAction::CycleEndTime, HabitAction::FlipEndAmPm),
+            (tr("Break time"), tr("Add break time"), h.break_time.as_deref(), DetailField::Break, HabitAction::EditBreakTime, HabitAction::CycleBreakTime, HabitAction::FlipBreakAmPm),
         ];
-        for (label, add_lbl, val_opt, act, flip_act) in sched_rows {
-            let has_val = val_opt.is_some();
-            let r = RectF { x: body.x, y, w: if has_val { cw - 48.0 } else { cw }, h: row_h };
-            p.round_rect(r, 7.0, faint(theme.text, 0x14));
-            let shown = match val_opt {
-                Some(v) => format!("{label}: {}", fmt_12h(v)),
-                None => add_lbl.to_string(),
-            };
-            p.text(&shown, RectF { x: r.x + 10.0, w: r.w - 20.0, ..r }, &TextStyle { size: 11.5, color: if has_val { theme.text } else { theme.subtext }, ..TextStyle::default() });
-            push_hit(hits, r, Action::Habit(act));
-            if let Some(v) = val_opt {
-                let ap = RectF { x: r.x + r.w + 4.0, y, w: 44.0, h: row_h };
-                let ap_lbl = parse_hhmm(v).map(|m| if m >= 12 * 60 { "PM" } else { "AM" }).unwrap_or("AM");
-                p.round_rect(ap, 7.0, faint(theme.accent, 0x22));
-                p.text(ap_lbl, ap, &TextStyle { size: 10.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
-                push_hit(hits, ap, Action::Habit(flip_act));
+        for (label, add_lbl, val_opt, df, edit_act, cycle_act, flip_act) in sched_rows {
+            if self.detail_field == df {
+                let r = RectF { x: body.x, y, w: cw, h: row_h };
+                p.round_rect(r, 7.0, faint(theme.accent, 0x22));
+                p.text(&format!("{label}:"), RectF { x: r.x + 10.0, w: 78.0, ..r }, &TextStyle { size: 11.0, weight: 600, color: theme.accent, ..TextStyle::default() });
+                self.field.draw(p, RectF { x: r.x + 90.0, w: (r.w - 100.0).max(60.0), ..r }, tr("e.g. 9:30 am, 14:00"), 11.5);
+            } else {
+                let has_val = val_opt.is_some();
+                let right_btns = if has_val { 76.0 } else { 30.0 };
+                let r = RectF { x: body.x, y, w: cw - right_btns, h: row_h };
+                p.round_rect(r, 7.0, faint(theme.text, 0x14));
+                let shown = match val_opt {
+                    Some(v) => format!("{label}: {}", fmt_12h(v)),
+                    None => format!("{label}: {add_lbl}"),
+                };
+                p.text(&shown, RectF { x: r.x + 10.0, w: r.w - 20.0, ..r }, &TextStyle { size: 11.5, color: if has_val { theme.text } else { theme.subtext }, ..TextStyle::default() });
+                push_hit(hits, r, Action::Habit(edit_act));
+                let cyc = RectF { x: r.x + r.w + 4.0, y, w: 26.0, h: row_h };
+                p.round_rect(cyc, 7.0, faint(theme.text, 0x14));
+                p.icon('\u{E823}', cyc, 11.0, theme.subtext);
+                push_hit(hits, cyc, Action::Habit(cycle_act));
+                if let Some(v) = val_opt {
+                    let ap = RectF { x: cyc.x + 30.0, y, w: 42.0, h: row_h };
+                    let ap_lbl = parse_hhmm(v).map(|m| if m >= 12 * 60 { "PM" } else { "AM" }).unwrap_or("AM");
+                    p.round_rect(ap, 7.0, faint(theme.accent, 0x22));
+                    p.text(ap_lbl, ap, &TextStyle { size: 10.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
+                    push_hit(hits, ap, Action::Habit(flip_act));
+                }
             }
             y += row_h + 6.0;
         }
@@ -515,21 +544,33 @@ impl HabitPanel {
         // Section 3: Reminders
         p.text(tr("Reminders"), RectF { x: body.x, y, w: cw, h: sec_h }, &TextStyle { size: 11.5, weight: 700, color: theme.subtext, ..TextStyle::default() });
         y += sec_h + 4.0;
-        let has_alarm = h.reminder.is_some();
-        let alarm_r = RectF { x: body.x, y, w: if has_alarm { cw - 48.0 } else { cw }, h: row_h };
-        p.round_rect(alarm_r, 7.0, faint(theme.text, 0x14));
-        let alarm_txt = match h.reminder.as_deref() {
-            Some(v) => format!("{}: {}", tr("Alarm"), fmt_12h(v)),
-            None => tr("Add alarm").to_string(),
-        };
-        p.text(&alarm_txt, RectF { x: alarm_r.x + 10.0, w: alarm_r.w - 20.0, ..alarm_r }, &TextStyle { size: 11.5, color: if has_alarm { theme.text } else { theme.subtext }, ..TextStyle::default() });
-        push_hit(hits, alarm_r, Action::Habit(HabitAction::ToggleReminder));
-        if let Some(v) = h.reminder.as_deref() {
-            let ap = RectF { x: alarm_r.x + alarm_r.w + 4.0, y, w: 44.0, h: row_h };
-            let ap_lbl = parse_hhmm(v).map(|m| if m >= 12 * 60 { "PM" } else { "AM" }).unwrap_or("AM");
-            p.round_rect(ap, 7.0, faint(theme.accent, 0x22));
-            p.text(ap_lbl, ap, &TextStyle { size: 10.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
-            push_hit(hits, ap, Action::Habit(HabitAction::FlipAlarmAmPm));
+        if self.detail_field == DetailField::Alarm {
+            let r = RectF { x: body.x, y, w: cw, h: row_h };
+            p.round_rect(r, 7.0, faint(theme.accent, 0x22));
+            p.text(&format!("{}:", tr("Alarm")), RectF { x: r.x + 10.0, w: 56.0, ..r }, &TextStyle { size: 11.0, weight: 600, color: theme.accent, ..TextStyle::default() });
+            self.field.draw(p, RectF { x: r.x + 68.0, w: (r.w - 78.0).max(60.0), ..r }, tr("e.g. 8:00 am, 20:30"), 11.5);
+        } else {
+            let has_alarm = h.reminder.is_some();
+            let right_btns = if has_alarm { 76.0 } else { 30.0 };
+            let alarm_r = RectF { x: body.x, y, w: cw - right_btns, h: row_h };
+            p.round_rect(alarm_r, 7.0, faint(theme.text, 0x14));
+            let alarm_txt = match h.reminder.as_deref() {
+                Some(v) => format!("{}: {}", tr("Alarm"), fmt_12h(v)),
+                None => format!("{}: {}", tr("Alarm"), tr("Add alarm")),
+            };
+            p.text(&alarm_txt, RectF { x: alarm_r.x + 10.0, w: alarm_r.w - 20.0, ..alarm_r }, &TextStyle { size: 11.5, color: if has_alarm { theme.text } else { theme.subtext }, ..TextStyle::default() });
+            push_hit(hits, alarm_r, Action::Habit(HabitAction::EditAlarm));
+            let cyc = RectF { x: alarm_r.x + alarm_r.w + 4.0, y, w: 26.0, h: row_h };
+            p.round_rect(cyc, 7.0, faint(theme.text, 0x14));
+            p.icon('\u{E823}', cyc, 11.0, theme.subtext);
+            push_hit(hits, cyc, Action::Habit(HabitAction::ToggleReminder));
+            if let Some(v) = h.reminder.as_deref() {
+                let ap = RectF { x: cyc.x + 30.0, y, w: 42.0, h: row_h };
+                let ap_lbl = parse_hhmm(v).map(|m| if m >= 12 * 60 { "PM" } else { "AM" }).unwrap_or("AM");
+                p.round_rect(ap, 7.0, faint(theme.accent, 0x22));
+                p.text(ap_lbl, ap, &TextStyle { size: 10.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
+                push_hit(hits, ap, Action::Habit(HabitAction::FlipAlarmAmPm));
+            }
         }
         y += row_h + 12.0;
 
@@ -541,8 +582,9 @@ impl HabitPanel {
 
         let add_btn_w = 112.0;
         let input_r = RectF { x: body.x, y, w: (cw - add_btn_w - 6.0).max(120.0), h: row_h };
-        p.round_rect(input_r, 7.0, faint(theme.text, if self.field.active() && !self.editing_title { 0x28 } else { 0x16 }));
-        if !self.editing_title {
+        let chk_active = self.field.active() && self.detail_field == DetailField::Checklist;
+        p.round_rect(input_r, 7.0, faint(theme.text, if chk_active { 0x28 } else { 0x16 }));
+        if self.detail_field == DetailField::Checklist {
             self.field.draw(p, RectF { x: input_r.x + 10.0, w: input_r.w - 20.0, ..input_r }, tr("Add a step"), 11.5);
         } else {
             p.text(tr("Add a step"), RectF { x: input_r.x + 10.0, w: input_r.w - 20.0, ..input_r }, &TextStyle { size: 11.5, color: theme.subtext, ..TextStyle::default() });
@@ -556,13 +598,21 @@ impl HabitPanel {
 
         for (ci, item) in h.checklist.iter().enumerate() {
             let r = RectF { x: body.x, y, w: cw, h: CHECK_H };
-            p.round_rect(r, 7.0, faint(theme.text, 0x0E));
-            p.icon(if item.done { GLYPH_TICKED } else { GLYPH_OPEN }, RectF { w: 26.0, ..r }, 13.0, if item.done { theme.accent } else { theme.text });
-            let del_r = RectF { x: r.x + r.w - 26.0, w: 26.0, ..r };
-            p.icon(GLYPH_REMOVE, del_r, 10.0, theme.subtext);
-            p.text(&item.text, RectF { x: r.x + 26.0, w: (r.w - 52.0).max(20.0), ..r }, &TextStyle { size: 12.0, color: if item.done { theme.subtext } else { theme.text }, ..TextStyle::default() });
-            push_hit(hits, RectF { w: r.w - 26.0, ..r }, Action::Habit(HabitAction::ToggleChecklist(idx, ci)));
-            push_hit(hits, del_r, Action::Habit(HabitAction::RemoveChecklist(idx, ci)));
+            if self.detail_field == DetailField::EditChecklist(ci) {
+                p.round_rect(r, 7.0, faint(theme.accent, 0x22));
+                self.field.draw(p, RectF { x: r.x + 10.0, w: r.w - 20.0, ..r }, tr("Edit step"), 12.0);
+            } else {
+                p.round_rect(r, 7.0, faint(theme.text, 0x0E));
+                p.icon(if item.done { GLYPH_TICKED } else { GLYPH_OPEN }, RectF { w: 26.0, ..r }, 13.0, if item.done { theme.accent } else { theme.text });
+                let del_r = RectF { x: r.x + r.w - 26.0, w: 26.0, ..r };
+                let edit_r = RectF { x: del_r.x - 24.0, w: 24.0, ..r };
+                p.icon(GLYPH_EDIT, edit_r, 10.5, theme.subtext);
+                p.icon(GLYPH_REMOVE, del_r, 10.0, theme.subtext);
+                p.text(&item.text, RectF { x: r.x + 26.0, w: (r.w - 76.0).max(20.0), ..r }, &TextStyle { size: 12.0, color: if item.done { theme.subtext } else { theme.text }, ..TextStyle::default() });
+                push_hit(hits, RectF { w: r.w - 50.0, ..r }, Action::Habit(HabitAction::ToggleChecklist(idx, ci)));
+                push_hit(hits, edit_r, Action::Habit(HabitAction::EditChecklist(ci)));
+                push_hit(hits, del_r, Action::Habit(HabitAction::RemoveChecklist(idx, ci)));
+            }
             y += CHECK_H + 4.0;
         }
 
@@ -622,13 +672,48 @@ impl Panel for HabitPanel {
         let Action::Habit(a) = a else { return false };
         match a.clone() {
             HabitAction::Write => {
-                self.editing_title = false;
+                self.detail_field = DetailField::Checklist;
                 self.field.focus(ctx.hwnd);
             }
             HabitAction::EditDetailTitle => {
                 if let Some(h) = self.selected.and_then(|i| self.items.get(i)) {
-                    self.editing_title = true;
+                    self.detail_field = DetailField::Title;
                     self.field.text = h.name.clone();
+                    self.field.focus(ctx.hwnd);
+                }
+            }
+            HabitAction::EditStartTime => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get(i)) {
+                    self.detail_field = DetailField::Start;
+                    self.field.text = h.start_time.as_deref().map(fmt_12h).unwrap_or_default();
+                    self.field.focus(ctx.hwnd);
+                }
+            }
+            HabitAction::EditEndTime => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get(i)) {
+                    self.detail_field = DetailField::End;
+                    self.field.text = h.end_time.as_deref().map(fmt_12h).unwrap_or_default();
+                    self.field.focus(ctx.hwnd);
+                }
+            }
+            HabitAction::EditBreakTime => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get(i)) {
+                    self.detail_field = DetailField::Break;
+                    self.field.text = h.break_time.as_deref().map(fmt_12h).unwrap_or_default();
+                    self.field.focus(ctx.hwnd);
+                }
+            }
+            HabitAction::EditAlarm => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get(i)) {
+                    self.detail_field = DetailField::Alarm;
+                    self.field.text = h.reminder.as_deref().map(fmt_12h).unwrap_or_default();
+                    self.field.focus(ctx.hwnd);
+                }
+            }
+            HabitAction::EditChecklist(ci) => {
+                if let Some(item) = self.selected.and_then(|i| self.items.get(i)).and_then(|h| h.checklist.get(ci)) {
+                    self.detail_field = DetailField::EditChecklist(ci);
+                    self.field.text = item.text.clone();
                     self.field.focus(ctx.hwnd);
                 }
             }
@@ -670,6 +755,7 @@ impl Panel for HabitPanel {
             HabitAction::Select(i) => {
                 if i < self.items.len() {
                     self.confirm_delete = None;
+                    self.detail_field = DetailField::Checklist;
                     self.scroll = 0.0;
                     self.selected = Some(i);
                 }
@@ -728,7 +814,8 @@ impl Panel for HabitPanel {
             }
             HabitAction::ToggleShowPaused => self.show_paused = !self.show_paused,
             HabitAction::Back => {
-                self.editing_title = false;
+                self.detail_field = DetailField::Checklist;
+                self.field.release();
                 self.scroll = 0.0;
                 self.selected = None;
             }
@@ -930,26 +1017,74 @@ impl Panel for HabitPanel {
             '\r' => {
                 let text = self.field.text.clone();
                 if let Some(idx) = self.selected {
-                    if self.editing_title {
-                        let trimmed = text.trim();
-                        if !trimmed.is_empty()
-                            && let Some(h) = self.items.get_mut(idx)
-                        {
-                            h.name = trimmed.to_string();
-                            self.save();
+                    let df = self.detail_field;
+                    let trimmed = text.trim();
+                    if let Some(h) = self.items.get_mut(idx) {
+                        match df {
+                            DetailField::Title => {
+                                if !trimmed.is_empty() {
+                                    h.name = trimmed.to_string();
+                                    self.save();
+                                }
+                                self.detail_field = DetailField::Checklist;
+                                self.field.text.clear();
+                                self.field.release();
+                            }
+                            DetailField::Start => {
+                                h.start_time = if trimmed.is_empty() { None } else { parse_hhmm(trimmed).map(fmt_hhmm).or_else(|| h.start_time.clone()) };
+                                self.save();
+                                self.detail_field = DetailField::Checklist;
+                                self.field.text.clear();
+                                self.field.release();
+                            }
+                            DetailField::End => {
+                                h.end_time = if trimmed.is_empty() { None } else { parse_hhmm(trimmed).map(fmt_hhmm).or_else(|| h.end_time.clone()) };
+                                self.save();
+                                self.detail_field = DetailField::Checklist;
+                                self.field.text.clear();
+                                self.field.release();
+                            }
+                            DetailField::Break => {
+                                h.break_time = if trimmed.is_empty() { None } else { parse_hhmm(trimmed).map(fmt_hhmm).or_else(|| h.break_time.clone()) };
+                                self.save();
+                                self.detail_field = DetailField::Checklist;
+                                self.field.text.clear();
+                                self.field.release();
+                            }
+                            DetailField::Alarm => {
+                                h.reminder = if trimmed.is_empty() { None } else { parse_hhmm(trimmed).map(fmt_hhmm).or_else(|| h.reminder.clone()) };
+                                self.save();
+                                self.detail_field = DetailField::Checklist;
+                                self.field.text.clear();
+                                self.field.release();
+                            }
+                            DetailField::EditChecklist(ci) => {
+                                if !trimmed.is_empty()
+                                    && let Some(item) = h.checklist.get_mut(ci)
+                                {
+                                    item.text = trimmed.to_string();
+                                    self.save();
+                                }
+                                self.detail_field = DetailField::Checklist;
+                                self.field.text.clear();
+                                self.field.release();
+                            }
+                            DetailField::Checklist => {
+                                if apply_detail_input(&text, &mut h.start_time, &mut h.end_time, &mut h.reminder, &mut h.checklist) {
+                                    self.field.text.clear();
+                                    self.save();
+                                }
+                            }
                         }
-                        self.editing_title = false;
-                        self.field.text.clear();
-                        self.field.release();
-                    } else if let Some(h) = self.items.get_mut(idx)
-                        && apply_detail_input(&text, &mut h.start_time, &mut h.end_time, &mut h.reminder, &mut h.checklist)
-                    {
-                        self.field.text.clear();
-                        self.save();
                     }
                 } else if self.add(&text) {
                     self.field.text.clear();
                 }
+            }
+            '\u{1b}' if self.selected.is_some() && self.detail_field != DetailField::Checklist => {
+                self.detail_field = DetailField::Checklist;
+                self.field.text.clear();
+                self.field.release();
             }
             '\u{1b}' if self.field.text.is_empty() && self.selected.is_some() => {
                 self.field.release();

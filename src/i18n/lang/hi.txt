@@ -72,6 +72,7 @@ Bluetooth devices disconnecting	ब्लूटूथ डिवाइस डि�
 Bluetooth is off	Bluetooth बंद है
 Bottom	नीचे
 Break	Break
+Break time	Break time
 Brightness	चमक
 Brightness can't be changed on this screen	इस स्क्रीन पर चमक नहीं बदली जा सकती
 Built-in screen	बिल्ट-इन स्क्रीन
@@ -175,12 +176,15 @@ Drizzle	बूँदाबाँदी
 Drop files here	फ़ाइलें यहाँ छोड़ें
 Drop pictures, videos or documents here	चित्र, वीडियो या दस्तावेज़ यहाँ छोड़ें
 Due	Due
+Due date	Due date
 Duplicate	डुप्लिकेट
 Dynamic Island and dock	डायनामिक आइलैंड और डॉक
+Edit step	Edit step
 Edit task text or date, Enter to save	Edit task text or date, Enter to save
 Empty pill	खाली कैप्सूल
 End	समाप्त करें
 End task	कार्य समाप्त करें
+End time	End time
 Energy saver	ऊर्जा बचतकर्ता
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter: खोलें  ·  Ctrl+Enter: फ़ोल्डर दिखाएँ  ·  Esc: बंद करें
 Environment variables	एनवायरनमेंट वैरिएबल
@@ -606,6 +610,7 @@ Start button	स्टार्ट बटन
 Start on the dock	डॉक पर Start
 Start settings	प्रारंभ सेटिंग्स
 Start the next focus or break phase automatically	Start the next focus or break phase automatically
+Start time	Start time
 Start with Windows	Windows के साथ प्रारंभ करें
 Startup apps	स्टार्टअप ऐप्स
 Startup, updates and where the island shows	स्टार्टअप, अपडेट और आइलैंड कहाँ दिखे
@@ -708,6 +713,7 @@ Turn off an app's banners in Windows to see it only here	सूचनाएँ �
 Turn on location for desktop apps to see networks	नेटवर्क देखने के लिए डेस्कटॉप ऐप्स के लिए स्थान चालू करें
 Turn on the color filter shortcut in Settings once	सेटिंग्स में एक बार रंग फ़िल्टर शॉर्टकट चालू करें
 Type	Type
+Type date (e.g. tomorrow, friday 6pm)	Type date (e.g. tomorrow, friday 6pm)
 Type your town to see it here	यहाँ देखने के लिए अपना शहर लिखें
 Typing	टाइपिंग
 Under the record: the apps' icons, without their names	रिकॉर्ड के नीचे: ऐप्स के आइकन, उनके नाम के बिना
@@ -809,6 +815,9 @@ Your info	आपकी जानकारी
 Your {} minute timer	आपका {} मिनट का टाइमर
 Yours	आपका
 admin	व्यवस्थापक
+e.g. 15m, 1:30	e.g. 15m, 1:30
+e.g. 8:00 am, 20:30	e.g. 8:00 am, 20:30
+e.g. 9:30 am, 14:00	e.g. 9:30 am, 14:00
 min	मिनट
 not on this PC yet	अभी इस PC पर नहीं
 now	अभी

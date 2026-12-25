@@ -62,6 +62,12 @@ pub enum TodoAction {
     /// Open detail view (duration, alarm, checklist).
     Select(usize),
     EditDetailTitle,
+    EditDue,
+    EditStartTime,
+    EditEndTime,
+    EditBreakTime,
+    EditAlarm,
+    EditChecklist(usize),
     Back,
     SetStatus(TaskStatus),
     SetPriority(TaskPriority),
@@ -91,6 +97,19 @@ pub enum TodoAction {
     ClearDone,
 }
 
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+enum DetailField {
+    #[default]
+    Checklist,
+    Title,
+    Due,
+    Start,
+    End,
+    Break,
+    Alarm,
+    EditChecklist(usize),
+}
+
 #[derive(Default)]
 pub struct TodoPanel {
     /// Always in the order shown (`ordered`), so a row's number is its place.
@@ -102,7 +121,7 @@ pub struct TodoPanel {
     editing: Option<usize>,
     /// When `Some(i)`, shows detail view (start/end duration, alarm, checklist).
     selected: Option<usize>,
-    editing_title: bool,
+    detail_field: DetailField,
     show_done: bool,
     /// Bitmask of collapsed sections (`0=Planned, 1=InProgress, 2=Completed, 3=Skipped`).
     collapsed_sections: u8,
@@ -358,7 +377,7 @@ impl TodoPanel {
         p.round_rect(saved_r, 10.0, faint(theme.text, 0x10));
         p.text(tr("Saved"), saved_r, &TextStyle { size: 10.0, weight: 600, color: theme.subtext, align: Align::Center, ..TextStyle::default() });
         let title_r = RectF { x: head.x + 32.0, w: head.w - 86.0, ..head };
-        if self.editing_title {
+        if self.detail_field == DetailField::Title {
             p.round_rect(title_r, 6.0, faint(theme.text, 0x1E));
             self.field.draw(p, RectF { x: title_r.x + 6.0, w: title_r.w - 12.0, ..title_r }, tr("Task title"), 13.0);
         } else {
@@ -447,44 +466,62 @@ impl TodoPanel {
 
         let now = remind::now();
         let due_lbl = t.due.map(|d| when_text(d, now)).unwrap_or_else(|| tr("No date").into());
-        let btns: [(&str, f32, TodoAction); 5] = [
-            (tr("Today"), 64.0, TodoAction::SetDueToday),
-            (tr("Tomorrow"), 76.0, TodoAction::SetDueTomorrow),
-            ("-", 28.0, TodoAction::ShiftDueDays(-1)),
-            (&due_lbl, (cw - 212.0).max(80.0), TodoAction::ClearDue),
-            ("+", 28.0, TodoAction::ShiftDueDays(1)),
-        ];
-        let mut dx = body.x;
-        for (lbl, bw, act) in btns {
-            let r = RectF { x: dx, y, w: bw, h: row_h };
-            p.round_rect(r, 7.0, faint(theme.text, 0x14));
-            p.text(lbl, r, &TextStyle { size: 11.0, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() });
-            push_hit(hits, r, Action::Todo(act));
-            dx += bw + 4.0;
+        if self.detail_field == DetailField::Due {
+            let due_box = RectF { x: body.x, y, w: cw, h: row_h };
+            p.round_rect(due_box, 7.0, faint(theme.accent, 0x22));
+            self.field.draw(p, RectF { x: due_box.x + 10.0, w: due_box.w - 20.0, ..due_box }, tr("Type date (e.g. tomorrow, friday 6pm)"), 11.5);
+        } else {
+            let btns: [(&str, f32, TodoAction); 5] = [
+                (tr("Today"), 56.0, TodoAction::SetDueToday),
+                (tr("Tomorrow"), 70.0, TodoAction::SetDueTomorrow),
+                ("-", 26.0, TodoAction::ShiftDueDays(-1)),
+                (&format!("{}: {due_lbl}", tr("Due date")), (cw - 194.0).max(96.0), TodoAction::EditDue),
+                ("+", 26.0, TodoAction::ShiftDueDays(1)),
+            ];
+            let mut dx = body.x;
+            for (lbl, bw, act) in btns {
+                let r = RectF { x: dx, y, w: bw, h: row_h };
+                p.round_rect(r, 7.0, faint(theme.text, 0x14));
+                p.text(lbl, r, &TextStyle { size: 11.0, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() });
+                push_hit(hits, r, Action::Todo(act));
+                dx += bw + 4.0;
+            }
         }
         y += row_h + 6.0;
 
-        let sched_rows: [(&str, &str, Option<&str>, TodoAction, TodoAction); 3] = [
-            (tr("Start"), tr("Add start time"), t.start_time.as_deref(), TodoAction::CycleStartTime, TodoAction::FlipStartAmPm),
-            (tr("End"), tr("Add end time"), t.end_time.as_deref(), TodoAction::CycleEndTime, TodoAction::FlipEndAmPm),
-            (tr("Break"), tr("Add break time"), t.break_time.as_deref(), TodoAction::CycleBreakTime, TodoAction::FlipBreakAmPm),
+        let sched_rows: [(&str, &str, Option<&str>, DetailField, TodoAction, TodoAction, TodoAction); 3] = [
+            (tr("Start time"), tr("Add start time"), t.start_time.as_deref(), DetailField::Start, TodoAction::EditStartTime, TodoAction::CycleStartTime, TodoAction::FlipStartAmPm),
+            (tr("End time"), tr("Add end time"), t.end_time.as_deref(), DetailField::End, TodoAction::EditEndTime, TodoAction::CycleEndTime, TodoAction::FlipEndAmPm),
+            (tr("Break time"), tr("Add break time"), t.break_time.as_deref(), DetailField::Break, TodoAction::EditBreakTime, TodoAction::CycleBreakTime, TodoAction::FlipBreakAmPm),
         ];
-        for (label, add_lbl, val_opt, act, flip_act) in sched_rows {
-            let has_val = val_opt.is_some();
-            let r = RectF { x: body.x, y, w: if has_val { cw - 48.0 } else { cw }, h: row_h };
-            p.round_rect(r, 7.0, faint(theme.text, 0x14));
-            let txt = match val_opt {
-                Some(v) => format!("{label}: {}", fmt_12h(v)),
-                None => add_lbl.to_string(),
-            };
-            p.text(&txt, RectF { x: r.x + 10.0, w: r.w - 20.0, ..r }, &TextStyle { size: 11.5, color: if has_val { theme.text } else { theme.subtext }, ..TextStyle::default() });
-            push_hit(hits, r, Action::Todo(act));
-            if let Some(v) = val_opt {
-                let ap = RectF { x: r.x + r.w + 4.0, y, w: 44.0, h: row_h };
-                let ap_lbl = parse_hhmm(v).map(|m| if m >= 12 * 60 { "PM" } else { "AM" }).unwrap_or("AM");
-                p.round_rect(ap, 7.0, faint(theme.accent, 0x22));
-                p.text(ap_lbl, ap, &TextStyle { size: 10.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
-                push_hit(hits, ap, Action::Todo(flip_act));
+        for (label, add_lbl, val_opt, df, edit_act, cycle_act, flip_act) in sched_rows {
+            if self.detail_field == df {
+                let r = RectF { x: body.x, y, w: cw, h: row_h };
+                p.round_rect(r, 7.0, faint(theme.accent, 0x22));
+                p.text(&format!("{label}:"), RectF { x: r.x + 10.0, w: 78.0, ..r }, &TextStyle { size: 11.0, weight: 600, color: theme.accent, ..TextStyle::default() });
+                self.field.draw(p, RectF { x: r.x + 90.0, w: (r.w - 100.0).max(60.0), ..r }, tr("e.g. 9:30 am, 14:00"), 11.5);
+            } else {
+                let has_val = val_opt.is_some();
+                let right_btns = if has_val { 76.0 } else { 30.0 };
+                let r = RectF { x: body.x, y, w: cw - right_btns, h: row_h };
+                p.round_rect(r, 7.0, faint(theme.text, 0x14));
+                let txt = match val_opt {
+                    Some(v) => format!("{label}: {}", fmt_12h(v)),
+                    None => format!("{label}: {add_lbl}"),
+                };
+                p.text(&txt, RectF { x: r.x + 10.0, w: r.w - 20.0, ..r }, &TextStyle { size: 11.5, color: if has_val { theme.text } else { theme.subtext }, ..TextStyle::default() });
+                push_hit(hits, r, Action::Todo(edit_act));
+                let cyc = RectF { x: r.x + r.w + 4.0, y, w: 26.0, h: row_h };
+                p.round_rect(cyc, 7.0, faint(theme.text, 0x14));
+                p.icon('\u{E823}', cyc, 11.0, theme.subtext);
+                push_hit(hits, cyc, Action::Todo(cycle_act));
+                if let Some(v) = val_opt {
+                    let ap = RectF { x: cyc.x + 30.0, y, w: 42.0, h: row_h };
+                    let ap_lbl = parse_hhmm(v).map(|m| if m >= 12 * 60 { "PM" } else { "AM" }).unwrap_or("AM");
+                    p.round_rect(ap, 7.0, faint(theme.accent, 0x22));
+                    p.text(ap_lbl, ap, &TextStyle { size: 10.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
+                    push_hit(hits, ap, Action::Todo(flip_act));
+                }
             }
             y += row_h + 6.0;
         }
@@ -497,21 +534,33 @@ impl TodoPanel {
         // Section 3: Reminders
         p.text(tr("Reminders"), RectF { x: body.x, y, w: cw, h: sec_h }, &TextStyle { size: 11.5, weight: 700, color: theme.subtext, ..TextStyle::default() });
         y += sec_h + 4.0;
-        let has_alarm = t.reminder.is_some();
-        let alarm_r = RectF { x: body.x, y, w: if has_alarm { cw - 48.0 } else { cw }, h: row_h };
-        p.round_rect(alarm_r, 7.0, faint(theme.text, 0x14));
-        let alarm_txt = match t.reminder.as_deref() {
-            Some(v) => format!("{}: {}", tr("Alarm"), fmt_12h(v)),
-            None => tr("Add alarm").to_string(),
-        };
-        p.text(&alarm_txt, RectF { x: alarm_r.x + 10.0, w: alarm_r.w - 20.0, ..alarm_r }, &TextStyle { size: 11.5, color: if has_alarm { theme.text } else { theme.subtext }, ..TextStyle::default() });
-        push_hit(hits, alarm_r, Action::Todo(TodoAction::ToggleReminder));
-        if let Some(v) = t.reminder.as_deref() {
-            let ap = RectF { x: alarm_r.x + alarm_r.w + 4.0, y, w: 44.0, h: row_h };
-            let ap_lbl = parse_hhmm(v).map(|m| if m >= 12 * 60 { "PM" } else { "AM" }).unwrap_or("AM");
-            p.round_rect(ap, 7.0, faint(theme.accent, 0x22));
-            p.text(ap_lbl, ap, &TextStyle { size: 10.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
-            push_hit(hits, ap, Action::Todo(TodoAction::FlipAlarmAmPm));
+        if self.detail_field == DetailField::Alarm {
+            let r = RectF { x: body.x, y, w: cw, h: row_h };
+            p.round_rect(r, 7.0, faint(theme.accent, 0x22));
+            p.text(&format!("{}:", tr("Alarm")), RectF { x: r.x + 10.0, w: 56.0, ..r }, &TextStyle { size: 11.0, weight: 600, color: theme.accent, ..TextStyle::default() });
+            self.field.draw(p, RectF { x: r.x + 68.0, w: (r.w - 78.0).max(60.0), ..r }, tr("e.g. 8:00 am, 20:30"), 11.5);
+        } else {
+            let has_alarm = t.reminder.is_some();
+            let right_btns = if has_alarm { 76.0 } else { 30.0 };
+            let alarm_r = RectF { x: body.x, y, w: cw - right_btns, h: row_h };
+            p.round_rect(alarm_r, 7.0, faint(theme.text, 0x14));
+            let alarm_txt = match t.reminder.as_deref() {
+                Some(v) => format!("{}: {}", tr("Alarm"), fmt_12h(v)),
+                None => format!("{}: {}", tr("Alarm"), tr("Add alarm")),
+            };
+            p.text(&alarm_txt, RectF { x: alarm_r.x + 10.0, w: alarm_r.w - 20.0, ..alarm_r }, &TextStyle { size: 11.5, color: if has_alarm { theme.text } else { theme.subtext }, ..TextStyle::default() });
+            push_hit(hits, alarm_r, Action::Todo(TodoAction::EditAlarm));
+            let cyc = RectF { x: alarm_r.x + alarm_r.w + 4.0, y, w: 26.0, h: row_h };
+            p.round_rect(cyc, 7.0, faint(theme.text, 0x14));
+            p.icon('\u{E823}', cyc, 11.0, theme.subtext);
+            push_hit(hits, cyc, Action::Todo(TodoAction::ToggleReminder));
+            if let Some(v) = t.reminder.as_deref() {
+                let ap = RectF { x: cyc.x + 30.0, y, w: 42.0, h: row_h };
+                let ap_lbl = parse_hhmm(v).map(|m| if m >= 12 * 60 { "PM" } else { "AM" }).unwrap_or("AM");
+                p.round_rect(ap, 7.0, faint(theme.accent, 0x22));
+                p.text(ap_lbl, ap, &TextStyle { size: 10.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
+                push_hit(hits, ap, Action::Todo(TodoAction::FlipAlarmAmPm));
+            }
         }
         y += row_h + 12.0;
 
@@ -523,8 +572,9 @@ impl TodoPanel {
 
         let add_btn_w = 112.0;
         let input_r = RectF { x: body.x, y, w: (cw - add_btn_w - 6.0).max(120.0), h: row_h };
-        p.round_rect(input_r, 7.0, faint(theme.text, if self.field.active() && !self.editing_title { 0x28 } else { 0x16 }));
-        if !self.editing_title {
+        let chk_active = self.field.active() && self.detail_field == DetailField::Checklist;
+        p.round_rect(input_r, 7.0, faint(theme.text, if chk_active { 0x28 } else { 0x16 }));
+        if self.detail_field == DetailField::Checklist {
             self.field.draw(p, RectF { x: input_r.x + 10.0, w: input_r.w - 20.0, ..input_r }, tr("Add a step"), 11.5);
         } else {
             p.text(tr("Add a step"), RectF { x: input_r.x + 10.0, w: input_r.w - 20.0, ..input_r }, &TextStyle { size: 11.5, color: theme.subtext, ..TextStyle::default() });
@@ -538,13 +588,21 @@ impl TodoPanel {
 
         for (ci, item) in t.checklist.iter().enumerate() {
             let r = RectF { x: body.x, y, w: cw, h: CHECK_H };
-            p.round_rect(r, 7.0, faint(theme.text, 0x0E));
-            p.icon(if item.done { GLYPH_TICKED } else { GLYPH_OPEN }, RectF { w: 26.0, ..r }, 13.0, if item.done { theme.accent } else { theme.text });
-            let del_r = RectF { x: r.x + r.w - 26.0, w: 26.0, ..r };
-            p.icon(GLYPH_REMOVE, del_r, 10.0, theme.subtext);
-            p.text(&item.text, RectF { x: r.x + 26.0, w: (r.w - 52.0).max(20.0), ..r }, &TextStyle { size: 12.0, color: if item.done { theme.subtext } else { theme.text }, ..TextStyle::default() });
-            push_hit(hits, RectF { w: r.w - 26.0, ..r }, Action::Todo(TodoAction::ToggleChecklist(idx, ci)));
-            push_hit(hits, del_r, Action::Todo(TodoAction::RemoveChecklist(idx, ci)));
+            if self.detail_field == DetailField::EditChecklist(ci) {
+                p.round_rect(r, 7.0, faint(theme.accent, 0x22));
+                self.field.draw(p, RectF { x: r.x + 10.0, w: r.w - 20.0, ..r }, tr("Edit step"), 12.0);
+            } else {
+                p.round_rect(r, 7.0, faint(theme.text, 0x0E));
+                p.icon(if item.done { GLYPH_TICKED } else { GLYPH_OPEN }, RectF { w: 26.0, ..r }, 13.0, if item.done { theme.accent } else { theme.text });
+                let del_r = RectF { x: r.x + r.w - 26.0, w: 26.0, ..r };
+                let edit_r = RectF { x: del_r.x - 24.0, w: 24.0, ..r };
+                p.icon(GLYPH_EDIT, edit_r, 10.5, theme.subtext);
+                p.icon(GLYPH_REMOVE, del_r, 10.0, theme.subtext);
+                p.text(&item.text, RectF { x: r.x + 26.0, w: (r.w - 76.0).max(20.0), ..r }, &TextStyle { size: 12.0, color: if item.done { theme.subtext } else { theme.text }, ..TextStyle::default() });
+                push_hit(hits, RectF { w: r.w - 50.0, ..r }, Action::Todo(TodoAction::ToggleChecklist(idx, ci)));
+                push_hit(hits, edit_r, Action::Todo(TodoAction::EditChecklist(ci)));
+                push_hit(hits, del_r, Action::Todo(TodoAction::RemoveChecklist(idx, ci)));
+            }
             y += CHECK_H + 4.0;
         }
 
@@ -725,13 +783,53 @@ impl Panel for TodoPanel {
         match a {
             TodoAction::Write => {
                 self.editing = None;
-                self.editing_title = false;
+                self.detail_field = DetailField::Checklist;
                 self.field.focus(ctx.hwnd);
             }
             TodoAction::EditDetailTitle => {
                 if let Some(t) = self.selected.and_then(|i| self.items.get(i)) {
-                    self.editing_title = true;
+                    self.detail_field = DetailField::Title;
                     self.field.text = t.text.clone();
+                    self.field.focus(ctx.hwnd);
+                }
+            }
+            TodoAction::EditDue => {
+                self.detail_field = DetailField::Due;
+                self.field.text.clear();
+                self.field.focus(ctx.hwnd);
+            }
+            TodoAction::EditStartTime => {
+                if let Some(t) = self.selected.and_then(|i| self.items.get(i)) {
+                    self.detail_field = DetailField::Start;
+                    self.field.text = t.start_time.as_deref().map(fmt_12h).unwrap_or_default();
+                    self.field.focus(ctx.hwnd);
+                }
+            }
+            TodoAction::EditEndTime => {
+                if let Some(t) = self.selected.and_then(|i| self.items.get(i)) {
+                    self.detail_field = DetailField::End;
+                    self.field.text = t.end_time.as_deref().map(fmt_12h).unwrap_or_default();
+                    self.field.focus(ctx.hwnd);
+                }
+            }
+            TodoAction::EditBreakTime => {
+                if let Some(t) = self.selected.and_then(|i| self.items.get(i)) {
+                    self.detail_field = DetailField::Break;
+                    self.field.text = t.break_time.as_deref().map(fmt_12h).unwrap_or_default();
+                    self.field.focus(ctx.hwnd);
+                }
+            }
+            TodoAction::EditAlarm => {
+                if let Some(t) = self.selected.and_then(|i| self.items.get(i)) {
+                    self.detail_field = DetailField::Alarm;
+                    self.field.text = t.reminder.as_deref().map(fmt_12h).unwrap_or_default();
+                    self.field.focus(ctx.hwnd);
+                }
+            }
+            TodoAction::EditChecklist(ci) => {
+                if let Some(item) = self.selected.and_then(|i| self.items.get(i)).and_then(|t| t.checklist.get(*ci)) {
+                    self.detail_field = DetailField::EditChecklist(*ci);
+                    self.field.text = item.text.clone();
                     self.field.focus(ctx.hwnd);
                 }
             }
@@ -757,13 +855,14 @@ impl Panel for TodoPanel {
             TodoAction::Select(i) => {
                 if *i < self.items.len() {
                     self.editing = None;
-                    self.editing_title = false;
+                    self.detail_field = DetailField::Checklist;
                     self.scroll = 0.0;
                     self.selected = Some(*i);
                 }
             }
             TodoAction::Back => {
-                self.editing_title = false;
+                self.detail_field = DetailField::Checklist;
+                self.field.release();
                 self.scroll = 0.0;
                 self.selected = None;
             }
@@ -962,31 +1061,89 @@ impl Panel for TodoPanel {
             '\r' => {
                 let text = self.field.text.clone();
                 if let Some(idx) = self.selected {
-                    if self.editing_title {
-                        let trimmed = text.trim();
-                        if !trimmed.is_empty()
-                            && let Some(t) = self.items.get_mut(idx)
-                        {
-                            t.text = trimmed.to_string();
-                            self.changed();
-                        }
-                        self.editing_title = false;
-                        self.field.text.clear();
-                        self.field.release();
-                    } else if let Some(t) = self.items.get_mut(idx) {
-                        let now = remind::now();
-                        let today = crate::calendar::dates::Day::from_number(now.div_euclid(DAY_MIN));
-                        let trimmed = text.trim();
-                        if !trimmed.is_empty()
-                            && let Ok((rest, at)) = crate::calendar::words::read(trimmed, today, now)
-                            && rest.trim().is_empty()
-                        {
-                            t.due = Some(at);
-                            self.field.text.clear();
-                            self.changed();
-                        } else if apply_detail_input(&text, &mut t.start_time, &mut t.end_time, &mut t.reminder, &mut t.checklist) {
-                            self.field.text.clear();
-                            self.changed();
+                    let df = self.detail_field;
+                    let trimmed = text.trim();
+                    if let Some(t) = self.items.get_mut(idx) {
+                        match df {
+                            DetailField::Title => {
+                                if !trimmed.is_empty() {
+                                    t.text = trimmed.to_string();
+                                    self.changed();
+                                }
+                                self.detail_field = DetailField::Checklist;
+                                self.field.text.clear();
+                                self.field.release();
+                            }
+                            DetailField::Due => {
+                                if trimmed.is_empty() {
+                                    t.due = None;
+                                    self.changed();
+                                } else {
+                                    let now = remind::now();
+                                    let today = crate::calendar::dates::Day::from_number(now.div_euclid(DAY_MIN));
+                                    if let Ok((_, at)) = crate::calendar::words::read(trimmed, today, now) {
+                                        t.due = Some(at);
+                                        self.changed();
+                                    }
+                                }
+                                self.detail_field = DetailField::Checklist;
+                                self.field.text.clear();
+                                self.field.release();
+                            }
+                            DetailField::Start => {
+                                t.start_time = if trimmed.is_empty() { None } else { parse_hhmm(trimmed).map(fmt_hhmm).or_else(|| t.start_time.clone()) };
+                                self.changed();
+                                self.detail_field = DetailField::Checklist;
+                                self.field.text.clear();
+                                self.field.release();
+                            }
+                            DetailField::End => {
+                                t.end_time = if trimmed.is_empty() { None } else { parse_hhmm(trimmed).map(fmt_hhmm).or_else(|| t.end_time.clone()) };
+                                self.changed();
+                                self.detail_field = DetailField::Checklist;
+                                self.field.text.clear();
+                                self.field.release();
+                            }
+                            DetailField::Break => {
+                                t.break_time = if trimmed.is_empty() { None } else { parse_hhmm(trimmed).map(fmt_hhmm).or_else(|| t.break_time.clone()) };
+                                self.changed();
+                                self.detail_field = DetailField::Checklist;
+                                self.field.text.clear();
+                                self.field.release();
+                            }
+                            DetailField::Alarm => {
+                                t.reminder = if trimmed.is_empty() { None } else { parse_hhmm(trimmed).map(fmt_hhmm).or_else(|| t.reminder.clone()) };
+                                self.changed();
+                                self.detail_field = DetailField::Checklist;
+                                self.field.text.clear();
+                                self.field.release();
+                            }
+                            DetailField::EditChecklist(ci) => {
+                                if !trimmed.is_empty()
+                                    && let Some(item) = t.checklist.get_mut(ci)
+                                {
+                                    item.text = trimmed.to_string();
+                                    self.changed();
+                                }
+                                self.detail_field = DetailField::Checklist;
+                                self.field.text.clear();
+                                self.field.release();
+                            }
+                            DetailField::Checklist => {
+                                let now = remind::now();
+                                let today = crate::calendar::dates::Day::from_number(now.div_euclid(DAY_MIN));
+                                if !trimmed.is_empty()
+                                    && let Ok((rest, at)) = crate::calendar::words::read(trimmed, today, now)
+                                    && rest.trim().is_empty()
+                                {
+                                    t.due = Some(at);
+                                    self.field.text.clear();
+                                    self.changed();
+                                } else if apply_detail_input(&text, &mut t.start_time, &mut t.end_time, &mut t.reminder, &mut t.checklist) {
+                                    self.field.text.clear();
+                                    self.changed();
+                                }
+                            }
                         }
                     }
                 } else {
@@ -1001,6 +1158,11 @@ impl Panel for TodoPanel {
                         }
                     }
                 }
+            }
+            '\u{1b}' if self.selected.is_some() && self.detail_field != DetailField::Checklist => {
+                self.detail_field = DetailField::Checklist;
+                self.field.text.clear();
+                self.field.release();
             }
             '\u{1b}' if self.editing.is_some() => {
                 self.editing = None;

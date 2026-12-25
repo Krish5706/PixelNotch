@@ -72,6 +72,7 @@ Bluetooth devices disconnecting	Bluetooth デバイスの切断
 Bluetooth is off	Bluetooth はオフです
 Bottom	下
 Break	Break
+Break time	Break time
 Brightness	明るさ
 Brightness can't be changed on this screen	この画面では明るさを変更できません
 Built-in screen	内蔵ディスプレイ
@@ -175,12 +176,15 @@ Drizzle	霧雨
 Drop files here	ここにファイルをドロップ
 Drop pictures, videos or documents here	ここに画像、動画、ドキュメントをドロップ
 Due	Due
+Due date	Due date
 Duplicate	複製
 Dynamic Island and dock	Dynamic Island とドック
+Edit step	Edit step
 Edit task text or date, Enter to save	Edit task text or date, Enter to save
 Empty pill	空のピル
 End	終了
 End task	タスクの終了
+End time	End time
 Energy saver	省エネ機能
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter で開く  ·  Ctrl+Enter でフォルダーを表示  ·  Esc で閉じる
 Environment variables	環境変数
@@ -606,6 +610,7 @@ Start button	スタート ボタン
 Start on the dock	ドックにスタート
 Start settings	スタートの設定
 Start the next focus or break phase automatically	Start the next focus or break phase automatically
+Start time	Start time
 Start with Windows	Windows と一緒に起動
 Startup apps	スタートアップ アプリ
 Startup, updates and where the island shows	起動、更新、アイランドの表示場所
@@ -708,6 +713,7 @@ Turn off an app's banners in Windows to see it only here	通知をアイラン�
 Turn on location for desktop apps to see networks	ネットワークを表示するには、デスクトップ アプリの位置情報をオンにしてください
 Turn on the color filter shortcut in Settings once	設定でカラー フィルターのショートカットを一度オンにしてください
 Type	Type
+Type date (e.g. tomorrow, friday 6pm)	Type date (e.g. tomorrow, friday 6pm)
 Type your town to see it here	市区町村を入力するとここに表示されます
 Typing	入力
 Under the record: the apps' icons, without their names	レコードの下：アプリのアイコンだけ、名前なし
@@ -809,6 +815,9 @@ Your info	ユーザーの情報
 Your {} minute timer	{} 分のタイマー
 Yours	自分の
 admin	管理者
+e.g. 15m, 1:30	e.g. 15m, 1:30
+e.g. 8:00 am, 20:30	e.g. 8:00 am, 20:30
+e.g. 9:30 am, 14:00	e.g. 9:30 am, 14:00
 min	分
 not on this PC yet	この PC にはまだありません
 now	今

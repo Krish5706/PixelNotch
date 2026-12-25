@@ -24,9 +24,9 @@ use windows::Win32::UI::HiDpi::GetDpiForWindow;
 use windows::Win32::UI::Input::KeyboardAndMouse::{ReleaseCapture, SetCapture, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent};
 use windows::Win32::UI::Shell::ShellExecuteW;
 use windows::Win32::UI::WindowsAndMessaging::{
-    CS_HREDRAW, CS_VREDRAW, KillTimer, SetTimer, WM_TIMER, HWND_NOTOPMOST, HWND_TOPMOST, SWP_NOMOVE, SWP_NOSIZE, CW_USEDEFAULT, CreateWindowExW, DefWindowProcW, DestroyWindow, GWLP_USERDATA, GetClientRect,
+    CS_HREDRAW, CS_VREDRAW, ICON_BIG, ICON_SMALL, KillTimer, SetTimer, WM_SETICON, WM_TIMER, HWND_NOTOPMOST, HWND_TOPMOST, SWP_NOMOVE, SWP_NOSIZE, CW_USEDEFAULT, CreateWindowExW, DefWindowProcW, DestroyWindow, GWLP_USERDATA, GetClientRect,
     GetSystemMetrics, GetWindowLongPtrW, HICON, IDC_ARROW, IMAGE_ICON, IsIconic, LR_DEFAULTCOLOR, LoadCursorW, LoadIconW, LoadImageW, MINMAXINFO,
-    SM_CXSMICON, SM_CYSMICON, RegisterClassExW, SW_RESTORE, SW_SHOWNORMAL,
+    SM_CXSMICON, SM_CYSMICON, RegisterClassExW, SW_RESTORE, SW_SHOWNORMAL, SendMessageW,
     SWP_NOACTIVATE, SWP_NOZORDER, SetForegroundWindow, SetWindowLongPtrW, SetWindowPos, SetWindowTextW, ShowWindow, WM_ACTIVATE, WM_CAPTURECHANGED,
     WM_CLOSE, WM_DPICHANGED, WM_GETMINMAXINFO, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MOUSEMOVE, WM_MOUSEWHEEL, WM_NCDESTROY,
     WM_SIZE, WNDCLASSEXW, WS_EX_NOREDIRECTIONBITMAP, WS_OVERLAPPEDWINDOW,
@@ -199,11 +199,32 @@ pub fn refresh() {
     }
 }
 
+/// Updates the Settings window's title-bar and taskbar icon to match `logo`.
+pub fn sync_icon(logo: crate::config::AppLogo) {
+    let open = OPEN.with(|o| o.get());
+    if open == 0 {
+        return;
+    }
+    let hwnd = HWND(open as *mut _);
+    let id = crate::window::tray::logo_icon_id(logo);
+    unsafe {
+        if let Ok(inst) = GetModuleHandleW(None) {
+            let big = LoadIconW(Some(inst.into()), PCWSTR(id as _)).unwrap_or_default();
+            let sm = LoadImageW(Some(inst.into()), PCWSTR(id as _), IMAGE_ICON, GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), LR_DEFAULTCOLOR)
+                .map(|h| h.0 as isize)
+                .unwrap_or(big.0 as isize);
+            let _ = SendMessageW(hwnd, WM_SETICON, Some(WPARAM(ICON_BIG as usize)), Some(LPARAM(big.0 as isize)));
+            let _ = SendMessageW(hwnd, WM_SETICON, Some(WPARAM(ICON_SMALL as usize)), Some(LPARAM(sm)));
+        }
+    }
+}
+
 /// The settings themselves mean something else now.
 pub fn reread() {
     if let Some(w) = state(HWND(OPEN.get() as *mut _)) {
         w.view.cfg = read_config();
         w.retitle();
+        sync_icon(w.view.cfg.general.logo);
         w.redraw();
     }
 }
@@ -246,11 +267,12 @@ fn create(dev: &RenderDevice) -> Result<()> {
         let win = Win::new(hwnd, dev.clone(), scale)?;
         SetWindowLongPtrW(hwnd, GWLP_USERDATA, Box::into_raw(Box::new(win)) as isize);
         OPEN.with(|o| o.set(hwnd.0 as isize));
-        let _ = ShowWindow(hwnd, SW_SHOWNORMAL);
-        raise(hwnd);
         if let Some(w) = state(hwnd) {
+            sync_icon(w.view.cfg.general.logo);
             w.layout();
         }
+        let _ = ShowWindow(hwnd, SW_SHOWNORMAL);
+        raise(hwnd);
     }
     Ok(())
 }

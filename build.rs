@@ -5,6 +5,7 @@ fn main() {
     println!("cargo:rerun-if-changed=res/app.rc");
     println!("cargo:rerun-if-changed=res/app.manifest");
     println!("cargo:rerun-if-changed=res/pixelnotch-island.ico");
+    println!("cargo:rerun-if-changed=res/pixelnotch-island-dark.ico");
     // Its DLLs come from System32 only: the setup runs in the downloads
     // folder, where anyone's DLL may lie, and asks for an administrator.
     println!("cargo:rustc-link-arg-bins=/DEPENDENTLOADFLAG:0x800");
@@ -30,7 +31,12 @@ fn other_resources(store: bool, arm: bool) -> std::path::PathBuf {
     let text = if arm { text.replace(x64, arm64) } else { text };
     std::fs::write(out.join("other.manifest"), text).expect("other.manifest");
     let path = |p: std::path::PathBuf| p.display().to_string().replace('\\', "/");
-    let rc = format!("1 24 \"{}\"\n1 ICON \"{}\"\n", path(out.join("other.manifest")), path(here.join("res/pixelnotch.ico")));
+    let rc = format!(
+        "1 24 \"{}\"\n1 ICON \"{}\"\n2 ICON \"{}\"\n",
+        path(out.join("other.manifest")),
+        path(here.join("res/pixelnotch-island.ico")),
+        path(here.join("res/pixelnotch-island-dark.ico"))
+    );
     std::fs::write(out.join("other.rc"), rc).expect("other.rc");
     out.join("other.rc")
 }

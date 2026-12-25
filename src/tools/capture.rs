@@ -91,7 +91,8 @@ pub fn grab(at: RectI) -> Result<Shot> {
         let made = CreateDIBSection(Some(dc), &info, DIB_RGB_COLORS, &mut bits, None, 0);
         let copied = made.and_then(|bmp| {
             let old = SelectObject(dc, bmp.into());
-            let done = BitBlt(dc, 0, 0, w, h, Some(screen), at.left, at.top, SRCCOPY | CAPTUREBLT);
+            let done = BitBlt(dc, 0, 0, w, h, Some(screen), at.left, at.top, SRCCOPY | CAPTUREBLT)
+                .or_else(|_| BitBlt(dc, 0, 0, w, h, Some(screen), at.left, at.top, SRCCOPY));
             let _ = GdiFlush();
             // SAFETY: the section holds w × h pixels of four bytes.
             let px = done.map(|_| std::slice::from_raw_parts(bits.cast::<u8>(), w as usize * h as usize * 4).to_vec());

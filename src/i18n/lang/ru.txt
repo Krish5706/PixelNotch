@@ -72,6 +72,7 @@ Bluetooth devices disconnecting	Отключение устройств Bluetoot
 Bluetooth is off	Bluetooth выключен
 Bottom	Снизу
 Break	Break
+Break time	Break time
 Brightness	Яркость
 Brightness can't be changed on this screen	Яркость этого экрана нельзя изменить
 Built-in screen	Встроенный экран
@@ -175,12 +176,15 @@ Drizzle	Морось
 Drop files here	Перетащите файлы сюда
 Drop pictures, videos or documents here	Перетащите сюда изображения, видео или документы
 Due	Due
+Due date	Due date
 Duplicate	Повторяющийся
 Dynamic Island and dock	Динамический остров и док
+Edit step	Edit step
 Edit task text or date, Enter to save	Edit task text or date, Enter to save
 Empty pill	Пустая капсула
 End	Завершить
 End task	Снять задачу
+End time	End time
 Energy saver	Экономия энергии
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter — открыть  ·  Ctrl+Enter — показать папку  ·  Esc — закрыть
 Environment variables	Переменные среды
@@ -606,6 +610,7 @@ Start button	Кнопка «Пуск»
 Start on the dock	«Пуск» на доке
 Start settings	Параметры меню «Пуск»
 Start the next focus or break phase automatically	Start the next focus or break phase automatically
+Start time	Start time
 Start with Windows	Запускать вместе с Windows
 Startup apps	Автозагрузка
 Startup, updates and where the island shows	Запуск, обновления и где показывается остров
@@ -708,6 +713,7 @@ Turn off an app's banners in Windows to see it only here	Отключите ба
 Turn on location for desktop apps to see networks	Включите доступ к расположению для классических приложений, чтобы видеть сети
 Turn on the color filter shortcut in Settings once	Один раз включите сочетание клавиш для цветовых фильтров в Параметрах
 Type	Type
+Type date (e.g. tomorrow, friday 6pm)	Type date (e.g. tomorrow, friday 6pm)
 Type your town to see it here	Введите свой город, чтобы видеть погоду здесь
 Typing	Ввод
 Under the record: the apps' icons, without their names	Под пластинкой: значки приложений, без их названий
@@ -809,6 +815,9 @@ Your info	Ваши данные
 Your {} minute timer	Таймер на {} мин
 Yours	Ваши
 admin	админ
+e.g. 15m, 1:30	e.g. 15m, 1:30
+e.g. 8:00 am, 20:30	e.g. 8:00 am, 20:30
+e.g. 9:30 am, 14:00	e.g. 9:30 am, 14:00
 min	мин
 not on this PC yet	пока нет на этом компьютере
 now	сейчас

@@ -72,6 +72,7 @@ Bluetooth devices disconnecting	Appareils Bluetooth qui se déconnectent
 Bluetooth is off	Bluetooth désactivé
 Bottom	Bas
 Break	Break
+Break time	Break time
 Brightness	Luminosité
 Brightness can't be changed on this screen	Impossible de modifier la luminosité de cet écran
 Built-in screen	Écran intégré
@@ -175,12 +176,15 @@ Drizzle	Bruine
 Drop files here	Déposez des fichiers ici
 Drop pictures, videos or documents here	Déposez des images, vidéos ou documents ici
 Due	Due
+Due date	Due date
 Duplicate	Dupliquer
 Dynamic Island and dock	Dynamic Island et dock
+Edit step	Edit step
 Edit task text or date, Enter to save	Edit task text or date, Enter to save
 Empty pill	Pilule vide
 End	Terminer
 End task	Fin de tâche
+End time	End time
 Energy saver	Économiseur d'énergie
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Entrée ouvre  ·  Ctrl+Entrée affiche le dossier  ·  Échap ferme
 Environment variables	Variables d’environnement
@@ -606,6 +610,7 @@ Start button	Bouton Démarrer
 Start on the dock	Démarrer sur le dock
 Start settings	Paramètres de Démarrer
 Start the next focus or break phase automatically	Start the next focus or break phase automatically
+Start time	Start time
 Start with Windows	Lancer avec Windows
 Startup apps	Applications de démarrage
 Startup, updates and where the island shows	Démarrage, mises à jour et emplacement de l'îlot
@@ -708,6 +713,7 @@ Turn off an app's banners in Windows to see it only here	Désactivez les banniè
 Turn on location for desktop apps to see networks	Activez la localisation pour les applications de bureau afin de voir les réseaux
 Turn on the color filter shortcut in Settings once	Activez une fois le raccourci des filtres de couleur dans Paramètres
 Type	Type
+Type date (e.g. tomorrow, friday 6pm)	Type date (e.g. tomorrow, friday 6pm)
 Type your town to see it here	Saisissez votre ville pour l'afficher ici
 Typing	Saisie
 Under the record: the apps' icons, without their names	Sous le disque : les icônes des applis, sans leurs noms
@@ -809,6 +815,9 @@ Your info	Vos informations
 Your {} minute timer	Votre minuteur de {} minutes
 Yours	Le vôtre
 admin	admin
+e.g. 15m, 1:30	e.g. 15m, 1:30
+e.g. 8:00 am, 20:30	e.g. 8:00 am, 20:30
+e.g. 9:30 am, 14:00	e.g. 9:30 am, 14:00
 min	min
 not on this PC yet	pas encore sur ce PC
 now	à l'instant

@@ -72,6 +72,7 @@ Bluetooth devices disconnecting	Bluetooth 장치 연결 끊김
 Bluetooth is off	Bluetooth가 꺼져 있음
 Bottom	아래쪽
 Break	Break
+Break time	Break time
 Brightness	밝기
 Brightness can't be changed on this screen	이 화면에서는 밝기를 변경할 수 없습니다
 Built-in screen	내장 화면
@@ -175,12 +176,15 @@ Drizzle	이슬비
 Drop files here	여기에 파일 놓기
 Drop pictures, videos or documents here	사진, 동영상, 문서를 여기에 놓으세요
 Due	Due
+Due date	Due date
 Duplicate	복제
 Dynamic Island and dock	다이내믹 아일랜드와 독
+Edit step	Edit step
 Edit task text or date, Enter to save	Edit task text or date, Enter to save
 Empty pill	빈 캡슐
 End	끝내기
 End task	작업 끝내기
+End time	End time
 Energy saver	에너지 절약
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter: 열기  ·  Ctrl+Enter: 폴더 표시  ·  Esc: 닫기
 Environment variables	환경 변수
@@ -606,6 +610,7 @@ Start button	시작 단추
 Start on the dock	독에 시작 단추
 Start settings	시작 설정
 Start the next focus or break phase automatically	Start the next focus or break phase automatically
+Start time	Start time
 Start with Windows	Windows와 함께 시작
 Startup apps	시작 앱
 Startup, updates and where the island shows	시작, 업데이트, 아일랜드 표시 위치
@@ -708,6 +713,7 @@ Turn off an app's banners in Windows to see it only here	아일랜드에서만 �
 Turn on location for desktop apps to see networks	네트워크를 보려면 데스크톱 앱의 위치 액세스를 켜세요
 Turn on the color filter shortcut in Settings once	설정에서 색 필터 바로 가기 키를 한 번 켜세요
 Type	Type
+Type date (e.g. tomorrow, friday 6pm)	Type date (e.g. tomorrow, friday 6pm)
 Type your town to see it here	지역을 입력하면 여기에 표시됩니다
 Typing	입력
 Under the record: the apps' icons, without their names	레코드 아래: 앱 아이콘만, 이름 없이
@@ -809,6 +815,9 @@ Your info	사용자 정보
 Your {} minute timer	{}분 타이머
 Yours	내 배경
 admin	관리자
+e.g. 15m, 1:30	e.g. 15m, 1:30
+e.g. 8:00 am, 20:30	e.g. 8:00 am, 20:30
+e.g. 9:30 am, 14:00	e.g. 9:30 am, 14:00
 min	분
 not on this PC yet	아직 이 PC에 없음
 now	방금

@@ -72,6 +72,7 @@ Bluetooth devices disconnecting	藍牙裝置斷開連線
 Bluetooth is off	藍牙已關閉
 Bottom	底部
 Break	Break
+Break time	Break time
 Brightness	亮度
 Brightness can't be changed on this screen	無法更改此螢幕的亮度
 Built-in screen	內建螢幕
@@ -175,12 +176,15 @@ Drizzle	毛毛雨
 Drop files here	將檔案拖放到此處
 Drop pictures, videos or documents here	將圖片、影片或文件拖放到此處
 Due	Due
+Due date	Due date
 Duplicate	複製
 Dynamic Island and dock	靈動島和工作列
+Edit step	Edit step
 Edit task text or date, Enter to save	Edit task text or date, Enter to save
 Empty pill	空膠囊
 End	結束
 End task	結束任務
+End time	End time
 Energy saver	節能模式
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter 開啟  ·  Ctrl+Enter 顯示所在資料夾  ·  Esc 關閉
 Environment variables	環境變數
@@ -606,6 +610,7 @@ Start button	開始按鈕
 Start on the dock	在工作列上顯示“開始”
 Start settings	“開始”設定
 Start the next focus or break phase automatically	Start the next focus or break phase automatically
+Start time	Start time
 Start with Windows	隨 Windows 啟動
 Startup apps	啟動應用程式
 Startup, updates and where the island shows	啟動、更新和靈動島顯示位置
@@ -708,6 +713,7 @@ Turn off an app's banners in Windows to see it only here	在 Windows 中關閉�
 Turn on location for desktop apps to see networks	開啟桌面應用程式的位置存取權限以檢視網路
 Turn on the color filter shortcut in Settings once	請先在設定中開啟一次顏色濾鏡快速鍵
 Type	Type
+Type date (e.g. tomorrow, friday 6pm)	Type date (e.g. tomorrow, friday 6pm)
 Type your town to see it here	輸入你所在的城鎮即可在此顯示
 Typing	輸入
 Under the record: the apps' icons, without their names	唱片下方：應用程式的圖示，不顯示名稱
@@ -809,6 +815,9 @@ Your info	帳戶資訊
 Your {} minute timer	你的 {} 分鐘計時器
 Yours	你的
 admin	系統管理員
+e.g. 15m, 1:30	e.g. 15m, 1:30
+e.g. 8:00 am, 20:30	e.g. 8:00 am, 20:30
+e.g. 9:30 am, 14:00	e.g. 9:30 am, 14:00
 min	分鐘
 not on this PC yet	尚未下載到此電腦
 now	剛剛

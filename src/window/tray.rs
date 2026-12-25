@@ -2,7 +2,7 @@
 
 use windows::Win32::Foundation::{HWND, POINT};
 use windows::Win32::System::LibraryLoader::{GetModuleHandleW, GetProcAddress, LOAD_LIBRARY_SEARCH_SYSTEM32, LoadLibraryExW};
-use windows::Win32::UI::Shell::{NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NOTIFYICONDATAW, Shell_NotifyIconW};
+use windows::Win32::UI::Shell::{NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY, NOTIFYICONDATAW, Shell_NotifyIconW};
 use windows::Win32::UI::WindowsAndMessaging::{
     AppendMenuW, CreatePopupMenu, DestroyMenu, GetCursorPos, LoadIconW, MF_SEPARATOR, MF_STRING, SetForegroundWindow,
     TPM_BOTTOMALIGN, TPM_NONOTIFY, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu,
@@ -50,19 +50,50 @@ pub fn menu_items(paused: bool, taskbar: bool, update: bool) -> Vec<(u32, &'stat
     items
 }
 
+/// Resource ID in `res/app.rc` for the selected app icon (1 = Light, 2 = Dark).
+pub fn logo_icon_id(logo: crate::config::AppLogo) -> u16 {
+    match logo {
+        crate::config::AppLogo::Light => 1,
+        crate::config::AppLogo::Dark => 2,
+        crate::config::AppLogo::Auto => {
+            if crate::widgets::is_light() { 1 } else { 2 }
+        }
+    }
+}
+
 pub struct Tray {
     hwnd: HWND,
     /// Whether the icon is added right now (off in Settings: hidden).
     shown: bool,
+    /// Resource ID (1 = Light, 2 = Dark).
+    icon_id: u16,
 }
 
 impl Tray {
     /// Adds the icon when `show`. Call again after Explorer restarts
     /// (`TaskbarCreated`) to re-add it.
-    pub fn add(hwnd: HWND, show: bool) -> Tray {
-        let mut tray = Tray { hwnd, shown: false };
+    pub fn add(hwnd: HWND, show: bool, icon_id: u16) -> Tray {
+        let mut tray = Tray { hwnd, shown: false, icon_id };
         tray.set_visible(show);
         tray
+    }
+
+    /// Updates the tray icon when `general.logo` or system theme changes.
+    pub fn set_icon_id(&mut self, id: u16) {
+        if id == self.icon_id {
+            return;
+        }
+        self.icon_id = id;
+        if self.shown {
+            unsafe {
+                let mut nid = self.data();
+                nid.uFlags = NIF_ICON;
+                if let Ok(inst) = GetModuleHandleW(None) {
+                    nid.hIcon = LoadIconW(Some(inst.into()), PCWSTR(self.icon_id as _)).unwrap_or_default();
+                }
+                let _ = Shell_NotifyIconW(NIM_MODIFY, &nid);
+            }
+        }
     }
 
     /// Shows or hides the icon (the `general.show_tray_icon` setting).
@@ -91,9 +122,9 @@ impl Tray {
             let mut nid = self.data();
             nid.uFlags = NIF_ICON | NIF_MESSAGE | NIF_TIP;
             nid.uCallbackMessage = WM_APP_TRAY;
-            // Icon resource 1 from res/app.rc.
+            // Icon resource 1 (Light) or 2 (Dark) from res/app.rc.
             if let Ok(inst) = GetModuleHandleW(None) {
-                nid.hIcon = LoadIconW(Some(inst.into()), PCWSTR(1 as _)).unwrap_or_default();
+                nid.hIcon = LoadIconW(Some(inst.into()), PCWSTR(self.icon_id as _)).unwrap_or_default();
             }
             let tip: Vec<u16> = "PixelNotch".encode_utf16().collect();
             nid.szTip[..tip.len()].copy_from_slice(&tip);

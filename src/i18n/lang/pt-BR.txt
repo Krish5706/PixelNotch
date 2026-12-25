@@ -72,6 +72,7 @@ Bluetooth devices disconnecting	Dispositivos Bluetooth desconectando
 Bluetooth is off	O Bluetooth está desativado
 Bottom	Inferior
 Break	Break
+Break time	Break time
 Brightness	Brilho
 Brightness can't be changed on this screen	Não é possível mudar o brilho desta tela
 Built-in screen	Tela integrada
@@ -175,12 +176,15 @@ Drizzle	Garoa
 Drop files here	Solte arquivos aqui
 Drop pictures, videos or documents here	Solte imagens, vídeos ou documentos aqui
 Due	Due
+Due date	Due date
 Duplicate	Duplicar
 Dynamic Island and dock	Dynamic Island e dock
+Edit step	Edit step
 Edit task text or date, Enter to save	Edit task text or date, Enter to save
 Empty pill	Pílula vazia
 End	Finalizar
 End task	Finalizar tarefa
+End time	End time
 Energy saver	Economia de energia
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter abre  ·  Ctrl+Enter mostra a pasta  ·  Esc fecha
 Environment variables	Variáveis de ambiente
@@ -606,6 +610,7 @@ Start button	Botão Iniciar
 Start on the dock	Iniciar no dock
 Start settings	Configurações de Iniciar
 Start the next focus or break phase automatically	Start the next focus or break phase automatically
+Start time	Start time
 Start with Windows	Iniciar com o Windows
 Startup apps	Aplicativos de inicialização
 Startup, updates and where the island shows	Inicialização, atualizações e onde a ilha aparece
@@ -708,6 +713,7 @@ Turn off an app's banners in Windows to see it only here	Desative os banners do 
 Turn on location for desktop apps to see networks	Ative a localização para aplicativos da área de trabalho para ver redes
 Turn on the color filter shortcut in Settings once	Ative o atalho do filtro de cor nas Configurações uma vez
 Type	Type
+Type date (e.g. tomorrow, friday 6pm)	Type date (e.g. tomorrow, friday 6pm)
 Type your town to see it here	Digite sua cidade para vê-la aqui
 Typing	Digitação
 Under the record: the apps' icons, without their names	Sob o disco: os ícones dos apps, sem os nomes
@@ -809,6 +815,9 @@ Your info	Suas informações
 Your {} minute timer	Seu temporizador de {} minutos
 Yours	Seu
 admin	admin
+e.g. 15m, 1:30	e.g. 15m, 1:30
+e.g. 8:00 am, 20:30	e.g. 8:00 am, 20:30
+e.g. 9:30 am, 14:00	e.g. 9:30 am, 14:00
 min	min
 not on this PC yet	ainda não está neste PC
 now	agora

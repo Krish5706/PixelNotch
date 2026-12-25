@@ -505,7 +505,7 @@ impl App {
             scale: 1.0,
             primary: true,
         });
-        let tray = Tray::add(hwnd, tray_visible(&cfg));
+        let tray = Tray::add(hwnd, tray_visible(&cfg), crate::window::tray::logo_icon_id(cfg.general.logo));
         let taskbar_created = unsafe { RegisterWindowMessageW(w!("TaskbarCreated")) };
         crate::calendar::feeds::set_notes(cfg.calendar.notes);
         crate::music::session::set_player(&cfg.music.player);
@@ -1835,6 +1835,8 @@ impl App {
         crate::calendar::feeds::set_notes(self.cfg.current.calendar.notes);
         crate::music::session::set_player(&self.cfg.current.music.player);
         self.tray.set_visible(tray_visible(&self.cfg.current));
+        self.tray.set_icon_id(crate::window::tray::logo_icon_id(self.cfg.current.general.logo));
+        crate::settings::window::sync_icon(self.cfg.current.general.logo);
         let cfg = &self.cfg.current;
         taskbar::sync(cfg, &self.dev, &self.tx);
         let new_order = panel_ids(cfg);
@@ -2210,6 +2212,9 @@ impl App {
             WM_SETTINGCHANGE => {
                 // Transparency effects switched on/off: glass or dense tint.
                 self.set_island_theme();
+                let icon_id = crate::window::tray::logo_icon_id(self.cfg.current.general.logo);
+                self.tray.set_icon_id(icon_id);
+                crate::settings::window::sync_icon(self.cfg.current.general.logo);
                 // The colours changed (the accent too): look again in a moment.
                 if colours_changed(lparam) {
                     if self.cfg.current.general.windows_accent {

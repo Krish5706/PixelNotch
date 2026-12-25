@@ -72,6 +72,7 @@ Bluetooth devices disconnecting	Bluetooth cihazlarının bağlantısı kesildiğ
 Bluetooth is off	Bluetooth kapalı
 Bottom	Alt
 Break	Break
+Break time	Break time
 Brightness	Parlaklık
 Brightness can't be changed on this screen	Bu ekranda parlaklık değiştirilemez
 Built-in screen	Dahili ekran
@@ -175,12 +176,15 @@ Drizzle	Çisenti
 Drop files here	Dosyaları buraya bırakın
 Drop pictures, videos or documents here	Resim, video veya belgeleri buraya bırakın
 Due	Due
+Due date	Due date
 Duplicate	Çoğalt
 Dynamic Island and dock	Dynamic Island ve dock
+Edit step	Edit step
 Edit task text or date, Enter to save	Edit task text or date, Enter to save
 Empty pill	Boş kapsül
 End	Sonlandır
 End task	Görevi sonlandır
+End time	End time
 Energy saver	Enerji tasarrufu
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter açar  ·  Ctrl+Enter klasörü gösterir  ·  Esc kapatır
 Environment variables	Ortam değişkenleri
@@ -606,6 +610,7 @@ Start button	Başlat düğmesi
 Start on the dock	Dock'ta Başlat
 Start settings	Başlat ayarları
 Start the next focus or break phase automatically	Start the next focus or break phase automatically
+Start time	Start time
 Start with Windows	Windows ile başlat
 Startup apps	Başlangıç uygulamaları
 Startup, updates and where the island shows	Başlangıç, güncellemeler ve adanın görüneceği yer
@@ -708,6 +713,7 @@ Turn off an app's banners in Windows to see it only here	Bildirimleri yalnızca 
 Turn on location for desktop apps to see networks	Ağları görmek için masaüstü uygulamalarında konumu açın
 Turn on the color filter shortcut in Settings once	Ayarlar'da renk filtresi kısayolunu bir kez açın
 Type	Type
+Type date (e.g. tomorrow, friday 6pm)	Type date (e.g. tomorrow, friday 6pm)
 Type your town to see it here	Hava durumunu görmek için şehrinizi yazın
 Typing	Yazma
 Under the record: the apps' icons, without their names	Plağın altında: uygulamaların simgeleri, adları olmadan
@@ -809,6 +815,9 @@ Your info	Bilgileriniz
 Your {} minute timer	{} dakikalık zamanlayıcınız
 Yours	Sizinki
 admin	yönetici
+e.g. 15m, 1:30	e.g. 15m, 1:30
+e.g. 8:00 am, 20:30	e.g. 8:00 am, 20:30
+e.g. 9:30 am, 14:00	e.g. 9:30 am, 14:00
 min	dk
 not on this PC yet	henüz bu bilgisayarda değil
 now	şimdi

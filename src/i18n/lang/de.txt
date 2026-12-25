@@ -72,6 +72,7 @@ Bluetooth devices disconnecting	Bluetooth-Geräte werden getrennt
 Bluetooth is off	Bluetooth ist aus
 Bottom	Unten
 Break	Break
+Break time	Break time
 Brightness	Helligkeit
 Brightness can't be changed on this screen	Helligkeit ist auf diesem Bildschirm nicht änderbar
 Built-in screen	Integrierter Bildschirm
@@ -175,12 +176,15 @@ Drizzle	Nieselregen
 Drop files here	Dateien hier ablegen
 Drop pictures, videos or documents here	Bilder, Videos oder Dokumente hier ablegen
 Due	Due
+Due date	Due date
 Duplicate	Duplizieren
 Dynamic Island and dock	Dynamic Island und Dock
+Edit step	Edit step
 Edit task text or date, Enter to save	Edit task text or date, Enter to save
 Empty pill	Leere Pille
 End	Beenden
 End task	Task beenden
+End time	End time
 Energy saver	Energiesparmodus
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Eingabe öffnet  ·  Strg+Eingabe zeigt den Ordner  ·  Esc schließt
 Environment variables	Umgebungsvariablen
@@ -606,6 +610,7 @@ Start button	Start-Schaltfläche
 Start on the dock	Start auf dem Dock
 Start settings	Starteinstellungen
 Start the next focus or break phase automatically	Start the next focus or break phase automatically
+Start time	Start time
 Start with Windows	Mit Windows starten
 Startup apps	Autostart-Apps
 Startup, updates and where the island shows	Autostart, Updates und Anzeigeort der Insel
@@ -708,6 +713,7 @@ Turn off an app's banners in Windows to see it only here	Deaktivieren Sie die Ba
 Turn on location for desktop apps to see networks	Aktivieren Sie den Standort für Desktop-Apps, um Netzwerke zu sehen
 Turn on the color filter shortcut in Settings once	Aktivieren Sie einmalig die Tastenkombination für Farbfilter in den Einstellungen
 Type	Type
+Type date (e.g. tomorrow, friday 6pm)	Type date (e.g. tomorrow, friday 6pm)
 Type your town to see it here	Geben Sie Ihren Ort ein, um ihn hier zu sehen
 Typing	Eingabe
 Under the record: the apps' icons, without their names	Unter der Platte: die Symbole der Apps, ohne ihre Namen
@@ -809,6 +815,9 @@ Your info	Ihre Infos
 Your {} minute timer	Ihr {}-Minuten-Timer
 Yours	Eigener
 admin	Admin
+e.g. 15m, 1:30	e.g. 15m, 1:30
+e.g. 8:00 am, 20:30	e.g. 8:00 am, 20:30
+e.g. 9:30 am, 14:00	e.g. 9:30 am, 14:00
 min	Min.
 not on this PC yet	noch nicht auf diesem PC
 now	jetzt

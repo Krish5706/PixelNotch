@@ -73,6 +73,7 @@ Bluetooth devices disconnecting	ניתוק התקני Bluetooth
 Bluetooth is off	Bluetooth כבוי
 Bottom	למטה
 Break	Break
+Break time	Break time
 Brightness	בהירות
 Brightness can't be changed on this screen	לא ניתן לשנות את הבהירות במסך זה
 Built-in screen	מסך מובנה
@@ -176,12 +177,15 @@ Drizzle	טפטוף
 Drop files here	שחרר קבצים כאן
 Drop pictures, videos or documents here	שחרר כאן תמונות, סרטונים או מסמכים
 Due	Due
+Due date	Due date
 Duplicate	שכפל
 Dynamic Island and dock	אי דינמי ותחנת עגינה
+Edit step	Edit step
 Edit task text or date, Enter to save	Edit task text or date, Enter to save
 Empty pill	גלולה ריקה
 End	סיים
 End task	סיים משימה
+End time	End time
 Energy saver	חיסכון באנרגיה
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter פותח  ·  Ctrl+Enter מציג את התיקייה  ·  Esc סוגר
 Environment variables	משתני סביבה
@@ -607,6 +611,7 @@ Start button	לחצן התחל
 Start on the dock	התחל בתחנת העגינה
 Start settings	הגדרות התחל
 Start the next focus or break phase automatically	Start the next focus or break phase automatically
+Start time	Start time
 Start with Windows	הפעל עם Windows
 Startup apps	יישומי אתחול
 Startup, updates and where the island shows	הפעלה, עדכונים והמקום שבו האי מוצג
@@ -709,6 +714,7 @@ Turn off an app's banners in Windows to see it only here	כבה את הבאנר�
 Turn on location for desktop apps to see networks	הפעל מיקום עבור יישומי שולחן עבודה כדי לראות רשתות
 Turn on the color filter shortcut in Settings once	הפעל פעם אחת את קיצור הדרך למסנן הצבע בהגדרות
 Type	Type
+Type date (e.g. tomorrow, friday 6pm)	Type date (e.g. tomorrow, friday 6pm)
 Type your town to see it here	הקלד את שם היישוב שלך כדי לראות אותו כאן
 Typing	הקלדה
 Under the record: the apps' icons, without their names	מתחת לתקליט: סמלי היישומים, ללא שמותיהם
@@ -810,6 +816,9 @@ Your info	המידע שלך
 Your {} minute timer	הטיימר שלך ל-{} דקות
 Yours	שלך
 admin	מנהל
+e.g. 15m, 1:30	e.g. 15m, 1:30
+e.g. 8:00 am, 20:30	e.g. 8:00 am, 20:30
+e.g. 9:30 am, 14:00	e.g. 9:30 am, 14:00
 min	דק'
 not on this PC yet	עדיין לא במחשב זה
 now	עכשיו

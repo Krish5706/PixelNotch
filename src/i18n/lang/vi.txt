@@ -72,6 +72,7 @@ Bluetooth devices disconnecting	Thiết bị Bluetooth ngắt kết nối
 Bluetooth is off	Bluetooth đang tắt
 Bottom	Dưới
 Break	Break
+Break time	Break time
 Brightness	Độ sáng
 Brightness can't be changed on this screen	Không thể đổi độ sáng trên màn hình này
 Built-in screen	Màn hình tích hợp
@@ -175,12 +176,15 @@ Drizzle	Mưa phùn
 Drop files here	Thả tệp vào đây
 Drop pictures, videos or documents here	Thả ảnh, video hoặc tài liệu vào đây
 Due	Due
+Due date	Due date
 Duplicate	Lặp lại
 Dynamic Island and dock	Dynamic Island và dock
+Edit step	Edit step
 Edit task text or date, Enter to save	Edit task text or date, Enter to save
 Empty pill	Dạng con nhộng trống
 End	Kết thúc
 End task	Kết thúc tác vụ
+End time	End time
 Energy saver	Trình tiết kiệm năng lượng
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter để mở  ·  Ctrl+Enter hiện thư mục  ·  Esc để đóng
 Environment variables	Biến môi trường
@@ -606,6 +610,7 @@ Start button	Nút Start
 Start on the dock	Start trên dock
 Start settings	Cài đặt Bắt đầu
 Start the next focus or break phase automatically	Start the next focus or break phase automatically
+Start time	Start time
 Start with Windows	Chạy cùng Windows
 Startup apps	Ứng dụng khởi động
 Startup, updates and where the island shows	Khởi động, cập nhật và nơi island hiển thị
@@ -708,6 +713,7 @@ Turn off an app's banners in Windows to see it only here	Tắt biểu ngữ củ
 Turn on location for desktop apps to see networks	Bật vị trí cho ứng dụng máy tính để xem các mạng
 Turn on the color filter shortcut in Settings once	Hãy bật phím tắt bộ lọc màu trong Cài đặt một lần
 Type	Type
+Type date (e.g. tomorrow, friday 6pm)	Type date (e.g. tomorrow, friday 6pm)
 Type your town to see it here	Nhập tên thành phố để xem thời tiết
 Typing	Nhập liệu
 Under the record: the apps' icons, without their names	Dưới đĩa: biểu tượng của các ứng dụng, không có tên
@@ -809,6 +815,9 @@ Your info	Thông tin của bạn
 Your {} minute timer	Hẹn giờ {} phút của bạn
 Yours	Của bạn
 admin	quản trị
+e.g. 15m, 1:30	e.g. 15m, 1:30
+e.g. 8:00 am, 20:30	e.g. 8:00 am, 20:30
+e.g. 9:30 am, 14:00	e.g. 9:30 am, 14:00
 min	phút
 not on this PC yet	chưa có trên máy này
 now	bây giờ

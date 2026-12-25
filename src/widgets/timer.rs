@@ -95,13 +95,20 @@ pub enum State {
 pub struct Timer {
     pub state: State,
     pub minutes: u32,
+    pub total_ms: u64,
     /// Counts starts, so an end set before a pause or a stop is ignored.
     pub run: u64,
 }
 
 impl Timer {
     pub fn start(self, minutes: u32, now: u64) -> Timer {
-        Timer { state: State::Running { end: now + u64::from(minutes) * MINUTE_MS }, minutes, run: self.run + 1 }
+        self.start_ms(u64::from(minutes) * MINUTE_MS, now)
+    }
+
+    pub fn start_ms(self, ms: u64, now: u64) -> Timer {
+        let clamped = ms.clamp(1_000, 24 * 60 * MINUTE_MS);
+        let minutes = clamped.div_ceil(MINUTE_MS).max(1) as u32;
+        Timer { state: State::Running { end: now + clamped }, minutes, total_ms: clamped, run: self.run + 1 }
     }
 
     pub fn pause_or_go_on(self, now: u64) -> Timer {
@@ -133,9 +140,54 @@ impl Timer {
 
     /// How much is left, 1 to 0.
     pub fn fraction(self, now: u64) -> f32 {
-        let total = u64::from(self.minutes.max(1)) * MINUTE_MS;
+        let total = self.total_ms.max(u64::from(self.minutes.max(1)) * MINUTE_MS);
         self.left(now).map_or(0.0, |l| l as f32 / total as f32).clamp(0.0, 1.0)
     }
+}
+
+/// Parses `"15"`, `"15m"`, `"90s"`, `"1h"`, `"1h 30m"`, `"1:30"`, `"1:00:00"` into milliseconds.
+pub fn parse_duration_ms(s: &str) -> Option<u64> {
+    let s = s.trim().to_ascii_lowercase();
+    if s.is_empty() {
+        return None;
+    }
+    if s.contains(':') {
+        let parts: Vec<&str> = s.split(':').collect();
+        let secs = match parts.as_slice() {
+            [m, sec] => m.trim().parse::<u64>().ok()? * 60 + sec.trim().parse::<u64>().ok()?,
+            [h, m, sec] => h.trim().parse::<u64>().ok()? * 3600 + m.trim().parse::<u64>().ok()? * 60 + sec.trim().parse::<u64>().ok()?,
+            _ => return None,
+        };
+        return (secs > 0).then(|| (secs * 1000).min(24 * 60 * MINUTE_MS));
+    }
+    if let Ok(mins) = s.parse::<u64>() {
+        return (mins > 0).then(|| (mins * MINUTE_MS).min(24 * 60 * MINUTE_MS));
+    }
+    let mut total_ms = 0u64;
+    let mut num = String::new();
+    let mut any = false;
+    for ch in s.chars() {
+        if ch.is_ascii_digit() {
+            num.push(ch);
+        } else if !ch.is_whitespace() {
+            let v = num.parse::<u64>().ok()?;
+            num.clear();
+            let mult = match ch {
+                'h' => 3600 * 1000,
+                'm' => MINUTE_MS,
+                's' => 1000,
+                _ => return None,
+            };
+            total_ms = total_ms.saturating_add(v.saturating_mul(mult));
+            any = true;
+        }
+    }
+    if !num.is_empty() {
+        let v = num.parse::<u64>().ok()?;
+        total_ms = total_ms.saturating_add(v.saturating_mul(MINUTE_MS));
+        any = true;
+    }
+    (any && total_ms > 0).then(|| total_ms.min(24 * 60 * MINUTE_MS))
 }
 
 /// "24:59", "1:00:00"; a started second counts whole.

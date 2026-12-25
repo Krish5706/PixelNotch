@@ -8,7 +8,7 @@ use windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION;
 
 use super::drives::{self, Drive, LINE_H};
 use super::sky::{self, Sky};
-use super::timer::{self, Pomodoro, PomodoroDurations, State, Timer, left_text, now_ms};
+use super::timer::{self, Pomodoro, PomodoroDurations, State, Timer, left_text, now_ms, parse_duration_ms};
 use super::weather::{self, DAYS, DayAhead, Report, Trouble, degrees, degrees_unit};
 use crate::config::{Rgba, TempUnit, Theme};
 use crate::events::AppEvent;
@@ -73,6 +73,8 @@ pub enum WidgetAction {
     ChoosePlace(usize),
     SwitchUnit,
     Start(u32),
+    EditTimer,
+    StartTypedTimer,
     PauseOrGoOn,
     Stop,
     StartPomodoro,
@@ -88,6 +90,7 @@ pub struct WidgetsPanel {
     units: TempUnit,
     field: Field,
     editing: bool,
+    editing_timer: bool,
     /// The name being looked for, and the places that have it.
     finding: Option<String>,
     choices: Vec<String>,
@@ -206,6 +209,7 @@ impl WidgetsPanel {
 
     fn stop_editing(&mut self) {
         self.editing = false;
+        self.editing_timer = false;
         self.finding = None;
         self.choices.clear();
         self.field.release();
@@ -351,7 +355,15 @@ impl WidgetsPanel {
             };
             p.text(&phase, RectF { x: inner.x, y: cy + ring / 2.0 - 2.0, w: inner.w, h: 14.0 }, &mid(10.5, 600, theme.accent));
         }
-        if done && self.pomodoro.active {
+        if self.editing_timer {
+            let box_r = RectF { x: inner.x, y: cy - 12.0, w: inner.w, h: 26.0 };
+            p.round_rect(box_r, 8.0, faint(theme.text, 0x22));
+            self.field.draw(p, RectF { x: box_r.x + 8.0, w: box_r.w - 16.0, ..box_r }, tr("e.g. 15m, 1:30"), 12.0);
+            button(p, b(cx - BUTTON_SPREAD), WidgetAction::StartTypedTimer, hits);
+            p.icon(GLYPH_DONE, b(cx - BUTTON_SPREAD), 13.0, theme.accent);
+            button(p, b(cx + BUTTON_SPREAD), WidgetAction::Stop, hits);
+            p.icon(GLYPH_STOP, b(cx + BUTTON_SPREAD), 12.0, theme.text);
+        } else if done && self.pomodoro.active {
             button(p, b(cx - BUTTON_SPREAD), WidgetAction::SkipPomodoro, hits);
             p.icon('\u{E893}', b(cx - BUTTON_SPREAD), 13.0, theme.accent);
             button(p, b(cx + BUTTON_SPREAD), WidgetAction::Stop, hits);
@@ -369,20 +381,43 @@ impl WidgetsPanel {
             p.icon(GLYPH_STOP, b(cx + 26.0), 11.0, theme.text);
         } else {
             let running = matches!(self.timer.state, State::Running { .. });
-            button(p, b(cx - BUTTON_SPREAD), WidgetAction::PauseOrGoOn, hits);
-            p.icon(if running { GLYPH_PAUSE } else { GLYPH_PLAY }, b(cx - BUTTON_SPREAD), 13.0, theme.text);
-            button(p, b(cx + BUTTON_SPREAD), WidgetAction::Stop, hits);
-            p.icon(GLYPH_STOP, b(cx + BUTTON_SPREAD), 12.0, theme.text);
+            button(p, b(cx - 34.0), WidgetAction::EditTimer, hits);
+            p.icon(GLYPH_EDIT, b(cx - 34.0), 12.0, theme.text);
+            button(p, b(cx), WidgetAction::PauseOrGoOn, hits);
+            p.icon(if running { GLYPH_PAUSE } else { GLYPH_PLAY }, b(cx), 13.0, theme.text);
+            button(p, b(cx + 34.0), WidgetAction::Stop, hits);
+            p.icon(GLYPH_STOP, b(cx + 34.0), 12.0, theme.text);
         }
     }
 
-    /// No timer running: its name, and the minutes to start one, in a list.
+    /// No timer running: its name, custom input + play icon, and the minutes to start one.
     fn draw_minutes(&self, p: &mut Painter, r: RectF, hits: &mut Vec<HitRegion>) {
         let theme = p.theme.clone();
         p.round_rect(r, RADIUS, faint(theme.text, TILE_ALPHA));
         let inner = r.inset(PAD);
         let mid = |size, weight, color| TextStyle { align: Align::Center, ..style(size, weight, color) };
-        p.text(tr("Timer"), RectF { h: 18.0, ..inner }, &style(13.0, 600, theme.text));
+        p.text(tr("Timer"), RectF { h: 18.0, w: (inner.w - 24.0).max(40.0), ..inner }, &style(13.0, 600, theme.text));
+        let edit_btn = RectF { x: inner.x + inner.w - 22.0, y: inner.y - 2.0, w: 22.0, h: 22.0 };
+        p.icon(if self.editing_timer { GLYPH_PLAY } else { GLYPH_EDIT }, edit_btn, 11.0, theme.accent);
+        hits.push(HitRegion {
+            rect: edit_btn,
+            action: Action::Widget(if self.editing_timer { WidgetAction::StartTypedTimer } else { WidgetAction::EditTimer }),
+            drag: false,
+        });
+        if self.editing_timer {
+            let box_r = RectF { x: inner.x, y: inner.y + TIMER_HEAD, w: inner.w, h: 26.0 };
+            p.round_rect(box_r, 8.0, faint(theme.text, 0x22));
+            self.field.draw(p, RectF { x: box_r.x + 8.0, w: box_r.w - 16.0, ..box_r }, tr("e.g. 15m, 1:30"), 12.0);
+            let go_r = RectF { x: inner.x, y: box_r.y + 32.0, w: (inner.w - 6.0) / 2.0, h: 26.0 };
+            let cx_r = RectF { x: go_r.x + go_r.w + 6.0, y: go_r.y, w: go_r.w, h: 26.0 };
+            p.round_rect(go_r, 8.0, faint(theme.accent, 0x2A));
+            p.icon(GLYPH_PLAY, go_r, 12.0, theme.accent);
+            hits.push(HitRegion { rect: go_r, action: Action::Widget(WidgetAction::StartTypedTimer), drag: false });
+            p.round_rect(cx_r, 8.0, faint(theme.text, BUTTON_ALPHA));
+            p.icon(GLYPH_STOP, cx_r, 11.0, theme.text);
+            hits.push(HitRegion { rect: cx_r, action: Action::Widget(WidgetAction::Stop), drag: false });
+            return;
+        }
         let list = minute_columns(inner) == 1;
         for (m, b) in MINUTES.into_iter().zip(minute_rows(inner)) {
             p.round_rect(b, (b.h / 2.0).min(14.0), faint(theme.text, BUTTON_ALPHA));
@@ -470,9 +505,25 @@ impl Panel for WidgetsPanel {
                 }
             }
             WidgetAction::Start(m) => {
+                self.stop_editing();
                 self.pomodoro = Pomodoro::default();
                 self.timer = self.timer.start(*m, now_ms());
                 timer::wait(self.timer, ctx.tx.clone());
+            }
+            WidgetAction::EditTimer => {
+                self.editing = false;
+                self.editing_timer = true;
+                self.field.text = self.timer.left(now_ms()).map(left_text).unwrap_or_default();
+                self.field.focus(ctx.hwnd);
+            }
+            WidgetAction::StartTypedTimer => {
+                let text = self.field.text.trim().to_string();
+                self.stop_editing();
+                if let Some(ms) = parse_duration_ms(&text) {
+                    self.pomodoro = Pomodoro::default();
+                    self.timer = self.timer.start_ms(ms, now_ms());
+                    timer::wait(self.timer, ctx.tx.clone());
+                }
             }
             WidgetAction::StartPomodoro => {
                 let (p, t) = Pomodoro::start(now_ms(), self.timer.run, self.pomo_durations);
@@ -493,6 +544,7 @@ impl Panel for WidgetsPanel {
                 timer::wait(self.timer, ctx.tx.clone());
             }
             WidgetAction::Stop => {
+                self.stop_editing();
                 self.pomodoro = Pomodoro::default();
                 self.timer = self.timer.stop();
             }
@@ -548,7 +600,7 @@ impl Panel for WidgetsPanel {
     }
 
     fn tick_ms(&self) -> Option<u32> {
-        Some(TICK_MS)
+        matches!(self.timer.state, State::Running { .. }).then_some(TICK_MS)
     }
 
     fn on_char(&mut self, c: char, ctx: &mut Ctx) -> bool {
@@ -558,8 +610,15 @@ impl Panel for WidgetsPanel {
         match c {
             '\r' => {
                 let text = self.field.text.trim().to_string();
+                let was_timer = self.editing_timer;
                 self.stop_editing();
-                if text.contains(',') {
+                if was_timer {
+                    if let Some(ms) = parse_duration_ms(&text) {
+                        self.pomodoro = Pomodoro::default();
+                        self.timer = self.timer.start_ms(ms, now_ms());
+                        timer::wait(self.timer, ctx.tx.clone());
+                    }
+                } else if text.contains(',') {
                     // Said which one already.
                     self.save_place(text, ctx);
                 } else if !text.is_empty() {
