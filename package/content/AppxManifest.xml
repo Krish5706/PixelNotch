@@ -10,8 +10,8 @@
   IgnorableNamespaces="uap uap3 uap10 rescap">
   <Identity Name="PixelPerch.Personal" Publisher="CN=PixelPerch Dev" Version="1.0.2.0" ProcessorArchitecture="x64" />
   <Properties>
-    <DisplayName>PixelPerch</DisplayName>
-    <PublisherDisplayName>PixelPerch Dev</PublisherDisplayName>
+    <DisplayName>PixelNotch</DisplayName>
+    <PublisherDisplayName>PixelNotch Dev</PublisherDisplayName>
     <Logo>Assets\logo.png</Logo>
     <uap10:AllowExternalContent>true</uap10:AllowExternalContent>
   </Properties>

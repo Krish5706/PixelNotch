@@ -382,11 +382,7 @@ impl WidgetsPanel {
         p.round_rect(r, RADIUS, faint(theme.text, TILE_ALPHA));
         let inner = r.inset(PAD);
         let mid = |size, weight, color| TextStyle { align: Align::Center, ..style(size, weight, color) };
-        p.text(tr("Timer"), RectF { h: 18.0, w: (inner.w - 42.0).max(30.0), ..inner }, &style(13.0, 600, theme.text));
-        let pomo = RectF { x: inner.x + inner.w - 40.0, y: inner.y, w: 40.0, h: 18.0 };
-        p.round_rect(pomo, 9.0, faint(theme.accent, 0x26));
-        p.text(tr("Pomo"), pomo, &mid(10.0, 600, theme.accent));
-        hits.push(HitRegion { rect: pomo, action: Action::Widget(WidgetAction::StartPomodoro), drag: false });
+        p.text(tr("Timer"), RectF { h: 18.0, ..inner }, &style(13.0, 600, theme.text));
         let list = minute_columns(inner) == 1;
         for (m, b) in MINUTES.into_iter().zip(minute_rows(inner)) {
             p.round_rect(b, (b.h / 2.0).min(14.0), faint(theme.text, BUTTON_ALPHA));

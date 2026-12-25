@@ -582,10 +582,13 @@ impl Painter<'_> {
         self.upright(r, |_, r| unsafe {
             let mut was = Matrix3x2::default();
             ctx.GetTransform(&mut was);
+            let clip = D2D_RECT_F { left: r.x, top: r.y, right: r.x + r.w, bottom: r.y + r.h };
+            ctx.PushAxisAlignedClip(&clip, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
             let k = r.w.min(r.h) / SVG_SIDE;
             ctx.SetTransform(&(Matrix3x2 { m11: k, m12: 0.0, m21: 0.0, m22: k, m31: r.x, m32: r.y } * was));
             ctx.DrawSvgDocument(doc);
             ctx.SetTransform(&was);
+            ctx.PopAxisAlignedClip();
         });
     }
 
