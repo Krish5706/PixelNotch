@@ -346,8 +346,8 @@ impl Panel for HabitPanel {
         self.confirm_delete = None;
         self.scroll = 0.0;
         self.selected = None;
-        self.habits.clear();
-        self.habits.shrink_to_fit();
+        self.items.clear();
+        self.items.shrink_to_fit();
         self.file = None;
     }
 
