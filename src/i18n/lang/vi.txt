@@ -709,7 +709,6 @@ Search on the dock	Tìm kiếm trên thanh dock
 Opens Windows' search	Mở tìm kiếm của Windows
 Start on the dock	Start trên dock
 Off: the Windows key still opens Start	Tắt: phím Windows vẫn mở Start
-Todo	Việc cần làm
 {} done	Đã xong {}
 Clock while music plays	Đồng hồ khi đang phát nhạc
 On the closed island, between the cover and the bars	Trên đảo khi đóng, giữa ảnh bìa và các thanh nhạc
@@ -750,7 +749,6 @@ Day rollover hour	Day rollover hour
 Focus session length	Focus session length
 Freq	Freq
 Habit tracker	Habit tracker
-Habits	Habits
 Hide paused	Hide paused
 Hour when a new habit day starts (0 = midnight)	Hour when a new habit day starts (0 = midnight)
 In progress	In progress
@@ -759,7 +757,6 @@ Island (Light)	Island (Light)
 Long break after 4 focus sessions	Long break after 4 focus sessions
 No habits yet	No habits yet
 Planned	Planned
-Pomo	Pomo
 Pomodoro auto-start	Pomodoro auto-start
 Pomodoro focus	Pomodoro focus
 Pomodoro long break	Pomodoro long break

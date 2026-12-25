@@ -709,7 +709,6 @@ Pop up when Windows' banners are off	Windows 알림 배너를 꺼도 팝업 표�
 Turn off an app's banners in Windows to see it only here	아일랜드에서만 알림을 보려면 Windows에서 해당 앱의 알림 배너를 끄세요
 Start on the dock	독에 시작 단추
 Off: the Windows key still opens Start	끄기: Windows 키로 계속 시작을 열 수 있습니다
-Todo	할 일
 {} done	완료 {}개
 Clock while music plays	음악 재생 중에도 시계 표시
 On the closed island, between the cover and the bars	닫힌 아일랜드에서 커버와 막대 사이에 표시
@@ -750,7 +749,6 @@ Day rollover hour	Day rollover hour
 Focus session length	Focus session length
 Freq	Freq
 Habit tracker	Habit tracker
-Habits	Habits
 Hide paused	Hide paused
 Hour when a new habit day starts (0 = midnight)	Hour when a new habit day starts (0 = midnight)
 In progress	In progress
@@ -759,7 +757,6 @@ Island (Light)	Island (Light)
 Long break after 4 focus sessions	Long break after 4 focus sessions
 No habits yet	No habits yet
 Planned	Planned
-Pomo	Pomo
 Pomodoro auto-start	Pomodoro auto-start
 Pomodoro focus	Pomodoro focus
 Pomodoro long break	Pomodoro long break

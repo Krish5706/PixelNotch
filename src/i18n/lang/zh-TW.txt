@@ -709,7 +709,6 @@ Pop up when Windows' banners are off	Windows 通知橫幅關閉時仍跳出提�
 Turn off an app's banners in Windows to see it only here	在 Windows 中關閉該應用程式的通知橫幅，即可只在靈動島檢視提醒
 Start on the dock	在工作列上顯示“開始”
 Off: the Windows key still opens Start	關閉：仍可用 Windows 鍵開啟“開始”
-Todo	待辦
 {} done	已完成 {} 項
 Clock while music plays	播放音樂時顯示時鐘
 On the closed island, between the cover and the bars	在收起的靈動島上，位於封面和音柱之間
@@ -750,7 +749,6 @@ Day rollover hour	Day rollover hour
 Focus session length	Focus session length
 Freq	Freq
 Habit tracker	Habit tracker
-Habits	Habits
 Hide paused	Hide paused
 Hour when a new habit day starts (0 = midnight)	Hour when a new habit day starts (0 = midnight)
 In progress	In progress
@@ -759,7 +757,6 @@ Island (Light)	Island (Light)
 Long break after 4 focus sessions	Long break after 4 focus sessions
 No habits yet	No habits yet
 Planned	Planned
-Pomo	Pomo
 Pomodoro auto-start	Pomodoro auto-start
 Pomodoro focus	Pomodoro focus
 Pomodoro long break	Pomodoro long break

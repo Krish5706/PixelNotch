@@ -709,7 +709,6 @@ Search on the dock	Dock'ta arama
 Opens Windows' search	Windows aramasını açar
 Start on the dock	Dock'ta Başlat
 Off: the Windows key still opens Start	Kapalı: Windows tuşu Başlat'ı yine açar
-Todo	Yapılacaklar
 {} done	{} tamamlandı
 Clock while music plays	Müzik çalarken saat
 On the closed island, between the cover and the bars	Kapalı adada, kapak ile çubukların arasında
@@ -750,7 +749,6 @@ Day rollover hour	Day rollover hour
 Focus session length	Focus session length
 Freq	Freq
 Habit tracker	Habit tracker
-Habits	Habits
 Hide paused	Hide paused
 Hour when a new habit day starts (0 = midnight)	Hour when a new habit day starts (0 = midnight)
 In progress	In progress
@@ -759,7 +757,6 @@ Island (Light)	Island (Light)
 Long break after 4 focus sessions	Long break after 4 focus sessions
 No habits yet	No habits yet
 Planned	Planned
-Pomo	Pomo
 Pomodoro auto-start	Pomodoro auto-start
 Pomodoro focus	Pomodoro focus
 Pomodoro long break	Pomodoro long break

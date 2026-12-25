@@ -709,7 +709,6 @@ Pop up when Windows' banners are off	Windows के बैनर बंद ह�
 Turn off an app's banners in Windows to see it only here	सूचनाएँ सिर्फ़ आइलैंड पर देखने के लिए Windows में उस ऐप के बैनर बंद करें
 Start on the dock	डॉक पर Start
 Off: the Windows key still opens Start	बंद: Windows कुंजी से Start अब भी खुलता है
-Todo	कार्य सूची
 {} done	{} पूरे
 Clock while music plays	संगीत चलते समय घड़ी
 On the closed island, between the cover and the bars	बंद आइलैंड पर, कवर और बार के बीच
@@ -750,7 +749,6 @@ Day rollover hour	Day rollover hour
 Focus session length	Focus session length
 Freq	Freq
 Habit tracker	Habit tracker
-Habits	Habits
 Hide paused	Hide paused
 Hour when a new habit day starts (0 = midnight)	Hour when a new habit day starts (0 = midnight)
 In progress	In progress
@@ -759,7 +757,6 @@ Island (Light)	Island (Light)
 Long break after 4 focus sessions	Long break after 4 focus sessions
 No habits yet	No habits yet
 Planned	Planned
-Pomo	Pomo
 Pomodoro auto-start	Pomodoro auto-start
 Pomodoro focus	Pomodoro focus
 Pomodoro long break	Pomodoro long break

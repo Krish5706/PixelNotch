@@ -8,6 +8,8 @@
 7-Day
 A note before events
 A thin strip at the end of the dock
+AI
+AI apps on this PC, a website, or any program
 About this PC
 Accent colour
 Accessibility
@@ -17,16 +19,13 @@ Add a reminder, e.g. Meeting 15:30
 Add a task, e.g. Pay rent friday
 Add a time, like 6pm or tomorrow
 Add your own
-admin
-AI
-AI apps on this PC, a website, or any program
 Airplane mode
 All
 All apps
 All day
 Allow it in Windows Settings › Privacy & security › Notifications
-Alt+`
 Alt+Space
+Alt+`
 Always
 Always show clock in fullscreen
 Animation speed
@@ -60,6 +59,7 @@ Brightness
 Brightness can't be changed on this screen
 Built-in screen
 Busy
+CPU
 Calendar
 Calm
 Camera
@@ -124,11 +124,11 @@ Couldn't keep a copy of your own wallpaper, so nothing was changed
 Couldn't save the picture
 Couldn't save the picture: {}
 Counts an app's new notifications on its icon
-CPU
 Ctrl+Print Screen
 Ctrl+Shift+S
 Ctrl+Shift+Space
 Ctrl+Space
+DISK
 Daily
 Data & about
 Data folder
@@ -144,7 +144,6 @@ Desktop PCs only
 Device Manager
 Disconnect
 Disconnected
-DISK
 Disk Management
 Display
 Down and up beside the icon, every second
@@ -196,6 +195,7 @@ From the section you switch "Daily" on for in the Wallpapers tab
 From the top
 Full over maximised windows
 Full width
+GPU
 Game Mode
 Games and videos get the whole screen
 Gap from edge
@@ -208,12 +208,10 @@ GitHub couldn't be asked
 Glass
 Goal
 Google Calendar, Outlook or Todoist, by their secret link
-GPU
 Graphite
 Group Policy
 Habit
 Habit tracker
-Habits
 Hang from the edge like the notch, or float above it
 Hanging
 Hanging joins the top edge like a laptop notch
@@ -235,12 +233,12 @@ How long volume, caps lock… popups stay
 How quickly the island opens and closes
 How thick the dock is
 How thick the line is over maximised windows
+IME mode
 Icon size
 Icon zoom
 Icons grow under the pointer
 Icons on a side dock
 Images
-IME mode
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes
 In progress
 In {} days
@@ -251,8 +249,8 @@ Install update
 Installed apps
 Installing. Windows asks for your permission for notifications…
 Installing…
-Into another format
 Into Word it needs Office or LibreOffice
+Into another format
 Island
 Island (Dark)
 Island (Light)
@@ -314,7 +312,6 @@ Microphone in use
 Microphone is muted
 Microphone mute
 Microphone on the dock
-min
 Minimal
 Mirror Windows notifications in the island
 Missed {} — Mark skipped
@@ -322,12 +319,12 @@ Mobile hotspot
 Mobile hotspot isn't available on this connection
 Mono
 Mono audio
+More Bluetooth settings
+More Wi-Fi settings
 More accessibility settings
 More apps
-More Bluetooth settings
 More display settings
 More files
-More Wi-Fi settings
 Mostly clear
 Mouse
 Move
@@ -335,12 +332,13 @@ Multitasking
 Music
 Muted
 Muted apps
+NET
+NPU
 Narrator
 Nature
 Nearby sharing
-Needs a password: opening Windows' Wi-Fi list
 Needs Office or LibreOffice (free)
-NET
+Needs a password: opening Windows' Wi-Fi list
 Network and internet
 Network connections
 Network on the dock
@@ -355,6 +353,7 @@ Next: {}
 Night light
 Night light can't be changed on this Windows build
 No AI apps found on this PC.
+No Wi-Fi adapter
 No app is playing sound
 No app matches
 No habits yet
@@ -367,7 +366,6 @@ No paired devices
 No place by that name
 No screenshot
 No sound device
-No Wi-Fi adapter
 No wireless displays found
 None. Use the bell-off button on a notification to mute its app.
 None. Use the button on a clipboard item to skip its app.
@@ -379,7 +377,6 @@ Not connected
 Not converted
 Not converted: {}
 Not converted: {} and {} more
-not on this PC yet
 Not read yet
 Not saved. PixelNotch can't write to its folder: {}
 Not saved. There is a mistake in config.toml.
@@ -402,8 +399,6 @@ Notifications in the island
 Notifications need your permission
 Notifications: not set up yet: see the Notifications tab
 Notifications: set up
-now
-NPU
 Ocean
 Of the words in the island, the dock and Settings
 Off
@@ -424,26 +419,27 @@ Only read: PixelNotch never changes your calendar.
 Only that screen's
 Opacity
 Open
+Open Google Calendar's settings with the button below.
+Open Outlook's shared calendar settings with the button below.
+Open PixelNotch when you sign in
+Open Todoist's integration settings with the button below.
 Open after hovering
 Open config file
 Open corners
 Open data folder
-Open Google Calendar's settings with the button below.
 Open height
 Open island
 Open island key
 Open network
-Open Outlook's shared calendar settings with the button below.
-Open PixelNotch when you sign in
-Open Todoist's integration settings with the button below.
 Open width
 Open {}
+Opens Windows' search
 Opens or closes the island from any app
 Opens the Search tab from any app
-Opens Windows' search
 Or copy a website's link or a program's path, then press Paste link.
 Other screen
 Over maximised windows
+PC screen only
 Paired
 Partly cloudy
 Paste link
@@ -451,29 +447,26 @@ Paste on click
 Pause notch
 Paused
 Paused · {}d
-PC screen only
 Permission wasn't given
-permission wasn't given
 Photos
 Pick an area or a window, from any app
 Pin to taskbar
 Pinned
 Pinned items are always kept
+PixelNotch Settings
+PixelNotch Setup
 PixelNotch is removed
 PixelNotch is running
 PixelNotch is still in use: {}
 PixelNotch is still running and couldn't be closed: {}
 PixelNotch isn't in that folder any more
 PixelNotch needs Windows 11, or Windows 10 version 2004 or later.
-PixelNotch Settings
-PixelNotch Setup
 PixelNotch's controls on the island, or Windows' quick settings
 PixelNotch's own dock
 Planned
 Player doesn't report progress
 Player to follow
 Point at the closed island, or click it
-Pomo
 Pomodoro auto-start
 Pomodoro focus
 Pomodoro long break
@@ -496,8 +489,8 @@ Quick Controls
 Quick settings
 Quick settings button
 Quit
-Rain
 RAM
+Rain
 Ready to paste; each one is saved in your Screenshots folder too
 Recent
 Recovery
@@ -541,17 +534,17 @@ Settings error
 Settings, notes, tasks and reminders in one file
 Shape
 Short break length
+Show Windows taskbar
+Show Windows' taskbar
 Show desktop
 Show hidden icons
 Show it
 Show notch
 Show notifications
 Show paused
-Show the current line on the closed island while playing
 Show the Habits tab in the island
+Show the current line on the closed island while playing
 Show tray icon
-Show Windows taskbar
-Show Windows' taskbar
 Showers
 Shown beside the time; Windows means your short date
 Shown when you have more than one; a click switches
@@ -604,6 +597,7 @@ Tasks
 Temperature
 Text
 Text size
+That PDF can't be read
 That calendar is here already.
 That device can only be connected from Windows' Bluetooth settings
 That didn't work
@@ -614,10 +608,10 @@ That folder can't be written to
 That isn't a calendar link: copy the link first, then press Paste link.
 That kind of file can't be converted
 That link gives a web page, not a calendar: copy the secret (iCal) address.
-That PDF can't be read
 That picture couldn't be written
 That time is over
 The AI tab is full: hide one to add another.
+The Windows logo in your accent colour, or in Windows' blue
 The backup couldn't be restored. Nothing was changed.
 The backup couldn't be saved.
 The clipboard has no link or program path.
@@ -633,14 +627,12 @@ The update couldn't be put in place. Nothing has changed.
 The update is being fetched again
 The weather service didn't answer
 The window couldn't be opened.
-The Windows logo in your accent colour, or in Windows' blue
 Their copies stay out of the history
 Theme
 Theme, shape and size of the island
 Themes
 Themes without an accent of their own use it, and follow when it changes
 Then go to another folder or app and drag them out again
-there is no app to update
 There is no room for the pictures
 There is no room to work in
 There is no update
@@ -653,8 +645,8 @@ This file can't be made into that format
 This file can't be read: {}
 This file couldn't be converted
 This file isn't whole ({} names)
-This is no PixelNotch backup, or it is damaged.
 This is PixelNotch {}
+This is no PixelNotch backup, or it is damaged.
 This is the newest
 This needs Microsoft Office or LibreOffice
 This replaces your settings, notes, tasks and reminders.
@@ -667,7 +659,6 @@ Today
 Today {} to {}
 Today {}/{}
 Today's
-Todo
 Tomorrow
 Tools
 Top
@@ -685,7 +676,6 @@ Turn on the color filter shortcut in Settings once
 Type
 Type your town to see it here
 Typing
-under 1 min
 Under the record: the apps' icons, without their names
 Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.
 Unknown title
@@ -701,6 +691,7 @@ Updates
 Updates come from the Microsoft Store
 Use PixelNotch's taskbar
 Use Planned, In Progress and Completed in Todo
+VPN
 Vector logo shown in Settings
 Version {}
 Violet
@@ -710,7 +701,6 @@ Volume mixer
 Volume per app
 Volume with the wheel
 Volume, Wi-Fi and more in one click
-VPN
 Wait for this one first
 Wallpaper
 Wallpapers
@@ -738,6 +728,8 @@ Wi-Fi or cable; a click shows how fast it is
 Wider while music plays, with the title and artist beside the cover
 Widgets
 Windows
+Windows Security
+Windows Update
 Windows accent colour
 Windows asks for your permission once
 Windows asks once; PixelNotch then restarts
@@ -760,9 +752,7 @@ Windows kept {} on
 Windows notifications in the island
 Windows refused the change
 Windows refused the change ({})
-Windows Security
 Windows tool
-Windows Update
 Windows' folder wasn't found
 Windows' picture support is missing
 Windows' search isn't running, so files are left out
@@ -782,6 +772,14 @@ Your calendars
 Your info
 Your {} minute timer
 Yours
+admin
+min
+not on this PC yet
+now
+permission wasn't given
+there is no app to update
+under 1 min
+{} PDFs
 {} a day
 {} bytes
 {} days ago
@@ -798,7 +796,6 @@ Yours
 {} min
 {} more, scroll here
 {} on the shelf
-{} PDFs
 {} pictures
 {} presentations
 {} sound files
