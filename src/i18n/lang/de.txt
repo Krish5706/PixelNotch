@@ -20,6 +20,7 @@ AI apps on this PC, a website, or any program	KI-Apps auf diesem PC, eine Websit
 About this PC	Info
 Accent colour	Akzentfarbe
 Accessibility	Barrierefreiheit
+Actions	Actions
 Activation	Aktivierung
 Add a habit, e.g. Drink water	Add a habit, e.g. Drink water
 Add a reminder, e.g. Meeting 15:30	Erinnerung hinzufügen, z. B. Besprechung 15:30
@@ -216,6 +217,7 @@ Force end	Beenden erzwingen
 Forest	Wald
 Found 1 event in {} ✓	Found 1 event in {} ✓
 Found {} events in {} ✓	Found {} events in {} ✓
+Frequency	Frequency
 Frequent	Häufig
 From the section you switch "Daily" on for in the Wallpapers tab	Aus dem Bereich, für den Sie im Tab „Hintergründe“ „Täglich“ aktivieren
 From the top	Oben
@@ -513,6 +515,7 @@ Power plans	Energiesparpläne
 Press Enter to save	Zum Speichern Eingabe drücken
 Preview files with Space	Dateivorschau mit Leertaste
 Printers and scanners	Drucker und Scanner
+Priority	Priority
 Privacy and security	Datenschutz und Sicherheit
 Programs and Features	Programme und Features
 Project	Projizieren
@@ -614,6 +617,7 @@ Start time	Start time
 Start with Windows	Mit Windows starten
 Startup apps	Autostart-Apps
 Startup, updates and where the island shows	Autostart, Updates und Anzeigeort der Insel
+Status	Status
 Steady	Steady
 Sticky keys	Einrastfunktion
 Sticky keys aren't available	Einrastfunktion nicht verfügbar
@@ -690,6 +694,7 @@ This is the newest	Das ist die neueste Version
 This needs Microsoft Office or LibreOffice	Dafür ist Microsoft Office oder LibreOffice nötig
 This replaces your settings, notes, tasks and reminders.	Das ersetzt deine Einstellungen, Notizen, Aufgaben und Erinnerungen.
 Thunderstorm	Gewitter
+Time of day	Time of day
 Time's up	Zeit abgelaufen
 Timer	Timer
 To drag out again anywhere	Zum späteren Herausziehen an beliebiger Stelle

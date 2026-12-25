@@ -80,6 +80,8 @@ pub enum HabitAction {
     EditEndTime,
     EditBreakTime,
     EditAlarm,
+    ToggleAlarmPause,
+    ClearAlarm,
 }
 
 const CONFIRM_MS: u64 = 3000;
@@ -373,7 +375,7 @@ impl HabitPanel {
         let saved_r = RectF { x: head.x + head.w - 82.0, y: head.y + 4.0, w: 48.0, h: 20.0 };
         p.round_rect(saved_r, 10.0, faint(theme.text, 0x10));
         p.text(tr("Saved"), saved_r, &TextStyle { size: 10.0, weight: 600, color: theme.subtext, align: Align::Center, ..TextStyle::default() });
-        let title_r = RectF { x: head.x + 32.0, w: head.w - 118.0, ..head };
+        let title_r = RectF { x: head.x + 36.0, w: head.w - 122.0, ..head };
         if self.detail_field == DetailField::Title {
             p.round_rect(title_r, 6.0, faint(theme.text, 0x1E));
             self.field.draw(p, RectF { x: title_r.x + 6.0, w: title_r.w - 12.0, ..title_r }, tr("Habit name"), 13.0);
@@ -418,6 +420,8 @@ impl HabitPanel {
         push_hit(hits, r2, Action::Habit(HabitAction::CycleCategory));
         y += row_h + 6.0;
 
+        p.text(tr("Status"), RectF { x: body.x, y, w: cw, h: 14.0 }, &TextStyle { size: 10.5, weight: 600, color: theme.subtext, ..TextStyle::default() });
+        y += 16.0;
         let cur_st = h.status_on(today);
         let statuses = [
             (tr("Planned"), TaskStatus::Planned),
@@ -435,6 +439,8 @@ impl HabitPanel {
         }
         y += row_h + 6.0;
 
+        p.text(tr("Actions"), RectF { x: body.x, y, w: cw, h: 14.0 }, &TextStyle { size: 10.5, weight: 600, color: theme.subtext, ..TextStyle::default() });
+        y += 16.0;
         let skip_b = RectF { x: body.x, y, w: half_w, h: row_h };
         let paused_b = RectF { x: body.x + half_w + 6.0, y, w: half_w, h: row_h };
         let is_skip = h.skipped_on(today);
@@ -449,6 +455,8 @@ impl HabitPanel {
         // Section 2: Schedule
         p.text(tr("Schedule"), RectF { x: body.x, y, w: cw, h: sec_h }, &TextStyle { size: 11.5, weight: 700, color: theme.subtext, ..TextStyle::default() });
         y += sec_h + 4.0;
+        p.text(tr("Frequency"), RectF { x: body.x, y, w: cw, h: 14.0 }, &TextStyle { size: 10.5, weight: 600, color: theme.subtext, ..TextStyle::default() });
+        y += 16.0;
         let freqs: [(&str, bool, HabitAction); 5] = [
             (tr("Daily"), matches!(h.frequency, Frequency::Daily), HabitAction::SetFrequency(Frequency::Daily)),
             (tr("Weekly"), matches!(h.frequency, Frequency::Weekly), HabitAction::SetFrequency(Frequency::Weekly)),
@@ -484,6 +492,8 @@ impl HabitPanel {
             y += row_h + 6.0;
         }
 
+        p.text(tr("Time of day"), RectF { x: body.x, y, w: cw, h: 14.0 }, &TextStyle { size: 10.5, weight: 600, color: theme.subtext, ..TextStyle::default() });
+        y += 16.0;
         let times = [
             (tr("Anytime"), TimeOfDay::Anytime),
             (tr("Morning"), TimeOfDay::Morning),
@@ -545,27 +555,41 @@ impl HabitPanel {
         p.text(tr("Reminders"), RectF { x: body.x, y, w: cw, h: sec_h }, &TextStyle { size: 11.5, weight: 700, color: theme.subtext, ..TextStyle::default() });
         y += sec_h + 4.0;
         if self.detail_field == DetailField::Alarm {
-            let r = RectF { x: body.x, y, w: cw, h: row_h };
+            let r = RectF { x: body.x, y, w: cw - 30.0, h: row_h };
             p.round_rect(r, 7.0, faint(theme.accent, 0x22));
             p.text(&format!("{}:", tr("Alarm")), RectF { x: r.x + 10.0, w: 56.0, ..r }, &TextStyle { size: 11.0, weight: 600, color: theme.accent, ..TextStyle::default() });
             self.field.draw(p, RectF { x: r.x + 68.0, w: (r.w - 78.0).max(60.0), ..r }, tr("e.g. 8:00 am, 20:30"), 11.5);
+            let cancel_r = RectF { x: r.x + r.w + 4.0, y, w: 26.0, h: row_h };
+            p.round_rect(cancel_r, 7.0, faint(theme.text, 0x14));
+            p.icon(GLYPH_REMOVE, cancel_r, 10.5, theme.subtext);
+            push_hit(hits, cancel_r, Action::Habit(HabitAction::ClearAlarm));
         } else {
             let has_alarm = h.reminder.is_some();
-            let right_btns = if has_alarm { 76.0 } else { 30.0 };
+            let right_btns = if has_alarm { 134.0 } else { 60.0 };
             let alarm_r = RectF { x: body.x, y, w: cw - right_btns, h: row_h };
             p.round_rect(alarm_r, 7.0, faint(theme.text, 0x14));
-            let alarm_txt = match h.reminder.as_deref() {
-                Some(v) => format!("{}: {}", tr("Alarm"), fmt_12h(v)),
-                None => format!("{}: {}", tr("Alarm"), tr("Add alarm")),
+            let alarm_txt = match (h.reminder.as_deref(), h.alarm_paused) {
+                (Some(v), true) => format!("{}: {} ({})", tr("Alarm"), fmt_12h(v), tr("Paused")),
+                (Some(v), false) => format!("{}: {}", tr("Alarm"), fmt_12h(v)),
+                (None, _) => format!("{}: {}", tr("Alarm"), tr("Add alarm")),
             };
-            p.text(&alarm_txt, RectF { x: alarm_r.x + 10.0, w: alarm_r.w - 20.0, ..alarm_r }, &TextStyle { size: 11.5, color: if has_alarm { theme.text } else { theme.subtext }, ..TextStyle::default() });
+            p.text(&alarm_txt, RectF { x: alarm_r.x + 10.0, w: alarm_r.w - 20.0, ..alarm_r }, &TextStyle { size: 11.5, color: if has_alarm && !h.alarm_paused { theme.text } else { theme.subtext }, ..TextStyle::default() });
             push_hit(hits, alarm_r, Action::Habit(HabitAction::EditAlarm));
-            let cyc = RectF { x: alarm_r.x + alarm_r.w + 4.0, y, w: 26.0, h: row_h };
-            p.round_rect(cyc, 7.0, faint(theme.text, 0x14));
-            p.icon('\u{E823}', cyc, 11.0, theme.subtext);
-            push_hit(hits, cyc, Action::Habit(HabitAction::ToggleReminder));
+            let edit_b = RectF { x: alarm_r.x + alarm_r.w + 4.0, y, w: 26.0, h: row_h };
+            p.round_rect(edit_b, 7.0, faint(theme.text, 0x14));
+            p.icon(GLYPH_EDIT, edit_b, 10.5, theme.subtext);
+            push_hit(hits, edit_b, Action::Habit(HabitAction::EditAlarm));
+            let play_b = RectF { x: edit_b.x + 30.0, y, w: 26.0, h: row_h };
+            let active = has_alarm && !h.alarm_paused;
+            p.round_rect(play_b, 7.0, faint(if active { theme.accent } else { theme.text }, if active { 0x22 } else { 0x14 }));
+            p.icon(if active { '\u{E769}' } else { '\u{E768}' }, play_b, 10.5, if active { theme.accent } else { theme.text });
+            push_hit(hits, play_b, Action::Habit(HabitAction::ToggleAlarmPause));
             if let Some(v) = h.reminder.as_deref() {
-                let ap = RectF { x: cyc.x + 30.0, y, w: 42.0, h: row_h };
+                let cancel_b = RectF { x: play_b.x + 30.0, y, w: 26.0, h: row_h };
+                p.round_rect(cancel_b, 7.0, faint(theme.text, 0x14));
+                p.icon(GLYPH_REMOVE, cancel_b, 10.5, theme.subtext);
+                push_hit(hits, cancel_b, Action::Habit(HabitAction::ClearAlarm));
+                let ap = RectF { x: cancel_b.x + 30.0, y, w: 40.0, h: row_h };
                 let ap_lbl = parse_hhmm(v).map(|m| if m >= 12 * 60 { "PM" } else { "AM" }).unwrap_or("AM");
                 p.round_rect(ap, 7.0, faint(theme.accent, 0x22));
                 p.text(ap_lbl, ap, &TextStyle { size: 10.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
@@ -655,7 +679,7 @@ impl Panel for HabitPanel {
         let now = remind::now();
         if self.last_alarm_min != now {
             let hhmm = local_hhmm(now);
-            let due = self.items.iter().any(|h| !h.paused && h.reminder.as_deref() == Some(hhmm.as_str()));
+            let due = self.items.iter().any(|h| !h.paused && !h.alarm_paused && h.reminder.as_deref() == Some(hhmm.as_str()));
             self.last_alarm_min = now;
             if due {
                 unsafe { let _ = MessageBeep(MB_ICONINFORMATION); }
@@ -708,6 +732,27 @@ impl Panel for HabitPanel {
                     self.detail_field = DetailField::Alarm;
                     self.field.text = h.reminder.as_deref().map(fmt_12h).unwrap_or_default();
                     self.field.focus(ctx.hwnd);
+                }
+            }
+            HabitAction::ToggleAlarmPause => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    if h.reminder.is_none() {
+                        h.reminder = Some("08:00".into());
+                        h.alarm_paused = false;
+                    } else {
+                        h.alarm_paused = !h.alarm_paused;
+                    }
+                    self.save();
+                }
+            }
+            HabitAction::ClearAlarm => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    h.reminder = None;
+                    h.alarm_paused = false;
+                    self.detail_field = DetailField::Checklist;
+                    self.field.text.clear();
+                    self.field.release();
+                    self.save();
                 }
             }
             HabitAction::EditChecklist(ci) => {

@@ -67,6 +67,8 @@ pub enum TodoAction {
     EditEndTime,
     EditBreakTime,
     EditAlarm,
+    ToggleAlarmPause,
+    ClearAlarm,
     EditChecklist(usize),
     Back,
     SetStatus(TaskStatus),
@@ -176,6 +178,7 @@ impl TodoPanel {
             break_time: None,
             time_of_day: TimeOfDay::Anytime,
             reminder,
+            alarm_paused: false,
             overdue_alert: true,
             checklist: Vec::new(),
             added_ms,
@@ -404,6 +407,8 @@ impl TodoPanel {
         // Section 1: Basics
         p.text(tr("Basics"), RectF { x: body.x, y, w: cw, h: sec_h }, &TextStyle { size: 11.5, weight: 700, color: theme.subtext, ..TextStyle::default() });
         y += sec_h + 4.0;
+        p.text(tr("Status"), RectF { x: body.x, y, w: cw, h: 14.0 }, &TextStyle { size: 10.5, weight: 600, color: theme.subtext, ..TextStyle::default() });
+        y += 16.0;
         let statuses = [
             (tr("Planned"), TaskStatus::Planned),
             (tr("In progress"), TaskStatus::InProgress),
@@ -420,6 +425,8 @@ impl TodoPanel {
         }
         y += row_h + 6.0;
 
+        p.text(tr("Priority"), RectF { x: body.x, y, w: cw, h: 14.0 }, &TextStyle { size: 10.5, weight: 600, color: theme.subtext, ..TextStyle::default() });
+        y += 16.0;
         let prios = [
             (tr("Low"), TaskPriority::Low),
             (tr("Medium"), TaskPriority::Medium),
@@ -449,6 +456,8 @@ impl TodoPanel {
         // Section 2: Schedule
         p.text(tr("Schedule"), RectF { x: body.x, y, w: cw, h: sec_h }, &TextStyle { size: 11.5, weight: 700, color: theme.subtext, ..TextStyle::default() });
         y += sec_h + 4.0;
+        p.text(tr("Time of day"), RectF { x: body.x, y, w: cw, h: 14.0 }, &TextStyle { size: 10.5, weight: 600, color: theme.subtext, ..TextStyle::default() });
+        y += 16.0;
         let times = [
             (tr("Anytime"), TimeOfDay::Anytime),
             (tr("Morning"), TimeOfDay::Morning),
@@ -535,27 +544,41 @@ impl TodoPanel {
         p.text(tr("Reminders"), RectF { x: body.x, y, w: cw, h: sec_h }, &TextStyle { size: 11.5, weight: 700, color: theme.subtext, ..TextStyle::default() });
         y += sec_h + 4.0;
         if self.detail_field == DetailField::Alarm {
-            let r = RectF { x: body.x, y, w: cw, h: row_h };
+            let r = RectF { x: body.x, y, w: cw - 30.0, h: row_h };
             p.round_rect(r, 7.0, faint(theme.accent, 0x22));
             p.text(&format!("{}:", tr("Alarm")), RectF { x: r.x + 10.0, w: 56.0, ..r }, &TextStyle { size: 11.0, weight: 600, color: theme.accent, ..TextStyle::default() });
             self.field.draw(p, RectF { x: r.x + 68.0, w: (r.w - 78.0).max(60.0), ..r }, tr("e.g. 8:00 am, 20:30"), 11.5);
+            let cancel_r = RectF { x: r.x + r.w + 4.0, y, w: 26.0, h: row_h };
+            p.round_rect(cancel_r, 7.0, faint(theme.text, 0x14));
+            p.icon(GLYPH_REMOVE, cancel_r, 10.5, theme.subtext);
+            push_hit(hits, cancel_r, Action::Todo(TodoAction::ClearAlarm));
         } else {
             let has_alarm = t.reminder.is_some();
-            let right_btns = if has_alarm { 76.0 } else { 30.0 };
+            let right_btns = if has_alarm { 134.0 } else { 60.0 };
             let alarm_r = RectF { x: body.x, y, w: cw - right_btns, h: row_h };
             p.round_rect(alarm_r, 7.0, faint(theme.text, 0x14));
-            let alarm_txt = match t.reminder.as_deref() {
-                Some(v) => format!("{}: {}", tr("Alarm"), fmt_12h(v)),
-                None => format!("{}: {}", tr("Alarm"), tr("Add alarm")),
+            let alarm_txt = match (t.reminder.as_deref(), t.alarm_paused) {
+                (Some(v), true) => format!("{}: {} ({})", tr("Alarm"), fmt_12h(v), tr("Paused")),
+                (Some(v), false) => format!("{}: {}", tr("Alarm"), fmt_12h(v)),
+                (None, _) => format!("{}: {}", tr("Alarm"), tr("Add alarm")),
             };
-            p.text(&alarm_txt, RectF { x: alarm_r.x + 10.0, w: alarm_r.w - 20.0, ..alarm_r }, &TextStyle { size: 11.5, color: if has_alarm { theme.text } else { theme.subtext }, ..TextStyle::default() });
+            p.text(&alarm_txt, RectF { x: alarm_r.x + 10.0, w: alarm_r.w - 20.0, ..alarm_r }, &TextStyle { size: 11.5, color: if has_alarm && !t.alarm_paused { theme.text } else { theme.subtext }, ..TextStyle::default() });
             push_hit(hits, alarm_r, Action::Todo(TodoAction::EditAlarm));
-            let cyc = RectF { x: alarm_r.x + alarm_r.w + 4.0, y, w: 26.0, h: row_h };
-            p.round_rect(cyc, 7.0, faint(theme.text, 0x14));
-            p.icon('\u{E823}', cyc, 11.0, theme.subtext);
-            push_hit(hits, cyc, Action::Todo(TodoAction::ToggleReminder));
+            let edit_b = RectF { x: alarm_r.x + alarm_r.w + 4.0, y, w: 26.0, h: row_h };
+            p.round_rect(edit_b, 7.0, faint(theme.text, 0x14));
+            p.icon(GLYPH_EDIT, edit_b, 10.5, theme.subtext);
+            push_hit(hits, edit_b, Action::Todo(TodoAction::EditAlarm));
+            let play_b = RectF { x: edit_b.x + 30.0, y, w: 26.0, h: row_h };
+            let active = has_alarm && !t.alarm_paused;
+            p.round_rect(play_b, 7.0, faint(if active { theme.accent } else { theme.text }, if active { 0x22 } else { 0x14 }));
+            p.icon(if active { '\u{E769}' } else { '\u{E768}' }, play_b, 10.5, if active { theme.accent } else { theme.text });
+            push_hit(hits, play_b, Action::Todo(TodoAction::ToggleAlarmPause));
             if let Some(v) = t.reminder.as_deref() {
-                let ap = RectF { x: cyc.x + 30.0, y, w: 42.0, h: row_h };
+                let cancel_b = RectF { x: play_b.x + 30.0, y, w: 26.0, h: row_h };
+                p.round_rect(cancel_b, 7.0, faint(theme.text, 0x14));
+                p.icon(GLYPH_REMOVE, cancel_b, 10.5, theme.subtext);
+                push_hit(hits, cancel_b, Action::Todo(TodoAction::ClearAlarm));
+                let ap = RectF { x: cancel_b.x + 30.0, y, w: 40.0, h: row_h };
                 let ap_lbl = parse_hhmm(v).map(|m| if m >= 12 * 60 { "PM" } else { "AM" }).unwrap_or("AM");
                 p.round_rect(ap, 7.0, faint(theme.accent, 0x22));
                 p.text(ap_lbl, ap, &TextStyle { size: 10.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
@@ -763,7 +786,7 @@ impl Panel for TodoPanel {
         let now = remind::now();
         if self.last_alarm_min != now {
             let hhmm = local_hhmm(now);
-            let due = self.items.iter().any(|t| !t.status.is_done() && t.reminder.as_deref() == Some(hhmm.as_str()));
+            let due = self.items.iter().any(|t| !t.status.is_done() && !t.alarm_paused && t.reminder.as_deref() == Some(hhmm.as_str()));
             self.last_alarm_min = now;
             if due {
                 unsafe { let _ = MessageBeep(MB_ICONINFORMATION); }
@@ -824,6 +847,27 @@ impl Panel for TodoPanel {
                     self.detail_field = DetailField::Alarm;
                     self.field.text = t.reminder.as_deref().map(fmt_12h).unwrap_or_default();
                     self.field.focus(ctx.hwnd);
+                }
+            }
+            TodoAction::ToggleAlarmPause => {
+                if let Some(t) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    if t.reminder.is_none() {
+                        t.reminder = Some("08:00".into());
+                        t.alarm_paused = false;
+                    } else {
+                        t.alarm_paused = !t.alarm_paused;
+                    }
+                    self.changed();
+                }
+            }
+            TodoAction::ClearAlarm => {
+                if let Some(t) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    t.reminder = None;
+                    t.alarm_paused = false;
+                    self.detail_field = DetailField::Checklist;
+                    self.field.text.clear();
+                    self.field.release();
+                    self.changed();
                 }
             }
             TodoAction::EditChecklist(ci) => {
@@ -1275,7 +1319,7 @@ mod tests {
     #[test]
     fn no_more_than_the_most_are_taken() {
         let mut t = TodoPanel::new();
-        t.items = (0..MOST).map(|i| Todo { text: i.to_string(), due: None, status: TaskStatus::Planned, priority: TaskPriority::Medium, category: "General".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, overdue_alert: true, checklist: Vec::new(), added_ms: 0 }).collect();
+        t.items = (0..MOST).map(|i| Todo { text: i.to_string(), due: None, status: TaskStatus::Planned, priority: TaskPriority::Medium, category: "General".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, overdue_alert: true, checklist: Vec::new(), added_ms: 0 }).collect();
         assert!(!t.add("one too many", NOW));
     }
 
@@ -1287,11 +1331,11 @@ mod tests {
         t.statuses = true;
         let ms = now_unix_ms() as u64;
         t.items = ordered(&[
-            Todo { text: "Pay rent".into(), due: Some(now + 3 * DAY_MIN), status: TaskStatus::InProgress, priority: TaskPriority::High, category: "General".into(), start_time: Some("09:00".into()), end_time: Some("09:30".into()), break_time: None, time_of_day: TimeOfDay::Morning, reminder: Some("08:55".into()), overdue_alert: true, checklist: Vec::new(), added_ms: ms },
-            Todo { text: "Call the dentist".into(), due: Some(now - 60), status: TaskStatus::Planned, priority: TaskPriority::Urgent, category: "Personal".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
-            Todo { text: "Buy a birthday present for Mira".into(), due: None, status: TaskStatus::Planned, priority: TaskPriority::Medium, category: "Personal".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
-            Todo { text: "Water the plants".into(), due: None, status: TaskStatus::Completed, priority: TaskPriority::Low, category: "General".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
-            Todo { text: "Send the report".into(), due: None, status: TaskStatus::Completed, priority: TaskPriority::Medium, category: "Work".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
+            Todo { text: "Pay rent".into(), due: Some(now + 3 * DAY_MIN), status: TaskStatus::InProgress, priority: TaskPriority::High, category: "General".into(), start_time: Some("09:00".into()), end_time: Some("09:30".into()), break_time: None, time_of_day: TimeOfDay::Morning, reminder: Some("08:55".into()), alarm_paused: false, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
+            Todo { text: "Call the dentist".into(), due: Some(now - 60), status: TaskStatus::Planned, priority: TaskPriority::Urgent, category: "Personal".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
+            Todo { text: "Buy a birthday present for Mira".into(), due: None, status: TaskStatus::Planned, priority: TaskPriority::Medium, category: "Personal".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
+            Todo { text: "Water the plants".into(), due: None, status: TaskStatus::Completed, priority: TaskPriority::Low, category: "General".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
+            Todo { text: "Send the report".into(), due: None, status: TaskStatus::Completed, priority: TaskPriority::Medium, category: "Work".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
         ]);
         crate::ui::painter::shot::tab(PanelId::Todo, |p, area, hits| t.draw(p, area, hits));
     }

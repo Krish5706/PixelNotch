@@ -88,6 +88,8 @@ struct TodoWire {
     time_of_day: TimeOfDay,
     #[serde(default)]
     reminder: Option<String>,
+    #[serde(default)]
+    alarm_paused: bool,
     #[serde(default = "default_true")]
     overdue_alert: bool,
     #[serde(default)]
@@ -124,6 +126,8 @@ pub struct Todo {
     pub time_of_day: TimeOfDay,
     #[serde(default)]
     pub reminder: Option<String>,
+    #[serde(default)]
+    pub alarm_paused: bool,
     #[serde(default = "default_true")]
     pub overdue_alert: bool,
     #[serde(default)]
@@ -145,6 +149,7 @@ impl From<TodoWire> for Todo {
             break_time: w.break_time,
             time_of_day: w.time_of_day,
             reminder: w.reminder,
+            alarm_paused: w.alarm_paused,
             overdue_alert: w.overdue_alert,
             checklist: w.checklist,
             added_ms: w.added_ms,
@@ -233,6 +238,7 @@ mod tests {
             break_time: None,
             time_of_day: TimeOfDay::Anytime,
             reminder: None,
+            alarm_paused: false,
             overdue_alert: true,
             checklist: Vec::new(),
             added_ms,

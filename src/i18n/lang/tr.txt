@@ -20,6 +20,7 @@ AI apps on this PC, a website, or any program	Bu bilgisayardaki yapay zekâ uygu
 About this PC	Hakkında
 Accent colour	Vurgu rengi
 Accessibility	Erişilebilirlik
+Actions	Actions
 Activation	Etkinleştirme
 Add a habit, e.g. Drink water	Add a habit, e.g. Drink water
 Add a reminder, e.g. Meeting 15:30	Anımsatıcı ekleyin, ör. Toplantı 15:30
@@ -216,6 +217,7 @@ Force end	Zorla sonlandır
 Forest	Orman
 Found 1 event in {} ✓	Found 1 event in {} ✓
 Found {} events in {} ✓	Found {} events in {} ✓
+Frequency	Frequency
 Frequent	Sık kullanılanlar
 From the section you switch "Daily" on for in the Wallpapers tab	Duvar kağıtları sekmesinde “Günlük” seçeneğini açtığınız bölümden
 From the top	Üstte
@@ -513,6 +515,7 @@ Power plans	Güç planları
 Press Enter to save	Kaydetmek için Enter'a basın
 Preview files with Space	Space ile dosya önizleme
 Printers and scanners	Yazıcılar ve tarayıcılar
+Priority	Priority
 Privacy and security	Gizlilik ve güvenlik
 Programs and Features	Programlar ve Özellikler
 Project	Yansıt
@@ -614,6 +617,7 @@ Start time	Start time
 Start with Windows	Windows ile başlat
 Startup apps	Başlangıç uygulamaları
 Startup, updates and where the island shows	Başlangıç, güncellemeler ve adanın görüneceği yer
+Status	Status
 Steady	Steady
 Sticky keys	Yapışkan Tuşlar
 Sticky keys aren't available	Yapışkan Tuşlar kullanılamıyor
@@ -690,6 +694,7 @@ This is the newest	En yeni sürümü kullanıyorsunuz
 This needs Microsoft Office or LibreOffice	Bunun için Microsoft Office veya LibreOffice gerekir
 This replaces your settings, notes, tasks and reminders.	Ayarlarınızın, notlarınızın, görevlerinizin ve anımsatıcılarınızın yerine geçer.
 Thunderstorm	Gök gürültülü fırtına
+Time of day	Time of day
 Time's up	Süre doldu
 Timer	Zamanlayıcı
 To drag out again anywhere	İstediğiniz yere yeniden sürüklemek için

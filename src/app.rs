@@ -98,7 +98,7 @@ const GPU_CHECK_MS: u32 = 2000;
 /// The island has been closed for a while: spare memory goes back.
 const TIMER_REST: usize = 16;
 /// How long after it closes (and after the start).
-const REST_MS: u32 = 15_000;
+const REST_MS: u32 = 5_000;
 const ACCENT_WAIT_MS: u32 = 300;
 /// One-shot timer for the next synced lyric line on the closed island.
 const TIMER_LYRIC: usize = 18;
@@ -135,7 +135,7 @@ const LIVE_PAD: f32 = 7.0;
 const WM_INPUT: u32 = 0x00FF;
 const WM_POWERBROADCAST: u32 = 0x0218;
 /// Cursor poll while the island is visible: hover dwell and monitor follow.
-const POLL_MS: u32 = 100;
+const POLL_MS: u32 = 150;
 /// From Win32_UI_Controls; defined here to avoid pulling in that whole feature.
 const WM_MOUSELEAVE: u32 = 0x02A3;
 /// One wheel notch: a finger's swipe turns the tabs by this much.
@@ -1452,6 +1452,7 @@ impl App {
         }
         let _ = self.visual.fade_content(0.0, FADE_OUT_MS, 0);
         self.with_active(|p, ctx| p.on_close(ctx));
+        self.arm_alarm();
         if let Err(e) = self.place(self.rest_size(), true) {
             log::debug(&format!("collapse failed: {e}"));
         }
@@ -1521,6 +1522,7 @@ impl App {
             return;
         }
         self.with_active(|p, ctx| p.on_close(ctx));
+        self.arm_alarm();
         self.glide = Default::default();
         self.stop_glide();
         if !matches!(self.tab_drag, Some((_, _, true))) && crate::ui::hover::animations_on() {

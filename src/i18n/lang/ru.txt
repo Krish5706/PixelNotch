@@ -20,6 +20,7 @@ AI apps on this PC, a website, or any program	ИИ-приложения на э�
 About this PC	О системе
 Accent colour	Цвет акцента
 Accessibility	Специальные возможности
+Actions	Actions
 Activation	Активация
 Add a habit, e.g. Drink water	Add a habit, e.g. Drink water
 Add a reminder, e.g. Meeting 15:30	Добавьте напоминание, например: Встреча 15:30
@@ -216,6 +217,7 @@ Force end	Завершить принудительно
 Forest	Лес
 Found 1 event in {} ✓	Found 1 event in {} ✓
 Found {} events in {} ✓	Found {} events in {} ✓
+Frequency	Frequency
 Frequent	Частые
 From the section you switch "Daily" on for in the Wallpapers tab	Из раздела, для которого включено «Ежедневно» на вкладке «Обои»
 From the top	Сверху
@@ -513,6 +515,7 @@ Power plans	Схемы электропитания
 Press Enter to save	Нажмите Enter, чтобы сохранить
 Preview files with Space	Просмотр файлов клавишей Пробел
 Printers and scanners	Принтеры и сканеры
+Priority	Priority
 Privacy and security	Конфиденциальность и защита
 Programs and Features	Программы и компоненты
 Project	Проецирование
@@ -614,6 +617,7 @@ Start time	Start time
 Start with Windows	Запускать вместе с Windows
 Startup apps	Автозагрузка
 Startup, updates and where the island shows	Запуск, обновления и где показывается остров
+Status	Status
 Steady	Steady
 Sticky keys	Залипание клавиш
 Sticky keys aren't available	Залипание клавиш недоступно
@@ -690,6 +694,7 @@ This is the newest	Это последняя версия
 This needs Microsoft Office or LibreOffice	Для этого нужен Microsoft Office или LibreOffice
 This replaces your settings, notes, tasks and reminders.	Это заменит ваши параметры, заметки, задачи и напоминания.
 Thunderstorm	Гроза
+Time of day	Time of day
 Time's up	Время вышло
 Timer	Таймер
 To drag out again anywhere	Чтобы потом перетащить куда угодно

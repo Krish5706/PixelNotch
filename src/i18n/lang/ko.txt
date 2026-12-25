@@ -20,6 +20,7 @@ AI apps on this PC, a website, or any program	이 PC의 AI 앱, 웹사이트 또
 About this PC	이 PC 정보
 Accent colour	강조 색
 Accessibility	접근성
+Actions	Actions
 Activation	정품 인증
 Add a habit, e.g. Drink water	Add a habit, e.g. Drink water
 Add a reminder, e.g. Meeting 15:30	알림 추가 (예: 회의 15:30)
@@ -216,6 +217,7 @@ Force end	강제 종료
 Forest	숲
 Found 1 event in {} ✓	Found 1 event in {} ✓
 Found {} events in {} ✓	Found {} events in {} ✓
+Frequency	Frequency
 Frequent	자주 사용
 From the section you switch "Daily" on for in the Wallpapers tab	배경 화면 탭에서 "매일"을 켠 섹션에서 가져옵니다
 From the top	위에서
@@ -513,6 +515,7 @@ Power plans	전원 관리 옵션
 Press Enter to save	Enter를 눌러 저장
 Preview files with Space	Space로 파일 미리 보기
 Printers and scanners	프린터 및 스캐너
+Priority	Priority
 Privacy and security	개인 정보 및 보안
 Programs and Features	프로그램 및 기능
 Project	프로젝트
@@ -614,6 +617,7 @@ Start time	Start time
 Start with Windows	Windows와 함께 시작
 Startup apps	시작 앱
 Startup, updates and where the island shows	시작, 업데이트, 아일랜드 표시 위치
+Status	Status
 Steady	Steady
 Sticky keys	고정 키
 Sticky keys aren't available	고정 키를 사용할 수 없습니다
@@ -690,6 +694,7 @@ This is the newest	최신 버전입니다
 This needs Microsoft Office or LibreOffice	Microsoft Office 또는 LibreOffice가 필요합니다
 This replaces your settings, notes, tasks and reminders.	지금의 설정, 메모, 작업, 미리 알림을 바꿉니다.
 Thunderstorm	뇌우
+Time of day	Time of day
 Time's up	시간 종료
 Timer	타이머
 To drag out again anywhere	어디로든 다시 끌어 놓을 수 있습니다

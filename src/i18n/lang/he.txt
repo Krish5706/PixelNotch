@@ -21,6 +21,7 @@ AI apps on this PC, a website, or any program	יישומי בינה מלאכות
 About this PC	אודות
 Accent colour	צבע הדגשה
 Accessibility	נגישות
+Actions	Actions
 Activation	הפעלה
 Add a habit, e.g. Drink water	Add a habit, e.g. Drink water
 Add a reminder, e.g. Meeting 15:30	הוסף תזכורת, לדוגמה פגישה 15:30
@@ -217,6 +218,7 @@ Force end	סיים בכוח
 Forest	יער
 Found 1 event in {} ✓	Found 1 event in {} ✓
 Found {} events in {} ✓	Found {} events in {} ✓
+Frequency	Frequency
 Frequent	תכופים
 From the section you switch "Daily" on for in the Wallpapers tab	מהקטגוריה שבה הפעלת "יומי" בכרטיסיית תמונות הרקע
 From the top	מלמעלה
@@ -514,6 +516,7 @@ Power plans	תוכניות צריכת חשמל
 Press Enter to save	הקש Enter כדי לשמור
 Preview files with Space	תצוגה מקדימה של קבצים עם רווח
 Printers and scanners	מדפסות וסורקים
+Priority	Priority
 Privacy and security	פרטיות ואבטחה
 Programs and Features	תוכניות ותכונות
 Project	הקרנה
@@ -615,6 +618,7 @@ Start time	Start time
 Start with Windows	הפעל עם Windows
 Startup apps	יישומי אתחול
 Startup, updates and where the island shows	הפעלה, עדכונים והמקום שבו האי מוצג
+Status	Status
 Steady	Steady
 Sticky keys	מקשים דביקים
 Sticky keys aren't available	מקשים דביקים אינם זמינים
@@ -691,6 +695,7 @@ This is the newest	זו הגרסה העדכנית ביותר
 This needs Microsoft Office or LibreOffice	לשם כך נדרש Microsoft Office או LibreOffice
 This replaces your settings, notes, tasks and reminders.	הפעולה מחליפה את ההגדרות, הפתקים, המשימות והתזכורות שלך.
 Thunderstorm	סופת רעמים
+Time of day	Time of day
 Time's up	הזמן נגמר
 Timer	טיימר
 To drag out again anywhere	כדי לגרור החוצה שוב לכל מקום

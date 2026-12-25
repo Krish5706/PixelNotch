@@ -20,6 +20,7 @@ AI apps on this PC, a website, or any program	इस पीसी पर AI ऐ�
 About this PC	इस PC के बारे में
 Accent colour	एक्सेंट रंग
 Accessibility	पहुँच-योग्यता
+Actions	Actions
 Activation	सक्रियण
 Add a habit, e.g. Drink water	Add a habit, e.g. Drink water
 Add a reminder, e.g. Meeting 15:30	रिमाइंडर जोड़ें, जैसे मीटिंग 15:30
@@ -216,6 +217,7 @@ Force end	ज़बरदस्ती बंद करें
 Forest	वन
 Found 1 event in {} ✓	Found 1 event in {} ✓
 Found {} events in {} ✓	Found {} events in {} ✓
+Frequency	Frequency
 Frequent	बार-बार
 From the section you switch "Daily" on for in the Wallpapers tab	वॉलपेपर टैब में जिस अनुभाग के लिए आप "रोज़ाना" चालू करते हैं, उससे
 From the top	ऊपर से
@@ -513,6 +515,7 @@ Power plans	पावर प्लान
 Press Enter to save	सहेजने के लिए Enter दबाएँ
 Preview files with Space	Space से फ़ाइलों का पूर्वावलोकन
 Printers and scanners	प्रिंटर और स्कैनर
+Priority	Priority
 Privacy and security	गोपनीयता और सुरक्षा
 Programs and Features	प्रोग्राम और सुविधाएँ
 Project	प्रोजेक्ट
@@ -614,6 +617,7 @@ Start time	Start time
 Start with Windows	Windows के साथ प्रारंभ करें
 Startup apps	स्टार्टअप ऐप्स
 Startup, updates and where the island shows	स्टार्टअप, अपडेट और आइलैंड कहाँ दिखे
+Status	Status
 Steady	Steady
 Sticky keys	स्टिकी कुंजियाँ
 Sticky keys aren't available	स्टिकी कुंजियाँ उपलब्ध नहीं हैं
@@ -690,6 +694,7 @@ This is the newest	यह नवीनतम है
 This needs Microsoft Office or LibreOffice	इसके लिए Microsoft Office या LibreOffice चाहिए
 This replaces your settings, notes, tasks and reminders.	यह आपकी सेटिंग्स, नोट्स, कार्य और रिमाइंडर को बदल देगा।
 Thunderstorm	आँधी-तूफ़ान
+Time of day	Time of day
 Time's up	समय समाप्त
 Timer	टाइमर
 To drag out again anywhere	कहीं भी फिर से बाहर खींचने के लिए

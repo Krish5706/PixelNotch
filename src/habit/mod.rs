@@ -157,6 +157,8 @@ pub struct Habit {
     #[serde(default)]
     pub reminder: Option<String>,
     #[serde(default)]
+    pub alarm_paused: bool,
+    #[serde(default)]
     pub checklist: Vec<ChecklistItem>,
     #[serde(default)]
     pub category: String,
@@ -390,6 +392,7 @@ impl Habit {
             time_of_day: TimeOfDay::Anytime,
             custom_type: None,
             reminder: None,
+            alarm_paused: false,
             checklist: Vec::new(),
             category: "General".into(),
             icon: default_icon(),
@@ -604,6 +607,7 @@ pub fn next_alarm_event(cfg: &crate::config::Config, now_min: i64) -> Option<(i6
         let tasks = crate::kept::load::<Vec<crate::todo::Todo>>(&dir.join("todos.json"));
         for t in tasks {
             if !t.status.is_done()
+                && !t.alarm_paused
                 && let Some(rem) = &t.reminder
                 && let Some(at) = next_occ(rem)
             {
@@ -615,6 +619,7 @@ pub fn next_alarm_event(cfg: &crate::config::Config, now_min: i64) -> Option<(i6
         let habits = crate::kept::load::<Vec<Habit>>(&dir.join("habits.json"));
         for h in habits {
             if !h.paused
+                && !h.alarm_paused
                 && let Some(rem) = &h.reminder
                 && let Some(at) = next_occ(rem)
             {

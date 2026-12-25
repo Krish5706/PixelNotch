@@ -20,6 +20,7 @@ AI apps on this PC, a website, or any program	此電腦上的 AI 應用程式、
 About this PC	系統資訊
 Accent colour	強調色
 Accessibility	協助工具
+Actions	Actions
 Activation	啟用
 Add a habit, e.g. Drink water	Add a habit, e.g. Drink water
 Add a reminder, e.g. Meeting 15:30	新增提醒，例如：會議 15:30
@@ -216,6 +217,7 @@ Force end	強制結束
 Forest	森林
 Found 1 event in {} ✓	Found 1 event in {} ✓
 Found {} events in {} ✓	Found {} events in {} ✓
+Frequency	Frequency
 Frequent	常用
 From the section you switch "Daily" on for in the Wallpapers tab	來自你在“桌布”索引標籤中開啟了“每日”的分類
 From the top	頂部
@@ -513,6 +515,7 @@ Power plans	電源計畫
 Press Enter to save	按 Enter 儲存
 Preview files with Space	按空白鍵預覽檔案
 Printers and scanners	印表機和掃描器
+Priority	Priority
 Privacy and security	隱私權與安全性
 Programs and Features	程式和功能
 Project	投影
@@ -614,6 +617,7 @@ Start time	Start time
 Start with Windows	隨 Windows 啟動
 Startup apps	啟動應用程式
 Startup, updates and where the island shows	啟動、更新和靈動島顯示位置
+Status	Status
 Steady	Steady
 Sticky keys	相黏鍵
 Sticky keys aren't available	相黏鍵不可用
@@ -690,6 +694,7 @@ This is the newest	已是最新版本
 This needs Microsoft Office or LibreOffice	需要 Microsoft Office 或 LibreOffice
 This replaces your settings, notes, tasks and reminders.	這會替換你的設定、筆記、任務和提醒。
 Thunderstorm	雷雨
+Time of day	Time of day
 Time's up	時間到
 Timer	計時器
 To drag out again anywhere	可隨時拖出到任意位置

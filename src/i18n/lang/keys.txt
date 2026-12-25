@@ -13,6 +13,7 @@ AI apps on this PC, a website, or any program
 About this PC
 Accent colour
 Accessibility
+Actions
 Activation
 Add a habit, e.g. Drink water
 Add a reminder, e.g. Meeting 15:30
@@ -209,6 +210,7 @@ Force end
 Forest
 Found 1 event in {} ✓
 Found {} events in {} ✓
+Frequency
 Frequent
 From the section you switch "Daily" on for in the Wallpapers tab
 From the top
@@ -506,6 +508,7 @@ Power plans
 Press Enter to save
 Preview files with Space
 Printers and scanners
+Priority
 Privacy and security
 Programs and Features
 Project
@@ -607,6 +610,7 @@ Start time
 Start with Windows
 Startup apps
 Startup, updates and where the island shows
+Status
 Steady
 Sticky keys
 Sticky keys aren't available
@@ -683,6 +687,7 @@ This is the newest
 This needs Microsoft Office or LibreOffice
 This replaces your settings, notes, tasks and reminders.
 Thunderstorm
+Time of day
 Time's up
 Timer
 To drag out again anywhere

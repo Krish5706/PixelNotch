@@ -341,7 +341,7 @@ impl WidgetsPanel {
         let k = ring / RING;
         if done {
             p.text(tr("Time's up"), face, &mid(14.0 * k.max(0.85), 600, theme.text));
-        } else {
+        } else if !self.editing_timer {
             let left = self.timer.left(now).unwrap_or(0);
             let size = if left > 3_600_000 { 16.0 } else { 20.0 } * k.max(0.75);
             p.text(&left_text(left), face, &TextStyle { mono: true, ..mid(size, 600, theme.text) });
@@ -356,7 +356,8 @@ impl WidgetsPanel {
             p.text(&phase, RectF { x: inner.x, y: cy + ring / 2.0 - 2.0, w: inner.w, h: 14.0 }, &mid(10.5, 600, theme.accent));
         }
         if self.editing_timer {
-            let box_r = RectF { x: inner.x, y: cy - 12.0, w: inner.w, h: 26.0 };
+            let bw = (ring - 22.0).max(56.0).min(inner.w);
+            let box_r = RectF { x: cx - bw / 2.0, y: cy - 13.0, w: bw, h: 26.0 };
             p.round_rect(box_r, 8.0, faint(theme.text, 0x22));
             self.field.draw(p, RectF { x: box_r.x + 8.0, w: box_r.w - 16.0, ..box_r }, tr("e.g. 15m, 1:30"), 12.0);
             button(p, b(cx - BUTTON_SPREAD), WidgetAction::StartTypedTimer, hits);

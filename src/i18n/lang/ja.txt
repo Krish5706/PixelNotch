@@ -20,6 +20,7 @@ AI apps on this PC, a website, or any program	この PC の AI アプリ、Web �
 About this PC	バージョン情報
 Accent colour	アクセントカラー
 Accessibility	アクセシビリティ
+Actions	Actions
 Activation	ライセンス認証
 Add a habit, e.g. Drink water	Add a habit, e.g. Drink water
 Add a reminder, e.g. Meeting 15:30	リマインダーを追加 (例: 会議 15:30)
@@ -216,6 +217,7 @@ Force end	強制終了
 Forest	フォレスト
 Found 1 event in {} ✓	Found 1 event in {} ✓
 Found {} events in {} ✓	Found {} events in {} ✓
+Frequency	Frequency
 Frequent	よく使う
 From the section you switch "Daily" on for in the Wallpapers tab	壁紙タブで「毎日」をオンにしたカテゴリから
 From the top	上から
@@ -513,6 +515,7 @@ Power plans	電源プラン
 Press Enter to save	Enter で保存
 Preview files with Space	Space でファイルをプレビュー
 Printers and scanners	プリンターとスキャナー
+Priority	Priority
 Privacy and security	プライバシーとセキュリティ
 Programs and Features	プログラムと機能
 Project	投影
@@ -614,6 +617,7 @@ Start time	Start time
 Start with Windows	Windows と一緒に起動
 Startup apps	スタートアップ アプリ
 Startup, updates and where the island shows	起動、更新、アイランドの表示場所
+Status	Status
 Steady	Steady
 Sticky keys	固定キー
 Sticky keys aren't available	固定キーは利用できません
@@ -690,6 +694,7 @@ This is the newest	最新バージョンです
 This needs Microsoft Office or LibreOffice	Microsoft Office または LibreOffice が必要です
 This replaces your settings, notes, tasks and reminders.	現在の設定、メモ、タスク、リマインダーが置き換えられます。
 Thunderstorm	雷雨
+Time of day	Time of day
 Time's up	時間です
 Timer	タイマー
 To drag out again anywhere	どこにでもドラッグして取り出せます

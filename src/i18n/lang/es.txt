@@ -20,6 +20,7 @@ AI apps on this PC, a website, or any program	Apps de IA en este PC, un sitio we
 About this PC	Acerca de este PC
 Accent colour	Color de énfasis
 Accessibility	Accesibilidad
+Actions	Actions
 Activation	Activación
 Add a habit, e.g. Drink water	Add a habit, e.g. Drink water
 Add a reminder, e.g. Meeting 15:30	Añade un recordatorio, p. ej. Reunión 15:30
@@ -216,6 +217,7 @@ Force end	Forzar cierre
 Forest	Bosque
 Found 1 event in {} ✓	Found 1 event in {} ✓
 Found {} events in {} ✓	Found {} events in {} ✓
+Frequency	Frequency
 Frequent	Frecuentes
 From the section you switch "Daily" on for in the Wallpapers tab	De la sección en la que activas "Diario" en la pestaña Fondos de pantalla
 From the top	Arriba
@@ -513,6 +515,7 @@ Power plans	Planes de energía
 Press Enter to save	Pulsa Entrar para guardar
 Preview files with Space	Vista previa de archivos con Espacio
 Printers and scanners	Impresoras y escáneres
+Priority	Priority
 Privacy and security	Privacidad y seguridad
 Programs and Features	Programas y características
 Project	Proyectar
@@ -614,6 +617,7 @@ Start time	Start time
 Start with Windows	Iniciar con Windows
 Startup apps	Aplicaciones de arranque
 Startup, updates and where the island shows	Inicio, actualizaciones y dónde aparece la isla
+Status	Status
 Steady	Steady
 Sticky keys	Teclas especiales
 Sticky keys aren't available	Las teclas especiales no están disponibles
@@ -690,6 +694,7 @@ This is the newest	Es la versión más reciente
 This needs Microsoft Office or LibreOffice	Esto requiere Microsoft Office o LibreOffice
 This replaces your settings, notes, tasks and reminders.	Esto reemplaza tu configuración, notas, tareas y recordatorios.
 Thunderstorm	Tormenta
+Time of day	Time of day
 Time's up	Se acabó el tiempo
 Timer	Temporizador
 To drag out again anywhere	Para arrastrar de nuevo a cualquier sitio

@@ -20,6 +20,7 @@ AI apps on this PC, a website, or any program	Ứng dụng AI trên máy này, m
 About this PC	Thông tin về PC này
 Accent colour	Màu nhấn
 Accessibility	Hỗ trợ tiếp cận
+Actions	Actions
 Activation	Kích hoạt
 Add a habit, e.g. Drink water	Add a habit, e.g. Drink water
 Add a reminder, e.g. Meeting 15:30	Thêm lời nhắc, ví dụ: Họp 15:30
@@ -216,6 +217,7 @@ Force end	Buộc kết thúc
 Forest	Rừng
 Found 1 event in {} ✓	Found 1 event in {} ✓
 Found {} events in {} ✓	Found {} events in {} ✓
+Frequency	Frequency
 Frequent	Thường dùng
 From the section you switch "Daily" on for in the Wallpapers tab	Từ mục bạn bật “Hằng ngày” trong tab Hình nền
 From the top	Từ trên xuống
@@ -513,6 +515,7 @@ Power plans	Gói nguồn điện
 Press Enter to save	Nhấn Enter để lưu
 Preview files with Space	Xem trước tệp bằng Space
 Printers and scanners	Máy in & máy quét
+Priority	Priority
 Privacy and security	Quyền riêng tư & bảo mật
 Programs and Features	Chương trình và tính năng
 Project	Chiếu
@@ -614,6 +617,7 @@ Start time	Start time
 Start with Windows	Chạy cùng Windows
 Startup apps	Ứng dụng khởi động
 Startup, updates and where the island shows	Khởi động, cập nhật và nơi island hiển thị
+Status	Status
 Steady	Steady
 Sticky keys	Phím cố định
 Sticky keys aren't available	Phím cố định không khả dụng
@@ -690,6 +694,7 @@ This is the newest	Bạn đang dùng phiên bản mới nhất
 This needs Microsoft Office or LibreOffice	Cần có Microsoft Office hoặc LibreOffice
 This replaces your settings, notes, tasks and reminders.	Thao tác này thay thế cài đặt, ghi chú, tác vụ và lời nhắc của bạn.
 Thunderstorm	Dông
+Time of day	Time of day
 Time's up	Hết giờ
 Timer	Hẹn giờ
 To drag out again anywhere	Để kéo ra lại ở bất cứ đâu
