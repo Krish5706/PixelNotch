@@ -15,7 +15,6 @@ use crate::controls::system;
 use crate::events::AppEvent;
 use crate::i18n::{tr, trf};
 use crate::layout::RectF;
-use crate::log;
 use crate::panels::{Ctx, Panel, PanelId};
 use crate::popups::PopupKind;
 use crate::render::image::upload_pbgra;

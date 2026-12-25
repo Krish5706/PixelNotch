@@ -56,7 +56,7 @@ pub fn logo_icon_id(logo: crate::config::AppLogo) -> u16 {
         crate::config::AppLogo::Light => 1,
         crate::config::AppLogo::Dark => 2,
         crate::config::AppLogo::Auto => {
-            if crate::widgets::is_light() { 1 } else { 2 }
+            if crate::settings::widgets::is_light() { 1 } else { 2 }
         }
     }
 }
