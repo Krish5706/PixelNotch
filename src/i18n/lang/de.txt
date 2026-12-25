@@ -773,7 +773,6 @@ Use Planned, In Progress and Completed in Todo	Use Planned, In Progress and Comp
 Vector logo shown in Settings	Vector logo shown in Settings
 Yest	Yest
 {}d streak	{}d streak
-Best streak: {}d · Checklist	Best streak: {}d · Checklist
 Goal	Goal
 Missed {} — Mark skipped	Missed {} — Mark skipped
 Edit task text or date, Enter to save	Edit task text or date, Enter to save
@@ -819,3 +818,9 @@ Overdue	Overdue
 Step or 09:00-09:30 / 08:00	Step or 09:00-09:30 / 08:00
 Skip	Skip
 Auto (Theme)	Auto (Theme)
+Break	Break
+No date	No date
+Overdue alert	Overdue alert
+Priority	Priority
+Time	Time
+Tom	Tom

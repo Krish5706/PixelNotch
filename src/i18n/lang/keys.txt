@@ -49,7 +49,6 @@ Background
 Backup
 Battery opens
 Behaviour
-Best streak: {}d · Checklist
 Black
 Bluetooth
 Bluetooth and devices
@@ -57,6 +56,7 @@ Bluetooth devices
 Bluetooth devices disconnecting
 Bluetooth is off
 Bottom
+Break
 Brightness
 Brightness can't be changed on this screen
 Built-in screen
@@ -357,6 +357,7 @@ No AI apps found on this PC.
 No Wi-Fi adapter
 No app is playing sound
 No app matches
+No date
 No habits yet
 No lyrics for this track
 No matches
@@ -441,6 +442,7 @@ Or copy a website's link or a program's path, then press Paste link.
 Other screen
 Over maximised windows
 Overdue
+Overdue alert
 PC screen only
 Paired
 Partly cloudy
@@ -481,6 +483,7 @@ Power plans
 Press Enter to save
 Preview files with Space
 Printers and scanners
+Priority
 Privacy and security
 Programs and Features
 Project
@@ -655,6 +658,7 @@ This is the newest
 This needs Microsoft Office or LibreOffice
 This replaces your settings, notes, tasks and reminders.
 Thunderstorm
+Time
 Time's up
 Timer
 To drag out again anywhere
@@ -663,6 +667,7 @@ Today
 Today {} to {}
 Today {}/{}
 Today's
+Tom
 Tomorrow
 Tools
 Top

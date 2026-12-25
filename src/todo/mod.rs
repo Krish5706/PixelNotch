@@ -7,10 +7,40 @@ use serde::{Deserialize, Serialize};
 
 use crate::calendar::dates::Day;
 use crate::calendar::words::{self, DAY_MIN};
-use crate::habit::ChecklistItem;
+use crate::habit::{ChecklistItem, TimeOfDay};
 
 /// The most tasks there are; more are not taken.
 pub const MOST: usize = 300;
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum TaskPriority {
+    Low,
+    #[default]
+    Medium,
+    High,
+    Urgent,
+}
+
+impl TaskPriority {
+    pub fn next(self) -> Self {
+        match self {
+            TaskPriority::Low => TaskPriority::Medium,
+            TaskPriority::Medium => TaskPriority::High,
+            TaskPriority::High => TaskPriority::Urgent,
+            TaskPriority::Urgent => TaskPriority::Low,
+        }
+    }
+
+    pub fn label(self) -> &'static str {
+        match self {
+            TaskPriority::Low => "Low",
+            TaskPriority::Medium => "Medium",
+            TaskPriority::High => "High",
+            TaskPriority::Urgent => "Urgent",
+        }
+    }
+}
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Default, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -45,14 +75,32 @@ struct TodoWire {
     #[serde(default)]
     done: bool,
     #[serde(default)]
+    priority: TaskPriority,
+    #[serde(default = "default_category")]
+    category: String,
+    #[serde(default)]
     start_time: Option<String>,
     #[serde(default)]
     end_time: Option<String>,
     #[serde(default)]
+    break_time: Option<String>,
+    #[serde(default)]
+    time_of_day: TimeOfDay,
+    #[serde(default)]
     reminder: Option<String>,
+    #[serde(default = "default_true")]
+    overdue_alert: bool,
     #[serde(default)]
     checklist: Vec<ChecklistItem>,
     added_ms: u64,
+}
+
+fn default_category() -> String {
+    "General".into()
+}
+
+fn default_true() -> bool {
+    true
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -63,11 +111,21 @@ pub struct Todo {
     pub due: Option<i64>,
     pub status: TaskStatus,
     #[serde(default)]
+    pub priority: TaskPriority,
+    #[serde(default = "default_category")]
+    pub category: String,
+    #[serde(default)]
     pub start_time: Option<String>,
     #[serde(default)]
     pub end_time: Option<String>,
     #[serde(default)]
+    pub break_time: Option<String>,
+    #[serde(default)]
+    pub time_of_day: TimeOfDay,
+    #[serde(default)]
     pub reminder: Option<String>,
+    #[serde(default = "default_true")]
+    pub overdue_alert: bool,
     #[serde(default)]
     pub checklist: Vec<ChecklistItem>,
     pub added_ms: u64,
@@ -80,9 +138,14 @@ impl From<TodoWire> for Todo {
             text: w.text,
             due: w.due,
             status,
+            priority: w.priority,
+            category: w.category,
             start_time: w.start_time,
             end_time: w.end_time,
+            break_time: w.break_time,
+            time_of_day: w.time_of_day,
             reminder: w.reminder,
+            overdue_alert: w.overdue_alert,
             checklist: w.checklist,
             added_ms: w.added_ms,
         }
@@ -116,7 +179,34 @@ pub fn ordered(list: &[Todo]) -> Vec<Todo> {
 
 /// Still open, and its time is over.
 pub fn overdue(t: &Todo, now: i64) -> bool {
-    !t.status.is_done() && t.due.is_some_and(|d| d < now)
+    !t.status.is_done() && t.overdue_alert && t.due.is_some_and(|d| d < now)
+}
+
+/// Consecutive days ending today (or yesterday) with at least one Completed task.
+pub fn daily_streak(list: &[Todo], now: i64) -> u32 {
+    let today = now.div_euclid(DAY_MIN);
+    let has_done_on = |day: i64| {
+        list.iter().any(|t| {
+            t.status == TaskStatus::Completed
+                && t.due.map_or_else(
+                    || (t.added_ms as i64 / 60_000).div_euclid(DAY_MIN) == day,
+                    |d| d.div_euclid(DAY_MIN) == day,
+                )
+        })
+    };
+    let mut cur = if has_done_on(today) {
+        today
+    } else if has_done_on(today - 1) {
+        today - 1
+    } else {
+        return 0;
+    };
+    let mut streak = 0u32;
+    while has_done_on(cur) {
+        streak += 1;
+        cur -= 1;
+    }
+    streak
 }
 
 #[cfg(test)]
@@ -132,7 +222,21 @@ mod tests {
     }
 
     fn task(text: &str, due: Option<i64>, status: TaskStatus, added_ms: u64) -> Todo {
-        Todo { text: text.into(), due, status, start_time: None, end_time: None, reminder: None, checklist: Vec::new(), added_ms }
+        Todo {
+            text: text.into(),
+            due,
+            status,
+            priority: TaskPriority::Medium,
+            category: "General".into(),
+            start_time: None,
+            end_time: None,
+            break_time: None,
+            time_of_day: TimeOfDay::Anytime,
+            reminder: None,
+            overdue_alert: true,
+            checklist: Vec::new(),
+            added_ms,
+        }
     }
 
     #[test]

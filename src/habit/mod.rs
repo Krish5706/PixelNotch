@@ -149,6 +149,12 @@ pub struct Habit {
     #[serde(default)]
     pub end_time: Option<String>,
     #[serde(default)]
+    pub break_time: Option<String>,
+    #[serde(default)]
+    pub time_of_day: TimeOfDay,
+    #[serde(default)]
+    pub custom_type: Option<String>,
+    #[serde(default)]
     pub reminder: Option<String>,
     #[serde(default)]
     pub checklist: Vec<ChecklistItem>,
@@ -171,6 +177,9 @@ pub struct Habit {
     /// Frozen from today's active list until resumed.
     #[serde(default)]
     pub paused: bool,
+    /// Optional per-day status override (`Planned`, `InProgress`, `Completed`, `Skipped`).
+    #[serde(default)]
+    pub today_status: BTreeMap<i64, crate::todo::TaskStatus>,
     pub added_ms: u64,
 }
 
@@ -182,17 +191,70 @@ fn default_target() -> u16 {
     1
 }
 
-/// Parses `"HH:MM"` into minutes since midnight (`0..1440`).
+/// Parses `"HH:MM"`, `"H:MM am/pm"`, or `"Ham/pm"` into minutes since midnight (`0..1440`).
 pub fn parse_hhmm(s: &str) -> Option<i32> {
-    let (h, m) = s.trim().split_once(':')?;
-    let (h, m): (i32, i32) = (h.parse().ok()?, m.parse().ok()?);
-    ((0..24).contains(&h) && (0..60).contains(&m)).then_some(h * 60 + m)
+    let raw = s.trim().to_ascii_lowercase();
+    let (core, ampm) = if let Some(rest) = raw.strip_suffix("am") {
+        (rest.trim(), Some(false))
+    } else if let Some(rest) = raw.strip_suffix("pm") {
+        (rest.trim(), Some(true))
+    } else {
+        (raw.as_str(), None)
+    };
+    let (h, m): (i32, i32) = if let Some((hs, ms)) = core.split_once(':') {
+        (hs.parse().ok()?, ms.parse().ok()?)
+    } else if ampm.is_some() {
+        (core.parse().ok()?, 0)
+    } else {
+        return None;
+    };
+    if !(0..60).contains(&m) {
+        return None;
+    }
+    let h24 = match ampm {
+        Some(is_pm) => {
+            if !(1..=12).contains(&h) {
+                return None;
+            }
+            match (h, is_pm) {
+                (12, false) => 0,
+                (12, true) => 12,
+                (n, true) => n + 12,
+                (n, false) => n,
+            }
+        }
+        None => {
+            if !(0..24).contains(&h) {
+                return None;
+            }
+            h
+        }
+    };
+    Some(h24 * 60 + m)
 }
 
 /// Formats minutes since midnight (`0..1440`) as `"HH:MM"`.
 pub fn fmt_hhmm(mins: i32) -> String {
     let m = mins.rem_euclid(24 * 60);
     format!("{:02}:{:02}", m / 60, m % 60)
+}
+
+/// Formats `"HH:MM"` as `"h:mm AM/PM"`.
+pub fn fmt_12h(s: &str) -> String {
+    let Some(m) = parse_hhmm(s) else { return s.to_string() };
+    let h24 = m / 60;
+    let min = m % 60;
+    let suffix = if h24 >= 12 { "PM" } else { "AM" };
+    let h12 = match h24 % 12 {
+        0 => 12,
+        n => n,
+    };
+    format!("{h12}:{min:02} {suffix}")
+}
+
+/// Flips `"HH:MM"` between AM and PM (`+12h` mod `24h`).
+pub fn flip_ampm(s: &str) -> Option<String> {
+    parse_hhmm(s).map(|m| fmt_hhmm(m + 12 * 60))
 }
 
 /// Adds `delta` minutes to an `"HH:MM"` string.
@@ -231,7 +293,7 @@ pub fn next_end_time(start: Option<&str>, end: Option<&str>) -> (Option<String>,
     (Some(s.clone()), next_dur.and_then(|d| add_minutes(&s, d)))
 }
 
-/// Human-readable `"HH:MM–HH:MM (30m)"` window when start/end are set.
+/// Human-readable `"9:00 AM–9:30 AM (30m)"` window when start/end are set.
 pub fn duration_text(start: Option<&str>, end: Option<&str>) -> Option<String> {
     match (start, end) {
         (Some(s), Some(e)) => {
@@ -244,10 +306,10 @@ pub fn duration_text(start: Option<&str>, end: Option<&str>) -> Option<String> {
             } else {
                 format!("{mins}m")
             };
-            Some(format!("{s}–{e} ({dur})"))
+            Some(format!("{}–{} ({dur})", fmt_12h(s), fmt_12h(e)))
         }
-        (Some(s), None) => Some(s.to_string()),
-        (None, Some(e)) => Some(format!("–{e}")),
+        (Some(s), None) => Some(fmt_12h(s)),
+        (None, Some(e)) => Some(format!("–{}", fmt_12h(e))),
         (None, None) => None,
     }
 }
@@ -324,6 +386,9 @@ impl Habit {
             frequency: Frequency::Daily,
             start_time: None,
             end_time: None,
+            break_time: None,
+            time_of_day: TimeOfDay::Anytime,
+            custom_type: None,
             reminder: None,
             checklist: Vec::new(),
             category: "General".into(),
@@ -333,7 +398,51 @@ impl Habit {
             completions: Vec::new(),
             skipped: Vec::new(),
             paused: false,
+            today_status: BTreeMap::new(),
             added_ms,
+        }
+    }
+
+    pub fn type_label(&self) -> &str {
+        self.custom_type.as_deref().unwrap_or_else(|| self.habit_type.label())
+    }
+
+    pub fn status_on(&self, day: i64) -> crate::todo::TaskStatus {
+        if self.done_on(day) {
+            crate::todo::TaskStatus::Completed
+        } else if self.skipped_on(day) {
+            crate::todo::TaskStatus::Skipped
+        } else {
+            self.today_status.get(&day).copied().unwrap_or(crate::todo::TaskStatus::Planned)
+        }
+    }
+
+    pub fn set_status_on(&mut self, day: i64, st: crate::todo::TaskStatus) {
+        use crate::todo::TaskStatus;
+        match st {
+            TaskStatus::Planned | TaskStatus::InProgress => {
+                self.completions.retain(|&d| d != day);
+                self.skipped.retain(|&d| d != day);
+                if st == TaskStatus::Planned {
+                    self.today_status.remove(&day);
+                } else {
+                    self.today_status.insert(day, st);
+                }
+            }
+            TaskStatus::Completed => {
+                self.skipped.retain(|&d| d != day);
+                self.today_status.remove(&day);
+                if !self.done_on(day) {
+                    self.completions.push(day);
+                }
+            }
+            TaskStatus::Skipped => {
+                self.completions.retain(|&d| d != day);
+                self.today_status.remove(&day);
+                if !self.skipped_on(day) {
+                    self.skipped.push(day);
+                }
+            }
         }
     }
 
