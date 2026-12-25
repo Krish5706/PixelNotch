@@ -175,11 +175,19 @@ impl HabitPanel {
 
             let streak = h.streak(today);
             let streak_text = if h.paused {
-                tr("Paused").into()
+                trf("Paused · {}d", &[&streak])
             } else if h.skipped_on(today) {
                 tr("Skipped").into()
             } else if h.habit_type == HabitType::Measure {
                 format!("{}/{} · {}d", h.count_on(today), h.target.max(1), streak)
+            } else if streak >= 30 {
+                tr("30-Day").into()
+            } else if streak >= 14 {
+                tr("Steady").into()
+            } else if streak >= 7 {
+                tr("7-Day").into()
+            } else if streak >= 3 {
+                tr("Spark").into()
             } else if streak > 0 {
                 trf("{}d streak", &[&streak])
             } else {
@@ -337,6 +345,10 @@ impl Panel for HabitPanel {
         self.field.release();
         self.confirm_delete = None;
         self.scroll = 0.0;
+        self.selected = None;
+        self.habits.clear();
+        self.habits.shrink_to_fit();
+        self.file = None;
     }
 
     fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {

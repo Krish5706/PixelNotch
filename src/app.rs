@@ -460,7 +460,7 @@ fn panel_ids(cfg: &Config) -> Vec<PanelId> {
     let windows_quick = cfg.taskbar.enabled && cfg.taskbar.battery == crate::config::BatteryOpens::Windows;
     let order: Vec<PanelId> = panel_order(&cfg.panels)
         .into_iter()
-        .filter(|id| !(windows_quick && *id == PanelId::Controls) && (*id != PanelId::Habits || cfg.habit.enabled))
+        .filter(|id| !(windows_quick && *id == PanelId::Controls))
         .collect();
     if order.is_empty() { vec![PanelId::Music] } else { order }
 }

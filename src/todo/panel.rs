@@ -151,17 +151,24 @@ impl TodoPanel {
         let theme = p.theme.clone();
         p.round_rect(r, r.h / 2.0, faint(theme.text, if self.field.active() { 0x2A } else { 0x17 }));
         p.icon(GLYPH_ADD, RectF { x: r.x + 10.0, w: 14.0, ..r }, 10.0, theme.accent);
-        // While typing, the day that is understood shows at the end.
+        // While typing, the day that is understood shows at the end; otherwise show Today X/Y when statuses is on.
         let when = parse(&self.field.text, now).and_then(|(_, due)| due).filter(|_| self.field.active()).map(|at| format!("{}  ·  Enter", when_text(at, now)));
+        let pill = if self.statuses && !self.field.active() && !self.items.is_empty() {
+            let done = self.items.iter().filter(|t| t.status.is_done()).count();
+            Some(trf("Today {}/{}", &[&done, &self.items.len()]))
+        } else {
+            None
+        };
+        let badge = when.or(pill);
         let st = TextStyle { size: 11.5, color: theme.subtext, align: Align::Right, ..TextStyle::default() };
-        let when_w = when.as_ref().map_or(0.0, |w| p.text_width(w, &st).ceil() + 12.0);
+        let when_w = badge.as_ref().map_or(0.0, |w| p.text_width(w, &st).ceil() + 12.0);
         self.field.draw(
             p,
             RectF { x: r.x + 31.0, w: r.w - 43.0 - when_w, ..r },
             if self.editing.is_some() { tr("Edit task text or date, Enter to save") } else { tr("Add a task, e.g. Pay rent friday") },
             12.5,
         );
-        if let Some(w) = &when {
+        if let Some(w) = &badge {
             p.text(w, RectF { x: r.x + r.w - 14.0 - when_w, w: when_w, ..r }, &st);
         }
         hits.push(HitRegion { rect: r, action: Action::Todo(TodoAction::Write), drag: false });
@@ -349,6 +356,9 @@ impl Panel for TodoPanel {
         self.editing = None;
         self.field.release();
         self.scroll = 0.0;
+        self.items.clear();
+        self.items.shrink_to_fit();
+        self.file = None;
     }
 
     fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {

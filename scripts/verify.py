@@ -62,7 +62,7 @@ def check_habits_spec():
         check(freq in mod, f"Frequency::{freq} exists")
     check("pub fn effective_day" in mod and "pub fn missed_days" in mod, "Rollover day & missed_days logic")
     check("pub struct HabitCfg" in cfg and "pub rollover_hour: u8" in cfg, "HabitCfg (enabled + rollover_hour)")
-    check("cfg.habit.enabled" in app, "PanelId::Habits gated by cfg.habit.enabled (off by default)")
+    check('p != "todo" && p != "habits"' in cfg, "Task and Habit tabs off by default in Settings -> Tabs")
     check('"Habit tracker"' in settings and '"Day rollover hour"' in settings, "Settings controls for Habits")
     for act in ["ToggleYesterday", "SkipMissed", "SkipToday", "TogglePause", "confirm_delete"]:
         check(act in panel, f"HabitPanel supports {act}")
