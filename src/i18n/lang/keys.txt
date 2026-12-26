@@ -321,6 +321,7 @@ LibreOffice took too long
 Light
 Line on Show desktop
 Links
+Liquid glass
 Live captions
 Loading controls…
 Local Security Policy
@@ -630,6 +631,7 @@ Space
 Space between an island dock and the screen edge
 Spark
 Speakers
+Specular top-edge rim and glass status pill
 Start
 Start at the top and add below, or centred along the side
 Start button

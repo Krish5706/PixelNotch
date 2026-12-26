@@ -321,6 +321,7 @@ LibreOffice took too long	O LibreOffice demorou demais
 Light	Claro
 Line on Show desktop	Linha no Mostrar área de trabalho
 Links	Links
+Liquid glass	Liquid glass
 Live captions	Legenda ao vivo
 Loading controls…	Carregando controles…
 Local Security Policy	Política de Segurança Local
@@ -630,6 +631,7 @@ Space	Espaço
 Space between an island dock and the screen edge	Espaço entre um dock em ilha e a borda da tela
 Spark	Faísca
 Speakers	Alto-falantes
+Specular top-edge rim and glass status pill	Specular top-edge rim and glass status pill
 Start	Iniciar
 Start at the top and add below, or centred along the side	Começar no topo e adicionar embaixo, ou centralizar ao longo da lateral
 Start button	Botão Iniciar

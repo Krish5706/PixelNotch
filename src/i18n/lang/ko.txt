@@ -321,6 +321,7 @@ LibreOffice took too long	LibreOffice가 너무 오래 걸렸습니다
 Light	밝게
 Line on Show desktop	바탕 화면 보기의 선
 Links	링크
+Liquid glass	Liquid glass
 Live captions	실시간 자막
 Loading controls…	컨트롤 불러오는 중…
 Local Security Policy	로컬 보안 정책
@@ -630,6 +631,7 @@ Space	우주
 Space between an island dock and the screen edge	아일랜드형 독과 화면 가장자리 사이의 간격
 Spark	불꽃
 Speakers	스피커
+Specular top-edge rim and glass status pill	Specular top-edge rim and glass status pill
 Start	시작
 Start at the top and add below, or centred along the side	위에서 시작해 아래에 추가하거나 측면을 따라 가운데 정렬
 Start button	시작 단추

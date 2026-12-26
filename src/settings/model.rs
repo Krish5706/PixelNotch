@@ -315,6 +315,7 @@ pub fn pages() -> Vec<Page> {
                 ).apart(),
                 row(k!("Floating icon size"), "", slider("taskbar", "icon_size", 36.0, 64.0, 2.0, "", |c| c.taskbar.icon_size)),
                 row(k!("Magnification"), "", slider("taskbar", "magnification", 1.0, 2.0, 0.1, "x", |c| c.taskbar.magnification)),
+                row(k!("Liquid glass"), k!("Specular top-edge rim and glass status pill"), toggle("taskbar", "liquid_glass", |c| c.taskbar.liquid_glass)),
                 row(
                     k!("Shape"),
                     k!("Hanging joins the top edge like a laptop notch"),
@@ -411,6 +412,7 @@ pub fn pages() -> Vec<Page> {
                 ).apart(),
                 row(k!("Floating icon size"), "", slider("taskbar", "icon_size", 36.0, 64.0, 2.0, "", |c| c.taskbar.icon_size)),
                 row(k!("Magnification"), "", slider("taskbar", "magnification", 1.0, 2.0, 0.1, "x", |c| c.taskbar.magnification)),
+                row(k!("Liquid glass"), k!("Specular top-edge rim and glass status pill"), toggle("taskbar", "liquid_glass", |c| c.taskbar.liquid_glass)),
                 row(
                     k!("Shape"),
                     k!("Hang from the edge like the notch, or float above it"),
@@ -833,7 +835,7 @@ mod tests {
             .collect();
         assert_eq!(
             keys,
-            ["enabled", "style", "icon_size", "magnification", "shape", "width", "edge", "vertical_align", "autohide", "hide", "under", "monitors", "apps", "tray", "badges", "start_logo", "start", "search", "mic", "network", "net_speed", "sound", "language", "ime", "battery", "quick", "clock", "wheel_volume", "desktop", "desktop_line", "zoom", "speed", "height", "icons", "gap"]
+            ["enabled", "style", "icon_size", "magnification", "liquid_glass", "shape", "width", "edge", "vertical_align", "autohide", "hide", "under", "monitors", "apps", "tray", "badges", "start_logo", "start", "search", "mic", "network", "net_speed", "sound", "language", "ime", "battery", "quick", "clock", "wheel_volume", "desktop", "desktop_line", "zoom", "speed", "height", "icons", "gap"]
         );
     }
 

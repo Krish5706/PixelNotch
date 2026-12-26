@@ -321,6 +321,7 @@ LibreOffice took too long	LibreOffice לקח יותר מדי זמן
 Light	בהיר
 Line on Show desktop	קו ב"הצג את שולחן העבודה"
 Links	קישורים
+Liquid glass	Liquid glass
 Live captions	כתוביות חיות
 Loading controls…	טוען פקדים…
 Local Security Policy	מדיניות אבטחה מקומית
@@ -630,6 +631,7 @@ Space	חלל
 Space between an island dock and the screen edge	המרווח בין תחנת עגינה צפה לקצה המסך
 Spark	ניצוץ
 Speakers	רמקולים
+Specular top-edge rim and glass status pill	Specular top-edge rim and glass status pill
 Start	התחל
 Start at the top and add below, or centred along the side	להתחיל מלמעלה ולהוסיף מתחת, או למרכז לאורך הצד
 Start button	לחצן התחל

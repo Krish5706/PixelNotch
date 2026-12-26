@@ -321,6 +321,7 @@ LibreOffice took too long	LibreOffice 花費時間過長
 Light	淺色
 Line on Show desktop	顯示桌面上的線條
 Links	連結
+Liquid glass	Liquid glass
 Live captions	即時字幕
 Loading controls…	正在載入控制元件…
 Local Security Policy	本機安全性原則
@@ -630,6 +631,7 @@ Space	太空
 Space between an island dock and the screen edge	靈動島樣式工作列與螢幕邊緣的間距
 Spark	火花
 Speakers	喇叭
+Specular top-edge rim and glass status pill	Specular top-edge rim and glass status pill
 Start	開始
 Start at the top and add below, or centred along the side	從頂部開始並向下新增，或沿側邊置中
 Start button	開始按鈕

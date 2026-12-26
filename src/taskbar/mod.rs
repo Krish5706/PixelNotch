@@ -1445,6 +1445,10 @@ impl Host {
                     Some(BarHit::Chevron) => self.toggle_overflow(i),
                     Some(h @ BarHit::Task(g)) => {
                         let anchor = self.bars[i].part_on_screen(h);
+                        if self.bar_groups(i).get(g).is_some_and(|gr| gr.windows.is_empty()) {
+                            self.bars[i].trigger_bounce(g);
+                            self.bars[i].draw_lens(&self.dev, &self.text, self.cfg.theme());
+                        }
                         self.click_task(i, g, anchor);
                     }
                     Some(BarHit::More) => self.more_menu(i),

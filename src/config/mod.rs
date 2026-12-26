@@ -763,6 +763,8 @@ pub struct TaskbarCfg {
     pub icon_size: f32,
     /// Floating dock hover magnification (1.0..=2.0).
     pub magnification: f32,
+    /// Liquid Glass specular top-edge rim and glass status pill.
+    pub liquid_glass: bool,
     /// Pinned apps: paths or `shell:AppsFolder\<id>`. Absent until imported
     /// once from Windows' own pins.
     pub pinned: Option<Vec<String>>,
@@ -814,6 +816,7 @@ impl Default for TaskbarCfg {
             icons: 100.0,
             icon_size: 48.0,
             magnification: 1.8,
+            liquid_glass: false,
             pinned: None,
             windows_pins: None,
             tray_order: Vec::new(),

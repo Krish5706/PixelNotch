@@ -321,6 +321,7 @@ LibreOffice took too long	LibreOffice çok uzun sürdü
 Light	Açık
 Line on Show desktop	“Masaüstünü göster” çizgisi
 Links	Bağlantılar
+Liquid glass	Liquid glass
 Live captions	Canlı altyazılar
 Loading controls…	Denetimler yükleniyor…
 Local Security Policy	Yerel Güvenlik İlkesi
@@ -630,6 +631,7 @@ Space	Uzay
 Space between an island dock and the screen edge	Ada biçimli dock ile ekran kenarı arasındaki boşluk
 Spark	Kıvılcım
 Speakers	Hoparlörler
+Specular top-edge rim and glass status pill	Specular top-edge rim and glass status pill
 Start	Başlat
 Start at the top and add below, or centred along the side	Üstten başlar, yenileri altına eklenir; ya da kenarın ortasında durur
 Start button	Başlat düğmesi

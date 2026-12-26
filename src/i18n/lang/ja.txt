@@ -321,6 +321,7 @@ LibreOffice took too long	LibreOffice の処理に時間がかかりすぎまし
 Light	ライト
 Line on Show desktop	デスクトップの表示の線
 Links	リンク
+Liquid glass	Liquid glass
 Live captions	ライブ キャプション
 Loading controls…	コントロールを読み込み中…
 Local Security Policy	ローカル セキュリティ ポリシー
@@ -630,6 +631,7 @@ Space	宇宙
 Space between an island dock and the screen edge	アイランド型ドックと画面端の間隔
 Spark	スパーク
 Speakers	スピーカー
+Specular top-edge rim and glass status pill	Specular top-edge rim and glass status pill
 Start	スタート
 Start at the top and add below, or centred along the side	上から並べて下に追加、またはサイドに沿って中央に配置
 Start button	スタート ボタン

@@ -321,6 +321,7 @@ LibreOffice took too long	LibreOffice took too long
 Light	લાઇટ
 Line on Show desktop	Line on Show desktop
 Links	Links
+Liquid glass	Liquid glass
 Live captions	Live captions
 Loading controls…	Loading controls…
 Local Security Policy	Local Security Policy
@@ -630,6 +631,7 @@ Space	Space
 Space between an island dock and the screen edge	Space between an island dock and the screen edge
 Spark	ચિનગારી
 Speakers	Speakers
+Specular top-edge rim and glass status pill	Specular top-edge rim and glass status pill
 Start	શરૂ કરો
 Start at the top and add below, or centred along the side	Start at the top and add below, or centred along the side
 Start button	Start button

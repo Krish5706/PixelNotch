@@ -321,6 +321,7 @@ LibreOffice took too long	LibreOffice слишком долго не отвеч�
 Light	Светлая
 Line on Show desktop	Линия на «Показать рабочий стол»
 Links	Ссылки
+Liquid glass	Liquid glass
 Live captions	Динамические субтитры
 Loading controls…	Загрузка элементов управления…
 Local Security Policy	Локальная политика безопасности
@@ -630,6 +631,7 @@ Space	Космос
 Space between an island dock and the screen edge	Расстояние между доком-островом и краем экрана
 Spark	Искра
 Speakers	Динамики
+Specular top-edge rim and glass status pill	Specular top-edge rim and glass status pill
 Start	Пуск
 Start at the top and add below, or centred along the side	Начинать сверху и добавлять ниже, или выравнивать по центру вдоль края
 Start button	Кнопка «Пуск»

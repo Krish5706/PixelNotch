@@ -321,6 +321,7 @@ LibreOffice took too long	LibreOffice ने बहुत समय लिया
 Light	हल्का
 Line on Show desktop	डेस्कटॉप दिखाएँ पर लाइन
 Links	लिंक
+Liquid glass	Liquid glass
 Live captions	लाइव कैप्शन
 Loading controls…	नियंत्रण लोड हो रहे हैं…
 Local Security Policy	स्थानीय सुरक्षा नीति
@@ -630,6 +631,7 @@ Space	अंतरिक्ष
 Space between an island dock and the screen edge	आइलैंड डॉक और स्क्रीन के किनारे के बीच की दूरी
 Spark	चिंगारी
 Speakers	स्पीकर
+Specular top-edge rim and glass status pill	Specular top-edge rim and glass status pill
 Start	प्रारंभ
 Start at the top and add below, or centred along the side	ऊपर से शुरू करें और नीचे जोड़ें, या किनारे के साथ केंद्र में रखें
 Start button	स्टार्ट बटन

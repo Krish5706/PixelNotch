@@ -321,6 +321,7 @@ LibreOffice took too long	LibreOffice hat zu lange gebraucht
 Light	Hell
 Line on Show desktop	Linie bei Desktop anzeigen
 Links	Links
+Liquid glass	Liquid glass
 Live captions	Liveuntertitel
 Loading controls…	Steuerelemente werden geladen…
 Local Security Policy	Lokale Sicherheitsrichtlinie
@@ -630,6 +631,7 @@ Space	Weltraum
 Space between an island dock and the screen edge	Abstand zwischen Insel-Dock und Bildschirmrand
 Spark	Funke
 Speakers	Lautsprecher
+Specular top-edge rim and glass status pill	Specular top-edge rim and glass status pill
 Start	Start
 Start at the top and add below, or centred along the side	Oben beginnen und unten anfügen, oder an der Seite zentrieren
 Start button	Start-Schaltfläche

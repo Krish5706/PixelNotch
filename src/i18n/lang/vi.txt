@@ -321,6 +321,7 @@ LibreOffice took too long	LibreOffice mất quá nhiều thời gian
 Light	Sáng
 Line on Show desktop	Đường kẻ khi Hiện màn hình nền
 Links	Liên kết
+Liquid glass	Liquid glass
 Live captions	Phụ đề trực tiếp
 Loading controls…	Đang tải các điều khiển…
 Local Security Policy	Chính sách bảo mật cục bộ
@@ -630,6 +631,7 @@ Space	Vũ trụ
 Space between an island dock and the screen edge	Khoảng cách giữa dock dạng island và cạnh màn hình
 Spark	Khởi đầu
 Speakers	Loa
+Specular top-edge rim and glass status pill	Specular top-edge rim and glass status pill
 Start	Bắt đầu
 Start at the top and add below, or centred along the side	Bắt đầu từ trên và thêm xuống dưới, hoặc căn giữa dọc theo cạnh
 Start button	Nút Start

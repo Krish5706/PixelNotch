@@ -286,6 +286,8 @@ pub struct Bar {
     /// The icons' growth under the pointer.
     pub lens: Lens,
     growth: f32,
+    liquid_glass: bool,
+    bounce: Option<(usize, std::time::Instant)>,
     /// What was last drawn, to draw again as the icons grow.
     scene: Option<BarScene>,
     /// The part the highlight is on, to keep it there as the parts move.
@@ -470,6 +472,8 @@ impl Bar {
             hovered: None, moved: false,
             lens: Lens::default(),
             growth: cfg.effective_growth(),
+            liquid_glass: cfg.liquid_glass,
+            bounce: None,
             scene: None,
             area,
             appbar: None,
@@ -743,6 +747,12 @@ impl Bar {
     }
 
     /// The next frame of the effect under the pointer.
+    pub fn trigger_bounce(&mut self, index: usize) {
+        if crate::ui::hover::animations_on() {
+            self.bounce = Some((index, std::time::Instant::now()));
+        }
+    }
+
     pub fn draw_lens(&mut self, dev: &RenderDevice, text: &TextCache, theme: &Theme) {
         self.lay_out();
         self.repaint(dev, text, theme);
@@ -823,7 +833,14 @@ impl Bar {
             w: dock.width() as f32 / s - 2.0 * dx,
             h: dock.height() as f32 / s - 2.0 * dy,
         };
-        let look = Look { theme, side: self.side, lens: self.lens, hair: 1.0 / s, icons: self.icons, growth: self.growth, radius: self.radius_dip() };
+        let bounce = self.bounce.and_then(|(idx, at)| {
+            let t = at.elapsed().as_secs_f32() / 0.45;
+            (t < 1.0).then_some((idx, -((t * std::f32::consts::TAU).sin().abs() * (1.0 - t) * 10.0)))
+        });
+        if bounce.is_none() {
+            self.bounce = None;
+        }
+        let look = Look { theme, side: self.side, lens: self.lens, hair: 1.0 / s, icons: self.icons, growth: self.growth, liquid_glass: self.liquid_glass, bounce, radius: self.radius_dip() };
         let res = draw_on(self.visual.content_surface(), &dev.dwrite, text, theme, s, |p| paint(p, &self.parts, body, scene, &look));
         if let Err(e) = res {
             log::debug(&format!("taskbar draw failed: {e}"));
@@ -1012,6 +1029,8 @@ struct Look<'a> {
     /// The icon size chosen (see `icon_scale`).
     icons: f32,
     growth: f32,
+    liquid_glass: bool,
+    bounce: Option<(usize, f32)>,
     /// Its corners (DIP): square while it lies flat.
     radius: f32,
 }
@@ -1030,21 +1049,47 @@ fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &BarScene, look
     // The glass catches the light on the side facing the middle of the
     // screen; the light follows the corners round and dies away there.
     let (lit, dark) = (rim_point(body, 0.0, 0.0, side), rim_point(body, look.radius, 0.0, side));
-    p.fading_stroke(&rim_path(body, look.radius, hair / 2.0, side), hair, RIM, lit, dark);
+    if look.liquid_glass {
+        p.sheen(body, look.radius, theme.text, 0x24);
+        p.fading_stroke(&rim_path(body, look.radius, hair * 1.2, side), hair * 1.5, Rgba(0xFF, 0xFF, 0xFF, 0x58), lit, dark);
+    } else {
+        p.fading_stroke(&rim_path(body, look.radius, hair / 2.0, side), hair, RIM, lit, dark);
+    }
     if has_room(parts.start) {
         windows_logo(p, parts.start, logo_colours(scene.start_logo, scene.accent), look.zoom(parts.start));
     }
     if let Some(cell) = parts.search {
         p.icon(GLYPH_SEARCH, cell, SEARCH_ICON * look.zoom(cell), theme.text);
     }
-    for (cell, t) in parts.tasks.iter().zip(&scene.tasks) {
-        task(p, *cell, t, scene.accent, look);
+    for (idx, (cell, t)) in parts.tasks.iter().zip(&scene.tasks).enumerate() {
+        let mut cell = *cell;
+        if let Some((b_idx, off)) = look.bounce
+            && b_idx == idx
+        {
+            match side {
+                Side::Bottom => cell.y += off,
+                Side::Top => cell.y -= off,
+                Side::Left => cell.x -= off,
+                Side::Right => cell.x += off,
+            }
+        }
+        task(p, cell, t, scene.accent, look);
     }
     if let Some(more) = parts.more {
         p.icon(GLYPH_MORE, more, ICON * 0.75 * look.icons, theme.text);
     }
     let faint = Rgba(theme.subtext.0, theme.subtext.1, theme.subtext.2, 0x50);
     let d = parts.divider;
+    if look.liquid_glass && d.w > 0.0 && d.h > 0.0 {
+        let pill = if side.is_vertical() {
+            RectF { x: body.x + 4.0, y: d.y + d.h + 2.0, w: body.w - 8.0, h: (body.y + body.h - 4.0 - (d.y + d.h + 2.0)).max(0.0) }
+        } else {
+            RectF { x: d.x + d.w + 2.0, y: body.y + 4.0, w: (body.x + body.w - 4.0 - (d.x + d.w + 2.0)).max(0.0), h: body.h - 8.0 }
+        };
+        if pill.w > 8.0 && pill.h > 8.0 {
+            p.round_rect(pill, (look.radius - 4.0).max(6.0), Rgba(theme.text.0, theme.text.1, theme.text.2, 0x16));
+        }
+    }
     let line = if side.is_vertical() {
         RectF { x: d.x + d.w * 0.3, y: d.y + d.h / 2.0, w: d.w * 0.4, h: 1.0 }
     } else {
@@ -1703,7 +1748,7 @@ mod tests {
                 desktop: true,
                 desktop_line: true,
             };
-            let look = Look { theme: &theme, side: Side::Bottom, lens, hair: 0.5, icons: 1.0, growth: super::lens::GROWTH, radius: DOCK_RADIUS };
+            let look = Look { theme: &theme, side: Side::Bottom, lens, hair: 0.5, icons: 1.0, growth: super::GROWTH, liquid_glass: false, bounce: None, radius: DOCK_RADIUS };
             paint(p, &parts, RectF { x: 0.0, y: h - thick, w, h: thick }, &scene, &look);
         });
     }
