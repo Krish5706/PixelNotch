@@ -88,16 +88,22 @@ jobs:
           Copy-Item $x64Tagged "PixelNotch-Setup.exe" -Force
           Copy-Item $armTagged "PixelNotch-Setup-arm64.exe" -Force
 
-          if ($env:UPDATE_SIGNING_KEY) {
-            $keyDir = Join-Path $env:RUNNER_TEMP "keys"
-            New-Item -ItemType Directory -Force -Path $keyDir | Out-Null
-            try {
-              [IO.File]::WriteAllText((Join-Path $keyDir "update-key.txt"), $env:UPDATE_SIGNING_KEY.Trim())
-              pwsh -ExecutionPolicy Bypass -File scripts/sign-update.ps1 -File "PixelNotch-Setup.exe" -Version $ver -Out "update.json" -Keys $keyDir | Out-Null
-              pwsh -ExecutionPolicy Bypass -File scripts/sign-update.ps1 -File "PixelNotch-Setup-arm64.exe" -Version $ver -Out "update-arm64.json" -Keys $keyDir | Out-Null
-            } finally {
-              Remove-Item $keyDir -Recurse -Force -ErrorAction SilentlyContinue
-            }
+          if (-not $env:UPDATE_SIGNING_KEY) {
+            throw "UPDATE_SIGNING_KEY secret is required to sign update manifests for a release."
+          }
+
+          $keyDir = Join-Path $env:RUNNER_TEMP "keys"
+          New-Item -ItemType Directory -Force -Path $keyDir | Out-Null
+          try {
+            [IO.File]::WriteAllText((Join-Path $keyDir "update-key.txt"), $env:UPDATE_SIGNING_KEY.Trim())
+            pwsh -ExecutionPolicy Bypass -File scripts/sign-update.ps1 -File "PixelNotch-Setup.exe" -Version $ver -Out "update.json" -Keys $keyDir | Out-Null
+            pwsh -ExecutionPolicy Bypass -File scripts/sign-update.ps1 -File "PixelNotch-Setup-arm64.exe" -Version $ver -Out "update-arm64.json" -Keys $keyDir | Out-Null
+          } finally {
+            Remove-Item $keyDir -Recurse -Force -ErrorAction SilentlyContinue
+          }
+
+          if (-not (Test-Path "update.json") -or -not (Test-Path "update-arm64.json")) {
+            throw "Signed update manifests (update.json, update-arm64.json) were not generated."
           }
 
           Get-ChildItem PixelNotch-Setup*.exe | ForEach-Object {
@@ -108,6 +114,7 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          fail_on_unmatched_files: true
           files: |
             PixelNotch-Setup*.exe
             PixelNotch-Setup*.exe.sha256
