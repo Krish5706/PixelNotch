@@ -1762,6 +1762,41 @@ mod tests {
         picture("dock-floating", 62.0, |w| Lens::full(w * 0.4));
     }
 
+    #[test]
+    #[ignore = "a picture for the Liquid Glass floating dock"]
+    fn picture_dock_liquid_glass() {
+        let theme = Theme::dark();
+        let (thick, w) = (62.0, 960.0);
+        let scene = sample_scene(&theme);
+        let parts = DockParts::layout(super::layout::DockInputs {
+            room: w,
+            thick,
+            side: Side::Bottom,
+            top: false,
+            lens: Lens::full(w * 0.4),
+            icons: 1.5,
+            start: true,
+            search: true,
+            tasks: scene.tasks.len(),
+            chevron: true,
+            tray: scene.tray.len(),
+            mic: true,
+            lang: true,
+            net: true,
+            net_rates: None,
+            sound: true,
+            quick: true,
+            battery: true,
+            clock: true,
+            desktop: false,
+            status_order: crate::config::resolved_status_order(&[]),
+        });
+        crate::ui::painter::shot::take("dock-liquid-glass", w as u32, (thick + 16.0) as u32, |p| {
+            let look = Look { theme: &theme, side: Side::Bottom, lens: Lens::full(w * 0.4), hair: 0.5, icons: 1.5, growth: 0.8, liquid_glass: true, bounce: None, radius: 18.0 };
+            paint(p, &parts, RectF { x: 0.0, y: 8.0, w, h: thick }, &scene, &look);
+        });
+    }
+
     /// The pointer going along the dock: from 0.08 to 0.68 of it.
     #[test]
     #[ignore = "for scripts/film.py"]

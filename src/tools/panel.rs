@@ -352,15 +352,21 @@ fn corner(p: &mut Painter, r: RectF, glyph: char, size: f32, a: ToolAction, hits
 fn button(p: &mut Painter, r: RectF, glyph: Option<char>, label: &str, a: ToolAction, hits: &mut Vec<HitRegion>) {
     let theme = p.theme.clone();
     p.round_rect(r, r.h / 2.0, faint(theme.text, BUTTON_ALPHA));
-    let st = TextStyle { size: 12.5, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() };
+    let mut st = TextStyle { size: 12.5, weight: 600, color: theme.text, align: Align::Center, ellipsis: true, ..TextStyle::default() };
     match glyph {
         Some(g) => {
-            let w = p.text_width(label, &st).ceil() + 1.0;
-            let x = r.x + (r.w - w - 22.0) / 2.0;
+            let max_w = (r.w - 30.0).max(16.0);
+            let mut w = p.text_width(label, &st).ceil() + 1.0;
+            if w > max_w {
+                st.size = 11.0;
+                w = p.text_width(label, &st).ceil() + 1.0;
+            }
+            let tw = w.min(max_w);
+            let x = r.x + ((r.w - tw - 20.0) / 2.0).max(6.0);
             p.icon(g, RectF { x, w: 16.0, ..r }, 14.0, theme.text);
-            p.text(label, RectF { x: x + 22.0, w, ..r }, &st);
+            p.text(label, RectF { x: x + 20.0, w: tw, ..r }, &st);
         }
-        None => p.text(label, r, &st),
+        None => p.text(label, r.inset(4.0), &st),
     }
     hits.push(HitRegion { rect: r, action: Action::Tool(a), drag: false });
 }

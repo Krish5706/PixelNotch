@@ -301,22 +301,6 @@ pub fn pages() -> Vec<Page> {
                 ),
                 row(k!("Solid when closed"), k!("Windows behind don't show through; music colours still do"), toggle("island", "solid", |c| c.island.solid)),
                 row(
-                    k!("Style"),
-                    k!("Classic taskbar or centred floating macOS-style dock"),
-                    Control::Choice {
-                        table: "taskbar",
-                        key: "style",
-                        options: &[("classic", k!("Classic")), ("floating", k!("Floating"))],
-                        get: |c| match c.taskbar.style {
-                            crate::config::DockStyle::Classic => "classic",
-                            crate::config::DockStyle::Floating => "floating",
-                        },
-                    },
-                ).apart(),
-                row(k!("Floating icon size"), "", slider("taskbar", "icon_size", 36.0, 64.0, 2.0, "", |c| c.taskbar.icon_size)),
-                row(k!("Magnification"), "", slider("taskbar", "magnification", 1.0, 2.0, 0.1, "x", |c| c.taskbar.magnification)),
-                row(k!("Liquid glass"), k!("Specular top-edge rim and glass status pill"), toggle("taskbar", "liquid_glass", |c| c.taskbar.liquid_glass)),
-                row(
                     k!("Shape"),
                     k!("Hanging joins the top edge like a laptop notch"),
                     Control::Choice {
@@ -899,7 +883,8 @@ mod tests {
     #[test]
     fn every_language_is_offered_after_following_windows() {
         let all = languages();
-        assert_eq!(all.len(), 15);
+        assert_eq!(all.len(), 16);
+        assert!(all.iter().any(|&(v, name)| v == "gu" && name == "ગુજરાતી"));
         assert!(all.iter().any(|&(v, name)| v == "he" && name == "עברית"));
         assert_eq!(all[0], ("system", "Same as Windows"));
         assert!(all.iter().any(|&(v, name)| v == "zh-CN" && name == "简体中文"));
