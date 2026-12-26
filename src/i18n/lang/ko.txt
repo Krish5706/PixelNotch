@@ -359,6 +359,7 @@ Microphone is muted	마이크 음소거됨
 Microphone mute	마이크 음소거
 Microphone on the dock	독에 마이크 표시
 Minimal	미니멀
+Minimised thumbnails	최소화된 창 축소판
 Mirror Windows notifications in the island	아일랜드에 Windows 알림 표시
 Missed {} — Mark skipped	{}일 놓침 — 건너뜀으로 표시
 Mobile hotspot	모바일 핫스팟
@@ -617,6 +618,7 @@ Show installed apps on this PC, or default players if none	이 PC에 설치된 �
 Show installed apps on this PC, or default web list if none	이 PC에 설치된 AI 앱 표시 (없으면 기본 웹 목록)
 Show installed music apps	설치된 음악 앱 표시
 Show it	폴더에서 보기
+Show live thumbnails for minimised windows	최소화된 창의 실시간 축소판 표시
 Show notch	노치 표시
 Show notifications	알림 표시
 Show paused	일시정지 표시

@@ -776,6 +776,9 @@ pub struct TaskbarCfg {
     /// Open pinned folders as Fan, Grid or List stacks on the floating dock.
     #[serde(default = "default_true")]
     pub stacks: bool,
+    /// Show minimised window thumbnails on the floating dock.
+    #[serde(default = "default_true")]
+    pub minimized_thumbs: bool,
     /// Pinned apps: paths or `shell:AppsFolder\<id>`. Absent until imported
     /// once from Windows' own pins.
     pub pinned: Option<Vec<String>>,
@@ -832,6 +835,7 @@ impl Default for TaskbarCfg {
             control_center: true,
             trash: true,
             stacks: true,
+            minimized_thumbs: true,
             pinned: None,
             windows_pins: None,
             tray_order: Vec::new(),
@@ -879,6 +883,11 @@ impl TaskbarCfg {
     /// Whether pinned folders open as Folder Stacks on the floating dock.
     pub fn stacks_on(&self) -> bool {
         self.floating_features() && self.stacks
+    }
+
+    /// Whether minimised window thumbnails are shown on the floating dock.
+    pub fn minimized_thumbs_on(&self) -> bool {
+        self.floating_features() && self.minimized_thumbs
     }
 
     pub fn effective_shape(&self) -> BarShape {

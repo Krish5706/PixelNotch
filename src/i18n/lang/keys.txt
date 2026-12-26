@@ -359,6 +359,7 @@ Microphone is muted
 Microphone mute
 Microphone on the dock
 Minimal
+Minimised thumbnails
 Mirror Windows notifications in the island
 Missed {} — Mark skipped
 Mobile hotspot
@@ -617,6 +618,7 @@ Show installed apps on this PC, or default players if none
 Show installed apps on this PC, or default web list if none
 Show installed music apps
 Show it
+Show live thumbnails for minimised windows
 Show notch
 Show notifications
 Show paused

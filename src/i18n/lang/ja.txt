@@ -359,6 +359,7 @@ Microphone is muted	マイクはミュート中
 Microphone mute	マイクのミュート
 Microphone on the dock	ドックのマイク
 Minimal	ミニマル
+Minimised thumbnails	最小化サムネイル
 Mirror Windows notifications in the island	Windows の通知をアイランドにも表示
 Missed {} — Mark skipped	{}日未達成 — スキップにする
 Mobile hotspot	モバイル ホットスポット
@@ -617,6 +618,7 @@ Show installed apps on this PC, or default players if none	このPCにインス�
 Show installed apps on this PC, or default web list if none	このPCにインストールされたAIアプリを表示（なければ既定のWeb一覧）
 Show installed music apps	インストール済み音楽アプリを表示
 Show it	ファイルを表示
+Show live thumbnails for minimised windows	最小化ウィンドウのライブサムネイルを表示
 Show notch	ノッチを表示
 Show notifications	通知を表示
 Show paused	一時停止を表示

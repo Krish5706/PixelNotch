@@ -105,21 +105,21 @@ pub fn hit(cards: &[Card], x: f32, y: f32) -> Option<PeekHit> {
 }
 
 /// A window's live picture; unregistered when dropped.
-struct Thumb(isize);
+pub(super) struct Thumb(isize);
 
 impl Thumb {
     /// Registers `source`'s picture on `dest`. `None` when Windows has none.
-    fn new(dest: HWND, source: HWND) -> Option<Thumb> {
+    pub(super) fn new(dest: HWND, source: HWND) -> Option<Thumb> {
         unsafe { DwmRegisterThumbnail(dest, source) }.ok().map(Thumb)
     }
 
-    fn source_size(&self) -> Option<(f32, f32)> {
+    pub(super) fn source_size(&self) -> Option<(f32, f32)> {
         let s = unsafe { DwmQueryThumbnailSourceSize(self.0) }.ok()?;
         (s.cx > 0 && s.cy > 0).then_some((s.cx as f32, s.cy as f32))
     }
 
     /// Shows it at `r` (physical px in the popup).
-    fn place(&self, r: RECT) -> Result<()> {
+    pub(super) fn place(&self, r: RECT) -> Result<()> {
         let p = DWM_THUMBNAIL_PROPERTIES {
             dwFlags: DWM_TNP_RECTDESTINATION | DWM_TNP_VISIBLE | DWM_TNP_OPACITY | DWM_TNP_SOURCECLIENTAREAONLY,
             rcDestination: r,

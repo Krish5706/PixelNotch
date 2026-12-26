@@ -146,6 +146,8 @@ pub enum BarHit {
     Quick,
     Battery,
     Clock,
+    /// Minimised window thumbnail cell.
+    MinThumb(usize),
     /// The Recycle Bin cell, before Show desktop.
     Trash,
     /// The strip that shows the desktop.
@@ -227,6 +229,8 @@ pub struct BarScene {
     /// The "^" button when icons are kept off the dock: whether its
     /// flyout is open.
     pub chevron: Option<bool>,
+    /// Minimised window thumbnails: `(hwnd, fallback app icon)`.
+    pub min_thumbs: Vec<(isize, Option<ID2D1Bitmap1>)>,
     /// With the Recycle Bin cell before Show desktop.
     pub trash: Option<Option<ID2D1Bitmap1>>,
     /// With the "Show desktop" strip at the end.
@@ -249,6 +253,7 @@ impl BarScene {
             self.net_rates = None;
             self.sound = None;
             self.quick = false;
+            self.min_thumbs.clear();
             self.trash = None;
             self.desktop = false;
             self.desktop_line = false;
@@ -293,6 +298,8 @@ pub struct Bar {
     growth: f32,
     liquid_glass: bool,
     bounce: Option<(usize, std::time::Instant)>,
+    live_thumbs: super::minimized::LiveThumbs,
+    live_thumb_hwnds: Vec<isize>,
     /// What was last drawn, to draw again as the icons grow.
     scene: Option<BarScene>,
     /// The part the highlight is on, to keep it there as the parts move.
@@ -479,6 +486,8 @@ impl Bar {
             growth: cfg.effective_growth(),
             liquid_glass: cfg.liquid_glass,
             bounce: None,
+            live_thumbs: super::minimized::LiveThumbs::default(),
+            live_thumb_hwnds: Vec::new(),
             scene: None,
             area,
             appbar: None,
@@ -672,6 +681,8 @@ impl Bar {
     /// Off to where `hiding` says, coming from `was`.
     pub fn put_away(&mut self, was: Place) -> Result<()> {
         self.lens = Lens::default();
+        self.live_thumbs.clear();
+        self.live_thumb_hwnds.clear();
         if let Some(rest) = self.rest.filter(|r| self.dock.is_some_and(|d| d != *r)) {
             self.jump_to(rest)?;
         }
@@ -786,6 +797,7 @@ impl Bar {
             quick: scene.quick,
             battery: scene.battery.is_some(),
             clock: scene.clock.is_some(),
+            min_thumbs: scene.min_thumbs.len(),
             trash: scene.trash.is_some(),
             desktop: scene.desktop,
             status_order: self.status_order,
@@ -807,6 +819,12 @@ impl Bar {
         let (dx, dy) = self.body_start();
         self.parts = parts.moved(at.x / s + dx, at.y / s + dy);
         self.hits = hits_of(&self.parts);
+        let targets: Vec<(isize, RectF)> = self
+            .scene
+            .as_ref()
+            .map(|sc| sc.min_thumbs.iter().zip(&self.parts.min_thumbs).map(|((h, _), r)| (*h, *r)).collect())
+            .unwrap_or_default();
+        self.live_thumb_hwnds = self.live_thumbs.sync(self.hwnd, &targets, s);
     }
 
     /// Puts the dock on `dock` at once, in a window with room for all it
@@ -843,7 +861,7 @@ impl Bar {
             let t = at.elapsed().as_secs_f32() / 0.45;
             (t < 1.0).then_some((idx, -((t * std::f32::consts::TAU).sin().abs() * (1.0 - t) * 10.0)))
         });
-        let look = Look { theme, side: self.side, lens: self.lens, hair: 1.0 / s, icons: self.icons, growth: self.growth, liquid_glass: self.liquid_glass, bounce, radius: self.radius_dip() };
+        let look = Look { theme, side: self.side, lens: self.lens, hair: 1.0 / s, icons: self.icons, growth: self.growth, liquid_glass: self.liquid_glass, bounce, live_thumbs: &self.live_thumb_hwnds, radius: self.radius_dip() };
         let res = draw_on(self.visual.content_surface(), &dev.dwrite, text, theme, s, |p| paint(p, &self.parts, body, scene, &look));
         if let Err(e) = res {
             log::debug(&format!("taskbar draw failed: {e}"));
@@ -984,6 +1002,7 @@ pub(super) fn hits_of(p: &DockParts) -> Vec<(RectF, BarHit)> {
     v.extend(p.lang.map(|r| (r, BarHit::Lang)));
     v.extend(p.battery.map(|r| (r, BarHit::Battery)));
     v.extend(p.clock.map(|r| (r, BarHit::Clock)));
+    v.extend(p.min_thumbs.iter().enumerate().map(|(k, r)| (*r, BarHit::MinThumb(k))));
     v.extend(p.trash.map(|r| (r, BarHit::Trash)));
     v.extend(p.desktop.map(|r| (to_the_end(r), BarHit::Desktop)));
     v
@@ -1035,6 +1054,7 @@ struct Look<'a> {
     growth: f32,
     liquid_glass: bool,
     bounce: Option<(usize, f32)>,
+    live_thumbs: &'a [isize],
     /// Its corners (DIP): square while it lies flat.
     radius: f32,
 }
@@ -1136,6 +1156,15 @@ fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &BarScene, look
     }
     if let (Some(cell), Some(now)) = (parts.clock, &scene.clock) {
         clock(p, cell, theme, now, look.icons);
+    }
+    for (cell, (hwnd, icon)) in parts.min_thumbs.iter().zip(&scene.min_thumbs) {
+        p.round_rect(centred(*cell, cell.w.min(cell.h) - 6.0), 6.0, faint);
+        if !look.live_thumbs.contains(hwnd) {
+            match icon {
+                Some(bmp) => p.crisp_image(bmp, *cell),
+                None => p.icon('\u{E737}', *cell, MIC_ICON * look.icons, theme.text),
+            }
+        }
     }
     if let (Some(cell), Some(icon)) = (parts.trash, &scene.trash) {
         match icon {
@@ -1535,7 +1564,7 @@ mod tests {
             lang: Some(super::super::lang::LangLabel { lang: "ZHO".into(), region: "CN".into() }),
             battery: Some((80, true)), net: Some(Net::Wired), net_rates: Some((1.0, 2.0)),
             sound: Some(Sound::of(0.5, false)), quick: true, tray: vec![None], chevron: Some(false),
-            trash: None, desktop: true, desktop_line: true,
+            min_thumbs: Vec::new(), trash: None, desktop: true, desktop_line: true,
             tasks: vec![TaskCell { icon: None, large: None, running: true, active: false, flashing: false, badge: None }],
         };
         let main = make().with_tray(true);
@@ -1759,11 +1788,12 @@ mod tests {
                 tasks,
                 tray: Vec::new(),
                 chevron: Some(false),
+                min_thumbs: Vec::new(),
                 trash: None,
                 desktop: true,
                 desktop_line: true,
             };
-            let look = Look { theme: &theme, side: Side::Bottom, lens, hair: 0.5, icons, growth, liquid_glass, bounce: None, radius: if liquid_glass { 18.0 } else { DOCK_RADIUS } };
+            let look = Look { theme: &theme, side: Side::Bottom, lens, hair: 0.5, icons, growth, liquid_glass, bounce: None, live_thumbs: &[], radius: if liquid_glass { 18.0 } else { DOCK_RADIUS } };
             paint(p, &parts, RectF { x: 0.0, y: h - thick, w, h: thick }, &scene, &look);
         });
     }

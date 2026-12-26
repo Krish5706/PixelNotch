@@ -359,6 +359,7 @@ Microphone is muted	麥克風已靜音
 Microphone mute	麥克風靜音
 Microphone on the dock	工作列上的麥克風
 Minimal	極簡
+Minimised thumbnails	最小化縮圖
 Mirror Windows notifications in the island	在靈動島中同步顯示 Windows 通知
 Missed {} — Mark skipped	錯過 {} 天 — 標記為略過
 Mobile hotspot	行動熱點
@@ -617,6 +618,7 @@ Show installed apps on this PC, or default players if none	顯示此電腦上已
 Show installed apps on this PC, or default web list if none	顯示此電腦上已安裝的 AI 應用程式，若無則顯示預設網頁清單
 Show installed music apps	顯示已安裝的音樂應用程式
 Show it	顯示檔案
+Show live thumbnails for minimised windows	顯示最小化視窗的即時縮圖
 Show notch	顯示瀏海
 Show notifications	顯示通知
 Show paused	顯示已暫停

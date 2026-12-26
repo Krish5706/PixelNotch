@@ -29,6 +29,7 @@ pub mod jumplist;
 pub mod layout;
 pub mod lang;
 pub mod lens;
+mod minimized;
 pub mod numkeys;
 pub mod peek;
 mod peekbar;
@@ -941,9 +942,45 @@ impl Host {
         }
     }
 
+    pub(super) fn minimized_windows(&self) -> Vec<tasks::TaskWindow> {
+        if !self.cfg.minimized_thumbs_on() {
+            return Vec::new();
+        }
+        let mut out = Vec::new();
+        for g in self.tasks.groups() {
+            for &h in &g.windows {
+                if winwatch::is_minimised(h)
+                    && let Some(w) = self.tasks.window(h)
+                {
+                    out.push(w.clone());
+                    if out.len() >= minimized::MAX_THUMBS {
+                        return out;
+                    }
+                }
+            }
+        }
+        out
+    }
+
+    fn minimized_cells(&mut self, i: usize) -> Vec<(isize, Option<windows::Win32::Graphics::Direct2D::ID2D1Bitmap1>)> {
+        let wins = self.minimized_windows();
+        if wins.is_empty() {
+            return Vec::new();
+        }
+        let px = icons::native_icon_px(22.0 * self.cfg.icons / 100.0, self.bars[i].monitor.scale);
+        wins.into_iter()
+            .map(|w| {
+                let src = icons::window_source(w.hwnd);
+                let icon = self.icons.get(&self.dev, &format!("min:{}", w.hwnd), &[src], px);
+                (w.hwnd, icon)
+            })
+            .collect()
+    }
+
     fn scene(&mut self, i: usize) -> BarScene {
         let hwnd = self.bars[i].hwnd;
         let tasks = self.task_cells(i);
+        let min_thumbs = self.minimized_cells(i);
         let (tray, chevron) = self.tray_scene(i);
         BarScene {
             clock: self.cfg.clock.then(|| if self.side.is_vertical() { clock::clock_text_short() } else { clock::clock_text() }),
@@ -962,6 +999,7 @@ impl Host {
             tasks,
             tray,
             chevron,
+            min_thumbs,
             trash: self.cfg.trash_on().then(|| self.trash_icon.clone()),
             desktop: self.cfg.desktop,
             desktop_line: self.cfg.desktop_line,
@@ -1570,6 +1608,11 @@ pub(super) fn lang_watch_needed(places: &[Place]) -> bool {
                     }
                     Some(BarHit::More) => self.more_menu(i),
                     Some(BarHit::Lang) => self.lang_menu(i),
+                    Some(BarHit::MinThumb(k)) => {
+                        if let Some(w) = self.minimized_windows().get(k) {
+                            winwatch::activate(w.hwnd);
+                        }
+                    }
                     Some(BarHit::Trash) => trash::open(),
                     Some(BarHit::Net) if !self.cfg.control_center_on() => self.toggle_speed(i),
                     Some(BarHit::Start) if self.start_was_open => winwatch::close_start(),
@@ -1710,7 +1753,7 @@ fn click(h: BarHit, tx: &EventSender, battery: BatteryOpens, quick_was_open: boo
             BatteryOpens::Island => tx.send(AppEvent::OpenControls),
             BatteryOpens::Windows => quick::toggle(quick_was_open),
         },
-        BarHit::Task(_) | BarHit::More | BarHit::Tray(_) | BarHit::Chevron | BarHit::Lang | BarHit::Trash => {}
+        BarHit::Task(_) | BarHit::More | BarHit::Tray(_) | BarHit::Chevron | BarHit::Lang | BarHit::MinThumb(_) | BarHit::Trash => {}
     }
 }
 

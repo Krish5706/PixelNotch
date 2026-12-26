@@ -359,6 +359,7 @@ Microphone is muted	Mikrofon sessiz
 Microphone mute	Mikrofonu sessize al
 Microphone on the dock	Dock'ta mikrofon
 Minimal	Minimal
+Minimised thumbnails	Küçültülmüş küçük resimler
 Mirror Windows notifications in the island	Windows bildirimlerini adada göster
 Missed {} — Mark skipped	{} kaçırıldı — Atlandı olarak işaretle
 Mobile hotspot	Mobil etkin nokta
@@ -617,6 +618,7 @@ Show installed apps on this PC, or default players if none	Bu bilgisayardaki yü
 Show installed apps on this PC, or default web list if none	Bu bilgisayardaki yüklü yapay zeka uygulamalarını veya varsayılan web listesini göster
 Show installed music apps	Yüklü müzik uygulamalarını göster
 Show it	Göster
+Show live thumbnails for minimised windows	Küçültülmüş pencereler için canlı küçük resimler göster
 Show notch	Çentiği göster
 Show notifications	Bildirimleri göster
 Show paused	Duraklatılanları göster

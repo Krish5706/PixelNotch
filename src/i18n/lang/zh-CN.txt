@@ -359,6 +359,7 @@ Microphone is muted	麦克风已静音
 Microphone mute	麦克风静音
 Microphone on the dock	程序坞上的麦克风
 Minimal	极简
+Minimised thumbnails	最小化缩略图
 Mirror Windows notifications in the island	在灵动岛中同步显示 Windows 通知
 Missed {} — Mark skipped	错过 {} 天 — 标记为跳过
 Mobile hotspot	移动热点
@@ -617,6 +618,7 @@ Show installed apps on this PC, or default players if none	显示此电脑上已
 Show installed apps on this PC, or default web list if none	显示此电脑上已安装的 AI 应用，若无则显示默认网页列表
 Show installed music apps	显示已安装的音乐应用
 Show it	显示文件
+Show live thumbnails for minimised windows	显示最小化窗口的实时缩略图
 Show notch	显示刘海
 Show notifications	显示通知
 Show paused	显示已暂停

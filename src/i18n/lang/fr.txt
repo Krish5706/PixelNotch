@@ -359,6 +359,7 @@ Microphone is muted	Microphone coupé
 Microphone mute	Micro coupé
 Microphone on the dock	Microphone sur le dock
 Minimal	Minimaliste
+Minimised thumbnails	Aperçus réduits
 Mirror Windows notifications in the island	Reproduire les notifications Windows dans l'îlot
 Missed {} — Mark skipped	{} manqués — Marquer comme ignorés
 Mobile hotspot	Point d'accès mobile
@@ -617,6 +618,7 @@ Show installed apps on this PC, or default players if none	Afficher les apps ins
 Show installed apps on this PC, or default web list if none	Afficher les apps installées sur ce PC ou la liste web par défaut
 Show installed music apps	Afficher les apps musicales installées
 Show it	Afficher
+Show live thumbnails for minimised windows	Afficher des aperçus en direct pour les fenêtres réduites
 Show notch	Afficher l'encoche
 Show notifications	Afficher les notifications
 Show paused	Afficher en pause

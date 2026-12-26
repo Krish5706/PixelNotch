@@ -359,6 +359,7 @@ Microphone is muted	Microphone is muted
 Microphone mute	Microphone mute
 Microphone on the dock	Microphone on the dock
 Minimal	Minimal
+Minimised thumbnails	મિનિમાઇઝ કરેલા થંબનેલ્સ
 Mirror Windows notifications in the island	Mirror Windows notifications in the island
 Missed {} — Mark skipped	{} ચૂક્યા — છોડેલ તરીકે ચિહ્નિત કરો
 Mobile hotspot	Mobile hotspot
@@ -617,6 +618,7 @@ Show installed apps on this PC, or default players if none	આ PC પર ઇન�
 Show installed apps on this PC, or default web list if none	આ PC પર ઇન્સ્ટોલ કરેલ AI એપ્સ બતાવો, અથવા ડિફૉલ્ટ વેબ સૂચિ
 Show installed music apps	ઇન્સ્ટોલ કરેલ સંગીત એપ્સ બતાવો
 Show it	Show it
+Show live thumbnails for minimised windows	મિનિમાઇઝ કરેલી વિંડોઝ માટે લાઇવ થંબનેલ્સ બતાવો
 Show notch	Show notch
 Show notifications	Show notifications
 Show paused	થોભાવેલ બતાવો

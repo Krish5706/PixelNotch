@@ -359,6 +359,7 @@ Microphone is muted	माइक्रोफ़ोन म्यूट है
 Microphone mute	माइक्रोफ़ोन म्यूट
 Microphone on the dock	डॉक पर माइक्रोफ़ोन
 Minimal	न्यूनतम
+Minimised thumbnails	छोटे किए गए थंबनेल
 Mirror Windows notifications in the island	आइलैंड में Windows सूचनाएँ दिखाएँ
 Missed {} — Mark skipped	{} छूटे — छोड़ा हुआ चिह्नित करें
 Mobile hotspot	मोबाइल हॉटस्पॉट
@@ -617,6 +618,7 @@ Show installed apps on this PC, or default players if none	इस पीसी �
 Show installed apps on this PC, or default web list if none	इस पीसी पर इंस्टॉल ऐप्स दिखाएं, या न मिलने पर डिफ़ॉल्ट वेब सूची
 Show installed music apps	इंस्टॉल किए गए संगीत ऐप्स दिखाएं
 Show it	फ़ोल्डर में दिखाएँ
+Show live thumbnails for minimised windows	छोटे किए गए विंडो के लिए लाइव थंबनेल दिखाएं
 Show notch	नॉच दिखाएँ
 Show notifications	सूचनाएँ दिखाएँ
 Show paused	रुके हुए दिखाएं

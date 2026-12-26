@@ -401,6 +401,7 @@ pub fn pages() -> Vec<Page> {
                 row(k!("Control Center"), k!("Open Quick Controls from dock system icons"), toggle("taskbar", "control_center", |c| c.taskbar.control_center)),
                 row(k!("Recycle Bin"), k!("Show Recycle Bin on the floating dock"), toggle("taskbar", "trash", |c| c.taskbar.trash)),
                 row(k!("Folder stacks"), k!("Open pinned folders as Fan, Grid or List"), toggle("taskbar", "stacks", |c| c.taskbar.stacks)),
+                row(k!("Minimised thumbnails"), k!("Show live thumbnails for minimised windows"), toggle("taskbar", "minimized_thumbs", |c| c.taskbar.minimized_thumbs)),
                 row(
                     k!("Shape"),
                     k!("Hang from the edge like the notch, or float above it"),
@@ -823,7 +824,7 @@ mod tests {
             .collect();
         assert_eq!(
             keys,
-            ["enabled", "style", "icon_size", "magnification", "liquid_glass", "lock", "control_center", "trash", "stacks", "shape", "width", "edge", "vertical_align", "autohide", "hide", "under", "monitors", "apps", "tray", "badges", "start_logo", "start", "search", "mic", "network", "net_speed", "sound", "language", "ime", "battery", "quick", "clock", "wheel_volume", "desktop", "desktop_line", "zoom", "speed", "height", "icons", "gap"]
+            ["enabled", "style", "icon_size", "magnification", "liquid_glass", "lock", "control_center", "trash", "stacks", "minimized_thumbs", "shape", "width", "edge", "vertical_align", "autohide", "hide", "under", "monitors", "apps", "tray", "badges", "start_logo", "start", "search", "mic", "network", "net_speed", "sound", "language", "ime", "battery", "quick", "clock", "wheel_volume", "desktop", "desktop_line", "zoom", "speed", "height", "icons", "gap"]
         );
     }
 

@@ -14,7 +14,8 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_ESCAPE, V
 use windows::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook, UnhookWinEvent};
 use windows::Win32::UI::Shell::PropertiesSystem::{IPropertyStore, SHGetPropertyStoreForWindow};
 use windows::Win32::UI::WindowsAndMessaging::{
-    ChangeWindowMessageFilterEx, DeregisterShellHookWindow, EVENT_OBJECT_CLOAKED, EVENT_OBJECT_UNCLOAKED, EnumWindows, FindWindowExW, GA_ROOT,
+    ChangeWindowMessageFilterEx, DeregisterShellHookWindow, EVENT_OBJECT_CLOAKED, EVENT_OBJECT_UNCLOAKED,
+    EVENT_SYSTEM_MINIMIZEEND, EVENT_SYSTEM_MINIMIZESTART, EnumWindows, FindWindowExW, GA_ROOT,
     GW_OWNER, GWL_EXSTYLE, GetAncestor, GetClassNameW, GetForegroundWindow, GetPropW, GetWindow, GetWindowLongPtrW,
     GetWindowTextLengthW, GetWindowTextW, GetWindowThreadProcessId, IsWindow, IsWindowVisible, MSGFLT_ALLOW, OBJID_WINDOW, PostMessageW,
     IsIconic, IsZoomed, RegisterShellHookWindow, RegisterWindowMessageW, SC_RESTORE, SC_TASKLIST, SW_MAXIMIZE, SW_MINIMIZE, SW_RESTORE, SetForegroundWindow, ShowWindow,
@@ -35,6 +36,7 @@ pub(super) const PKEY_APP_USER_MODEL_ID: PROPERTYKEY =
 thread_local! {
     /// The cloak hook and the window it reports to.
     static CLOAK_HOOK: Cell<isize> = const { Cell::new(0) };
+    static MIN_HOOK: Cell<isize> = const { Cell::new(0) };
     static TARGET: Cell<isize> = const { Cell::new(0) };
 }
 
@@ -515,6 +517,18 @@ pub fn start(hwnd: HWND) -> u32 {
             );
             CLOAK_HOOK.set(h.0 as isize);
         }
+        if MIN_HOOK.get() == 0 {
+            let h = SetWinEventHook(
+                EVENT_SYSTEM_MINIMIZESTART,
+                EVENT_SYSTEM_MINIMIZEEND,
+                None,
+                Some(on_cloak),
+                0,
+                0,
+                WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS,
+            );
+            MIN_HOOK.set(h.0 as isize);
+        }
         let msg = RegisterWindowMessageW(w!("SHELLHOOK"));
         if msg != 0 {
             // Let elevated windows (UAC, programs run as administrator) post shell
@@ -531,6 +545,10 @@ pub fn stop(hwnd: HWND) {
         let h = CLOAK_HOOK.replace(0);
         if h != 0 {
             let _ = UnhookWinEvent(HWINEVENTHOOK(h as *mut _));
+        }
+        let m = MIN_HOOK.replace(0);
+        if m != 0 {
+            let _ = UnhookWinEvent(HWINEVENTHOOK(m as *mut _));
         }
     }
     TARGET.set(0);

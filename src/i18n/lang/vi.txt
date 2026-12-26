@@ -359,6 +359,7 @@ Microphone is muted	Micrô đang tắt tiếng
 Microphone mute	Tắt tiếng micrô
 Microphone on the dock	Micrô trên dock
 Minimal	Tối giản
+Minimised thumbnails	Hình thu nhỏ đã thu nhỏ
 Mirror Windows notifications in the island	Phản chiếu thông báo Windows trong island
 Missed {} — Mark skipped	Bỏ lỡ {} — Đánh dấu đã bỏ qua
 Mobile hotspot	Điểm phát sóng di động
@@ -617,6 +618,7 @@ Show installed apps on this PC, or default players if none	Hiện ứng dụng n
 Show installed apps on this PC, or default web list if none	Hiện ứng dụng AI đã cài trên PC này, hoặc danh sách web mặc định
 Show installed music apps	Hiện ứng dụng nhạc đã cài
 Show it	Hiện nó
+Show live thumbnails for minimised windows	Hiển thị hình thu nhỏ trực tiếp cho cửa sổ đã thu nhỏ
 Show notch	Hiện notch
 Show notifications	Hiện thông báo
 Show paused	Hiện tạm dừng

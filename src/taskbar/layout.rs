@@ -63,6 +63,8 @@ pub struct DockParts {
     pub battery: Option<RectF>,
     /// Only when it's switched on (the notch shows the time too).
     pub clock: Option<RectF>,
+    /// Minimised window thumbnail cells, before Recycle Bin / Show desktop.
+    pub min_thumbs: Vec<RectF>,
     /// The Recycle Bin cell, before Show desktop.
     pub trash: Option<RectF>,
     /// The "Show desktop" strip, when it's switched on.
@@ -88,6 +90,7 @@ pub struct Contents {
     pub quick: bool,
     pub battery: bool,
     pub clock: bool,
+    pub min_thumbs: usize,
     pub trash: bool,
     pub desktop: bool,
     pub status_order: [StatusItem; 8],
@@ -97,7 +100,7 @@ impl Contents {
     const EMPTY: Self = Self {
         no_start: false, search: false, tasks: 0, tray: 0, chevron: false,
         mic: false, lang: false, net: false, net_speed: false, sound: false,
-        quick: false, battery: false, clock: false, trash: false, desktop: false,
+        quick: false, battery: false, clock: false, min_thumbs: 0, trash: false, desktop: false,
         status_order: DEFAULT_STATUS_ORDER,
     };
 }
@@ -111,7 +114,7 @@ impl Default for Contents {
 /// Lays out a dock `thick` DIPs thick that may be at most `max_len` long,
 /// with Start's and the apps' buttons `button` long.
 pub fn layout_dock(thick: f32, max_len: f32, vertical: bool, contents: Contents, button: f32) -> DockParts {
-    let Contents { no_start, search, tasks, tray, chevron, mic, lang, net, net_speed, sound, quick, battery, clock, trash, desktop, status_order } = contents;
+    let Contents { no_start, search, tasks, tray, chevron, mic, lang, net, net_speed, sound, quick, battery, clock, min_thumbs, trash, desktop, status_order } = contents;
     // The status area grows with the apps' icons, so the tray and the rest
     // stay in the same proportion to them.
     let k = button / BUTTON_W;
@@ -124,7 +127,7 @@ pub fn layout_dock(thick: f32, max_len: f32, vertical: bool, contents: Contents,
     let battery_len = if battery { battery_len } else { 0.0 };
     let clock_len = if clock { clock_len } else { 0.0 };
     // With nothing after it, there is nothing to divide.
-    let divider_len = if tray > 0 || chevron || mic || lang || net || sound || quick || battery || clock || trash || desktop { DIVIDER } else { 0.0 };
+    let divider_len = if tray > 0 || chevron || mic || lang || net || sound || quick || battery || clock || min_thumbs > 0 || trash || desktop { DIVIDER } else { 0.0 };
     let trash_len = if trash { tray_w } else { 0.0 };
     let desktop_len = if desktop { DESKTOP_W } else { 0.0 };
     let mic_len = if mic { tray_w } else { 0.0 };
@@ -153,6 +156,9 @@ pub fn layout_dock(thick: f32, max_len: f32, vertical: bool, contents: Contents,
     } else {
         ((((max_len - fixed - button) / button).floor().max(0.0) as usize).min(tasks), true)
     };
+    let used_tasks = button * shown as f32 + if more { button } else { 0.0 };
+    let spare = (max_len - fixed - used_tasks).max(0.0);
+    let shown_thumbs = min_thumbs.min((spare / tray_w).floor().max(0.0) as usize);
 
     let mut at = DOCK_PAD;
     let mut take = |size: f32| {
@@ -181,6 +187,7 @@ pub fn layout_dock(thick: f32, max_len: f32, vertical: bool, contents: Contents,
             StatusItem::Clock => parts.clock = clock.then(|| take(clock_len)),
         }
     }
+    parts.min_thumbs = (0..shown_thumbs).map(|_| take(tray_w)).collect();
     parts.trash = trash.then(|| take(tray_w));
     parts.desktop = desktop.then(|| take(desktop_len));
     parts.len = at + DOCK_PAD;
@@ -220,6 +227,7 @@ pub fn stretch(parts: &DockParts, span: f32, vertical: bool, top: bool) -> DockP
         quick: parts.quick.map(t),
         battery: parts.battery.map(t),
         clock: parts.clock.map(t),
+        min_thumbs: parts.min_thumbs.iter().copied().map(t).collect(),
         trash: parts.trash.map(t),
         desktop: parts.desktop.map(t),
     }
@@ -246,6 +254,7 @@ impl DockParts {
             quick: self.quick.map(m),
             battery: self.battery.map(m),
             clock: self.clock.map(m),
+            min_thumbs: self.min_thumbs.iter().copied().map(m).collect(),
             trash: self.trash.map(m),
             desktop: self.desktop.map(m),
         }

@@ -433,6 +433,12 @@ impl Host {
             BarHit::Net => self.speed_tip(None),
             BarHit::Sound => sound_tip(),
             BarHit::Quick => tr("Quick settings").into(),
+            BarHit::MinThumb(k) => self
+                .minimized_windows()
+                .get(k)
+                .map(|w| w.title.clone())
+                .filter(|t| !t.is_empty())
+                .unwrap_or_else(|| tr("Restore").into()),
             BarHit::Trash => tr("Recycle Bin").into(),
             BarHit::Desktop => tr("Show desktop").into(),
         };

@@ -359,6 +359,7 @@ Microphone is muted	המיקרופון מושתק
 Microphone mute	השתקת מיקרופון
 Microphone on the dock	מיקרופון בתחנת העגינה
 Minimal	מינימליסטי
+Minimised thumbnails	תמונות ממוזערות ממוזערות
 Mirror Windows notifications in the island	שיקוף הודעות Windows באי
 Missed {} — Mark skipped	פוספסו {} — סמן כדילוג
 Mobile hotspot	נקודה חמה לנייד
@@ -617,6 +618,7 @@ Show installed apps on this PC, or default players if none	הצג יישומי �
 Show installed apps on this PC, or default web list if none	הצג יישומי AI מותקנים במחשב זה, או רשימת אתרים כברירת מחדל
 Show installed music apps	הצג יישומי מוזיקה מותקנים
 Show it	הצג
+Show live thumbnails for minimised windows	הצג תצוגות מקדימות חיות לחלונות ממוזערים
 Show notch	הצג את האי
 Show notifications	הצג הודעות
 Show paused	הצג מושהים

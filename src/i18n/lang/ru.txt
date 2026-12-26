@@ -359,6 +359,7 @@ Microphone is muted	Микрофон выключен
 Microphone mute	Отключение микрофона
 Microphone on the dock	Микрофон в доке
 Minimal	Минимализм
+Minimised thumbnails	Миниатюры свёрнутых окон
 Mirror Windows notifications in the island	Дублировать уведомления Windows на острове
 Missed {} — Mark skipped	Пропущено {} — Отметить пропущенным
 Mobile hotspot	Мобильный хот-спот
@@ -617,6 +618,7 @@ Show installed apps on this PC, or default players if none	Показывать 
 Show installed apps on this PC, or default web list if none	Показывать установленные ИИ-приложения или стандартный веб-список
 Show installed music apps	Показывать установленные музыкальные приложения
 Show it	Показать
+Show live thumbnails for minimised windows	Показывать живые миниатюры свёрнутых окон
 Show notch	Показать вырез
 Show notifications	Показывать уведомления
 Show paused	Показать на паузе
