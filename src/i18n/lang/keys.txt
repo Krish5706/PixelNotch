@@ -210,6 +210,7 @@ Fitted to its apps, or along the whole edge like Windows' taskbar
 Floating
 Floating icon size
 Floating shape only
+Focus
 Focus session length
 Fog
 Folder
@@ -588,6 +589,7 @@ Saved. Anyone who has the file can read the notes in it.
 Say Yes when Windows asks
 Schedule
 Screen
+Screen recording
 Screen time
 Screen {}
 Screens

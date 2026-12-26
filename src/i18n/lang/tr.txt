@@ -909,3 +909,5 @@ under 1 min	1 dk'dan az
 {}d	{} g
 {}h	{} sa
 {}m	{} dk
+Focus	Odak
+Screen recording	Ekran kaydı

@@ -1135,7 +1135,7 @@ fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &BarScene, look
     }
     for (cell, bmp) in parts.tray.iter().zip(&scene.tray) {
         if let Some(bmp) = bmp {
-            p.crisp_image(bmp, centred(*cell, TRAY_ICON * look.icons));
+            p.crisp_image(bmp, centred(*cell, TRAY_ICON * look.icons * look.zoom(*cell)));
         }
     }
     if let (Some(cell), Some(m)) = (parts.mic, scene.mic) {
@@ -1175,9 +1175,10 @@ fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &BarScene, look
         }
     }
     if let (Some(cell), Some(icon)) = (parts.trash, &scene.trash) {
+        let sz = (24.0 * look.icons * look.zoom(cell)).min(cell.w.min(cell.h) - 6.0).max(16.0);
         match icon {
-            Some(bmp) => p.crisp_image(bmp, cell),
-            None => p.icon('\u{E74D}', cell, MIC_ICON * look.icons, theme.text),
+            Some(bmp) => p.crisp_image(bmp, centred(cell, sz)),
+            None => p.icon('\u{E74D}', cell, MIC_ICON * look.icons * look.zoom(cell), theme.text),
         }
     }
     if let Some(cell) = parts.desktop.filter(|_| scene.desktop_line) {

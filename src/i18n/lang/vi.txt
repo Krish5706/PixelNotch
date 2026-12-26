@@ -909,3 +909,5 @@ under 1 min	dưới 1 phút
 {}d	{}ng
 {}h	{}g
 {}m	{}p
+Focus	Tập trung
+Screen recording	Quay màn hình

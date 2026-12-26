@@ -91,12 +91,39 @@ impl AlarmSound {
     }
 }
 
-/// Plays a built-in Windows system alarm sound asynchronously (zero bundled audio).
+/// Returns the Windows Media `.wav` filename for an `AlarmSound`, if not silent.
+pub fn alarm_media_filename(sound: AlarmSound) -> Option<&'static str> {
+    match sound {
+        AlarmSound::Default => Some("Alarm01.wav"),
+        AlarmSound::Chime => Some("chimes.wav"),
+        AlarmSound::Alert => Some("Alarm02.wav"),
+        AlarmSound::Gentle => Some("Alarm05.wav"),
+        AlarmSound::Silent => None,
+    }
+}
+
+/// Plays a built-in Windows Media alarm `.wav` (`%WINDIR%\Media\...`) asynchronously,
+/// falling back to the system sound alias / `MessageBeep` if the file is unavailable.
 pub fn play_alarm_sound(sound: AlarmSound) {
-    use windows::Win32::Media::Audio::{PlaySoundW, SND_ALIAS, SND_ASYNC};
+    use windows::Win32::Media::Audio::{PlaySoundW, SND_ALIAS, SND_ASYNC, SND_FILENAME, SND_NODEFAULT};
     use windows::Win32::System::Diagnostics::Debug::MessageBeep;
     use windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION;
-    use windows::core::w;
+    use windows::core::{HSTRING, PCWSTR, w};
+    let Some(file) = alarm_media_filename(sound) else { return };
+    let windir = std::env::var_os("WINDIR")
+        .filter(|v| !v.is_empty())
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|| std::path::PathBuf::from(r"C:\Windows"));
+    let path = windir.join("Media").join(file);
+    let played = if path.is_file() {
+        let wide = HSTRING::from(path.to_string_lossy().as_ref());
+        unsafe { PlaySoundW(PCWSTR(wide.as_ptr()), None, SND_FILENAME | SND_ASYNC | SND_NODEFAULT).as_bool() }
+    } else {
+        false
+    };
+    if played {
+        return;
+    }
     let alias = match sound {
         AlarmSound::Default => w!("SystemNotification"),
         AlarmSound::Chime => w!("SystemAsterisk"),
@@ -1167,5 +1194,14 @@ mod tests {
         }
         assert_eq!(h.best_streak(16), 3);
         assert_eq!(h.streak(16), 2);
+    }
+
+    #[test]
+    fn alarm_media_filenames_match_windows_media() {
+        assert_eq!(alarm_media_filename(AlarmSound::Default), Some("Alarm01.wav"));
+        assert_eq!(alarm_media_filename(AlarmSound::Chime), Some("chimes.wav"));
+        assert_eq!(alarm_media_filename(AlarmSound::Alert), Some("Alarm02.wav"));
+        assert_eq!(alarm_media_filename(AlarmSound::Gentle), Some("Alarm05.wav"));
+        assert_eq!(alarm_media_filename(AlarmSound::Silent), None);
     }
 }

@@ -909,3 +909,5 @@ under 1 min	moins d'1 min
 {}d	{} j
 {}h	{} h
 {}m	{} min
+Focus	Concentration
+Screen recording	Enregistrement d'écran

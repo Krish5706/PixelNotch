@@ -909,3 +909,5 @@ under 1 min	不到 1 分鐘
 {}d	{}天
 {}h	{}小時
 {}m	{}分鐘
+Focus	專注
+Screen recording	螢幕錄製

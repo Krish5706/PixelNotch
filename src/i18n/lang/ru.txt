@@ -909,3 +909,5 @@ under 1 min	менее 1 мин
 {}d	{} дн.
 {}h	{} ч
 {}m	{} мин
+Focus	Фокус
+Screen recording	Запись экрана

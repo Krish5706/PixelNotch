@@ -909,3 +909,5 @@ under 1 min	under 1 min
 {}d	{}d
 {}h	{}h
 {}m	{}m
+Focus	ફોકસ
+Screen recording	સ્ક્રીન રેકોર્ડિંગ

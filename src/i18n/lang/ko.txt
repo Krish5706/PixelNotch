@@ -909,3 +909,5 @@ under 1 min	1분 미만
 {}d	{}일
 {}h	{}시간
 {}m	{}분
+Focus	집중
+Screen recording	화면 녹화

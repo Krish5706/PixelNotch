@@ -909,3 +909,5 @@ under 1 min	1 分未満
 {}d	{}日
 {}h	{}時間
 {}m	{}分
+Focus	集中
+Screen recording	画面収録

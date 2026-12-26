@@ -909,3 +909,5 @@ under 1 min	פחות מדקה
 {}d	{} ימ'
 {}h	{} שע'
 {}m	{} דק'
+Focus	מיקוד
+Screen recording	הקלטת מסך

@@ -9,7 +9,7 @@ use super::access::AccessItem;
 use super::bluetooth;
 use super::project::{self, ProjectMode};
 use super::service::{ControlAction, ControlsState, DetailKind, Service};
-use super::system::KEYS_CAST;
+use super::system::{KEYS_CAST, KEYS_MEDIA_PLAY_PAUSE, KEYS_RECORD};
 use super::wifi::LOCATION_OFF;
 use crate::i18n::{tr, trf};
 use crate::config::{Rgba, Theme};
@@ -41,6 +41,9 @@ pub enum TileId {
     Cast,
     Project,
     Mic,
+    Focus,
+    ScreenRecord,
+    Media,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -418,6 +421,9 @@ pub fn tiles(st: &ControlsState) -> Vec<TileSpec> {
         t(TileId::Cast, '\u{EC15}', tr("Cast"), TileState::Off, TileKind::Open(true)),
         t(TileId::Project, '\u{EBC6}', tr("Project"), TileState::Off, TileKind::Open(true)),
         t(TileId::Mic, if st.mic_muted == Some(true) { '\u{EC54}' } else { '\u{E720}' }, tr("Microphone"), mic, TileKind::Switch),
+        t(TileId::Focus, '\u{F0CE}', tr("Focus"), TileState::Off, TileKind::Open(true)),
+        t(TileId::ScreenRecord, '\u{E7C8}', tr("Screen recording"), TileState::Off, TileKind::Open(false)),
+        t(TileId::Media, '\u{E8D6}', tr("Music"), TileState::Off, TileKind::Open(false)),
     ]
 }
 
@@ -447,7 +453,7 @@ fn flip(st: &mut ControlsState, id: TileId) -> Option<ControlAction> {
             st.live_captions = !st.live_captions;
             ControlAction::LiveCaptions(st.live_captions)
         }
-        TileId::Accessibility | TileId::Cast | TileId::Project => return None,
+        TileId::Accessibility | TileId::Cast | TileId::Project | TileId::Focus | TileId::ScreenRecord | TileId::Media => return None,
     })
 }
 
@@ -1252,12 +1258,24 @@ impl Panel for ControlsPanel {
                 self.act(a);
                 true
             }
-            CtlAction::More(id) => {
-                match detail_kind_of(*id) {
+            CtlAction::More(id) => match id {
+                TileId::Focus => {
+                    self.act(ControlAction::Open("ms-settings:quiethours"));
+                    false
+                }
+                TileId::ScreenRecord => {
+                    self.act(ControlAction::Keys(KEYS_RECORD));
+                    false
+                }
+                TileId::Media => {
+                    self.act(ControlAction::Keys(KEYS_MEDIA_PLAY_PAUSE));
+                    false
+                }
+                _ => match detail_kind_of(*id) {
                     Some(kind) => self.open_detail(kind),
                     None => false,
-                }
-            }
+                },
+            },
             CtlAction::Back => self.close_detail(),
             CtlAction::Rescan => {
                 self.act(ControlAction::Rescan);
@@ -1494,9 +1512,12 @@ mod tests {
                 TileId::Cast,
                 TileId::Project,
                 TileId::Mic,
+                TileId::Focus,
+                TileId::ScreenRecord,
+                TileId::Media,
             ]
         );
-        assert_eq!(pages(t.len()), 2);
+        assert_eq!(pages(t.len()), 3);
     }
 
     #[test]

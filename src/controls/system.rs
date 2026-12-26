@@ -25,8 +25,12 @@ use crate::i18n::trf;
 use crate::taskmgr::sys::ProcReader;
 
 pub const VK_LWIN: u16 = 0x5B;
+pub const VK_LMENU: u16 = 0xA4;
+pub const VK_MEDIA_PLAY_PAUSE: u16 = 0xB3;
 pub const KEYS_CAST: &[u16] = &[VK_LWIN, b'K' as u16];
 pub const KEYS_PROJECT: &[u16] = &[VK_LWIN, b'P' as u16];
+pub const KEYS_RECORD: &[u16] = &[VK_LWIN, VK_LMENU, b'R' as u16];
+pub const KEYS_MEDIA_PLAY_PAUSE: &[u16] = &[VK_MEDIA_PLAY_PAUSE];
 const LIVE_CAPTIONS_EXE: &str = "LiveCaptions.exe";
 const CDP_KEY: windows::core::PCWSTR = w!(r"Software\Microsoft\Windows\CurrentVersion\CDP");
 const NEAR_SHARE: windows::core::PCWSTR = w!("NearShareChannelUserAuthzPolicy");

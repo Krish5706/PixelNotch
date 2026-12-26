@@ -909,3 +909,5 @@ under 1 min	1 मिनट से कम
 {}d	{}दि
 {}h	{}घं
 {}m	{}मि
+Focus	फ़ोकस
+Screen recording	स्क्रीन रिकॉर्डिंग

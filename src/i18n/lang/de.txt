@@ -909,3 +909,5 @@ under 1 min	unter 1 Min.
 {}d	{} Tg.
 {}h	{} Std.
 {}m	{} Min.
+Focus	Fokus
+Screen recording	Bildschirmaufnahme
