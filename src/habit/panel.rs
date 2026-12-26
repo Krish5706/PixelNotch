@@ -158,6 +158,7 @@ impl HabitPanel {
         let (clean, start_time, end_time, reminder) = extract_time_meta(name);
         let added_ms = now_unix_ms() as u64;
         let mut h = Habit::new(clean, added_ms);
+        h.created_day = Some(today_day(self.rollover_hour));
         h.start_time = start_time;
         h.end_time = end_time;
         h.reminder = reminder;

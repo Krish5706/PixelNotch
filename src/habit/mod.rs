@@ -258,6 +258,9 @@ pub struct Habit {
     /// Day of month (1..=31) for `Frequency::Monthly` (defaults to creation day or 1).
     #[serde(default)]
     pub monthly_day: Option<u8>,
+    /// Epoch day number when the habit was created (for counting initial missed days).
+    #[serde(default)]
+    pub created_day: Option<i64>,
     pub added_ms: u64,
 }
 
@@ -484,6 +487,7 @@ impl Habit {
             today_status: BTreeMap::new(),
             weekly_day,
             monthly_day,
+            created_day: day_num,
             added_ms,
         }
     }
@@ -640,7 +644,13 @@ impl Habit {
     /// Scheduled days in `(today - lookback)..today` that have neither a
     /// completion nor a skip (since the habit existed or first log).
     pub fn missed_days(&self, today: i64, lookback: i64) -> Vec<i64> {
-        let floor = self.completions.first().copied().into_iter().chain(self.skipped.first().copied()).min().unwrap_or(today);
+        let floor = self
+            .created_day
+            .into_iter()
+            .chain(self.completions.first().copied())
+            .chain(self.skipped.first().copied())
+            .min()
+            .unwrap_or(today);
         let start = (today - lookback).max(floor);
         (start..today).filter(|&d| self.due_on(d) && !self.done_on(d) && !self.skipped_on(d)).collect()
     }
@@ -917,6 +927,13 @@ pub fn next_alarm_event(cfg: &crate::config::Config, now_min: i64) -> Option<(i6
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn missed_days_counts_from_creation_date_even_without_ticks() {
+        let mut h = Habit::new("Stretch", 1);
+        h.created_day = Some(10);
+        assert_eq!(h.missed_days(12, 7), vec![10, 11]);
+    }
 
     #[test]
     fn monthly_habit_picks_date_and_clamps_short_months() {
