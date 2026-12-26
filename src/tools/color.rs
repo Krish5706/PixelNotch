@@ -27,26 +27,37 @@ pub fn format_rgb(colorref: u32) -> String {
     format!("#{r:02X}{g:02X}{b:02X}")
 }
 
+/// Converts a Win32 `COLORREF` (`0x00BBGGRR`) to `#RRGGBB`, returning `None`
+/// for `CLR_INVALID` (`0xFFFF_FFFF`).
+pub fn extract_color(colorref: u32) -> Option<String> {
+    (colorref != 0xFFFF_FFFF).then(|| format_rgb(colorref))
+}
+
 unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
     match msg {
         WM_LBUTTONDOWN => {
             let mut pt = POINT::default();
             unsafe {
                 let _ = GetCursorPos(&mut pt);
+                let ptr = windows::Win32::UI::WindowsAndMessaging::GetWindowLongPtrW(
+                    hwnd,
+                    windows::Win32::UI::WindowsAndMessaging::GWLP_USERDATA,
+                ) as *mut EventSender;
                 let _ = ReleaseCapture();
-                let hdc = GetDC(None);
-                let px = GetPixel(hdc, pt.x, pt.y);
-                let _ = ReleaseDC(None, hdc);
                 let _ = DestroyWindow(hwnd);
-                PostQuitMessage(0);
-                if px != COLORREF(0xFFFF_FFFF) {
-                    let ptr = windows::Win32::UI::WindowsAndMessaging::GetWindowLongPtrW(
-                        hwnd,
-                        windows::Win32::UI::WindowsAndMessaging::GWLP_USERDATA,
-                    ) as *mut EventSender;
-                    if !ptr.is_null() {
-                        (*ptr).send(AppEvent::Tool(News::ColorPicked(format_rgb(px.0))));
-                    }
+                // Capture after DestroyWindow so the 1/255 layered overlay does not tint the pixel.
+                let hdc = GetDC(None);
+                let px = if !hdc.is_invalid() {
+                    let c = GetPixel(hdc, pt.x, pt.y);
+                    let _ = ReleaseDC(None, hdc);
+                    c
+                } else {
+                    COLORREF(0xFFFF_FFFF)
+                };
+                if let Some(hex) = extract_color(px.0)
+                    && !ptr.is_null()
+                {
+                    (*ptr).send(AppEvent::Tool(News::ColorPicked(hex)));
                 }
             }
             LRESULT(0)
@@ -55,7 +66,6 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
             unsafe {
                 let _ = ReleaseCapture();
                 let _ = DestroyWindow(hwnd);
-                PostQuitMessage(0);
             }
             LRESULT(0)
         }
@@ -63,8 +73,11 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
             unsafe {
                 let _ = ReleaseCapture();
                 let _ = DestroyWindow(hwnd);
-                PostQuitMessage(0);
             }
+            LRESULT(0)
+        }
+        windows::Win32::UI::WindowsAndMessaging::WM_DESTROY => {
+            unsafe { PostQuitMessage(0) };
             LRESULT(0)
         }
         _ => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },
@@ -134,5 +147,7 @@ mod tests {
     fn formats_win32_colorref_as_hex_rrggbb() {
         assert_eq!(format_rgb(0x0011_2233), "#332211");
         assert_eq!(format_rgb(0x00FF_8000), "#0080FF");
+        assert_eq!(extract_color(0xFFFF_FFFF), None);
+        assert_eq!(extract_color(0x0011_2233).as_deref(), Some("#332211"));
     }
 }
