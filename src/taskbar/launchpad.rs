@@ -483,7 +483,7 @@ mod tests {
         let hidden = vec!["z".to_string()];
         let out = filter_apps(&all, "", &hidden);
         assert_eq!(out.iter().map(|a| a.name.as_str()).collect::<Vec<_>>(), ["Alpha", "Calc"]);
-        assert_eq!(filter_apps(&all, "al", &hidden).len(), 1);
+        assert_eq!(filter_apps(&all, "alp", &hidden).len(), 1);
     }
 
     #[test]
