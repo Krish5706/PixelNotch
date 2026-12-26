@@ -36,7 +36,7 @@ mod quick;
 pub mod pins;
 mod relaunch;
 pub mod tasks;
-mod tip;
+pub mod tip;
 pub mod tray;
 mod traybar;
 mod tuck;

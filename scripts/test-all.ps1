@@ -86,6 +86,9 @@ try:
             name, w, h = m.groups()
             with open(f, 'rb') as fp:
                 img = Image.frombytes('RGBa', (int(w), int(h)), fp.read(), 'raw', 'BGRa').convert('RGBA')
+            if name.startswith('tab-'):
+                bg = Image.new('RGBA', img.size, (20, 20, 24, 255))
+                img = Image.alpha_composite(bg, img)
             img.save(os.path.join(shots, f'{name}.png'))
             os.remove(f)
     print(f'Converted {len(raws)} picture_ shots to PNG')

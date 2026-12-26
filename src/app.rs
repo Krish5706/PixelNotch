@@ -212,6 +212,10 @@ pub struct App {
     hits: Vec<HitRegion>,
     /// What the pointer is over in the open island, lit by the compositor.
     hover: crate::ui::hover::Hover,
+    /// Floating tooltip for clipped/truncated button or label text.
+    tip: crate::taskbar::tip::Tip,
+    text_tips: Vec<(RectF, String)>,
+    active_tip: Option<String>,
     /// Where the wheel is taking the open tab's scroll, and the display's beat
     /// that moves it (only while it moves).
     glide: crate::ui::glide::Glide,
@@ -573,6 +577,9 @@ impl App {
             active: 0,
             hits: Vec::new(),
             hover: Default::default(),
+            tip: Default::default(),
+            text_tips: Vec::new(),
+            active_tip: None,
             glide: Default::default(),
             frames: None,
             last_frame: None,
@@ -1083,6 +1090,10 @@ impl App {
             self.shape_animations += 1;
         }
         self.visual.set_seen(seen, animate)?;
+        if size != SizeClass::Expanded {
+            self.hide_tip();
+        }
+        set_eco_qos(!self.polling || matches!(size, SizeClass::Closed | SizeClass::Idle | SizeClass::Collapsed));
         // Clipping to the smaller target would cut the spring short.
         self.shrinking = animate && size != SizeClass::Expanded
             && (self.shrinking || target.width() < self.target_rect.width() || target.height() < self.target_rect.height());
@@ -1199,6 +1210,7 @@ impl App {
         let panels = &mut self.panels;
         let mut hits = Vec::new();
         let mut shapes = Vec::new();
+        let mut text_tips = Vec::new();
         let res = draw_on(self.visual.content_surface(), &self.dev.dwrite, &self.text, &theme, self.monitor.scale, |p| {
             if crate::i18n::rtl() {
                 p.mirror(cw);
@@ -1206,12 +1218,14 @@ impl App {
             match size {
                 SizeClass::Expanded => {
                     p.keep_shapes();
+                    p.keep_tips();
                     let area = draw_tabs(p, full, &order, order[active], marker, &mut hits);
                     if matches!(update::status(), Status::Ready(_)) {
                         draw_update(p, full, order.len(), &mut hits);
                     }
                     panels[active].draw(p, area, &mut hits);
                     shapes = p.take_shapes();
+                    text_tips = p.take_tips();
                 }
                 SizeClass::Slim => {
                     // No room for art here: the line may glow in the music's colour.
@@ -1269,6 +1283,12 @@ impl App {
         }
         let seen = crate::ui::scroll::take();
         self.hits = hits;
+        if text_tips.is_empty() {
+            self.text_tips.clear();
+            self.text_tips.shrink_to_fit();
+        } else {
+            self.text_tips = text_tips;
+        }
         self.hover.set_shapes(shapes);
         // What is under a pointer that stands still may have changed.
         self.apply_hover();
@@ -1377,9 +1397,13 @@ impl App {
     fn apply_hover(&mut self) {
         if self.size != SizeClass::Expanded {
             self.hover.set_pointer(None);
+            self.hide_tip();
         }
         let (cw, ch) = island_size_dip(&self.cfg.current.island, self.size);
         self.hover.set_area(RectF { x: 0.0, y: 0.0, w: cw, h: ch });
+        if self.size == SizeClass::Expanded {
+            self.sync_tip();
+        }
         if !self.hover.sync(&self.hits) {
             return;
         }
@@ -1985,12 +2009,52 @@ impl App {
         self.update_tick();
     }
 
+    fn hide_tip(&mut self) {
+        if self.active_tip.is_some() {
+            self.tip.hide();
+            self.active_tip = None;
+        }
+    }
+
+    fn sync_tip(&mut self) {
+        let Some((px, py)) = self.hover.pointer() else {
+            self.hide_tip();
+            return;
+        };
+        let found = self.text_tips.iter().rev().find(|(r, _)| {
+            let expanded = RectF { x: r.x - 4.0, y: r.y - 4.0, w: r.w + 8.0, h: r.h + 8.0 };
+            if expanded.contains(px, py) {
+                return true;
+            }
+            let cx = r.x + r.w * 0.5;
+            let cy = r.y + r.h * 0.5;
+            self.hits.iter().any(|h| h.rect.contains(px, py) && h.rect.contains(cx, cy))
+        });
+        let Some((r, text)) = found else {
+            self.hide_tip();
+            return;
+        };
+        if self.active_tip.as_deref() == Some(text.as_str()) {
+            return;
+        }
+        let s = self.monitor.scale;
+        let anchor = RectI {
+            left: self.target_rect.left + (r.x * s).round() as i32,
+            top: self.target_rect.top + (r.y * s).round() as i32,
+            right: self.target_rect.left + ((r.x + r.w) * s).round() as i32,
+            bottom: self.target_rect.top + ((r.y + r.h) * s).round() as i32,
+        };
+        let theme = self.cfg.current.active_theme().clone();
+        self.tip.show(&self.dev, &self.text, &theme, text, anchor, &self.monitor, crate::taskbar::geometry::Side::Top);
+        self.active_tip = Some(text.clone());
+    }
+
     fn set_polling(&mut self, on: bool) {
         if on == self.polling {
             return;
         }
         self.polling = on;
-        set_eco_qos(!on);
+        set_eco_qos(!on || matches!(self.size, SizeClass::Closed | SizeClass::Idle | SizeClass::Collapsed));
         unsafe {
             if on {
                 SetTimer(Some(self.hwnd()), TIMER_POLL, POLL_MS, None);
@@ -2926,6 +2990,7 @@ impl App {
 
 impl Drop for App {
     fn drop(&mut self) {
+        self.hide_tip();
         crate::tools::awake::apply(false);
         taskbar::shutdown();
         tools::convert::end();

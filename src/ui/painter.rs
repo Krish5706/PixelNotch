@@ -99,6 +99,8 @@ pub struct Painter<'a> {
     shapes: Option<Vec<Shape>>,
     /// The width the drawing is mirrored in, when it is.
     mirror: Option<f32>,
+    /// Single-line text rectangles that overflowed their bounds, for hover tooltips.
+    tips: Option<Vec<(RectF, String)>>,
 }
 
 /// Sets `ctx` up for DIPs at `scale`. The surface may be an atlas: `offset`
@@ -140,7 +142,7 @@ fn draw_once<F: FnOnce(&mut Painter)>(
         place(&ctx, scale, offset);
         ctx.Clear(Some(&D2D1_COLOR_F::default()));
         let brush = ctx.CreateSolidColorBrush(&d2d_color(theme.text), None)?;
-        let mut p = Painter { ctx, theme, dwrite, cache, brush, shapes: None, mirror: None };
+        let mut p = Painter { ctx, theme, dwrite, cache, brush, shapes: None, mirror: None, tips: None };
         f(&mut p);
         interop.EndDraw()
     }
@@ -217,6 +219,16 @@ impl Painter<'_> {
     /// The shapes drawn since `keep_shapes`.
     pub fn take_shapes(&mut self) -> Vec<Shape> {
         self.shapes.take().unwrap_or_default()
+    }
+
+    /// From here on, records single-line text that overflowed its bounds.
+    pub fn keep_tips(&mut self) {
+        self.tips = Some(Vec::new());
+    }
+
+    /// The overflowed text regions recorded since `keep_tips`.
+    pub fn take_tips(&mut self) -> Vec<(RectF, String)> {
+        self.tips.take().unwrap_or_default()
     }
 
     /// Says where the light under the pointer goes for something that is not
@@ -393,6 +405,20 @@ impl Painter<'_> {
         let Some(f) = self.format(size, weight, fam, align, single, rtl) else { return };
         self.set(c);
         let wide = HSTRING::from(s);
+        if single && self.tips.is_some() && r.w > 0.0 && !s.is_empty() && (s.chars().count() as f32) * size * 0.48 > r.w {
+            let overflow = unsafe {
+                self.dwrite.CreateTextLayout(&wide, &f, f32::MAX, size * 2.0).ok().is_some_and(|layout| {
+                    let mut m = windows::Win32::Graphics::DirectWrite::DWRITE_TEXT_METRICS::default();
+                    layout.GetMetrics(&mut m).is_ok() && m.widthIncludingTrailingWhitespace > r.w + 0.5
+                })
+            };
+            if overflow {
+                let tip_r = self.mirror.map_or(r, |w| RectF { x: w - r.x - r.w, ..r });
+                if let Some(tips) = &mut self.tips {
+                    tips.push((tip_r, s.to_string()));
+                }
+            }
+        }
         self.upright(r, |p, r| unsafe {
             p.ctx.DrawText(&wide, &f, &d2d_rect(r), &p.brush, D2D1_DRAW_TEXT_OPTIONS_CLIP, DWRITE_MEASURING_MODE_NATURAL);
         });
@@ -687,7 +713,7 @@ pub mod shot {
             let dwrite: IDWriteFactory = DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED).unwrap();
             let (theme, cache) = (Theme::default(), TextCache::default());
             let brush = ctx.CreateSolidColorBrush(&d2d_color(theme.text), None).unwrap();
-            f(&mut Painter { ctx: ctx.clone(), theme: &theme, dwrite: &dwrite, cache: &cache, brush, shapes: None, mirror: None });
+            f(&mut Painter { ctx: ctx.clone(), theme: &theme, dwrite: &dwrite, cache: &cache, brush, shapes: None, mirror: None, tips: None });
             ctx.EndDraw(None, None).unwrap();
             read.CopyFromBitmap(None, &target, None).unwrap();
             let map = read.Map(D2D1_MAP_OPTIONS_READ).unwrap();
