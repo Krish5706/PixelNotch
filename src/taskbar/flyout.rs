@@ -344,7 +344,7 @@ impl Flyout {
         draw_on(self.visual.content_surface(), &dev.dwrite, text, theme, self.scale, |p| {
             let body = RectF { x: 0.0, y: 0.0, w: self.size.0, h: self.size.1 };
             p.sheen(body, RADIUS, theme.text, 0x14);
-            p.round_stroke(RectF { x: 0.5, y: 0.5, w: self.size.0 - 1.0, h: self.size.1 - 1.0 }, RADIUS, 1.0, crate::config::Rgba(0xFF, 0xFF, 0xFF, 0x2E));
+            p.round_rect_stroke(RectF { x: 0.5, y: 0.5, w: self.size.0 - 1.0, h: self.size.1 - 1.0 }, RADIUS, 1.0, crate::config::Rgba(0xFF, 0xFF, 0xFF, 0x2E));
             if crate::i18n::rtl() {
                 p.mirror(self.size.0);
             }

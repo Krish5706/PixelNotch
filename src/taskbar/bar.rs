@@ -1332,7 +1332,7 @@ fn launchpad_icon(p: &mut Painter, cell: RectF, zoom: f32) {
     let bx = cell.x + (cell.w - box_sz) / 2.0;
     let by = cell.y + (cell.h - box_sz) / 2.0;
     p.round_rect(RectF { x: bx, y: by, w: box_sz, h: box_sz }, 5.0 * zoom, Rgba(0x28, 0x2C, 0x38, 0xD0));
-    p.round_stroke(RectF { x: bx, y: by, w: box_sz, h: box_sz }, 5.0 * zoom, 1.0, Rgba(0xFF, 0xFF, 0xFF, 0x36));
+    p.round_rect_stroke(RectF { x: bx, y: by, w: box_sz, h: box_sz }, 5.0 * zoom, 1.0, Rgba(0xFF, 0xFF, 0xFF, 0x36));
     let pad = 3.2 * zoom;
     let gap = 1.6 * zoom;
     let dot = (box_sz - pad * 2.0 - gap * 2.0) / 3.0;

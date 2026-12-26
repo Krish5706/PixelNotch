@@ -418,11 +418,11 @@ impl Launchpad {
         let _ = draw_on(self.visual.content_surface(), &dev.dwrite, text, theme, s, |p| {
             let body = RectF { x: 0.0, y: 0.0, w: PANEL_W, h: PANEL_H };
             p.sheen(body, RADIUS, theme.text, 0x16);
-            p.round_stroke(RectF { x: 0.5, y: 0.5, w: PANEL_W - 1.0, h: PANEL_H - 1.0 }, RADIUS, 1.0, Rgba(0xFF, 0xFF, 0xFF, 0x30));
+            p.round_rect_stroke(RectF { x: 0.5, y: 0.5, w: PANEL_W - 1.0, h: PANEL_H - 1.0 }, RADIUS, 1.0, Rgba(0xFF, 0xFF, 0xFF, 0x30));
 
             let sr = RectF { x: PAD, y: PAD, w: PANEL_W - PAD * 2.0, h: SEARCH_H };
             p.round_rect(sr, SEARCH_H * 0.5, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x14));
-            p.round_stroke(sr, SEARCH_H * 0.5, 1.0, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x24));
+            p.round_rect_stroke(sr, SEARCH_H * 0.5, 1.0, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x24));
             p.icon('\u{E721}', RectF { x: sr.x + 12.0, y: sr.y, w: 16.0, h: sr.h }, 13.0, theme.subtext);
             let placeholder = if self.query.is_empty() { tr("Search apps...") } else { &self.query };
             let scol = if self.query.is_empty() { theme.subtext } else { theme.text };
@@ -448,7 +448,7 @@ impl Launchpad {
                     let tile = RectF { x: cell.x + 3.0, y: cell.y + 2.0, w: cell.w - 6.0, h: cell.h - 4.0 };
                     if idx == self.selected {
                         p.round_rect(tile, 10.0, Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x26));
-                        p.round_stroke(tile, 10.0, 1.0, Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x60));
+                        p.round_rect_stroke(tile, 10.0, 1.0, Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x60));
                     } else if self.hover == Some(idx) {
                         p.round_rect(tile, 10.0, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x16));
                     }
