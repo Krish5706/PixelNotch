@@ -152,7 +152,8 @@ def check_exe_binary(exe_path):
     check(os.path.isfile(exe_path), f"{exe_path} exists")
     size = os.path.getsize(exe_path)
     mb = size / (1024 * 1024)
-    check(size < MAX_EXE_BYTES, f"{exe_path} is {mb:.2f} MB (< 3.00 MB)")
+    headroom = MAX_EXE_BYTES - size
+    check(size < MAX_EXE_BYTES, f"{exe_path} is {mb:.2f} MB ({size:,} bytes, headroom {headroom:,} bytes, < 3.00 MB)")
     dlls = pe_imports(exe_path)
     for bad in ["vcruntime140.dll", "vcruntime140_1.dll", "msvcp140.dll"]:
         check(bad not in dlls, f"{exe_path} does not import {bad} (+crt-static)")
