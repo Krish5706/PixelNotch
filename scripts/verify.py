@@ -6,6 +6,7 @@
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 
@@ -100,6 +101,63 @@ def check_bug_fixes():
     check("SIIGBF_RESIZETOFIT" in read("src/taskbar/icons.rs"), "Win11 SIIGBF_RESIZETOFIT icon fallback in icons.rs")
 
 
+def pe_imports(exe_path):
+    """Return lowercase DLL names from a PE32/PE32+ import directory."""
+    with open(exe_path, "rb") as f:
+        data = f.read()
+    if data[:2] != b"MZ":
+        raise AssertionError(f"{exe_path} is not a PE executable")
+    pe_off = struct.unpack_from("<I", data, 0x3C)[0]
+    if data[pe_off : pe_off + 4] != b"PE\0\0":
+        raise AssertionError(f"{exe_path} missing PE header")
+    num_sec = struct.unpack_from("<H", data, pe_off + 6)[0]
+    opt_size = struct.unpack_from("<H", data, pe_off + 20)[0]
+    opt_off = pe_off + 24
+    magic = struct.unpack_from("<H", data, opt_off)[0]
+    dd_off = opt_off + (112 if magic == 0x20B else 96)
+    imp_rva, imp_size = struct.unpack_from("<II", data, dd_off + 8)
+    if imp_rva == 0 or imp_size == 0:
+        return []
+    sec_off = opt_off + opt_size
+    sections = []
+    for i in range(num_sec):
+        s = sec_off + i * 40
+        vsize, vaddr, rsize, rptr = struct.unpack_from("<IIII", data, s + 8)
+        sections.append((vaddr, max(vsize, rsize), rptr))
+
+    def rva_to_off(rva):
+        for vaddr, span, rptr in sections:
+            if vaddr <= rva < vaddr + span:
+                return rptr + (rva - vaddr)
+        return None
+
+    off = rva_to_off(imp_rva)
+    if off is None:
+        return []
+    dlls = []
+    while off + 20 <= len(data):
+        ilt, ts, fwd, name_rva, iat = struct.unpack_from("<IIIII", data, off)
+        if ilt == 0 and name_rva == 0 and iat == 0:
+            break
+        noff = rva_to_off(name_rva)
+        if noff is not None:
+            end = data.find(b"\0", noff)
+            if end > noff:
+                dlls.append(data[noff:end].decode("ascii", errors="replace").lower())
+        off += 20
+    return dlls
+
+
+def check_exe_binary(exe_path):
+    check(os.path.isfile(exe_path), f"{exe_path} exists")
+    size = os.path.getsize(exe_path)
+    mb = size / (1024 * 1024)
+    check(size < MAX_EXE_BYTES, f"{exe_path} is {mb:.2f} MB (< 3.00 MB)")
+    dlls = pe_imports(exe_path)
+    for bad in ["vcruntime140.dll", "vcruntime140_1.dll", "msvcp140.dll"]:
+        check(bad not in dlls, f"{exe_path} does not import {bad} (+crt-static)")
+
+
 def check_cargo_and_exe(require_build):
     print("== Checking Rust Build & <3 MB Executable ==")
     cargo = shutil.which("cargo")
@@ -114,13 +172,16 @@ def check_cargo_and_exe(require_build):
     subprocess.run([cargo, "test", "--quiet"], cwd=ROOT, check=True)
     print("  [PASS] cargo test --quiet")
     subprocess.run([cargo, "build", "--release"], cwd=ROOT, check=True)
-    exe = os.path.join(ROOT, "target", "release", "pixelnotch.exe")
-    size = os.path.getsize(exe)
-    mb = size / (1024 * 1024)
-    check(size < MAX_EXE_BYTES, f"target/release/pixelnotch.exe is {mb:.2f} MB (< 3.00 MB)")
+    check_exe_binary(os.path.join(ROOT, "target", "release", "pixelnotch.exe"))
 
 
 if __name__ == "__main__":
+    if "--check-exe" in sys.argv:
+        idx = sys.argv.index("--check-exe")
+        if idx + 1 >= len(sys.argv):
+            raise SystemExit("Usage: verify.py --check-exe <path>")
+        check_exe_binary(sys.argv[idx + 1])
+        sys.exit(0)
     require_build = "--build" in sys.argv[1:]
     check_release_profile()
     check_tasks_spec()

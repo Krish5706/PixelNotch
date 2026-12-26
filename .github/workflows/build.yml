@@ -2,18 +2,18 @@ name: Build and Verify
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-  RUSTFLAGS: -D warnings
+  RUSTFLAGS: -D warnings -C target-feature=+crt-static
 
 on:
   push:
-    branches: [main]
+    branches: [main, "feature/**"]
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
 jobs:
   build:
-    name: Windows x64 test, build & <3 MB check
+    name: Windows x64 & ARM64 test, build & <3 MB check
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,13 +31,24 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Verify specs, run cargo test, build release, and check <3 MB exe
-        run: python scripts/verify.py --build
+      - name: Install Pillow for picture_ PNG conversion
+        run: python -m pip install --quiet pillow
 
-      - name: Build ARM64 release and stage x64/arm64 setup binaries
+      - name: Run full verification suite (test-all.ps1)
+        shell: pwsh
+        run: pwsh -File scripts/test-all.ps1
+
+      - name: Upload picture_ screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: picture-shots
+          path: dist/picture-shots/
+          if-no-files-found: ignore
+
+      - name: Stage x64 and ARM64 setup binaries
         shell: pwsh
         run: |
-          cargo build --release --target aarch64-pc-windows-msvc
           $ver = if ($env:GITHUB_REF_NAME -like 'v*') { "-$($env:GITHUB_REF_NAME)" } else { "" }
           Copy-Item target/release/pixelnotch.exe "PixelNotch-Setup$ver-x64.exe" -Force
           Copy-Item target/aarch64-pc-windows-msvc/release/pixelnotch.exe "PixelNotch-Setup$ver-arm64.exe" -Force
