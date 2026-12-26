@@ -1696,6 +1696,10 @@ mod tests {
 
     /// The dock with made-up apps, at the bottom of `h` DIP.
     fn picture(name: &str, h: f32, lens: impl Fn(f32) -> Lens) {
+        picture_with(name, h, false, 1.0, super::GROWTH, lens);
+    }
+
+    fn picture_with(name: &str, h: f32, liquid_glass: bool, icons: f32, growth: f32, lens: impl Fn(f32) -> Lens) {
         use crate::ui::painter::shot;
         let app = |p: &mut Painter, glyph, c, (running, active), badge: Option<&str>| TaskCell {
             icon: Some(shot::app_icon(p, 40, glyph, c)),
@@ -1745,7 +1749,7 @@ mod tests {
                 desktop: true,
                 desktop_line: true,
             };
-            let look = Look { theme: &theme, side: Side::Bottom, lens, hair: 0.5, icons: 1.0, growth: super::GROWTH, liquid_glass: false, bounce: None, radius: DOCK_RADIUS };
+            let look = Look { theme: &theme, side: Side::Bottom, lens, hair: 0.5, icons, growth, liquid_glass, bounce: None, radius: if liquid_glass { 18.0 } else { DOCK_RADIUS } };
             paint(p, &parts, RectF { x: 0.0, y: h - thick, w, h: thick }, &scene, &look);
         });
     }
@@ -1765,36 +1769,7 @@ mod tests {
     #[test]
     #[ignore = "a picture for the Liquid Glass floating dock"]
     fn picture_dock_liquid_glass() {
-        let theme = Theme::dark();
-        let (thick, w) = (62.0, 960.0);
-        let scene = sample_scene(&theme);
-        let parts = DockParts::layout(super::layout::DockInputs {
-            room: w,
-            thick,
-            side: Side::Bottom,
-            top: false,
-            lens: Lens::full(w * 0.4),
-            icons: 1.5,
-            start: true,
-            search: true,
-            tasks: scene.tasks.len(),
-            chevron: true,
-            tray: scene.tray.len(),
-            mic: true,
-            lang: true,
-            net: true,
-            net_rates: None,
-            sound: true,
-            quick: true,
-            battery: true,
-            clock: true,
-            desktop: false,
-            status_order: crate::config::resolved_status_order(&[]),
-        });
-        crate::ui::painter::shot::take("dock-liquid-glass", w as u32, (thick + 16.0) as u32, |p| {
-            let look = Look { theme: &theme, side: Side::Bottom, lens: Lens::full(w * 0.4), hair: 0.5, icons: 1.5, growth: 0.8, liquid_glass: true, bounce: None, radius: 18.0 };
-            paint(p, &parts, RectF { x: 0.0, y: 8.0, w, h: thick }, &scene, &look);
-        });
+        picture_with("dock-liquid-glass", 62.0, true, 1.5, 0.8, |w| Lens::full(w * 0.4));
     }
 
     /// The pointer going along the dock: from 0.08 to 0.68 of it.
