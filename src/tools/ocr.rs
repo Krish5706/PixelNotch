@@ -35,14 +35,10 @@ fn recognize_with_engine(engine: &OcrEngine, png: &[u8]) -> windows::core::Resul
     stream.Seek(0)?;
 
     let decoder = BitmapDecoder::CreateAsync(&stream)?.join()?;
-    let transform = windows::Graphics::Imaging::BitmapTransform::new()?;
     let bmp = decoder
-        .GetSoftwareBitmapTransformedAsync(
+        .GetSoftwareBitmapConvertedAsync(
             BitmapPixelFormat::Bgra8,
             windows::Graphics::Imaging::BitmapAlphaMode::Premultiplied,
-            &transform,
-            windows::Graphics::Imaging::ExifOrientationMode::IgnoreExifOrientation,
-            windows::Graphics::Imaging::ColorManagementMode::DoNotColorManage,
         )?
         .join()?;
 
