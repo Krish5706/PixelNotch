@@ -199,6 +199,7 @@ Every N days	Her N günde
 Every screen	Her ekran
 Export	Dışa aktar
 Extend	Genişlet
+Fan	Yelpaze
 Fetched from LRCLIB using only the song title and artist	Yalnızca şarkı adı ve sanatçı kullanılarak LRCLIB'den alındı
 File shelf	Dosya rafı
 Files	Dosyalar
@@ -212,6 +213,7 @@ Floating shape only	Yalnızca yüzen biçimde
 Focus session length	Odak oturumu süresi
 Fog	Sis
 Folder	Klasör
+Folder stacks	Klasör yığınları
 Folder with 1 item	1 öğe içeren klasör
 Folder with 10,000 items or more	10.000 veya daha fazla öğe içeren klasör
 Folder with {} items	{} öğe içeren klasör
@@ -242,6 +244,7 @@ Glass	Cam
 Goal	Hedef
 Google Calendar, Outlook or Todoist, by their secret link	Gizli bağlantılarıyla Google Takvim, Outlook veya Todoist
 Graphite	Grafit
+Grid	Izgara
 Group Policy	Grup İlkesi
 Habit	Alışkanlık
 Habit name	Alışkanlık adı
@@ -324,6 +327,7 @@ Light	Açık
 Line on Show desktop	“Masaüstünü göster” çizgisi
 Links	Bağlantılar
 Liquid glass	Liquid glass
+List	Liste
 Live captions	Canlı altyazılar
 Loading controls…	Denetimler yükleniyor…
 Local Security Policy	Yerel Güvenlik İlkesi
@@ -480,9 +484,11 @@ Open config file	Yapılandırma dosyasını aç
 Open corners	Köşeler (açık)
 Open data folder	Veri klasörünü aç
 Open height	Yükseklik (açık)
+Open in Explorer	Gezginde aç
 Open island	Adayı aç
 Open island key	Ada açma tuşu
 Open network	Açık ağ
+Open pinned folders as Fan, Grid or List	Sabitlenmiş klasörleri Yelpaze, Izgara veya Liste olarak aç
 Open width	Genişlik (açık)
 Open {}	{} sayfasını aç
 Opens Windows' search	Windows aramasını açar

@@ -199,6 +199,7 @@ Every N days	כל N ימים
 Every screen	כל המסכים
 Export	ייצוא
 Extend	הרחב
+Fan	מניפה
 Fetched from LRCLIB using only the song title and artist	מתקבלות מ-LRCLIB לפי שם השיר והאמן בלבד
 File shelf	מדף קבצים
 Files	קבצים
@@ -212,6 +213,7 @@ Floating shape only	בצורה צפה בלבד
 Focus session length	אורך סבב מיקוד
 Fog	ערפל
 Folder	תיקייה
+Folder stacks	ערימות תיקיות
 Folder with 1 item	תיקייה עם פריט אחד
 Folder with 10,000 items or more	תיקייה עם 10,000 פריטים או יותר
 Folder with {} items	תיקייה עם {} פריטים
@@ -242,6 +244,7 @@ Glass	זכוכית
 Goal	מטרה
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, ‏Outlook או Todoist, לפי הקישור הסודי שלהם
 Graphite	גרפיט
+Grid	רשת
 Group Policy	מדיניות קבוצתית
 Habit	הרגל
 Habit name	שם ההרגל
@@ -324,6 +327,7 @@ Light	בהיר
 Line on Show desktop	קו ב"הצג את שולחן העבודה"
 Links	קישורים
 Liquid glass	Liquid glass
+List	רשימה
 Live captions	כתוביות חיות
 Loading controls…	טוען פקדים…
 Local Security Policy	מדיניות אבטחה מקומית
@@ -480,9 +484,11 @@ Open config file	פתח את קובץ התצורה
 Open corners	פינות במצב פתוח
 Open data folder	פתח את תיקיית הנתונים
 Open height	גובה במצב פתוח
+Open in Explorer	פתח בסייר הקבצים
 Open island	פתח אי
 Open island key	מקש לפתיחת האי
 Open network	רשת פתוחה
+Open pinned folders as Fan, Grid or List	פתח תיקיות מוצמדות כמניפה, רשת או רשימה
 Open width	רוחב במצב פתוח
 Open {}	פתח את {}
 Opens Windows' search	פותח את החיפוש של Windows

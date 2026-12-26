@@ -199,6 +199,7 @@ Every N days	每 N 天
 Every screen	所有螢幕
 Export	匯出
 Extend	延伸
+Fan	扇形
 Fetched from LRCLIB using only the song title and artist	只用歌曲名稱和歌手從 LRCLIB 取得
 File shelf	檔案架
 Files	檔案
@@ -212,6 +213,7 @@ Floating shape only	僅限懸浮形狀
 Focus session length	專注時段長度
 Fog	霧
 Folder	資料夾
+Folder stacks	資料夾堆疊
 Folder with 1 item	資料夾（1 個項目）
 Folder with 10,000 items or more	資料夾（10,000 個或更多項目）
 Folder with {} items	資料夾（{} 個項目）
@@ -242,6 +244,7 @@ Glass	玻璃
 Goal	目標
 Google Calendar, Outlook or Todoist, by their secret link	透過私密連結新增 Google 日曆、Outlook 或 Todoist
 Graphite	石墨
+Grid	格狀
 Group Policy	群組原則
 Habit	習慣
 Habit name	習慣名稱
@@ -324,6 +327,7 @@ Light	淺色
 Line on Show desktop	顯示桌面上的線條
 Links	連結
 Liquid glass	Liquid glass
+List	清單
 Live captions	即時字幕
 Loading controls…	正在載入控制元件…
 Local Security Policy	本機安全性原則
@@ -480,9 +484,11 @@ Open config file	開啟設定檔
 Open corners	展開時圓角
 Open data folder	開啟資料資料夾
 Open height	展開時高度
+Open in Explorer	在檔案總管中開啟
 Open island	開啟島嶼
 Open island key	開啟島嶼的按鍵
 Open network	開放網路
+Open pinned folders as Fan, Grid or List	以扇形、格狀或清單開啟釘選的資料夾
 Open width	展開時寬度
 Open {}	開啟 {}
 Opens Windows' search	開啟 Windows 搜尋

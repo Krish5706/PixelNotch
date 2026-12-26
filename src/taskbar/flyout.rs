@@ -73,6 +73,8 @@ pub enum MenuOf {
     Dock,
     /// Right click on the Recycle Bin.
     Trash,
+    /// Open folder stack for a pinned directory.
+    Stack(String),
     /// Right click on a tray icon whose app can't be reached.
     Tray(TrayId),
     /// The keyboard languages.

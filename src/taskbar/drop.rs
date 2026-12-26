@@ -80,7 +80,7 @@ impl IDropTarget_Impl for Target_Impl {
     fn DragEnter(&self, data: Ref<IDataObject>, _keys: MODIFIERKEYS_FLAGS, pt: &POINTL, effect: *mut DROPEFFECT) -> Result<()> {
         let files = data.as_ref().map(dropped_files).unwrap_or_default();
         self.has_files.store(!files.is_empty(), Ordering::Relaxed);
-        self.can_pin.store(pinnable(&files).next().is_some(), Ordering::Relaxed);
+        self.can_pin.store(pinnable(&files, true).next().is_some(), Ordering::Relaxed);
         self.set(effect, pt);
         Ok(())
     }
@@ -150,10 +150,10 @@ fn sound(path: &str) -> bool {
 }
 
 /// The programs and shortcuts among `files`, which can be pinned.
-fn pinnable(files: &[String]) -> impl Iterator<Item = &String> {
-    files.iter().filter(|f| {
-        let f = f.to_lowercase();
-        f.ends_with(".exe") || f.ends_with(".lnk")
+fn pinnable(files: &[String], allow_dirs: bool) -> impl Iterator<Item = &String> {
+    files.iter().filter(move |f| {
+        let lower = f.to_lowercase();
+        lower.ends_with(".exe") || lower.ends_with(".lnk") || (allow_dirs && std::path::Path::new(f).is_dir())
     })
 }
 
@@ -251,7 +251,7 @@ impl Host {
                     return;
                 }
                 let list = self.cfg.pinned.clone().unwrap_or_default();
-                let new = pinnable(&files).fold(list.clone(), |l, f| pins::pinned_with(&l, f));
+                let new = pinnable(&files, self.cfg.stacks_on()).fold(list.clone(), |l, f| pins::pinned_with(&l, f));
                 if new != list {
                     self.set_pinned(new);
                 }
@@ -294,6 +294,6 @@ mod tests {
     #[test]
     fn only_programs_and_shortcuts_can_be_pinned() {
         let files = [r"C:\a.EXE".to_string(), r"C:\b.txt".into(), r"C:\c.lnk".into()];
-        assert_eq!(pinnable(&files).collect::<Vec<_>>(), [&files[0], &files[2]]);
+        assert_eq!(pinnable(&files, false).collect::<Vec<_>>(), [&files[0], &files[2]]);
     }
 }

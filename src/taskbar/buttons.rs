@@ -292,6 +292,8 @@ pub(super) enum MenuCmd {
     SetDockLock(bool),
     OpenTrash,
     EmptyTrash,
+    SetStackView(String, super::stacks::StackView),
+    OpenStackPath(String),
     /// Start this program (one already running then shows itself).
     Start(String),
     /// Type with this keyboard layout.
@@ -573,7 +575,18 @@ impl Host {
     pub(super) fn click_task(&mut self, i: usize, g: usize, anchor: Option<RectI>) {
         let Some(group) = self.bar_groups(i).get(g).cloned() else { return };
         match click_action(&group, self.tasks.active(), winwatch::is_minimised) {
-            TaskClick::Launch => self.launch_group(&group),
+            TaskClick::Launch => {
+                if self.cfg.stacks_on()
+                    && let Some(entry) = self.pin_entry(&group)
+                    && super::stacks::is_folder(&entry)
+                {
+                    if let Some(a) = anchor {
+                        self.open_stack(i, entry, a);
+                    }
+                    return;
+                }
+                self.launch_group(&group);
+            }
             TaskClick::Activate(h) => {
                 self.note_min_bar(h, i);
                 winwatch::activate(h);
@@ -657,6 +670,17 @@ impl Host {
         let app_icon = self.icons.get(&self.dev, &group.key, &self.icon_sources(&group), icon_px);
 
         let mut items = Vec::new();
+        if self.cfg.stacks_on()
+            && let Some(folder) = self.pin_entry(&group).filter(|p| super::stacks::is_folder(p))
+        {
+            let cur = super::stacks::load_view(&folder);
+            for view in [super::stacks::StackView::Fan, super::stacks::StackView::Grid, super::stacks::StackView::List] {
+                let mark = if cur == view { Some('\u{E73E}') } else { None };
+                items.push(MenuItem::item(tr(view.label()).into(), mark, None, false, MenuCmd::SetStackView(folder.clone(), view)));
+            }
+            items.push(MenuItem::item(tr("Open in Explorer").into(), Some('\u{E8E5}'), None, false, MenuCmd::OpenStackPath(folder)));
+            items.push(MenuItem::separator());
+        }
         for (idx, section) in fitted.into_iter().enumerate() {
             if idx > 0 {
                 items.push(MenuItem::separator());
@@ -874,6 +898,12 @@ impl Host {
                 if let Some(b) = self.bars.get(i) {
                     super::trash::empty(b.hwnd.0 as isize);
                 }
+            }
+            MenuCmd::SetStackView(folder, view) => {
+                super::stacks::save_view(&folder, view);
+            }
+            MenuCmd::OpenStackPath(path) => {
+                super::stacks::open_path(&path);
             }
             MenuCmd::Language(hkl) => {
                 lang::switch_to(self.lang_target, hkl);

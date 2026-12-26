@@ -199,6 +199,7 @@ Every N days	A cada N dias
 Every screen	Todas as telas
 Export	Exportar
 Extend	Estender
+Fan	Leque
 Fetched from LRCLIB using only the song title and artist	Obtida do LRCLIB usando só o título e o artista da música
 File shelf	Prateleira de arquivos
 Files	Arquivos
@@ -212,6 +213,7 @@ Floating shape only	Só na forma flutuante
 Focus session length	Duração da sessão de foco
 Fog	Neblina
 Folder	Pasta
+Folder stacks	Pilhas de pastas
 Folder with 1 item	Pasta com 1 item
 Folder with 10,000 items or more	Pasta com 10.000 itens ou mais
 Folder with {} items	Pasta com {} itens
@@ -242,6 +244,7 @@ Glass	Vidro
 Goal	Meta
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook ou Todoist, pelo link secreto
 Graphite	Grafite
+Grid	Grade
 Group Policy	Política de Grupo
 Habit	Hábito
 Habit name	Nome do hábito
@@ -324,6 +327,7 @@ Light	Claro
 Line on Show desktop	Linha no Mostrar área de trabalho
 Links	Links
 Liquid glass	Liquid glass
+List	Lista
 Live captions	Legenda ao vivo
 Loading controls…	Carregando controles…
 Local Security Policy	Política de Segurança Local
@@ -480,9 +484,11 @@ Open config file	Abrir arquivo de configuração
 Open corners	Cantos (aberta)
 Open data folder	Abrir pasta de dados
 Open height	Altura (aberta)
+Open in Explorer	Abrir no Explorer
 Open island	Abrir a ilha
 Open island key	Tecla para abrir a ilha
 Open network	Rede aberta
+Open pinned folders as Fan, Grid or List	Abrir pastas fixadas como Leque, Grade ou Lista
 Open width	Largura (aberta)
 Open {}	Abrir {}
 Opens Windows' search	Abre a pesquisa do Windows

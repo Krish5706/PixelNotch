@@ -199,6 +199,7 @@ Every N days	Cada N días
 Every screen	Todas las pantallas
 Export	Exportar
 Extend	Extender
+Fan	Abanico
 Fetched from LRCLIB using only the song title and artist	Obtenida de LRCLIB solo con el título y el artista
 File shelf	Estante de archivos
 Files	Archivos
@@ -212,6 +213,7 @@ Floating shape only	Solo con forma flotante
 Focus session length	Duración de la sesión de enfoque
 Fog	Niebla
 Folder	Carpeta
+Folder stacks	Pilas de carpetas
 Folder with 1 item	Carpeta con 1 elemento
 Folder with 10,000 items or more	Carpeta con 10.000 elementos o más
 Folder with {} items	Carpeta con {} elementos
@@ -242,6 +244,7 @@ Glass	Cristal
 Goal	Objetivo
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook o Todoist, con su vínculo secreto
 Graphite	Grafito
+Grid	Cuadrícula
 Group Policy	Directiva de grupo
 Habit	Hábito
 Habit name	Nombre del hábito
@@ -324,6 +327,7 @@ Light	Claro
 Line on Show desktop	Línea en Mostrar escritorio
 Links	Vínculos
 Liquid glass	Liquid glass
+List	Lista
 Live captions	Subtítulos en directo
 Loading controls…	Cargando controles…
 Local Security Policy	Directiva de seguridad local
@@ -480,9 +484,11 @@ Open config file	Abrir archivo de configuración
 Open corners	Esquinas (abierta)
 Open data folder	Abrir carpeta de datos
 Open height	Alto (abierta)
+Open in Explorer	Abrir en el Explorador
 Open island	Abrir isla
 Open island key	Tecla para abrir la isla
 Open network	Red abierta
+Open pinned folders as Fan, Grid or List	Abrir carpetas ancladas como Abanico, Cuadrícula o Lista
 Open width	Ancho (abierta)
 Open {}	Abrir {}
 Opens Windows' search	Abre la búsqueda de Windows

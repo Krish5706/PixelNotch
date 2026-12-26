@@ -773,6 +773,9 @@ pub struct TaskbarCfg {
     /// Show Recycle Bin on the floating dock.
     #[serde(default = "default_true")]
     pub trash: bool,
+    /// Open pinned folders as Fan, Grid or List stacks on the floating dock.
+    #[serde(default = "default_true")]
+    pub stacks: bool,
     /// Pinned apps: paths or `shell:AppsFolder\<id>`. Absent until imported
     /// once from Windows' own pins.
     pub pinned: Option<Vec<String>>,
@@ -828,6 +831,7 @@ impl Default for TaskbarCfg {
             lock: false,
             control_center: true,
             trash: true,
+            stacks: true,
             pinned: None,
             windows_pins: None,
             tray_order: Vec::new(),
@@ -870,6 +874,11 @@ impl TaskbarCfg {
     /// Whether Recycle Bin is shown on the floating dock.
     pub fn trash_on(&self) -> bool {
         self.floating_features() && self.trash
+    }
+
+    /// Whether pinned folders open as Folder Stacks on the floating dock.
+    pub fn stacks_on(&self) -> bool {
+        self.floating_features() && self.stacks
     }
 
     pub fn effective_shape(&self) -> BarShape {

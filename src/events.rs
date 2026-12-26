@@ -45,6 +45,8 @@ pub const WM_APP_FRAME: u32 = WM_APP + 15;
 pub const WM_APP_GPU_LOST: u32 = WM_APP + 16;
 /// The Recycle Bin changed or its background full/empty query completed.
 pub const WM_APP_TRASH: u32 = WM_APP + 17;
+/// Off-thread folder stack enumeration completed.
+pub const WM_APP_STACK: u32 = WM_APP + 18;
 
 #[derive(Debug)]
 pub enum AppEvent {

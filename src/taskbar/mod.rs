@@ -35,6 +35,7 @@ mod peekbar;
 mod quick;
 pub mod pins;
 mod relaunch;
+mod stacks;
 pub mod tasks;
 pub mod tip;
 mod trash;
@@ -73,7 +74,7 @@ use windows::core::w;
 
 use crate::config::{BatteryOpens, Config, TaskbarCfg, Theme};
 use crate::controls::system::send_keys;
-use crate::events::{AppEvent, EventSender, WM_APP_ANIM_DONE, WM_APP_APPBAR, WM_APP_NET, WM_APP_NUMBER, WM_APP_PINS, WM_APP_TASKS, WM_APP_TRASH};
+use crate::events::{AppEvent, EventSender, WM_APP_ANIM_DONE, WM_APP_APPBAR, WM_APP_NET, WM_APP_NUMBER, WM_APP_PINS, WM_APP_STACK, WM_APP_TASKS, WM_APP_TRASH};
 use windows::Win32::UI::Shell::ABN_POSCHANGED;
 use crate::layout::RectI;
 use crate::log;
@@ -362,6 +363,9 @@ struct Host {
     trash_watch: Option<trash::Watch>,
     trash_full: bool,
     trash_icon: Option<windows::Win32::Graphics::Direct2D::ID2D1Bitmap1>,
+    /// Active folder-stack request sequence and anchor (bar index, screen rect).
+    stack_seq: usize,
+    stack_anchor: Option<(usize, RectI)>,
 }
 
 /// Runs `f` on the host unless it is already running; `None` when busy.
@@ -628,6 +632,8 @@ impl Host {
             trash_watch: None,
             trash_full: false,
             trash_icon: None,
+            stack_seq: 0,
+            stack_anchor: None,
         };
         if mode == Mode::Real {
             // The watchdog first: from the moment Windows' bar is hidden,
@@ -767,6 +773,49 @@ impl Host {
         } else if self.cfg.trash_on() {
             trash::refresh_async(hwnd.0 as isize);
         }
+    }
+
+    pub(super) fn open_stack(&mut self, i: usize, folder: String, anchor: RectI) {
+        if self.flyout.as_ref().is_some_and(|f| matches!(&f.of, flyout::MenuOf::Stack(p) if p == &folder)) {
+            self.close_flyout();
+            return;
+        }
+        self.stack_seq = self.stack_seq.wrapping_add(1);
+        self.stack_anchor = Some((i, anchor));
+        if let Some(b) = self.bars.get(i) {
+            stacks::read_async(b.hwnd.0 as isize, folder, self.stack_seq);
+        }
+    }
+
+    fn on_stack_ready(&mut self, seq: usize, ptr: isize) {
+        if ptr == 0 {
+            return;
+        }
+        let (folder, items) = *unsafe { Box::from_raw(ptr as *mut (String, Vec<stacks::StackItem>)) };
+        if seq != self.stack_seq {
+            return;
+        }
+        let Some((i, anchor)) = self.stack_anchor.take() else { return };
+        let Some(b) = self.bars.get(i) else { return };
+        let max_h = flyout::menu_max_height(anchor, b.monitor.rect, b.monitor.scale, b.side);
+        let view = stacks::effective_view(stacks::load_view(&folder), self.side.is_vertical(), items.len(), max_h);
+        let icon_px = icons::native_icon_px(16.0, b.monitor.scale);
+        let mut menu_items = Vec::with_capacity(items.len() + 3);
+        let tag = match view {
+            stacks::StackView::Fan => tr("Fan"),
+            stacks::StackView::Grid => tr("Grid"),
+            stacks::StackView::List => tr("List"),
+        };
+        menu_items.push(flyout::MenuItem::header(format!("{tag} · {}", std::path::Path::new(&folder).file_name().and_then(|n| n.to_str()).unwrap_or(&folder))));
+        for it in items {
+            let src = icons::file_icon_source(&it.path, 0);
+            let icon = self.icons.get(&self.dev, &format!("stk:{}", it.path), &[src], icon_px);
+            let glyph = if icon.is_none() { Some(if it.is_dir { '\u{E8B7}' } else { '\u{E8A5}' }) } else { None };
+            menu_items.push(flyout::MenuItem::item(it.name, glyph, icon, false, buttons::MenuCmd::OpenStackPath(it.path)));
+        }
+        menu_items.push(flyout::MenuItem::separator());
+        menu_items.push(flyout::MenuItem::item(tr("Open in Explorer").into(), Some('\u{E8E5}'), None, false, buttons::MenuCmd::OpenStackPath(folder.clone())));
+        self.toggle_menu(i, flyout::MenuOf::Stack(folder), menu_items, Some(anchor), flyout::MENU_W);
     }
 
     fn add_bars(&mut self, mons: Vec<MonitorInfo>) {
@@ -1432,6 +1481,7 @@ pub(super) fn lang_watch_needed(places: &[Place]) -> bool {
             WM_APP_PINS => self.on_windows_pins(),
             WM_APP_NET => self.on_net_changed(),
             WM_APP_TRASH => self.on_trash_msg(hwnd, wp, lp),
+            WM_APP_STACK => self.on_stack_ready(wp.0, lp.0),
             WM_TIMER if wp.0 == TIMER_NET => self.on_speed_timer(),
             WM_TIMER if wp.0 == TIMER_NET_LIVE => self.on_live_timer(),
             // The end of a drag isn't a click.

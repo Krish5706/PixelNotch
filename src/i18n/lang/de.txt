@@ -199,6 +199,7 @@ Every N days	Alle N Tage
 Every screen	Alle Bildschirme
 Export	Exportieren
 Extend	Erweitern
+Fan	Fächer
 Fetched from LRCLIB using only the song title and artist	Von LRCLIB, nur anhand von Titel und Interpret
 File shelf	Dateiablage
 Files	Dateien
@@ -212,6 +213,7 @@ Floating shape only	Nur schwebende Form
 Focus session length	Länge der Fokus-Sitzung
 Fog	Nebel
 Folder	Ordner
+Folder stacks	Ordnerstapel
 Folder with 1 item	Ordner mit 1 Element
 Folder with 10,000 items or more	Ordner mit 10.000 oder mehr Elementen
 Folder with {} items	Ordner mit {} Elementen
@@ -242,6 +244,7 @@ Glass	Glas
 Goal	Ziel
 Google Calendar, Outlook or Todoist, by their secret link	Google Kalender, Outlook oder Todoist über ihren geheimen Link
 Graphite	Graphit
+Grid	Raster
 Group Policy	Gruppenrichtlinie
 Habit	Gewohnheit
 Habit name	Name der Gewohnheit
@@ -324,6 +327,7 @@ Light	Hell
 Line on Show desktop	Linie bei Desktop anzeigen
 Links	Links
 Liquid glass	Liquid glass
+List	Liste
 Live captions	Liveuntertitel
 Loading controls…	Steuerelemente werden geladen…
 Local Security Policy	Lokale Sicherheitsrichtlinie
@@ -480,9 +484,11 @@ Open config file	Konfigurationsdatei öffnen
 Open corners	Ecken (offen)
 Open data folder	Datenordner öffnen
 Open height	Höhe (offen)
+Open in Explorer	Im Explorer öffnen
 Open island	Insel öffnen
 Open island key	Taste zum Öffnen der Insel
 Open network	Offenes Netzwerk
+Open pinned folders as Fan, Grid or List	Angeheftete Ordner als Fächer, Raster oder Liste öffnen
 Open width	Breite (offen)
 Open {}	{} öffnen
 Opens Windows' search	Öffnet die Windows-Suche

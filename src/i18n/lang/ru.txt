@@ -199,6 +199,7 @@ Every N days	Каждые N дней
 Every screen	Все экраны
 Export	Экспорт
 Extend	Расширить
+Fan	Веер
 Fetched from LRCLIB using only the song title and artist	Загружается из LRCLIB только по названию песни и исполнителю
 File shelf	Полка файлов
 Files	Файлы
@@ -212,6 +213,7 @@ Floating shape only	Только для плавающей формы
 Focus session length	Длительность фокус-сессии
 Fog	Туман
 Folder	Папка
+Folder stacks	Стопки папок
 Folder with 1 item	Папка: 1 элемент
 Folder with 10,000 items or more	Папка: 10 000 элементов и больше
 Folder with {} items	Папка, элементов: {}
@@ -242,6 +244,7 @@ Glass	Стекло
 Goal	Цель
 Google Calendar, Outlook or Todoist, by their secret link	Google Календарь, Outlook или Todoist по секретной ссылке
 Graphite	Графит
+Grid	Сетка
 Group Policy	Групповая политика
 Habit	Привычка
 Habit name	Название привычки
@@ -324,6 +327,7 @@ Light	Светлая
 Line on Show desktop	Линия на «Показать рабочий стол»
 Links	Ссылки
 Liquid glass	Liquid glass
+List	Список
 Live captions	Динамические субтитры
 Loading controls…	Загрузка элементов управления…
 Local Security Policy	Локальная политика безопасности
@@ -480,9 +484,11 @@ Open config file	Открыть файл конфигурации
 Open corners	Углы в открытом виде
 Open data folder	Открыть папку данных
 Open height	Высота в открытом виде
+Open in Explorer	Открыть в Проводнике
 Open island	Открыть остров
 Open island key	Клавиша открытия острова
 Open network	Открытая сеть
+Open pinned folders as Fan, Grid or List	Открывать закреплённые папки веером, сеткой или списком
 Open width	Ширина в открытом виде
 Open {}	Открыть {}
 Opens Windows' search	Открывает поиск Windows

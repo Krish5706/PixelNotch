@@ -199,6 +199,7 @@ Every N days	Mỗi N ngày
 Every screen	Mọi màn hình
 Export	Xuất
 Extend	Mở rộng
+Fan	Quạt
 Fetched from LRCLIB using only the song title and artist	Lấy từ LRCLIB chỉ bằng tên bài hát và nghệ sĩ
 File shelf	Ngăn tệp
 Files	Tệp
@@ -212,6 +213,7 @@ Floating shape only	Chỉ dạng nổi
 Focus session length	Thời lượng phiên tập trung
 Fog	Sương mù
 Folder	Thư mục
+Folder stacks	Ngăn xếp thư mục
 Folder with 1 item	Thư mục có 1 mục
 Folder with 10,000 items or more	Thư mục có từ 10.000 mục trở lên
 Folder with {} items	Thư mục có {} mục
@@ -242,6 +244,7 @@ Glass	Kính
 Goal	Mục tiêu
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook hoặc Todoist, qua liên kết bí mật của chúng
 Graphite	Than chì
+Grid	Lưới
 Group Policy	Chính sách nhóm
 Habit	Thói quen
 Habit name	Tên thói quen
@@ -324,6 +327,7 @@ Light	Sáng
 Line on Show desktop	Đường kẻ khi Hiện màn hình nền
 Links	Liên kết
 Liquid glass	Liquid glass
+List	Danh sách
 Live captions	Phụ đề trực tiếp
 Loading controls…	Đang tải các điều khiển…
 Local Security Policy	Chính sách bảo mật cục bộ
@@ -480,9 +484,11 @@ Open config file	Mở tệp cấu hình
 Open corners	Góc khi mở
 Open data folder	Mở thư mục dữ liệu
 Open height	Chiều cao khi mở
+Open in Explorer	Mở trong Explorer
 Open island	Mở đảo
 Open island key	Phím mở đảo
 Open network	Mạng mở
+Open pinned folders as Fan, Grid or List	Mở thư mục đã ghim dạng Quạt, Lưới hoặc Danh sách
 Open width	Chiều rộng khi mở
 Open {}	Mở {}
 Opens Windows' search	Mở tìm kiếm của Windows

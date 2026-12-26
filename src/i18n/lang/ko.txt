@@ -199,6 +199,7 @@ Every N days	N일마다
 Every screen	모든 화면
 Export	내보내기
 Extend	확장
+Fan	팬
 Fetched from LRCLIB using only the song title and artist	곡 제목과 아티스트만 사용해 LRCLIB에서 가져옵니다
 File shelf	파일 선반
 Files	파일
@@ -212,6 +213,7 @@ Floating shape only	띄우기 모양에만 적용
 Focus session length	집중 세션 길이
 Fog	안개
 Folder	폴더
+Folder stacks	폴더 스택
 Folder with 1 item	항목 1개가 있는 폴더
 Folder with 10,000 items or more	항목 10,000개 이상이 있는 폴더
 Folder with {} items	항목 {}개가 있는 폴더
@@ -242,6 +244,7 @@ Glass	유리
 Goal	목표
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook, Todoist의 비공개 링크로
 Graphite	그래파이트
+Grid	격자
 Group Policy	그룹 정책
 Habit	습관
 Habit name	습관 이름
@@ -324,6 +327,7 @@ Light	밝게
 Line on Show desktop	바탕 화면 보기의 선
 Links	링크
 Liquid glass	Liquid glass
+List	목록
 Live captions	실시간 자막
 Loading controls…	컨트롤 불러오는 중…
 Local Security Policy	로컬 보안 정책
@@ -480,9 +484,11 @@ Open config file	구성 파일 열기
 Open corners	열림 상태 모서리
 Open data folder	데이터 폴더 열기
 Open height	열림 상태 높이
+Open in Explorer	탐색기에서 열기
 Open island	아일랜드 열기
 Open island key	아일랜드 열기 키
 Open network	개방형 네트워크
+Open pinned folders as Fan, Grid or List	고정된 폴더를 팬, 격자 또는 목록으로 열기
 Open width	열림 상태 너비
 Open {}	{} 열기
 Opens Windows' search	Windows 검색을 엽니다

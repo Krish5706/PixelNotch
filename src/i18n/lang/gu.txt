@@ -199,6 +199,7 @@ Every N days	દર N દિવસે
 Every screen	Every screen
 Export	નિકાસ કરો
 Extend	Extend
+Fan	ફૅન
 Fetched from LRCLIB using only the song title and artist	Fetched from LRCLIB using only the song title and artist
 File shelf	File shelf
 Files	ફાઇલો
@@ -212,6 +213,7 @@ Floating shape only	Floating shape only
 Focus session length	ફોકસ સત્રની લંબાઈ
 Fog	Fog
 Folder	ફોલ્ડર
+Folder stacks	ફોલ્ડર સ્ટેક્સ
 Folder with 1 item	Folder with 1 item
 Folder with 10,000 items or more	Folder with 10,000 items or more
 Folder with {} items	Folder with {} items
@@ -242,6 +244,7 @@ Glass	Glass
 Goal	લક્ષ્ય
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook or Todoist, by their secret link
 Graphite	Graphite
+Grid	ગ્રીડ
 Group Policy	Group Policy
 Habit	આદત
 Habit name	આદતનું નામ
@@ -324,6 +327,7 @@ Light	લાઇટ
 Line on Show desktop	Line on Show desktop
 Links	Links
 Liquid glass	Liquid glass
+List	લિસ્ટ
 Live captions	Live captions
 Loading controls…	Loading controls…
 Local Security Policy	Local Security Policy
@@ -480,9 +484,11 @@ Open config file	Open config file
 Open corners	Open corners
 Open data folder	Open data folder
 Open height	ખુલ્લી ઊંચાઈ
+Open in Explorer	એક્સપ્લોરરમાં ખોલો
 Open island	Open island
 Open island key	Open island key
 Open network	Open network
+Open pinned folders as Fan, Grid or List	પિન કરેલા ફોલ્ડર્સને ફૅન, ગ્રીડ અથવા લિસ્ટ તરીકે ખોલો
 Open width	ખુલ્લી પહોળાઈ
 Open {}	Open {}
 Opens Windows' search	Opens Windows' search
