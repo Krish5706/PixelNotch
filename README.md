@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="res/pixelnotch-island.svg" width="96" height="96" alt="PixelNotch logo" />
+  <img src="res/pixelnotch-island.svg" width="96" height="96" alt="PixelNotch" />
   <h1>PixelNotch</h1>
   <p><strong>A Dynamic Island and a glass dock (taskbar replacement) for Windows 11 and Windows 10, on x64 and ARM64: Tasks, Habits, Music, Calendar, Timer, AI, Clipboard, Screenshots and more. One small file, written in Rust.</strong></p>
   <p>
@@ -11,7 +11,29 @@
   </p>
 </div>
 
-> **Availability:** Currently available for **Windows 10** and **Windows 11** (x64 &amp; ARM64), distributed **exclusively on GitHub** (`v1.0.0`). Not on the Microsoft Store.
+> **Availability:** Currently available for **Windows 10** and **Windows 11** (`PixelNotch-v1.0.0-x64.exe` and `PixelNotch-v1.0.0-arm64.exe`), distributed **exclusively on GitHub Releases**. Not on the Microsoft Store.
+
+---
+
+## Everything in the Island
+
+- **Music** — Album art, media controls, seek bar, synced lyrics (LRCLIB), and installed music app detection (Spotify, Apple Music, Media Player, VLC, Tidal, Deezer, etc.) with automatic fallback to YouTube Music &amp; YouTube (toggleable in Settings).
+- **Search** — Instant local file &amp; app search, web search, and quick math with `Ctrl+C`/`Ctrl+X`/`Ctrl+V`.
+- **AI** — Quick-launch tiles for installed AI desktop apps (ChatGPT, Claude, Copilot, Perplexity, Jan) or 14 built-in web assistants + custom apps (toggleable in Settings).
+- **Calendar** — Upcoming events from ICS feeds (Google Calendar, Outlook, Todoist) with 10-minute island reminders.
+- **Tasks (`Task` tab, ON by default)** — `Planned`, `In Progress`, `Completed`, and `Skipped` statuses; Priority (`Low`–`Urgent`); Categories; Overdue alerts; visual **Calendar Date Picker** &amp; **Time Stepper**; natural-language typing (`Pay rent friday 6pm`); full **Checklist CRUD**; and **Task Alarms** with Windows built-in sounds.
+- **Habits (`Habits` tab, ON by default)** — `Build`, `Quit`, and `Measure` habit types; `Daily`, `Weekly`, `Monthly`, `Days`, and `Every N days` schedules; 7-day strip; Yesterday &amp; Skip actions; Missed-days catch-up banner; Rollover hour (`0–6`); Vacation/Pause mode; Streak badges; Checklist CRUD; and **Habit Alarms**.
+- **Notes** — Quick scratchpad notes kept locally.
+- **Widgets &amp; Timer** — Weather forecast, Drive space bars, and **Timer CRUD** (custom duration input like `15m`, `1:30`, `90s`, Edit, Pause/Resume, Cancel icons) + Pomodoro linked to your active In-Progress task.
+- **Wallpapers** — Browse and apply local or curated wallpapers, including daily auto-rotation.
+- **Tools &amp; Screenshots** — **Area**, active **Window**, and full **Screen** capture (with automatic `%LOCALAPPDATA%\PixelNotch\screenshots` fallback if Controlled Folder Access blocks `Pictures\Screenshots`) + built-in file converter (images, audio, video, PDF, Office/LibreOffice).
+- **File Shelf** — Drag-and-drop temporary file holding tray.
+- **Task Manager** — Live CPU/RAM process list with one-click End Task.
+- **Screen Time** — Local per-app daily usage tracking.
+- **Clipboard** — Searchable history (text, links, files, images) with pin, skip-app rules, and encrypted private copies.
+- **Notifications** — Windows notification mirror with mute-app rules and ultra-low-power tab-aware polling.
+- **Controls** — Volume, brightness, Wi-Fi, Bluetooth, Night Light, and power controls.
+- **Glass Dock** — Optional taskbar replacement with pinned apps, running windows, per-monitor minimize animations, and Windows 10 + Windows 11 tray icon support.
 
 ---
 
@@ -19,8 +41,8 @@
 
 | Area | PixelPerch | PixelNotch v1.0.0 |
 | :--- | :--- | :--- |
-| **Platform** | Windows 11 &amp; Windows 10 | **Windows 10 &amp; Windows 11** (including Win10 dock tray icons via #398) |
-| **Distribution** | GitHub &amp; Microsoft Store | **GitHub Releases only** (`pixelnotch.exe`, MSIX identity packages) |
+| **Platform** | Windows 11 &amp; Windows 10 | **Windows 10 &amp; Windows 11** |
+| **Distribution** | GitHub &amp; Microsoft Store | **GitHub Releases only** (`PixelNotch-x64.exe`, `PixelNotch-arm64.exe`) |
 | **Tasks** | Simple checkbox list | **4 Statuses** (`Planned`, `In Progress`, `Completed`, `Skipped`), **Priority**, **Categories**, **Overdue alerts**, **Calendar Date &amp; Time Pickers**, **Checklist CRUD**, &amp; **Alarms** |
 | **Habits / Routine** | Not included | **Full Habit Tracker**: `Build`/`Quit`/`Measure`, `Daily`/`Weekly`/`Monthly`/`Days`/`Every N days`, 7-day strip, Rollover hour (`0–6`), Vacation/Pause, Checklist CRUD, &amp; **Alarms** |
 | **Timer &amp; Pomodoro** | Preset minute buttons | **Custom duration input** (`15m`, `1:30`, `90s`), **Edit / Pause / Resume / Cancel** icons, **Pomodoro** with linked In-Progress task |
@@ -28,7 +50,7 @@
 | **Screenshots** | Area &amp; Screen | **Area, Active Window, &amp; Full Screen** + automatic `%LOCALAPPDATA%\PixelNotch\screenshots` fallback for Controlled Folder Access |
 | **Music &amp; AI Tabs** | Fixed default list | **Detects installed desktop apps** with automatic fallback to defaults + **Settings toggles** (`Installed` vs `Default`) |
 | **Input &amp; Clipboard** | `Ctrl+A`, `Ctrl+Backspace` | **`Ctrl+C`, `Ctrl+X`, `Ctrl+V`**, `Ctrl+A`, `Ctrl+Backspace` in all input boxes |
-| **Multi-Monitor Dock** | Primary dock minimize animation | **Per-monitor dock &amp; recent-click targeting** on `HSHELL_GETMINRECT` (#400) |
+| **Multi-Monitor Dock** | Primary dock minimize animation | **Per-monitor dock &amp; recent-click targeting** on `HSHELL_GETMINRECT` |
 | **App Icon &amp; Logo** | Static PNG assets | **Lightweight Vector SVG** (`< 3 KB`) + **Light/Dark `.ico`** synced live with Settings &amp; Windows theme |
 
 ---
@@ -47,18 +69,43 @@
 
 ---
 
-## Previews
+## PixelNotch Previews
+
+| Island &amp; Desktop | Closed Pill | Glass Dock |
+| :---: | :---: | :---: |
+| ![Desktop](docs/pictures/desktop.png) | ![Closed](docs/pictures/closed.png) | ![Dock](docs/pictures/dock.png) |
 
 | Tasks | Habits | Widgets &amp; Timer |
 | :---: | :---: | :---: |
 | ![Tasks](docs/pictures/todo.png) | ![Habits](docs/pictures/habits.png) | ![Widgets](docs/pictures/widgets.png) |
 
+| Music | Search | AI |
+| :---: | :---: | :---: |
+| ![Music](docs/pictures/music.png) | ![Search](docs/pictures/search.png) | ![AI](docs/pictures/ai.png) |
+
+| Calendar | Notes | Wallpapers |
+| :---: | :---: | :---: |
+| ![Calendar](docs/pictures/calendar.png) | ![Notes](docs/pictures/notes.png) | ![Wallpapers](docs/pictures/wallpapers.png) |
+
+| Tools &amp; Screenshots | File Shelf | Task Manager |
+| :---: | :---: | :---: |
+| ![Tools](docs/pictures/tools.png) | ![Shelf](docs/pictures/shelf.png) | ![Task Manager](docs/pictures/taskmgr.png) |
+
+| Screen Time | Clipboard | Notifications |
+| :---: | :---: | :---: |
+| ![Screen Time](docs/pictures/screentime.png) | ![Clipboard](docs/pictures/clipboard.png) | ![Notifications](docs/pictures/notifications.png) |
+
+| Controls | Settings | Quick Link |
+| :---: | :---: | :---: |
+| ![Controls](docs/pictures/controls.png) | ![Settings](docs/pictures/setup.png) | ![Link](docs/pictures/link.png) |
+
 ---
 
 ## Support &amp; Links
 
-- **Support PixelNotch:** [PixelNotch Support Page](https://krish5706.github.io/PixelNotch/support.html) (also linked directly inside **Settings → Support PixelNotch** and **Data &amp; about**)
-- **Download &amp; Updates:** [GitHub Releases](https://github.com/Krish5706/PixelNotch/releases)
+- **Sponsor PixelNotch:** [GitHub Sponsors](https://github.com/sponsors/Krish5706)
+- **Support Page:** [PixelNotch Support Page](https://krish5706.github.io/PixelNotch/support.html) (linked inside **Settings → Support PixelNotch**)
+- **Download &amp; Updates:** [GitHub Releases](https://github.com/Krish5706/PixelNotch/releases) (`PixelNotch-x64.exe` &amp; `PixelNotch-arm64.exe`)
 - **Bug Reports &amp; Suggestions:** [GitHub Issues](https://github.com/Krish5706/PixelNotch/issues)
 
 ---

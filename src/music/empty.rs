@@ -95,8 +95,8 @@ fn choose_with(there: impl Fn(&str) -> bool, player: &str, pinned: &[String], sh
     let followed = player_target(player, pinned, &there).map(|t| (app_name(player), t));
     if show_installed {
         let mut out: Vec<(String, String)> = Vec::new();
-        if let Some(f) = followed {
-            out.push(f);
+        if let Some(f) = &followed {
+            out.push(f.clone());
         }
         for (name, target) in APPS {
             if there(target) && !out.iter().any(|(n, _)| n == name) {

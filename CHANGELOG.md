@@ -3,8 +3,7 @@
 **A Dynamic Island and glass dock for Windows 10 and Windows 11 (x64 &amp; ARM64) — exclusively on GitHub Releases.**
 
 ## Download
-- **Portable executable:** `pixelnotch.exe` (under 3 MB, single file, no installer required)
-- **Identity packages (optional, for Windows notifications):** `pixelnotch.msix` / `pixelnotch-win10.msix` / `pixelnotch-arm64.msix` + `.cer`
+- **Portable executables:** `PixelNotch-v1.0.0-x64.exe` and `PixelNotch-v1.0.0-arm64.exe` (under 3 MB, single file, no installer required)
 - **Support &amp; Help:** [PixelNotch Support Page](https://krish5706.github.io/PixelNotch/support.html)
 
 ---
@@ -21,7 +20,7 @@
 - **Screenshots (`Area`, `Window`, `Screen`):** Added active **Window** capture and automatic `%LOCALAPPDATA%\PixelNotch\screenshots` fallback when Controlled Folder Access blocks `Pictures\Screenshots`.
 - **Music &amp; AI Installed Apps:** Detects installed Music &amp; AI desktop apps on your PC with automatic fallback to defaults, plus Settings toggles in **Music** and **AI**.
 - **Clipboard Shortcuts:** Added `Ctrl+C`, `Ctrl+X`, and `Ctrl+V` support in all input fields (`Task`, `Habit`, `Checklist`, `Timer`, `Search`).
-- **Windows 10 &amp; Multi-Monitor Dock Fixes:** Ported Windows 10 dock tray icon support (#398) and per-monitor `HSHELL_GETMINRECT` minimize animation targeting (#400).
+- **Windows 10 &amp; Multi-Monitor Dock Fixes:** Added Windows 10 dock tray icon support and per-monitor `HSHELL_GETMINRECT` minimize animation targeting.
 
 ### Performance, Power &amp; Branding
 - **90% fewer notification fallback wakeups** when closed (`30s` vs `3s`, `0` when push events work).
