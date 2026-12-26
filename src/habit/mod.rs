@@ -14,9 +14,9 @@ use crate::i18n::tr;
 pub const MOST: usize = 100;
 
 /// Effective habit day number for `now_min` (local minutes since 1970)
-/// taking `rollover_hour` (0..=12) into account.
+/// taking `rollover_hour` (0..=6) into account.
 pub fn effective_day(now_min: i64, rollover_hour: u8) -> i64 {
-    (now_min - i64::from(rollover_hour.min(12)) * 60).div_euclid(DAY_MIN)
+    (now_min - i64::from(rollover_hour.min(6)) * 60).div_euclid(DAY_MIN)
 }
 
 /// Preset Segoe Fluent Icons glyphs for habits.
@@ -1140,6 +1140,9 @@ mod tests {
         let day_10_01am = 10 * DAY_MIN + 60;
         assert_eq!(effective_day(day_10_01am, 0), 10);
         assert_eq!(effective_day(day_10_01am, 3), 9);
+        // Clamped to 0..=6 everywhere (even if hand-edited in config.toml).
+        assert_eq!(effective_day(10 * DAY_MIN + 7 * 60, 10), 10);
+        assert_eq!(effective_day(10 * DAY_MIN + 5 * 60, 10), 9);
     }
 
     #[test]

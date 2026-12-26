@@ -736,7 +736,7 @@ impl Panel for HabitPanel {
     }
 
     fn on_open(&mut self, ctx: &mut Ctx) {
-        self.rollover_hour = ctx.cfg.habit.rollover_hour;
+        self.rollover_hour = ctx.cfg.habit.rollover_hour.min(6);
         self.tx = Some(ctx.tx.clone());
         if self.file.is_none() {
             self.load(data_dir().join("habits.json"));
