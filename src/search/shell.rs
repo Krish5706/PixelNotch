@@ -1,7 +1,9 @@
 //! The apps Windows knows and icons for results, read on a thread of their
 //! own; and showing a file in its folder.
 
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, Sender, channel};
+use std::sync::Mutex;
 
 use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx, CoTaskMemFree};
 use windows::Win32::UI::Shell::{
@@ -113,11 +115,46 @@ fn apps() -> Result<Vec<AppItem>> {
     Ok(out)
 }
 
+static CACHED_APPS: Mutex<Option<Vec<(String, String)>>> = Mutex::new(None);
+static SCANNING_APPS: AtomicBool = AtomicBool::new(false);
+
+/// Previously scanned Start/AppsFolder apps `(name, id)`, if ready.
+pub fn cached_apps() -> Option<Vec<(String, String)>> {
+    CACHED_APPS.lock().ok().and_then(|g| g.clone())
+}
+
+/// Scans `shell:AppsFolder` on a background thread once and calls `on_done`.
+pub fn refresh_apps(on_done: impl FnOnce() + Send + 'static) {
+    if SCANNING_APPS.swap(true, Ordering::SeqCst) {
+        return;
+    }
+    let spawned = std::thread::Builder::new().name("apps-scan".into()).spawn(move || {
+        unsafe {
+            let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
+        }
+        let list = app_list();
+        if let Ok(mut g) = CACHED_APPS.lock() {
+            *g = Some(list);
+        }
+        SCANNING_APPS.store(false, Ordering::SeqCst);
+        on_done();
+    });
+    if spawned.is_err() {
+        SCANNING_APPS.store(false, Ordering::SeqCst);
+    }
+}
+
 /// The apps Windows lists, as (name, AppUserModelID); none if they can't
 /// be read. Call with COM started on this thread.
 pub fn app_list() -> Vec<(String, String)> {
     match apps() {
-        Ok(list) => list.into_iter().map(|a| (a.name, a.id)).collect(),
+        Ok(list) => {
+            let out: Vec<(String, String)> = list.into_iter().map(|a| (a.name, a.id)).collect();
+            if let Ok(mut g) = CACHED_APPS.lock() {
+                *g = Some(out.clone());
+            }
+            out
+        }
         Err(e) => {
             log::debug(&format!("listing apps failed: {e}"));
             Vec::new()

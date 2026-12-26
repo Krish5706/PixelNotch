@@ -5,14 +5,14 @@
 # One entry per line: the English text, exactly as in keys.txt, then ONE TAB, then the translation.
 # PixelPerch translations: Tiếng Việt (Vietnamese) (vi)
 # or write {0}, {1}... to put the values in another order.
-+ Checklist step	+ Checklist step
++ Checklist step	+ Bước danh sách
 +{} background	+{} chạy nền
 +{} more	+{} nữa
 0 min	0 phút
 1 event	1 sự kiện
-30-Day	30-Day
+30-Day	30 ngày
 7 days	7 ngày
-7-Day	7-Day
+7-Day	7 ngày
 A note before events	Nhắc nhở trước sự kiện
 A thin strip at the end of the dock	Một dải mỏng ở cuối dock
 AI	AI
@@ -20,21 +20,21 @@ AI apps on this PC, a website, or any program	Ứng dụng AI trên máy này, m
 About this PC	Thông tin về PC này
 Accent colour	Màu nhấn
 Accessibility	Hỗ trợ tiếp cận
-Actions	Actions
+Actions	Hành động
 Activation	Kích hoạt
-Add a habit, e.g. Drink water	Add a habit, e.g. Drink water
+Add a habit, e.g. Drink water	Thêm thói quen, vd: Uống nước
 Add a reminder, e.g. Meeting 15:30	Thêm lời nhắc, ví dụ: Họp 15:30
-Add a step	Add a step
+Add a step	Thêm bước
 Add a task, e.g. Pay rent friday	Thêm việc, ví dụ: Trả tiền nhà 18:00
 Add a time, like 6pm or tomorrow	Thêm giờ, ví dụ 6pm hoặc “tomorrow”
-Add alarm	Add alarm
-Add break time	Add break time
-Add end time	Add end time
-Add start time	Add start time
+Add alarm	Thêm báo thức
+Add break time	Thêm giờ nghỉ
+Add end time	Thêm giờ kết thúc
+Add start time	Thêm giờ bắt đầu
 Add your own	Thêm của bạn
-Afternoon	Afternoon
+Afternoon	Buổi chiều
 Airplane mode	Chế độ máy bay
-Alarm	Alarm
+Alarm	Báo thức
 All	Tất cả
 All apps	Tất cả ứng dụng
 All day	Cả ngày
@@ -45,9 +45,9 @@ Always	Luôn luôn
 Always show clock in fullscreen	Luôn hiển thị đồng hồ khi toàn màn hình
 Animation speed	Tốc độ hoạt ảnh
 Anime	Anime
-Anytime	Anytime
+Anytime	Bất cứ lúc nào
 App	Ứng dụng
-App logo	App logo
+App logo	Biểu tượng ứng dụng
 Appearance	Giao diện
 Apps listed in the Task Manager tab	Ứng dụng hiển thị trong tab Trình quản lý tác vụ
 Apps not kept	Ứng dụng bị loại trừ
@@ -57,12 +57,12 @@ Apps, Windows settings and your files, by name	Ứng dụng, cài đặt Windows
 Area	Vùng
 Assistants	Trợ lý
 Auto	Tự động
-Auto (Theme)	Auto (Theme)
+Auto (Theme)	Tự động (Giao diện)
 Auto-hide	Tự động ẩn
 Automatic	Tự động
 Background	Nền
 Backup	Bản sao lưu
-Basics	Basics
+Basics	Cơ bản
 Battery opens	Nhấp vào pin để mở
 Behaviour	Hành vi
 Black	Đen
@@ -72,8 +72,8 @@ Bluetooth devices	Thiết bị Bluetooth
 Bluetooth devices disconnecting	Thiết bị Bluetooth ngắt kết nối
 Bluetooth is off	Bluetooth đang tắt
 Bottom	Dưới
-Break	Break
-Break time	Break time
+Break	Nghỉ ngơi
+Break time	Thời gian nghỉ
 Brightness	Độ sáng
 Brightness can't be changed on this screen	Không thể đổi độ sáng trên màn hình này
 Built-in screen	Màn hình tích hợp
@@ -86,13 +86,13 @@ Can't be read	Không đọc được
 Cancel	Hủy
 Caps Lock	Caps Lock
 Cast	Truyền
-Category	Category
+Category	Danh mục
 Centred	Căn giữa
 Change	Đổi
 Changing…	Đang đổi…
 Check for updates	Kiểm tra cập nhật
-Checking the link…	Checking the link…
-Checklist	Checklist
+Checking the link…	Đang kiểm tra liên kết…
+Checklist	Danh sách kiểm tra
 Choose files	Chọn tệp
 City	Thành phố
 Clear	Xóa
@@ -125,7 +125,7 @@ Cloudy	Nhiều mây
 Color filters	Bộ lọc màu
 Colors	Màu sắc
 Colours of the island	Màu sắc của island
-Completed	Completed
+Completed	Hoàn thành
 Connect	Kết nối
 Connected	Đã kết nối
 Connected, secured	Đã kết nối, có bảo mật
@@ -138,7 +138,7 @@ Copy screenshots	Sao chép ảnh chụp màn hình
 Copy text, links, pictures or files and they show up here	Sao chép văn bản, liên kết, ảnh hoặc tệp và chúng sẽ hiện ở đây
 Copy the ICS link, then press Paste link.	Sao chép liên kết ICS, rồi nhấn Dán liên kết.
 Copy the link, then press Paste link.	Sao chép liên kết, rồi nhấn Dán liên kết.
-Copy “Secret address in iCal format”, then press Paste link.	Copy “Secret address in iCal format”, then press Paste link.
+Copy “Secret address in iCal format”, then press Paste link.	Sao chép “Secret address in iCal format”, rồi nhấn Dán liên kết.
 Couldn't be opened	Không thể mở
 Couldn't keep a copy of your own wallpaper, so nothing was changed	Không thể lưu bản sao hình nền của bạn nên chưa có gì thay đổi
 Couldn't save the picture	Không thể lưu ảnh
@@ -156,12 +156,12 @@ Data usage	Mức sử dụng dữ liệu
 Date and time	Ngày & giờ
 Date on the island's clock	Ngày trên đồng hồ của island
 Day and month	Ngày và tháng
-Day rollover hour	Day rollover hour
-Days	Days
+Day rollover hour	Giờ sang ngày mới
+Days	Các ngày
 Default apps	Ứng dụng mặc định
 Delete it?	Xóa mục này?
 Delete settings and history too	Xóa cả cài đặt và lịch sử
-Deleted · Undo	Deleted · Undo
+Deleted · Undo	Đã xóa · Hoàn tác
 Desktop PCs only	Chỉ máy tính để bàn
 Device Manager	Trình quản lý thiết bị
 Disconnect	Ngắt kết nối
@@ -176,22 +176,22 @@ Drives	Ổ đĩa
 Drizzle	Mưa phùn
 Drop files here	Thả tệp vào đây
 Drop pictures, videos or documents here	Thả ảnh, video hoặc tài liệu vào đây
-Due	Due
-Due date	Due date
+Due	Hạn
+Due date	Ngày hết hạn
 Duplicate	Lặp lại
 Dynamic Island and dock	Dynamic Island và dock
-Edit step	Edit step
-Edit task text or date, Enter to save	Edit task text or date, Enter to save
+Edit step	Sửa bước
+Edit task text or date, Enter to save	Sửa nội dung hoặc ngày, nhấn Enter để lưu
 Empty pill	Dạng con nhộng trống
 End	Kết thúc
 End task	Kết thúc tác vụ
-End time	End time
+End time	Giờ kết thúc
 Energy saver	Trình tiết kiệm năng lượng
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter để mở  ·  Ctrl+Enter hiện thư mục  ·  Esc để đóng
 Environment variables	Biến môi trường
-Evening	Evening
+Evening	Buổi tối
 Events from the calendars you use	Sự kiện từ các lịch bạn dùng
-Every N days	Every N days
+Every N days	Mỗi N ngày
 Every screen	Mọi màn hình
 Export	Xuất
 Extend	Mở rộng
@@ -199,12 +199,12 @@ Fetched from LRCLIB using only the song title and artist	Lấy từ LRCLIB chỉ
 File shelf	Ngăn tệp
 Files	Tệp
 Find an app	Tìm ứng dụng
-Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	Find “Calendar Subscription URL” (or a project's “Project calendar feed”).
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	Tìm “Calendar Subscription URL” (hoặc nguồn lịch của dự án).
 Fit	Vừa khít
 Fitted to its apps, or along the whole edge like Windows' taskbar	Vừa với các ứng dụng, hoặc trải dài cả cạnh như thanh tác vụ của Windows
 Floating	Nổi
 Floating shape only	Chỉ dạng nổi
-Focus session length	Focus session length
+Focus session length	Thời lượng phiên tập trung
 Fog	Sương mù
 Folder	Thư mục
 Folder with 1 item	Thư mục có 1 mục
@@ -215,9 +215,9 @@ Fonts	Phông chữ
 For the weather in the Widgets tab	Dùng để xem thời tiết trong tab Tiện ích
 Force end	Buộc kết thúc
 Forest	Rừng
-Found 1 event in {} ✓	Found 1 event in {} ✓
-Found {} events in {} ✓	Found {} events in {} ✓
-Frequency	Frequency
+Found 1 event in {} ✓	Tìm thấy 1 sự kiện trong {} ✓
+Found {} events in {} ✓	Tìm thấy {} sự kiện ({}) ✓
+Frequency	Tần suất
 Frequent	Thường dùng
 From the section you switch "Daily" on for in the Wallpapers tab	Từ mục bạn bật “Hằng ngày” trong tab Hình nền
 From the top	Từ trên xuống
@@ -234,13 +234,13 @@ Getting today's pictures…	Đang lấy ảnh hôm nay…
 Ghibli	Ghibli
 GitHub couldn't be asked	Không thể kết nối với GitHub
 Glass	Kính
-Goal	Goal
+Goal	Mục tiêu
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook hoặc Todoist, qua liên kết bí mật của chúng
 Graphite	Than chì
 Group Policy	Chính sách nhóm
-Habit	Habit
-Habit name	Habit name
-Habit tracker	Habit tracker
+Habit	Thói quen
+Habit name	Tên thói quen
+Habit tracker	Theo dõi thói quen
 Hang from the edge like the notch, or float above it	Treo từ cạnh như notch, hoặc nổi phía trên
 Hanging	Treo
 Hanging joins the top edge like a laptop notch	Dạng treo nối liền cạnh trên như notch của laptop
@@ -249,12 +249,12 @@ Hidden	Ẩn
 Hidden (password). Click to copy it again.	Đã ẩn (mật khẩu). Nhấp để sao chép lại.
 Hidden on screen and encrypted for your Windows account	Được ẩn trên màn hình và mã hóa cho tài khoản Windows của bạn
 Hide in fullscreen	Ẩn khi toàn màn hình
-Hide paused	Hide paused
+Hide paused	Ẩn tạm dừng
 Hide the dock	Ẩn dock
 Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	Ẩn thanh tác vụ của Windows khi bật. Nhấp chuột phải vào dock để chọn Hiện thanh tác vụ Windows.
-High	High
+High	Cao
 Hold it down and drag	Giữ và kéo
-Hour when a new habit day starts (0 = midnight)	Hour when a new habit day starts (0 = midnight)
+Hour when a new habit day starts (0 = midnight)	Giờ bắt đầu ngày mới cho thói quen (0 = nửa đêm)
 Hover	Di chuột
 How fast the dock moves	Tốc độ di chuyển của dock
 How large the app icons are	Kích thước biểu tượng ứng dụng
@@ -270,7 +270,7 @@ Icons grow under the pointer	Biểu tượng phóng to dưới con trỏ
 Icons on a side dock	Biểu tượng trên dock cạnh
 Images	Ảnh
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes	Trong Explorer và trên màn hình nền; phím mũi tên để chuyển tiếp, Space hoặc Esc để đóng
-In progress	In progress
+In progress	Đang làm
 In {} days	Sau {} ngày
 Install	Cài đặt
 Install and restart	Cài đặt và khởi động lại
@@ -281,8 +281,8 @@ Installing…	Đang cài đặt…
 Into Word it needs Office or LibreOffice	Để chuyển sang Word cần có Office hoặc LibreOffice
 Into another format	Sang định dạng khác
 Island	Island
-Island (Dark)	Island (Dark)
-Island (Light)	Island (Light)
+Island (Dark)	Đảo (Tối)
+Island (Light)	Đảo (Sáng)
 Island in the music's colour	Đổi màu island theo nhạc
 It couldn't be put in that folder: {}	Không thể đặt vào thư mục đó: {}
 It couldn't be saved	Không thể lưu
@@ -320,13 +320,13 @@ Loading controls…	Đang tải các điều khiển…
 Local Security Policy	Chính sách bảo mật cục bộ
 Location	Vị trí
 Lock screen	Màn hình khóa
-Long break after 4 focus sessions	Long break after 4 focus sessions
+Long break after 4 focus sessions	Nghỉ dài sau 4 phiên tập trung
 Look for updates	Tìm bản cập nhật
-Looking for apps on this PC…	Looking for apps on this PC…
+Looking for apps on this PC…	Đang tìm ứng dụng trên PC này…
 Looking outside…	Đang tải thông tin thời tiết…
 Looking…	Đang tìm…
 Looking… Windows may ask for your location first	Đang tìm… Windows có thể hỏi vị trí của bạn trước
-Low	Low
+Low	Thấp
 Lower shows more of what is behind the island and the dock	Càng thấp càng thấy rõ những gì phía sau island và dock
 Lyrics and colours while something plays	Lời bài hát và màu sắc khi đang phát nhạc
 Lyrics on closed island	Lời bài hát trên đảo đóng
@@ -336,7 +336,7 @@ Make it…	Chuyển sang…
 Make them… (one PDF for all)	Chuyển sang… (gộp thành một tệp PDF)
 Maximised and snapped windows stop below it	Cửa sổ phóng to và cửa sổ gắn cạnh sẽ dừng bên dưới nó
 Measuring…	Đang đo…
-Medium	Medium
+Medium	Trung bình
 Memory	Bộ nhớ
 Microphone	Micrô
 Microphone in use	Micrô đang được dùng
@@ -345,19 +345,19 @@ Microphone mute	Tắt tiếng micrô
 Microphone on the dock	Micrô trên dock
 Minimal	Tối giản
 Mirror Windows notifications in the island	Phản chiếu thông báo Windows trong island
-Missed {} — Mark skipped	Missed {} — Mark skipped
+Missed {} — Mark skipped	Bỏ lỡ {} — Đánh dấu đã bỏ qua
 Mobile hotspot	Điểm phát sóng di động
 Mobile hotspot isn't available on this connection	Điểm phát sóng di động không khả dụng trên kết nối này
 Mono	Đơn sắc
 Mono audio	Âm thanh đơn âm
-Monthly	Monthly
+Monthly	Hàng tháng
 More Bluetooth settings	Thêm cài đặt Bluetooth
 More Wi-Fi settings	Thêm cài đặt Wi-Fi
 More accessibility settings	Thêm cài đặt hỗ trợ tiếp cận
 More apps	Thêm ứng dụng
 More display settings	Thêm cài đặt hiển thị
 More files	Thêm tệp
-Morning	Morning
+Morning	Buổi sáng
 Mostly clear	Phần lớn trời quang
 Mouse	Chuột
 Move	Di chuyển
@@ -389,8 +389,8 @@ No AI apps found on this PC.	Không tìm thấy ứng dụng AI nào trên máy 
 No Wi-Fi adapter	Không có bộ điều hợp Wi-Fi
 No app is playing sound	Không có ứng dụng nào đang phát âm thanh
 No app matches	Không có ứng dụng nào khớp
-No date	No date
-No habits yet	No habits yet
+No date	Không có ngày
+No habits yet	Chưa có thói quen nào
 No lyrics for this track	Không có lời cho bài hát này
 No matches	Không có kết quả khớp
 No more fit	Không còn chỗ chứa thêm
@@ -400,7 +400,7 @@ No paired devices	Không có thiết bị đã ghép nối
 No place by that name	Không có địa điểm nào mang tên đó
 No screenshot	Không thể chụp màn hình
 No sound device	Không có thiết bị âm thanh
-No tasks yet — try "Pay rent friday"	No tasks yet — try "Pay rent friday"
+No tasks yet — try "Pay rent friday"	Chưa có việc nào — thử "Pay rent friday"
 No wireless displays found	Không tìm thấy màn hình không dây
 None. Use the bell-off button on a notification to mute its app.	Không có. Dùng nút chuông gạch chéo trên thông báo để tắt thông báo của ứng dụng đó.
 None. Use the button on a clipboard item to skip its app.	Chưa có. Để loại trừ một ứng dụng, hãy dùng nút bên cạnh mục đã sao chép từ ứng dụng đó trong bảng nhớ tạm.
@@ -413,7 +413,7 @@ Not converted	Chưa chuyển đổi
 Not converted: {}	Chưa chuyển đổi: {}
 Not converted: {} and {} more	Chưa chuyển đổi: {} và {} tệp khác
 Not read yet	Chưa đọc
-Not saved. PixelNotch can't write to its folder: {}	Not saved. PixelNotch can't write to its folder: {}
+Not saved. PixelNotch can't write to its folder: {}	Chưa lưu. PixelNotch không thể ghi vào thư mục: {}
 Not saved. There is a mistake in config.toml.	Chưa lưu. Có lỗi trong config.toml.
 Not set up	Chưa thiết lập
 Not supported on this Windows build	Không được hỗ trợ trên bản dựng Windows này
@@ -445,17 +445,17 @@ On	Bật
 On GitHub, every hour; they are installed when you say so	Kiểm tra trên GitHub mỗi giờ. Chỉ cài đặt khi bạn đồng ý
 On the closed island, between the cover and the bars	Trên đảo khi đóng, giữa ảnh bìa và các thanh nhạc
 On the island, 10 minutes before each one starts	Trên island, 10 phút trước khi mỗi sự kiện bắt đầu
-On the left, under “Settings for my calendars”, pick a calendar.	On the left, under “Settings for my calendars”, pick a calendar.
+On the left, under “Settings for my calendars”, pick a calendar.	Ở bên trái, dưới “Settings for my calendars”, chọn một lịch.
 One moment	Chờ một chút
 Only icons on the buttons	Chỉ biểu tượng trên các nút
 Only open apps	Chỉ ứng dụng đang mở
-Only read: PixelNotch never changes your calendar.	Only read: PixelNotch never changes your calendar.
+Only read: PixelNotch never changes your calendar.	Chỉ đọc: PixelNotch không bao giờ thay đổi lịch của bạn.
 Only that screen's	Chỉ của màn hình đó
 Opacity	Độ mờ đục
 Open	Mở
 Open Google Calendar's settings with the button below.	Mở cài đặt Google Calendar bằng nút bên dưới.
 Open Outlook's shared calendar settings with the button below.	Mở cài đặt lịch chia sẻ của Outlook bằng nút bên dưới.
-Open PixelNotch when you sign in	Open PixelNotch when you sign in
+Open PixelNotch when you sign in	Mở PixelNotch khi đăng nhập
 Open Todoist's integration settings with the button below.	Mở cài đặt tích hợp của Todoist bằng nút bên dưới.
 Open after hovering	Mở sau khi di chuột
 Open config file	Mở tệp cấu hình
@@ -473,8 +473,8 @@ Opens the Search tab from any app	Mở tab Tìm kiếm từ mọi ứng dụng
 Or copy a website's link or a program's path, then press Paste link.	Hoặc sao chép liên kết trang web hay đường dẫn chương trình, rồi nhấn Dán liên kết.
 Other screen	Màn hình khác
 Over maximised windows	Trên cửa sổ phóng to
-Overdue	Overdue
-Overdue alert	Overdue alert
+Overdue	Quá hạn
+Overdue alert	Cảnh báo quá hạn
 PC screen only	Chỉ màn hình PC
 Paired	Đã ghép nối
 Partly cloudy	Có mây rải rác
@@ -482,31 +482,31 @@ Paste link	Dán liên kết
 Paste on click	Dán khi nhấp
 Pause notch	Tạm dừng notch
 Paused	Đã tạm dừng
-Paused · {}d	Paused · {}d
+Paused · {}d	Tạm dừng · {}ng
 Permission wasn't given	Chưa được cấp quyền
 Photos	Ảnh
 Pick an area or a window, from any app	Chọn một vùng hoặc cửa sổ, từ bất kỳ ứng dụng nào
 Pin to taskbar	Ghim vào thanh tác vụ
 Pinned	Đã ghim
 Pinned items are always kept	Các mục đã ghim luôn được giữ lại
-PixelNotch Settings	PixelNotch Settings
-PixelNotch Setup	PixelNotch Setup
-PixelNotch is removed	PixelNotch is removed
-PixelNotch is running	PixelNotch is running
-PixelNotch is still in use: {}	PixelNotch is still in use: {}
-PixelNotch is still running and couldn't be closed: {}	PixelNotch is still running and couldn't be closed: {}
-PixelNotch isn't in that folder any more	PixelNotch isn't in that folder any more
-PixelNotch needs Windows 11, or Windows 10 version 2004 or later.	PixelNotch needs Windows 11, or Windows 10 version 2004 or later.
-PixelNotch's controls on the island, or Windows' quick settings	PixelNotch's controls on the island, or Windows' quick settings
-PixelNotch's own dock	PixelNotch's own dock
-Planned	Planned
+PixelNotch Settings	Cài đặt PixelNotch
+PixelNotch Setup	Cài đặt PixelNotch
+PixelNotch is removed	Đã gỡ PixelNotch
+PixelNotch is running	PixelNotch đang chạy
+PixelNotch is still in use: {}	PixelNotch vẫn đang được sử dụng: {}
+PixelNotch is still running and couldn't be closed: {}	PixelNotch vẫn đang chạy và không thể đóng: {}
+PixelNotch isn't in that folder any more	PixelNotch không còn trong thư mục đó nữa
+PixelNotch needs Windows 11, or Windows 10 version 2004 or later.	PixelNotch cần Windows 11 hoặc Windows 10 phiên bản 2004 trở lên.
+PixelNotch's controls on the island, or Windows' quick settings	Điều khiển của PixelNotch trên đảo, hoặc cài đặt nhanh của Windows
+PixelNotch's own dock	Thanh dock riêng của PixelNotch
+Planned	Đã lên kế hoạch
 Player doesn't report progress	Trình phát không báo cáo tiến độ
 Player to follow	Trình phát ưu tiên
 Point at the closed island, or click it	Di chuột vào đảo đã đóng hoặc nhấp vào đó
-Pomodoro auto-start	Pomodoro auto-start
-Pomodoro focus	Pomodoro focus
-Pomodoro long break	Pomodoro long break
-Pomodoro short break	Pomodoro short break
+Pomodoro auto-start	Tự động chạy Pomodoro
+Pomodoro focus	Tập trung Pomodoro
+Pomodoro long break	Nghỉ dài Pomodoro
+Pomodoro short break	Nghỉ ngắn Pomodoro
 Pop up when Windows' banners are off	Vẫn bật lên khi biểu ngữ của Windows đã tắt
 Popup time	Thời gian hiện popup
 Popups	Popup
@@ -515,7 +515,7 @@ Power plans	Gói nguồn điện
 Press Enter to save	Nhấn Enter để lưu
 Preview files with Space	Xem trước tệp bằng Space
 Printers and scanners	Máy in & máy quét
-Priority	Priority
+Priority	Độ ưu tiên
 Privacy and security	Quyền riêng tư & bảo mật
 Programs and Features	Chương trình và tính năng
 Project	Chiếu
@@ -532,11 +532,11 @@ Ready to paste; each one is saved in your Screenshots folder too	Sẵn sàng đ�
 Recent	Gần đây
 Recovery	Khôi phục
 Reminder	Lời nhắc
-Reminders	Reminders
+Reminders	Lời nhắc
 Remote Desktop	Máy tính từ xa
 Remove	Gỡ
-Remove PixelNotch	Remove PixelNotch
-Remove PixelNotch from this PC?	Remove PixelNotch from this PC?
+Remove PixelNotch	Gỡ PixelNotch
+Remove PixelNotch from this PC?	Gỡ PixelNotch khỏi PC này?
 Removing. Windows may ask for your permission…	Đang gỡ. Windows có thể xin phép bạn…
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	Đặt con trỏ lên island ở đầu màn hình để mở nó. Nó chạy cùng Windows; điều đó và mọi thứ khác đều nằm trong Cài đặt của nó.
 Restart	Khởi động lại
@@ -545,13 +545,13 @@ Restore and restart	Khôi phục và khởi động lại
 Right	Phải
 Rose	Hồng
 Same as Windows	Giống Windows
-Saved	Saved
+Saved	Đã lưu
 Saved as {}	Đã lưu thành {}
 Saved just now	Vừa lưu xong
 Saved {} ago	Đã lưu {} trước
 Saved. Anyone who has the file can read the notes in it.	Đã lưu. Ai có tệp này cũng đọc được ghi chú bên trong.
 Say Yes when Windows asks	Chọn Có khi Windows hỏi
-Schedule	Schedule
+Schedule	Lịch trình
 Screen	Màn hình
 Screen time	Thời gian sử dụng
 Screen {}	Màn hình {}
@@ -573,20 +573,20 @@ Settings and clipboard history live here	Cài đặt và lịch sử bảng nh�
 Settings error	Lỗi cài đặt
 Settings, notes, tasks and reminders in one file	Cài đặt, ghi chú, tác vụ và lời nhắc trong một tệp
 Shape	Hình dạng
-Short break length	Short break length
+Short break length	Thời lượng nghỉ ngắn
 Show Windows taskbar	Hiện thanh tác vụ Windows
 Show Windows' taskbar	Hiện thanh tác vụ của Windows
 Show desktop	Hiện màn hình nền
 Show hidden icons	Hiện biểu tượng ẩn
-Show installed AI apps	Show installed AI apps
-Show installed apps on this PC, or default players if none	Show installed apps on this PC, or default players if none
-Show installed apps on this PC, or default web list if none	Show installed apps on this PC, or default web list if none
-Show installed music apps	Show installed music apps
+Show installed AI apps	Hiện ứng dụng AI đã cài
+Show installed apps on this PC, or default players if none	Hiện ứng dụng nhạc đã cài trên PC này, hoặc trình phát mặc định
+Show installed apps on this PC, or default web list if none	Hiện ứng dụng AI đã cài trên PC này, hoặc danh sách web mặc định
+Show installed music apps	Hiện ứng dụng nhạc đã cài
 Show it	Hiện nó
 Show notch	Hiện notch
 Show notifications	Hiện thông báo
-Show paused	Show paused
-Show the Habits tab in the island	Show the Habits tab in the island
+Show paused	Hiện tạm dừng
+Show the Habits tab in the island	Hiện tab Thói quen trên đảo
 Show the current line on the closed island while playing	Hiển thị dòng hiện tại trên đảo đóng khi đang phát
 Show tray icon	Hiện biểu tượng khay hệ thống
 Showers	Mưa rào
@@ -597,8 +597,8 @@ Shrink to a thin line so it never covers tabs	Thu nhỏ thành đường mỏng 
 Side	Cạnh
 Sign-in options	Tùy chọn đăng nhập
 Size	Kích thước
-Skip	Skip
-Skipped	Skipped
+Skip	Bỏ qua
+Skipped	Đã bỏ qua
 Snow	Tuyết
 Solid when closed	Không trong suốt khi đóng
 Some files are still in use: {}	Một số tệp vẫn đang được sử dụng: {}
@@ -609,35 +609,35 @@ Sound on the dock	Âm thanh trên thanh dock
 Sound output	Đầu ra âm thanh
 Space	Vũ trụ
 Space between an island dock and the screen edge	Khoảng cách giữa dock dạng island và cạnh màn hình
-Spark	Spark
+Spark	Khởi đầu
 Speakers	Loa
 Start	Bắt đầu
 Start at the top and add below, or centred along the side	Bắt đầu từ trên và thêm xuống dưới, hoặc căn giữa dọc theo cạnh
 Start button	Nút Start
 Start on the dock	Start trên dock
 Start settings	Cài đặt Bắt đầu
-Start the next focus or break phase automatically	Start the next focus or break phase automatically
-Start time	Start time
+Start the next focus or break phase automatically	Tự động bắt đầu phiên tập trung hoặc nghỉ tiếp theo
+Start time	Giờ bắt đầu
 Start with Windows	Chạy cùng Windows
 Startup apps	Ứng dụng khởi động
 Startup, updates and where the island shows	Khởi động, cập nhật và nơi island hiển thị
-Status	Status
-Steady	Steady
+Status	Trạng thái
+Steady	Bền bỉ
 Sticky keys	Phím cố định
 Sticky keys aren't available	Phím cố định không khả dụng
 Stopped; the rest wasn't converted	Đã dừng; phần còn lại chưa được chuyển đổi
 Storage	Lưu trữ
 Sunset	Hoàng hôn
-Support PixelNotch	Support PixelNotch
+Support PixelNotch	Ủng hộ PixelNotch
 Synced lyrics	Lời bài hát đồng bộ
 System properties	Thuộc tính hệ thống
 Tabs	Tab
-Task	Task
+Task	Công việc
 Task Manager	Trình quản lý tác vụ
 Task Manager order	Thứ tự Trình quản lý tác vụ
 Task Manager rows	Số hàng Trình quản lý tác vụ
-Task statuses	Task statuses
-Task title	Task title
+Task statuses	Trạng thái công việc
+Task title	Tiêu đề công việc
 Taskbar	Thanh tác vụ
 Taskbar settings	Cài đặt thanh tác vụ
 Tasks	Tác vụ
@@ -692,20 +692,20 @@ This file can't be made into that format	Không thể chuyển tệp này sang �
 This file can't be read: {}	Không đọc được tệp này: {}
 This file couldn't be converted	Không thể chuyển đổi tệp này
 This file isn't whole ({} names)	Tệp này không đầy đủ ({} tên)
-This is PixelNotch {}	This is PixelNotch {}
-This is no PixelNotch backup, or it is damaged.	This is no PixelNotch backup, or it is damaged.
+This is PixelNotch {}	Đây là PixelNotch {}
+This is no PixelNotch backup, or it is damaged.	Đây không phải bản sao lưu PixelNotch, hoặc tệp bị hỏng.
 This is the newest	Bạn đang dùng phiên bản mới nhất
 This needs Microsoft Office or LibreOffice	Cần có Microsoft Office hoặc LibreOffice
 This replaces your settings, notes, tasks and reminders.	Thao tác này thay thế cài đặt, ghi chú, tác vụ và lời nhắc của bạn.
 Thunderstorm	Dông
-Time of day	Time of day
+Time of day	Buổi trong ngày
 Time's up	Hết giờ
 Timer	Hẹn giờ
 To drag out again anywhere	Để kéo ra lại ở bất cứ đâu
 To {}  ·  {}%	Đến {}  ·  {}%
 Today	Hôm nay
 Today {} to {}	Hôm nay {} đến {}
-Today {}/{}	Today {}/{}
+Today {}/{}	Hôm nay {}/{}
 Today's	Của hôm nay
 Tomorrow	Ngày mai
 Tools	Công cụ
@@ -721,12 +721,12 @@ Turn auto-hide on	Bật tự động ẩn
 Turn off an app's banners in Windows to see it only here	Tắt biểu ngữ của một ứng dụng trong Windows để chỉ thấy nó ở đây
 Turn on location for desktop apps to see networks	Bật vị trí cho ứng dụng máy tính để xem các mạng
 Turn on the color filter shortcut in Settings once	Hãy bật phím tắt bộ lọc màu trong Cài đặt một lần
-Type	Type
-Type date (e.g. tomorrow, friday 6pm)	Type date (e.g. tomorrow, friday 6pm)
+Type	Loại
+Type date (e.g. tomorrow, friday 6pm)	Nhập ngày (vd: tomorrow, friday 6pm)
 Type your town to see it here	Nhập tên thành phố để xem thời tiết
 Typing	Nhập liệu
 Under the record: the apps' icons, without their names	Dưới đĩa: biểu tượng của các ứng dụng, không có tên
-Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	Dưới “Publish a calendar”, chọn lịch và “Can view all details”, rồi Publish.
 Unknown title	Không rõ tiêu đề
 Unpin from taskbar	Bỏ ghim khỏi thanh tác vụ
 Unread badges	Huy hiệu chưa đọc
@@ -737,11 +737,11 @@ Update	Cập nhật
 Update ready	Bản cập nhật đã sẵn sàng
 Updated	Đã cập nhật
 Updates	Cập nhật
-Urgent	Urgent
-Use PixelNotch's taskbar	Use PixelNotch's taskbar
-Use Planned, In Progress and Completed in Todo	Use Planned, In Progress and Completed in Todo
+Urgent	Khẩn cấp
+Use PixelNotch's taskbar	Dùng thanh tác vụ của PixelNotch
+Use Planned, In Progress and Completed in Todo	Dùng Đã lên kế hoạch, Đang làm và Hoàn thành trong Todo
 VPN	VPN
-Vector logo shown in Settings	Vector logo shown in Settings
+Vector logo shown in Settings	Biểu tượng vector hiển thị trong Cài đặt
 Version {}	Phiên bản {}
 Violet	Tím
 Voice access	Truy nhập bằng giọng nói
@@ -756,7 +756,7 @@ Wallpapers	Hình nền
 Weather	Thời tiết
 Website	Trang web
 Weekday	Thứ
-Weekly	Weekly
+Weekly	Hàng tuần
 What drops down from the island	Những gì trượt xuống từ island
 What the closed island shows	Những gì island hiển thị khi đóng
 What you copy, kept for later	Những gì bạn sao chép, được lưu để dùng sau
@@ -764,7 +764,7 @@ Whatever you start shows up here	Bất cứ thứ gì bạn khởi chạy sẽ h
 When a network connects or disconnects	Khi mạng được kết nối hoặc ngắt kết nối
 When nothing is playing	Khi không phát gì
 When several apps have music, the island shows this one	Khi nhiều ứng dụng cùng phát nhạc, island sẽ hiển thị thông tin từ ứng dụng này
-Where PixelNotch goes	Where PixelNotch goes
+Where PixelNotch goes	Vị trí cài đặt PixelNotch
 Where things are kept, and the version	Nơi lưu dữ liệu và phiên bản
 Whether a Chinese, Japanese or Korean keyboard types its own letters or English	Bàn phím tiếng Trung, Nhật hoặc Hàn đang gõ chữ của nó hay tiếng Anh
 Which assistants the AI tab shows	Thẻ AI hiện những trợ lý nào
@@ -777,13 +777,13 @@ Wi-Fi is off	Wi-Fi đang tắt
 Wi-Fi or cable; a click shows how fast it is	Wi-Fi hoặc cáp; nhấp để xem tốc độ
 Wider while music plays, with the title and artist beside the cover	Rộng hơn khi phát nhạc, có tên bài và nghệ sĩ cạnh ảnh bìa
 Widgets	Tiện ích
-Window	Window
+Window	Cửa sổ
 Windows	Windows
 Windows Security	Bảo mật Windows
 Windows Update	Windows Update
 Windows accent colour	Màu nhấn của Windows
 Windows asks for your permission once	Windows chỉ xin phép bạn một lần
-Windows asks once; PixelNotch then restarts	Windows asks once; PixelNotch then restarts
+Windows asks once; PixelNotch then restarts	Windows hỏi một lần; PixelNotch sẽ khởi động lại
 Windows behind don't show through; music colours still do	Ẩn các cửa sổ phía sau nhưng vẫn giữ màu theo nhạc
 Windows blue	Xanh Windows
 Windows can't read that picture	Windows không đọc được ảnh đó
@@ -816,7 +816,7 @@ Without it, the strip lights up only under the pointer	Nếu không bật, dải
 Working on it…	Đang xử lý…
 Write something down…	Ghi gì đó xuống…
 W{}	Tuần {}
-Yest	Yest
+Yest	Hôm qua
 Yesterday	Hôm qua
 You're all caught up	Bạn đã xem hết rồi
 Your calendars	Lịch của bạn
@@ -824,9 +824,9 @@ Your info	Thông tin của bạn
 Your {} minute timer	Hẹn giờ {} phút của bạn
 Yours	Của bạn
 admin	quản trị
-e.g. 15m, 1:30	e.g. 15m, 1:30
-e.g. 8:00 am, 20:30	e.g. 8:00 am, 20:30
-e.g. 9:30 am, 14:00	e.g. 9:30 am, 14:00
+e.g. 15m, 1:30	vd: 15m, 1:30
+e.g. 8:00 am, 20:30	vd: 8:00 am, 20:30
+e.g. 9:30 am, 14:00	vd: 9:30 am, 14:00
 min	phút
 not on this PC yet	chưa có trên máy này
 now	bây giờ

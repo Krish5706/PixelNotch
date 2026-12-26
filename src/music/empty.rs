@@ -33,8 +33,31 @@ const PILL_ICON: f32 = 16.0;
 const PILL_GAP: f32 = 8.0;
 const PILL_ALPHA: u8 = 0x1C;
 const PILLS: usize = 3;
+const INSTALLED_PILLS: usize = 6;
 const ICON_PX: i32 = 32;
 const GLYPH_APP: char = '\u{E8D6}';
+
+const MUSIC_APPS: [&str; 29] = [
+    "spotify", "apple music", "itunes", "media player", "windows media player", "vlc", "tidal", "deezer",
+    "amazon music", "foobar2000", "youtube music", "rustle", "sonora", "musicbee", "aimp", "dopamine",
+    "cider", "tauon", "harmonoid", "winamp", "audacious", "plexamp", "qobuz", "ytm-rs", "nuclear",
+    "feishin", "spotube", "amberol", "kew",
+];
+
+fn word_match(haystack: &str, needle: &str) -> bool {
+    let n = haystack.to_lowercase();
+    let edge = |c: Option<char>| c.is_none_or(|c| !c.is_alphanumeric());
+    n.match_indices(needle).any(|(i, _)| edge(n[..i].chars().next_back()) && edge(n[i + needle.len()..].chars().next()))
+}
+
+fn looks_like_music_app(name: &str) -> bool {
+    MUSIC_APPS.iter().any(|w| word_match(name, w))
+}
+
+fn is_ignored_shortcut(name: &str) -> bool {
+    let lower = name.to_ascii_lowercase();
+    ["uninstall", "reset", "documentation", "website", "release notes", "skinned"].iter().any(|w| lower.contains(w))
+}
 
 /// Music apps, by the names Windows gives them.
 const APPS: [(&str, &str); 10] = [
@@ -91,19 +114,33 @@ fn same_program(entry: &str, player: &str) -> bool {
 
 /// What to offer: when `show_installed` is on, list installed music apps on
 /// this PC first and fall back to default web players if none are found.
-fn choose_with(there: impl Fn(&str) -> bool, player: &str, pinned: &[String], show_installed: bool) -> Vec<(String, String)> {
+fn choose_installed(
+    there: impl Fn(&str) -> bool,
+    player: &str,
+    pinned: &[String],
+    show_installed: bool,
+    installed: &[(String, String)],
+) -> Vec<(String, String)> {
     let followed = player_target(player, pinned, &there).map(|t| (app_name(player), t));
     if show_installed {
         let mut out: Vec<(String, String)> = Vec::new();
         if let Some(f) = &followed {
             out.push(f.clone());
         }
-        for (name, target) in APPS {
-            if there(target) && !out.iter().any(|(n, _)| n == name) {
-                out.push((name.to_string(), target.to_string()));
+        for (name, id) in installed {
+            if looks_like_music_app(name) && !is_ignored_shortcut(name) && !out.iter().any(|(n, _)| n.eq_ignore_ascii_case(name)) {
+                out.push((name.clone(), format!("{APPS_FOLDER}{id}")));
             }
-            if out.len() >= PILLS {
+            if out.len() >= INSTALLED_PILLS {
                 break;
+            }
+        }
+        for (name, target) in APPS {
+            if out.len() >= INSTALLED_PILLS {
+                break;
+            }
+            if there(target) && !out.iter().any(|(n, _)| n.eq_ignore_ascii_case(name)) {
+                out.push((name.to_string(), target.to_string()));
             }
         }
         if !out.is_empty() {
@@ -115,7 +152,7 @@ fn choose_with(there: impl Fn(&str) -> bool, player: &str, pinned: &[String], sh
 }
 
 fn choose(there: impl Fn(&str) -> bool, player: &str, pinned: &[String]) -> Vec<(String, String)> {
-    choose_with(there, player, pinned, false)
+    choose_installed(there, player, pinned, false, &[])
 }
 
 /// Spotify from its website, as it names itself to Windows.
@@ -162,7 +199,12 @@ pub fn places(dev: &RenderDevice, player: &str, pinned: &[String], icons_only: b
     } else if !player.is_empty() && player_target(player, &known, opens).is_none() {
         known.extend(start_menu(player));
     }
-    choose_with(opens, player, &known, show_installed)
+    let installed = if show_installed {
+        crate::search::shell::cached_apps().unwrap_or_default()
+    } else {
+        Vec::new()
+    };
+    choose_installed(opens, player, &known, show_installed, &installed)
         .into_iter()
         .map(|(name, target)| Place {
             icon: if logo(&target).is_some() { None } else { shell_icon(dev, &target, ICON_PX).ok() },
@@ -352,6 +394,20 @@ mod tests {
         });
         assert_eq!(hits[1].rect.w, PILL_PAD * 2.0 + PILL_ICON);
         assert!(hits[0].rect.w > hits[1].rect.w);
+    }
+
+    #[test]
+    fn installed_github_music_apps_like_rustle_and_sonora_are_detected() {
+        let installed = vec![
+            ("Rustle".into(), r"C:\Users\me\AppData\Local\Programs\Rustle\rustle.exe".into()),
+            ("Sonora".into(), r"C:\Users\me\AppData\Local\Programs\Sonora\sonora.exe".into()),
+            ("VLC media player - reset preferences and cache files".into(), "reset".into()),
+            ("VLC media player".into(), r"{6D809377}\VideoLAN\VLC\vlc.exe".into()),
+            ("Notepad".into(), "notepad".into()),
+        ];
+        let got = choose_installed(|_| false, "", &[], true, &installed);
+        let names: Vec<&str> = got.iter().map(|(n, _)| n.as_str()).collect();
+        assert_eq!(names, ["Rustle", "Sonora", "VLC media player"]);
     }
 
     #[test]

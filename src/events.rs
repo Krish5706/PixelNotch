@@ -118,6 +118,8 @@ pub enum AppEvent {
     Identity(crate::setup::identity::Outcome),
     /// An app added, changed or removed a tray icon.
     TrayChanged,
+    /// Installed apps in `shell:AppsFolder` finished scanning.
+    AppsScanned,
 }
 
 /// Cloneable, thread-safe handle for sending events to the UI thread.

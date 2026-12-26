@@ -3,8 +3,10 @@
 **A Dynamic Island and glass dock for Windows 10 and Windows 11 (x64 &amp; ARM64) — exclusively on GitHub Releases.**
 
 ## Download
-- **Portable executables:** `PixelNotch-v1.0.0-x64.exe` and `PixelNotch-v1.0.0-arm64.exe` (under 3 MB, single file, no installer required)
+- **Windows x64 Installer:** `PixelNotch-Setup-v1.0.0-x64.exe` (under 3 MB, installs to `%LOCALAPPDATA%\Programs\PixelNotch`)
+- **Windows ARM64 Installer:** `PixelNotch-Setup-v1.0.0-arm64.exe` (under 3 MB, installs to `%LOCALAPPDATA%\Programs\PixelNotch`)
 - **Support &amp; Help:** [PixelNotch Support Page](https://krish5706.github.io/PixelNotch/support.html)
+- **Sponsor:** [GitHub Sponsors](https://github.com/sponsors/Krish5706)
 
 ---
 

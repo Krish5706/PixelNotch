@@ -300,6 +300,10 @@ impl Panel for AiPanel {
     }
 
     fn on_open(&mut self, ctx: &mut Ctx) {
+        if ctx.cfg.ai.show_installed && crate::search::shell::cached_apps().is_none() {
+            let tx = ctx.tx.clone();
+            crate::search::shell::refresh_apps(move || tx.send(AppEvent::AppsScanned));
+        }
         self.tiles = tiles(&ctx.cfg.ai);
         self.drag = None;
         self.reset_motion();
@@ -452,7 +456,19 @@ impl Panel for AiPanel {
         false
     }
 
-    fn on_event(&mut self, _event: &AppEvent, _ctx: &mut Ctx) -> bool {
+    fn on_event(&mut self, event: &AppEvent, ctx: &mut Ctx) -> bool {
+        if matches!(event, AppEvent::AppsScanned | AppEvent::ConfigChanged) {
+            if ctx.cfg.ai.show_installed && crate::search::shell::cached_apps().is_none() {
+                let tx = ctx.tx.clone();
+                crate::search::shell::refresh_apps(move || tx.send(AppEvent::AppsScanned));
+            }
+            self.tiles = tiles(&ctx.cfg.ai);
+            self.reset_motion();
+            if self.tiles.iter().any(|item| matches!(item.face, Face::App(_))) {
+                crate::ui::app_icons::start(ctx.tx.clone());
+            }
+            return true;
+        }
         false
     }
 }

@@ -131,29 +131,84 @@ const INSTALLED_APPS: [(&str, &str, &str); 5] = [
     ("jan", "Jan", r"shell:AppsFolder\Jan.Jan_8wekyb3d8bbwe!Jan"),
 ];
 
+/// Matches an installed app's name to one of the built-in vector `Brand` icons.
+pub fn brand_for_name(name: &str) -> Option<( &'static str, Brand )> {
+    let n = name.to_lowercase();
+    let edge = |c: Option<char>| c.is_none_or(|c| !c.is_alphanumeric());
+    let has = |w: &str| n.match_indices(w).any(|(i, _)| edge(n[..i].chars().next_back()) && edge(n[i + w.len()..].chars().next()));
+    if has("le chat") {
+        return Some(("mistral", Brand::Mistral));
+    }
+    LINKS.iter().find(|l| has(&l.name.to_lowercase())).map(|l| (l.id, l.brand))
+}
+
+fn is_ignored_shortcut(name: &str) -> bool {
+    let lower = name.to_ascii_lowercase();
+    ["uninstall", "updater", "setup", "installer", "documentation", "release notes"].iter().any(|w| lower.contains(w))
+}
+
 /// The tiles the AI tab shows: when `cfg.show_installed` is on, shows
-/// installed desktop AI apps (falling back to defaults if none are installed);
-/// otherwise shows built-in and user-added assistants in `cfg.order`.
+/// installed desktop AI apps (picking built-in brand icons when available,
+/// falling back to defaults if none are installed); otherwise shows built-in
+/// and user-added assistants in `cfg.order`.
 pub fn tiles(cfg: &AiCfg) -> Vec<Tile> {
+    let installed = if cfg.show_installed {
+        crate::search::shell::cached_apps().unwrap_or_default()
+    } else {
+        Vec::new()
+    };
+    tiles_with(cfg, &installed)
+}
+
+pub fn tiles_with(cfg: &AiCfg, installed: &[(String, String)]) -> Vec<Tile> {
     if cfg.show_installed {
         let mut inst: Vec<Tile> = Vec::new();
+        for (name, id) in installed {
+            if !looks_like_assistant(name) || is_ignored_shortcut(name) {
+                continue;
+            }
+            let target = format!("{APPS_FOLDER}{id}");
+            let (key, face) = match brand_for_name(name) {
+                Some((brand_id, brand)) => (brand_id.to_string(), Face::Brand(brand)),
+                None => (app_order_key(&target), Face::App(target.clone())),
+            };
+            if is_hidden(cfg, &key)
+                || inst.iter().any(|t| t.name.eq_ignore_ascii_case(name) || t.target.eq_ignore_ascii_case(&target))
+            {
+                continue;
+            }
+            inst.push(Tile {
+                key,
+                name: name.chars().take(MAX_NAME).collect(),
+                target,
+                face,
+            });
+        }
         for (id, name, target) in INSTALLED_APPS {
-            if !is_hidden(cfg, id) && opens(target) {
+            if !is_hidden(cfg, id)
+                && !inst.iter().any(|t| t.name.eq_ignore_ascii_case(name) || t.target.eq_ignore_ascii_case(target))
+                && opens(target)
+            {
+                let face = brand_for_name(name).map_or_else(|| Face::App(target.into()), |(_, b)| Face::Brand(b));
                 inst.push(Tile {
                     key: id.into(),
                     name: name.into(),
                     target: target.into(),
-                    face: Face::App(target.into()),
+                    face,
                 });
             }
         }
         for app in &cfg.apps {
-            if opens(&app.target) && !is_site(&app.target) {
+            if opens(&app.target)
+                && !is_site(&app.target)
+                && !inst.iter().any(|t| t.target.eq_ignore_ascii_case(&app.target))
+            {
+                let face = brand_for_name(&app.name).map_or_else(|| Face::App(app.target.clone()), |(_, b)| Face::Brand(b));
                 inst.push(Tile {
                     key: app_order_key(&app.target),
                     name: app.name.chars().take(MAX_NAME).collect(),
                     target: app.target.clone(),
-                    face: Face::App(app.target.clone()),
+                    face,
                 });
             }
         }
@@ -253,9 +308,10 @@ pub fn from_paste(text: &str) -> Option<AiApp> {
 }
 
 /// Names that tell an AI assistant among the apps on this PC, as whole words.
-const ASSISTANTS: [&str; 22] = [
+const ASSISTANTS: [&str; 24] = [
     "chatgpt", "claude", "copilot", "gemini", "perplexity", "deepseek", "grok", "mistral", "le chat", "qwen", "kimi", "poe",
-    "lm studio", "ollama", "jan", "msty", "opencode", "gpt4all", "anythingllm", "chatbox", "cherry studio", "meta ai",
+    "notebooklm", "huggingchat", "lm studio", "ollama", "jan", "msty", "opencode", "gpt4all", "anythingllm", "chatbox",
+    "cherry studio", "meta ai",
 ];
 
 pub fn looks_like_assistant(name: &str) -> bool {
@@ -399,6 +455,21 @@ mod tests {
         assert_eq!(list[1].name, "Kimi");
         assert_eq!(list[2].name, "Claude");
         assert_eq!(list[3].name, "ChatGPT");
+    }
+
+    #[test]
+    fn installed_ai_apps_use_built_in_brand_icons_when_known() {
+        let cfg = AiCfg { show_installed: true, ..Default::default() };
+        let installed = vec![
+            ("ChatGPT".into(), "OpenAI.ChatGPT!App".into()),
+            ("Claude".into(), "Anthropic.Claude!App".into()),
+            ("Ollama".into(), r"C:\Apps\Ollama\ollama.exe".into()),
+        ];
+        let t = tiles_with(&cfg, &installed);
+        assert_eq!(t.len(), 3);
+        assert_eq!(t[0].face, Face::Brand(Brand::ChatGpt));
+        assert_eq!(t[1].face, Face::Brand(Brand::Claude));
+        assert_eq!(t[2].face, Face::App(r"shell:AppsFolder\C:\Apps\Ollama\ollama.exe".into()));
     }
 
     #[test]

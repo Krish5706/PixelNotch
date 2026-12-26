@@ -5,14 +5,14 @@
 # One entry per line: the English text, exactly as in keys.txt, then ONE TAB, then the translation.
 # PixelPerch translations: Español (Spanish) (es)
 # or write {0}, {1}... to put the values in another order.
-+ Checklist step	+ Checklist step
++ Checklist step	+ Paso de lista
 +{} background	+{} en segundo plano
 +{} more	+{} más
 0 min	0 min
 1 event	1 evento
-30-Day	30-Day
+30-Day	30 días
 7 days	7 días
-7-Day	7-Day
+7-Day	7 días
 A note before events	Un aviso antes de los eventos
 A thin strip at the end of the dock	Una franja fina al final del dock
 AI	IA
@@ -20,21 +20,21 @@ AI apps on this PC, a website, or any program	Apps de IA en este PC, un sitio we
 About this PC	Acerca de este PC
 Accent colour	Color de énfasis
 Accessibility	Accesibilidad
-Actions	Actions
+Actions	Acciones
 Activation	Activación
-Add a habit, e.g. Drink water	Add a habit, e.g. Drink water
+Add a habit, e.g. Drink water	Añadir hábito, p. ej. Beber agua
 Add a reminder, e.g. Meeting 15:30	Añade un recordatorio, p. ej. Reunión 15:30
-Add a step	Add a step
+Add a step	Añadir paso
 Add a task, e.g. Pay rent friday	Añade una tarea, p. ej. Pagar el alquiler 18:00
 Add a time, like 6pm or tomorrow	Añade una hora, como 18:00
-Add alarm	Add alarm
-Add break time	Add break time
-Add end time	Add end time
-Add start time	Add start time
+Add alarm	Añadir alarma
+Add break time	Añadir descanso
+Add end time	Añadir hora de fin
+Add start time	Añadir hora de inicio
 Add your own	Añadir los tuyos
-Afternoon	Afternoon
+Afternoon	Tarde
 Airplane mode	Modo avión
-Alarm	Alarm
+Alarm	Alarma
 All	Todo
 All apps	Todas las aplicaciones
 All day	Todo el día
@@ -45,9 +45,9 @@ Always	Siempre
 Always show clock in fullscreen	Mostrar siempre el reloj en pantalla completa
 Animation speed	Velocidad de animación
 Anime	Anime
-Anytime	Anytime
+Anytime	Cualquier hora
 App	Aplicación
-App logo	App logo
+App logo	Logo de la app
 Appearance	Apariencia
 Apps listed in the Task Manager tab	Aplicaciones de la pestaña Administrador de tareas
 Apps not kept	Apps excluidas
@@ -57,12 +57,12 @@ Apps, Windows settings and your files, by name	Aplicaciones, configuración de W
 Area	Área
 Assistants	Asistentes
 Auto	Automático
-Auto (Theme)	Auto (Theme)
+Auto (Theme)	Auto (Tema)
 Auto-hide	Ocultar automáticamente
 Automatic	Automático
 Background	Fondo
 Backup	Copia de seguridad
-Basics	Basics
+Basics	Básicos
 Battery opens	La batería abre
 Behaviour	Comportamiento
 Black	Negro
@@ -72,8 +72,8 @@ Bluetooth devices	Dispositivos Bluetooth
 Bluetooth devices disconnecting	Dispositivos Bluetooth que se desconectan
 Bluetooth is off	Bluetooth está desactivado
 Bottom	Inferior
-Break	Break
-Break time	Break time
+Break	Descanso
+Break time	Tiempo de descanso
 Brightness	Brillo
 Brightness can't be changed on this screen	No se puede cambiar el brillo de esta pantalla
 Built-in screen	Pantalla integrada
@@ -86,13 +86,13 @@ Can't be read	No se puede leer
 Cancel	Cancelar
 Caps Lock	Bloq Mayús
 Cast	Transmitir
-Category	Category
+Category	Categoría
 Centred	Centrado
 Change	Cambiar
 Changing…	Cambiando…
 Check for updates	Buscar actualizaciones
-Checking the link…	Checking the link…
-Checklist	Checklist
+Checking the link…	Comprobando el enlace…
+Checklist	Lista de pasos
 Choose files	Elegir archivos
 City	Ciudad
 Clear	Borrar
@@ -125,7 +125,7 @@ Cloudy	Nublado
 Color filters	Filtros de color
 Colors	Colores
 Colours of the island	Colores de la isla
-Completed	Completed
+Completed	Completada
 Connect	Conectar
 Connected	Conectado
 Connected, secured	Conectado, segura
@@ -138,7 +138,7 @@ Copy screenshots	Copiar capturas
 Copy text, links, pictures or files and they show up here	Copia texto, vínculos, imágenes o archivos y aparecerán aquí
 Copy the ICS link, then press Paste link.	Copia el vínculo ICS y pulsa Pegar vínculo.
 Copy the link, then press Paste link.	Copia el vínculo y pulsa Pegar vínculo.
-Copy “Secret address in iCal format”, then press Paste link.	Copy “Secret address in iCal format”, then press Paste link.
+Copy “Secret address in iCal format”, then press Paste link.	Copia «Dirección secreta en formato iCal» y pulsa Pegar enlace.
 Couldn't be opened	No se pudo abrir
 Couldn't keep a copy of your own wallpaper, so nothing was changed	No se pudo guardar una copia de tu fondo de pantalla, así que no se cambió nada
 Couldn't save the picture	No se pudo guardar la imagen
@@ -156,12 +156,12 @@ Data usage	Uso de datos
 Date and time	Fecha y hora
 Date on the island's clock	Fecha en el reloj de la isla
 Day and month	Día y mes
-Day rollover hour	Day rollover hour
-Days	Days
+Day rollover hour	Hora de cambio de día
+Days	Días
 Default apps	Aplicaciones predeterminadas
 Delete it?	¿Eliminar?
 Delete settings and history too	Eliminar también la configuración y el historial
-Deleted · Undo	Deleted · Undo
+Deleted · Undo	Eliminado · Deshacer
 Desktop PCs only	Solo PC de escritorio
 Device Manager	Administrador de dispositivos
 Disconnect	Desconectar
@@ -176,22 +176,22 @@ Drives	Unidades
 Drizzle	Llovizna
 Drop files here	Suelta archivos aquí
 Drop pictures, videos or documents here	Suelta imágenes, vídeos o documentos aquí
-Due	Due
-Due date	Due date
+Due	Vence
+Due date	Fecha límite
 Duplicate	Duplicar
 Dynamic Island and dock	Dynamic Island y dock
-Edit step	Edit step
-Edit task text or date, Enter to save	Edit task text or date, Enter to save
+Edit step	Editar paso
+Edit task text or date, Enter to save	Edita el texto o la fecha, Enter para guardar
 Empty pill	Píldora vacía
 End	Finalizar
 End task	Finalizar tarea
-End time	End time
+End time	Hora de fin
 Energy saver	Ahorro de energía
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Entrar abre  ·  Ctrl+Entrar muestra la carpeta  ·  Esc cierra
 Environment variables	Variables de entorno
-Evening	Evening
+Evening	Noche
 Events from the calendars you use	Eventos de los calendarios que usas
-Every N days	Every N days
+Every N days	Cada N días
 Every screen	Todas las pantallas
 Export	Exportar
 Extend	Extender
@@ -199,12 +199,12 @@ Fetched from LRCLIB using only the song title and artist	Obtenida de LRCLIB solo
 File shelf	Estante de archivos
 Files	Archivos
 Find an app	Buscar una app
-Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	Find “Calendar Subscription URL” (or a project's “Project calendar feed”).
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	Busca «URL de suscripción del calendario» (o el feed del proyecto).
 Fit	Ajustar
 Fitted to its apps, or along the whole edge like Windows' taskbar	Ajustado a sus aplicaciones o a todo el borde como la barra de tareas de Windows
 Floating	Flotante
 Floating shape only	Solo con forma flotante
-Focus session length	Focus session length
+Focus session length	Duración de la sesión de enfoque
 Fog	Niebla
 Folder	Carpeta
 Folder with 1 item	Carpeta con 1 elemento
@@ -215,9 +215,9 @@ Fonts	Fuentes
 For the weather in the Widgets tab	Para el tiempo en la pestaña Widgets
 Force end	Forzar cierre
 Forest	Bosque
-Found 1 event in {} ✓	Found 1 event in {} ✓
-Found {} events in {} ✓	Found {} events in {} ✓
-Frequency	Frequency
+Found 1 event in {} ✓	1 evento encontrado en {} ✓
+Found {} events in {} ✓	{} eventos encontrados en {} ✓
+Frequency	Frecuencia
 Frequent	Frecuentes
 From the section you switch "Daily" on for in the Wallpapers tab	De la sección en la que activas "Diario" en la pestaña Fondos de pantalla
 From the top	Arriba
@@ -234,13 +234,13 @@ Getting today's pictures…	Obteniendo las imágenes de hoy…
 Ghibli	Ghibli
 GitHub couldn't be asked	No se pudo consultar GitHub
 Glass	Cristal
-Goal	Goal
+Goal	Objetivo
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook o Todoist, con su vínculo secreto
 Graphite	Grafito
 Group Policy	Directiva de grupo
-Habit	Habit
-Habit name	Habit name
-Habit tracker	Habit tracker
+Habit	Hábito
+Habit name	Nombre del hábito
+Habit tracker	Seguimiento de hábitos
 Hang from the edge like the notch, or float above it	Pegado al borde como la muesca, o flotando sobre él
 Hanging	Colgante
 Hanging joins the top edge like a laptop notch	Colgante se une al borde superior como la muesca de un portátil
@@ -249,12 +249,12 @@ Hidden	Oculta
 Hidden (password). Click to copy it again.	Oculto (contraseña). Haz clic para volver a copiarlo.
 Hidden on screen and encrypted for your Windows account	Ocultas en pantalla y cifradas para tu cuenta de Windows
 Hide in fullscreen	Ocultar en pantalla completa
-Hide paused	Hide paused
+Hide paused	Ocultar pausados
 Hide the dock	Ocultar el dock
 Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	Oculta la barra de tareas de Windows mientras está activado. Haz clic derecho en el dock para Mostrar barra de tareas de Windows.
-High	High
+High	Alta
 Hold it down and drag	Mantén pulsado y arrastra
-Hour when a new habit day starts (0 = midnight)	Hour when a new habit day starts (0 = midnight)
+Hour when a new habit day starts (0 = midnight)	Hora en que empieza un nuevo día de hábito (0 = medianoche)
 Hover	Pasar el puntero
 How fast the dock moves	Lo rápido que se mueve el dock
 How large the app icons are	El tamaño de los iconos de las aplicaciones
@@ -270,7 +270,7 @@ Icons grow under the pointer	Los iconos crecen bajo el puntero
 Icons on a side dock	Iconos en un dock lateral
 Images	Imágenes
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes	En el Explorador y el escritorio; las flechas avanzan, Espacio o Esc cierra
-In progress	In progress
+In progress	En curso
 In {} days	En {} días
 Install	Instalar
 Install and restart	Instalar y reiniciar
@@ -281,8 +281,8 @@ Installing…	Instalando…
 Into Word it needs Office or LibreOffice	A Word necesita Office o LibreOffice
 Into another format	A otro formato
 Island	Isla
-Island (Dark)	Island (Dark)
-Island (Light)	Island (Light)
+Island (Dark)	Isla (Oscuro)
+Island (Light)	Isla (Claro)
 Island in the music's colour	Isla del color de la música
 It couldn't be put in that folder: {}	No se pudo poner en esa carpeta: {}
 It couldn't be saved	No se pudo guardar la captura
@@ -320,13 +320,13 @@ Loading controls…	Cargando controles…
 Local Security Policy	Directiva de seguridad local
 Location	Ubicación
 Lock screen	Pantalla de bloqueo
-Long break after 4 focus sessions	Long break after 4 focus sessions
+Long break after 4 focus sessions	Descanso largo tras 4 sesiones de enfoque
 Look for updates	Comprobar actualizaciones
-Looking for apps on this PC…	Looking for apps on this PC…
+Looking for apps on this PC…	Buscando apps en este PC…
 Looking outside…	Mirando fuera…
 Looking…	Buscando…
 Looking… Windows may ask for your location first	Buscando… Windows puede pedirte tu ubicación antes
-Low	Low
+Low	Baja
 Lower shows more of what is behind the island and the dock	Más baja deja ver más lo que hay detrás de la isla y el dock
 Lyrics and colours while something plays	Letras y colores mientras suena algo
 Lyrics on closed island	Letras en la isla cerrada
@@ -336,7 +336,7 @@ Make it…	Convertir en…
 Make them… (one PDF for all)	Convertir en… (un PDF para todas)
 Maximised and snapped windows stop below it	Las ventanas maximizadas y acopladas quedan debajo
 Measuring…	Midiendo…
-Medium	Medium
+Medium	Media
 Memory	Memoria
 Microphone	Micrófono
 Microphone in use	Micrófono en uso
@@ -345,19 +345,19 @@ Microphone mute	Micrófono silenciado
 Microphone on the dock	Micrófono en el dock
 Minimal	Minimalista
 Mirror Windows notifications in the island	Reflejar las notificaciones de Windows en la isla
-Missed {} — Mark skipped	Missed {} — Mark skipped
+Missed {} — Mark skipped	{} perdidos — Marcar como omitidos
 Mobile hotspot	Punto de acceso móvil
 Mobile hotspot isn't available on this connection	El punto de acceso móvil no está disponible en esta conexión
 Mono	Gris
 Mono audio	Audio mono
-Monthly	Monthly
+Monthly	Mensual
 More Bluetooth settings	Más configuración de Bluetooth
 More Wi-Fi settings	Más configuración de Wi-Fi
 More accessibility settings	Más configuración de accesibilidad
 More apps	Más aplicaciones
 More display settings	Más configuración de pantalla
 More files	Más archivos
-Morning	Morning
+Morning	Mañana
 Mostly clear	Mayormente despejado
 Mouse	Mouse
 Move	Mover
@@ -389,8 +389,8 @@ No AI apps found on this PC.	No se encontraron apps de IA en este PC.
 No Wi-Fi adapter	No hay adaptador Wi-Fi
 No app is playing sound	Ninguna aplicación está reproduciendo sonido
 No app matches	Ninguna app coincide
-No date	No date
-No habits yet	No habits yet
+No date	Sin fecha
+No habits yet	Aún no hay hábitos
 No lyrics for this track	No hay letra para esta canción
 No matches	Sin resultados
 No more fit	No caben más
@@ -400,7 +400,7 @@ No paired devices	No hay dispositivos emparejados
 No place by that name	Ningún lugar con ese nombre
 No screenshot	Error de captura
 No sound device	Ningún dispositivo de sonido
-No tasks yet — try "Pay rent friday"	No tasks yet — try "Pay rent friday"
+No tasks yet — try "Pay rent friday"	Sin tareas aún — prueba «Pagar alquiler viernes»
 No wireless displays found	No se encontraron pantallas inalámbricas
 None. Use the bell-off button on a notification to mute its app.	Ninguna. Usa el botón de campana tachada de una notificación para silenciar su aplicación.
 None. Use the button on a clipboard item to skip its app.	Ninguna. Para excluir una app, usa el botón de uno de sus elementos en el portapapeles.
@@ -413,7 +413,7 @@ Not converted	No convertido
 Not converted: {}	No convertido: {}
 Not converted: {} and {} more	No convertidos: {} y {} más
 Not read yet	Aún no leído
-Not saved. PixelNotch can't write to its folder: {}	Not saved. PixelNotch can't write to its folder: {}
+Not saved. PixelNotch can't write to its folder: {}	No guardado. PixelNotch no puede escribir en su carpeta: {}
 Not saved. There is a mistake in config.toml.	No se guardó. Hay un error en config.toml.
 Not set up	No configurado
 Not supported on this Windows build	No compatible con esta compilación de Windows
@@ -445,17 +445,17 @@ On	Activado
 On GitHub, every hour; they are installed when you say so	En GitHub, cada hora; se instalan cuando tú digas
 On the closed island, between the cover and the bars	En la isla cerrada, entre la portada y las barras
 On the island, 10 minutes before each one starts	En la isla, 10 minutos antes de que empiece cada uno
-On the left, under “Settings for my calendars”, pick a calendar.	On the left, under “Settings for my calendars”, pick a calendar.
+On the left, under “Settings for my calendars”, pick a calendar.	A la izquierda, bajo «Configuración de mis calendarios», elige un calendario.
 One moment	Un momento
 Only icons on the buttons	Solo iconos en los botones
 Only open apps	Solo las abiertas
-Only read: PixelNotch never changes your calendar.	Only read: PixelNotch never changes your calendar.
+Only read: PixelNotch never changes your calendar.	Solo lectura: PixelNotch nunca modifica tu calendario.
 Only that screen's	Solo las de esa pantalla
 Opacity	Opacidad
 Open	Abrir
 Open Google Calendar's settings with the button below.	Abre la configuración de Google Calendar con el botón de abajo.
 Open Outlook's shared calendar settings with the button below.	Abre la configuración de calendarios compartidos de Outlook con el botón de abajo.
-Open PixelNotch when you sign in	Open PixelNotch when you sign in
+Open PixelNotch when you sign in	Abrir PixelNotch al iniciar sesión
 Open Todoist's integration settings with the button below.	Abre la configuración de integraciones de Todoist con el botón de abajo.
 Open after hovering	Abrir al pasar el puntero
 Open config file	Abrir archivo de configuración
@@ -473,8 +473,8 @@ Opens the Search tab from any app	Abre la pestaña Buscar desde cualquier aplica
 Or copy a website's link or a program's path, then press Paste link.	O copia el enlace de un sitio web o la ruta de un programa y pulsa Pegar vínculo.
 Other screen	Otra pantalla
 Over maximised windows	Sobre ventanas maximizadas
-Overdue	Overdue
-Overdue alert	Overdue alert
+Overdue	Atrasada
+Overdue alert	Aviso de atraso
 PC screen only	Solo pantalla de PC
 Paired	Emparejado
 Partly cloudy	Parcialmente nublado
@@ -482,31 +482,31 @@ Paste link	Pegar vínculo
 Paste on click	Pegar al hacer clic
 Pause notch	Pausar muesca
 Paused	En pausa
-Paused · {}d	Paused · {}d
+Paused · {}d	Pausado · {}d
 Permission wasn't given	No se concedió el permiso
 Photos	Fotos
 Pick an area or a window, from any app	Elige un área o una ventana, desde cualquier aplicación
 Pin to taskbar	Anclar a la barra de tareas
 Pinned	Anclados
 Pinned items are always kept	Los elementos anclados siempre se guardan
-PixelNotch Settings	PixelNotch Settings
-PixelNotch Setup	PixelNotch Setup
-PixelNotch is removed	PixelNotch is removed
-PixelNotch is running	PixelNotch is running
-PixelNotch is still in use: {}	PixelNotch is still in use: {}
-PixelNotch is still running and couldn't be closed: {}	PixelNotch is still running and couldn't be closed: {}
-PixelNotch isn't in that folder any more	PixelNotch isn't in that folder any more
-PixelNotch needs Windows 11, or Windows 10 version 2004 or later.	PixelNotch needs Windows 11, or Windows 10 version 2004 or later.
-PixelNotch's controls on the island, or Windows' quick settings	PixelNotch's controls on the island, or Windows' quick settings
-PixelNotch's own dock	PixelNotch's own dock
-Planned	Planned
+PixelNotch Settings	Ajustes de PixelNotch
+PixelNotch Setup	Instalación de PixelNotch
+PixelNotch is removed	PixelNotch se ha eliminado
+PixelNotch is running	PixelNotch está en ejecución
+PixelNotch is still in use: {}	PixelNotch sigue en uso: {}
+PixelNotch is still running and couldn't be closed: {}	PixelNotch sigue abierto y no se pudo cerrar: {}
+PixelNotch isn't in that folder any more	PixelNotch ya no está en esa carpeta
+PixelNotch needs Windows 11, or Windows 10 version 2004 or later.	PixelNotch necesita Windows 11 o Windows 10 versión 2004 o posterior.
+PixelNotch's controls on the island, or Windows' quick settings	Controles de PixelNotch en la isla o configuración rápida de Windows
+PixelNotch's own dock	Dock propio de PixelNotch
+Planned	Planificada
 Player doesn't report progress	El reproductor no informa el progreso
 Player to follow	Reproductor preferido
 Point at the closed island, or click it	Apunte a la isla cerrada o haga clic en ella
-Pomodoro auto-start	Pomodoro auto-start
-Pomodoro focus	Pomodoro focus
-Pomodoro long break	Pomodoro long break
-Pomodoro short break	Pomodoro short break
+Pomodoro auto-start	Inicio automático Pomodoro
+Pomodoro focus	Enfoque Pomodoro
+Pomodoro long break	Descanso largo Pomodoro
+Pomodoro short break	Descanso corto Pomodoro
 Pop up when Windows' banners are off	Mostrar avisos aunque Windows no muestre banners
 Popup time	Duración de los avisos
 Popups	Avisos emergentes
@@ -515,7 +515,7 @@ Power plans	Planes de energía
 Press Enter to save	Pulsa Entrar para guardar
 Preview files with Space	Vista previa de archivos con Espacio
 Printers and scanners	Impresoras y escáneres
-Priority	Priority
+Priority	Prioridad
 Privacy and security	Privacidad y seguridad
 Programs and Features	Programas y características
 Project	Proyectar
@@ -532,11 +532,11 @@ Ready to paste; each one is saved in your Screenshots folder too	Listas para peg
 Recent	Recientes
 Recovery	Recuperación
 Reminder	Recordatorio
-Reminders	Reminders
+Reminders	Recordatorios
 Remote Desktop	Escritorio remoto
 Remove	Quitar
-Remove PixelNotch	Remove PixelNotch
-Remove PixelNotch from this PC?	Remove PixelNotch from this PC?
+Remove PixelNotch	Desinstalar PixelNotch
+Remove PixelNotch from this PC?	¿Desinstalar PixelNotch de este PC?
 Removing. Windows may ask for your permission…	Quitando. Windows puede pedirte permiso…
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	Deja el puntero sobre la isla en la parte superior de la pantalla para abrirla. Se inicia con Windows; eso y todo lo demás está en su Configuración.
 Restart	Reiniciar
@@ -545,13 +545,13 @@ Restore and restart	Restaurar y reiniciar
 Right	Derecha
 Rose	Rosa
 Same as Windows	Igual que Windows
-Saved	Saved
+Saved	Guardado
 Saved as {}	Guardado como {}
 Saved just now	Guardado ahora mismo
 Saved {} ago	Guardado hace {}
 Saved. Anyone who has the file can read the notes in it.	Guardado. Quien tenga el archivo puede leer las notas que contiene.
 Say Yes when Windows asks	Di Sí cuando Windows pregunte
-Schedule	Schedule
+Schedule	Horario
 Screen	Pantalla
 Screen time	Tiempo de pantalla
 Screen {}	Pantalla {}
@@ -573,20 +573,20 @@ Settings and clipboard history live here	La configuración y el historial del po
 Settings error	Error de configuración
 Settings, notes, tasks and reminders in one file	Configuración, notas, tareas y recordatorios en un solo archivo
 Shape	Forma
-Short break length	Short break length
+Short break length	Duración del descanso corto
 Show Windows taskbar	Mostrar barra de tareas de Windows
 Show Windows' taskbar	Mostrar la barra de tareas de Windows
 Show desktop	Mostrar escritorio
 Show hidden icons	Mostrar iconos ocultos
-Show installed AI apps	Show installed AI apps
-Show installed apps on this PC, or default players if none	Show installed apps on this PC, or default players if none
-Show installed apps on this PC, or default web list if none	Show installed apps on this PC, or default web list if none
-Show installed music apps	Show installed music apps
+Show installed AI apps	Mostrar apps de IA instaladas
+Show installed apps on this PC, or default players if none	Mostrar apps instaladas en este PC o reproductores predeterminados
+Show installed apps on this PC, or default web list if none	Mostrar apps instaladas en este PC o lista web predeterminada
+Show installed music apps	Mostrar apps de música instaladas
 Show it	Mostrar
 Show notch	Mostrar muesca
 Show notifications	Mostrar notificaciones
-Show paused	Show paused
-Show the Habits tab in the island	Show the Habits tab in the island
+Show paused	Mostrar pausados
+Show the Habits tab in the island	Mostrar la pestaña Hábitos en la isla
 Show the current line on the closed island while playing	Mostrar la línea actual en la isla cerrada durante la reproducción
 Show tray icon	Mostrar icono de bandeja
 Showers	Chubascos
@@ -597,8 +597,8 @@ Shrink to a thin line so it never covers tabs	Reducir a una línea fina para no 
 Side	Lado
 Sign-in options	Opciones de inicio de sesión
 Size	Tamaño
-Skip	Skip
-Skipped	Skipped
+Skip	Omitir
+Skipped	Omitido
 Snow	Nieve
 Solid when closed	Opaca al cerrarse
 Some files are still in use: {}	Algunos archivos siguen en uso: {}
@@ -609,35 +609,35 @@ Sound on the dock	Sonido en el dock
 Sound output	Salida de sonido
 Space	Espacio
 Space between an island dock and the screen edge	Espacio entre un dock en isla y el borde de la pantalla
-Spark	Spark
+Spark	Chispa
 Speakers	Altavoces
 Start	Inicio
 Start at the top and add below, or centred along the side	Empezar arriba y añadir debajo, o centrar a lo largo del lateral
 Start button	Botón Inicio
 Start on the dock	Inicio en el dock
 Start settings	Configuración de Inicio
-Start the next focus or break phase automatically	Start the next focus or break phase automatically
-Start time	Start time
+Start the next focus or break phase automatically	Iniciar automáticamente la siguiente fase de enfoque o descanso
+Start time	Hora de inicio
 Start with Windows	Iniciar con Windows
 Startup apps	Aplicaciones de arranque
 Startup, updates and where the island shows	Inicio, actualizaciones y dónde aparece la isla
-Status	Status
-Steady	Steady
+Status	Estado
+Steady	Constante
 Sticky keys	Teclas especiales
 Sticky keys aren't available	Las teclas especiales no están disponibles
 Stopped; the rest wasn't converted	Detenido; el resto no se convirtió
 Storage	Almacenamiento
 Sunset	Atardecer
-Support PixelNotch	Support PixelNotch
+Support PixelNotch	Apoyar a PixelNotch
 Synced lyrics	Letras sincronizadas
 System properties	Propiedades del sistema
 Tabs	Pestañas
-Task	Task
+Task	Tarea
 Task Manager	Administrador de tareas
 Task Manager order	Orden del Administrador de tareas
 Task Manager rows	Filas del Administrador de tareas
-Task statuses	Task statuses
-Task title	Task title
+Task statuses	Estados de tarea
+Task title	Título de la tarea
 Taskbar	Barra de tareas
 Taskbar settings	Configuración de la barra de tareas
 Tasks	Tareas
@@ -692,20 +692,20 @@ This file can't be made into that format	Este archivo no se puede convertir a es
 This file can't be read: {}	No se puede leer este archivo: {}
 This file couldn't be converted	No se pudo convertir este archivo
 This file isn't whole ({} names)	Este archivo está incompleto ({} nombres)
-This is PixelNotch {}	This is PixelNotch {}
-This is no PixelNotch backup, or it is damaged.	This is no PixelNotch backup, or it is damaged.
+This is PixelNotch {}	Esto es PixelNotch {}
+This is no PixelNotch backup, or it is damaged.	No es una copia de PixelNotch o está dañada.
 This is the newest	Es la versión más reciente
 This needs Microsoft Office or LibreOffice	Esto requiere Microsoft Office o LibreOffice
 This replaces your settings, notes, tasks and reminders.	Esto reemplaza tu configuración, notas, tareas y recordatorios.
 Thunderstorm	Tormenta
-Time of day	Time of day
+Time of day	Momento del día
 Time's up	Se acabó el tiempo
 Timer	Temporizador
 To drag out again anywhere	Para arrastrar de nuevo a cualquier sitio
 To {}  ·  {}%	A {}  ·  {}%
 Today	Hoy
 Today {} to {}	Hoy de {} a {}
-Today {}/{}	Today {}/{}
+Today {}/{}	Hoy {}/{}
 Today's	De hoy
 Tomorrow	Mañana
 Tools	Herramientas
@@ -721,12 +721,12 @@ Turn auto-hide on	Activar ocultación automática
 Turn off an app's banners in Windows to see it only here	Desactiva los banners de la app en Windows para ver sus avisos solo en la isla
 Turn on location for desktop apps to see networks	Activa la ubicación para aplicaciones de escritorio para ver redes
 Turn on the color filter shortcut in Settings once	Activa una vez el método abreviado del filtro de color en Configuración
-Type	Type
-Type date (e.g. tomorrow, friday 6pm)	Type date (e.g. tomorrow, friday 6pm)
+Type	Tipo
+Type date (e.g. tomorrow, friday 6pm)	Escribe fecha (ej. mañana, viernes 18:00)
 Type your town to see it here	Escribe tu ciudad para verla aquí
 Typing	Escritura
 Under the record: the apps' icons, without their names	Bajo el disco: los iconos de las apps, sin sus nombres
-Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	En «Publicar un calendario», elige un calendario y «Puede ver todos los detalles», luego Publicar.
 Unknown title	Título desconocido
 Unpin from taskbar	Desanclar de la barra de tareas
 Unread badges	Distintivos de no leídos
@@ -737,11 +737,11 @@ Update	Actualizar
 Update ready	Actualización lista
 Updated	Actualizado
 Updates	Actualizaciones
-Urgent	Urgent
-Use PixelNotch's taskbar	Use PixelNotch's taskbar
-Use Planned, In Progress and Completed in Todo	Use Planned, In Progress and Completed in Todo
+Urgent	Urgente
+Use PixelNotch's taskbar	Usar la barra de tareas de PixelNotch
+Use Planned, In Progress and Completed in Todo	Usar Planificada, En curso y Completada en Tareas
 VPN	VPN
-Vector logo shown in Settings	Vector logo shown in Settings
+Vector logo shown in Settings	Logo vectorial mostrado en Ajustes
 Version {}	Versión {}
 Violet	Violeta
 Voice access	Acceso por voz
@@ -756,7 +756,7 @@ Wallpapers	Fondos de pantalla
 Weather	Tiempo
 Website	Sitio web
 Weekday	Día de la semana
-Weekly	Weekly
+Weekly	Semanal
 What drops down from the island	Lo que baja desde la isla
 What the closed island shows	Lo que muestra la isla cerrada
 What you copy, kept for later	Lo que copias, guardado para después
@@ -764,7 +764,7 @@ Whatever you start shows up here	Lo que pongas aparece aquí
 When a network connects or disconnects	Cuando una red se conecta o se desconecta
 When nothing is playing	Cuando no suena nada
 When several apps have music, the island shows this one	Si varias apps reproducen música, la isla muestra el reproductor elegido
-Where PixelNotch goes	Where PixelNotch goes
+Where PixelNotch goes	Dónde se instala PixelNotch
 Where things are kept, and the version	Dónde se guardan las cosas y la versión
 Whether a Chinese, Japanese or Korean keyboard types its own letters or English	Si un teclado chino, japonés o coreano escribe sus propios caracteres o inglés
 Which assistants the AI tab shows	Qué asistentes muestra la pestaña IA
@@ -777,13 +777,13 @@ Wi-Fi is off	Wi-Fi está desactivado
 Wi-Fi or cable; a click shows how fast it is	Wi-Fi o cable. Haz clic para ver la velocidad de la red
 Wider while music plays, with the title and artist beside the cover	Más ancha mientras suena música, con el título y el artista junto a la portada
 Widgets	Widgets
-Window	Window
+Window	Ventana
 Windows	Windows
 Windows Security	Seguridad de Windows
 Windows Update	Windows Update
 Windows accent colour	Color de énfasis de Windows
 Windows asks for your permission once	Windows te pide permiso una vez
-Windows asks once; PixelNotch then restarts	Windows asks once; PixelNotch then restarts
+Windows asks once; PixelNotch then restarts	Windows pregunta una vez; PixelNotch se reinicia
 Windows behind don't show through; music colours still do	Las ventanas de detrás no se transparentan; los colores de la música sí
 Windows blue	Azul de Windows
 Windows can't read that picture	Windows no puede leer esa imagen
@@ -816,7 +816,7 @@ Without it, the strip lights up only under the pointer	Sin ella, la franja solo 
 Working on it…	Trabajando en ello…
 Write something down…	Escribe algo…
 W{}	S{}
-Yest	Yest
+Yest	Ayer
 Yesterday	Ayer
 You're all caught up	Estás al día
 Your calendars	Tus calendarios
@@ -824,9 +824,9 @@ Your info	Tu información
 Your {} minute timer	Tu temporizador de {} minutos
 Yours	Tuyo
 admin	admin
-e.g. 15m, 1:30	e.g. 15m, 1:30
-e.g. 8:00 am, 20:30	e.g. 8:00 am, 20:30
-e.g. 9:30 am, 14:00	e.g. 9:30 am, 14:00
+e.g. 15m, 1:30	ej. 15m, 1:30
+e.g. 8:00 am, 20:30	ej. 8:00 am, 20:30
+e.g. 9:30 am, 14:00	ej. 9:30 am, 14:00
 min	min
 not on this PC yet	aún no está en este PC
 now	ahora

@@ -11,7 +11,7 @@
   </p>
 </div>
 
-> **Availability:** Currently available for **Windows 10** and **Windows 11** (`PixelNotch-v1.0.0-x64.exe` and `PixelNotch-v1.0.0-arm64.exe`), distributed **exclusively on GitHub Releases**. Not on the Microsoft Store.
+> **Availability:** Currently available for **Windows 10** and **Windows 11** (`PixelNotch-Setup-v1.0.0-x64.exe` and `PixelNotch-Setup-v1.0.0-arm64.exe` — installs cleanly to `%LOCALAPPDATA%\Programs\PixelNotch`), distributed **exclusively on GitHub Releases**. Not on the Microsoft Store.
 
 ---
 
@@ -42,7 +42,7 @@
 | Area | PixelPerch | PixelNotch v1.0.0 |
 | :--- | :--- | :--- |
 | **Platform** | Windows 11 &amp; Windows 10 | **Windows 10 &amp; Windows 11** |
-| **Distribution** | GitHub &amp; Microsoft Store | **GitHub Releases only** (`PixelNotch-x64.exe`, `PixelNotch-arm64.exe`) |
+| **Distribution** | GitHub &amp; Microsoft Store | **GitHub Releases only** (`PixelNotch-Setup-v1.0.0-x64.exe`, `PixelNotch-Setup-v1.0.0-arm64.exe`) |
 | **Tasks** | Simple checkbox list | **4 Statuses** (`Planned`, `In Progress`, `Completed`, `Skipped`), **Priority**, **Categories**, **Overdue alerts**, **Calendar Date &amp; Time Pickers**, **Checklist CRUD**, &amp; **Alarms** |
 | **Habits / Routine** | Not included | **Full Habit Tracker**: `Build`/`Quit`/`Measure`, `Daily`/`Weekly`/`Monthly`/`Days`/`Every N days`, 7-day strip, Rollover hour (`0–6`), Vacation/Pause, Checklist CRUD, &amp; **Alarms** |
 | **Timer &amp; Pomodoro** | Preset minute buttons | **Custom duration input** (`15m`, `1:30`, `90s`), **Edit / Pause / Resume / Cancel** icons, **Pomodoro** with linked In-Progress task |
@@ -105,7 +105,7 @@
 
 - **Sponsor PixelNotch:** [GitHub Sponsors](https://github.com/sponsors/Krish5706)
 - **Support Page:** [PixelNotch Support Page](https://krish5706.github.io/PixelNotch/support.html) (linked inside **Settings → Support PixelNotch**)
-- **Download &amp; Updates:** [GitHub Releases](https://github.com/Krish5706/PixelNotch/releases) (`PixelNotch-x64.exe` &amp; `PixelNotch-arm64.exe`)
+- **Download &amp; Updates:** [GitHub Releases](https://github.com/Krish5706/PixelNotch/releases) (`PixelNotch-Setup-v1.0.0-x64.exe` &amp; `PixelNotch-Setup-v1.0.0-arm64.exe`)
 - **Bug Reports &amp; Suggestions:** [GitHub Issues](https://github.com/Krish5706/PixelNotch/issues)
 
 ---

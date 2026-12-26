@@ -623,6 +623,10 @@ impl Panel for MusicPanel {
 
     fn on_open(&mut self, ctx: &mut Ctx) {
         if self.snap.is_none() {
+            if ctx.cfg.music.show_installed && crate::search::shell::cached_apps().is_none() {
+                let tx = ctx.tx.clone();
+                crate::search::shell::refresh_apps(move || tx.send(AppEvent::AppsScanned));
+            }
             self.places = empty::places(ctx.dev, &ctx.cfg.music.player, ctx.cfg.taskbar.pinned.as_deref().unwrap_or_default(), ctx.cfg.music.icons_only, ctx.cfg.music.show_installed);
         }
     }
@@ -764,8 +768,23 @@ impl Panel for MusicPanel {
                     self.snap.is_some()
                 }
             }
+            AppEvent::AppsScanned => {
+                if self.snap.is_none() {
+                    self.places = empty::places(ctx.dev, &ctx.cfg.music.player, ctx.cfg.taskbar.pinned.as_deref().unwrap_or_default(), ctx.cfg.music.icons_only, ctx.cfg.music.show_installed);
+                    return true;
+                }
+                false
+            }
             AppEvent::ConfigChanged => {
                 self.maybe_fetch_lyrics(ctx);
+                if self.snap.is_none() {
+                    if ctx.cfg.music.show_installed && crate::search::shell::cached_apps().is_none() {
+                        let tx = ctx.tx.clone();
+                        crate::search::shell::refresh_apps(move || tx.send(AppEvent::AppsScanned));
+                    }
+                    self.places = empty::places(ctx.dev, &ctx.cfg.music.player, ctx.cfg.taskbar.pinned.as_deref().unwrap_or_default(), ctx.cfg.music.icons_only, ctx.cfg.music.show_installed);
+                    return true;
+                }
                 self.snap.is_some()
             }
             AppEvent::Lyrics { key, lines } => {

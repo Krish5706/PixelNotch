@@ -5,14 +5,14 @@
 # One entry per line: the English text, exactly as in keys.txt, then ONE TAB, then the translation.
 # PixelPerch translations: 简体中文 (Chinese, Simplified) (zh-CN)
 # or write {0}, {1}... to put the values in another order.
-+ Checklist step	+ Checklist step
++ Checklist step	+ 清单步骤
 +{} background	+{} 后台
 +{} more	+{} 项
 0 min	0 分钟
 1 event	1 个日程
-30-Day	30-Day
+30-Day	30天
 7 days	7 天
-7-Day	7-Day
+7-Day	7天
 A note before events	日程前提醒
 A thin strip at the end of the dock	程序坞末端的细条
 AI	AI
@@ -20,21 +20,21 @@ AI apps on this PC, a website, or any program	此电脑上的 AI 应用、网站
 About this PC	系统信息
 Accent colour	主题色
 Accessibility	辅助功能
-Actions	Actions
+Actions	操作
 Activation	激活
-Add a habit, e.g. Drink water	Add a habit, e.g. Drink water
+Add a habit, e.g. Drink water	添加习惯，例如 喝水
 Add a reminder, e.g. Meeting 15:30	添加提醒，例如：会议 15:30
-Add a step	Add a step
+Add a step	添加步骤
 Add a task, e.g. Pay rent friday	添加待办，例如：交房租 18:00
 Add a time, like 6pm or tomorrow	请加上时间，例如 6pm 或 tomorrow
-Add alarm	Add alarm
-Add break time	Add break time
-Add end time	Add end time
-Add start time	Add start time
+Add alarm	添加闹钟
+Add break time	添加休息时间
+Add end time	添加结束时间
+Add start time	添加开始时间
 Add your own	添加你自己的
-Afternoon	Afternoon
+Afternoon	下午
 Airplane mode	飞行模式
-Alarm	Alarm
+Alarm	闹钟
 All	全部
 All apps	所有应用
 All day	全天
@@ -45,9 +45,9 @@ Always	始终
 Always show clock in fullscreen	全屏模式下常驻显示时钟
 Animation speed	动画速度
 Anime	动漫
-Anytime	Anytime
+Anytime	任意时间
 App	应用
-App logo	App logo
+App logo	应用图标
 Appearance	外观
 Apps listed in the Task Manager tab	任务管理器标签页中显示的应用数
 Apps not kept	已排除的应用
@@ -57,12 +57,12 @@ Apps, Windows settings and your files, by name	按名称查找应用、Windows �
 Area	区域
 Assistants	助手
 Auto	自动
-Auto (Theme)	Auto (Theme)
+Auto (Theme)	自动 (主题)
 Auto-hide	自动隐藏
 Automatic	自动
 Background	背景
 Backup	备份
-Basics	Basics
+Basics	基本信息
 Battery opens	单击电池时打开
 Behaviour	行为
 Black	黑色
@@ -72,8 +72,8 @@ Bluetooth devices	蓝牙设备
 Bluetooth devices disconnecting	蓝牙设备断开连接
 Bluetooth is off	蓝牙已关闭
 Bottom	底部
-Break	Break
-Break time	Break time
+Break	休息
+Break time	休息时间
 Brightness	亮度
 Brightness can't be changed on this screen	无法更改此屏幕的亮度
 Built-in screen	内置屏幕
@@ -86,13 +86,13 @@ Can't be read	无法读取
 Cancel	取消
 Caps Lock	大写锁定
 Cast	投放
-Category	Category
+Category	分类
 Centred	居中
 Change	更改
 Changing…	正在更改…
 Check for updates	检查更新
-Checking the link…	Checking the link…
-Checklist	Checklist
+Checking the link…	正在检查链接…
+Checklist	清单
 Choose files	选择文件
 City	城市
 Clear	清除
@@ -125,7 +125,7 @@ Cloudy	阴
 Color filters	颜色滤镜
 Colors	颜色
 Colours of the island	灵动岛的颜色
-Completed	Completed
+Completed	已完成
 Connect	连接
 Connected	已连接
 Connected, secured	已连接，安全
@@ -138,7 +138,7 @@ Copy screenshots	复制屏幕截图
 Copy text, links, pictures or files and they show up here	复制文本、链接、图片或文件后，它们会显示在这里
 Copy the ICS link, then press Paste link.	复制 ICS 链接，然后按“粘贴链接”。
 Copy the link, then press Paste link.	复制链接，然后按“粘贴链接”。
-Copy “Secret address in iCal format”, then press Paste link.	Copy “Secret address in iCal format”, then press Paste link.
+Copy “Secret address in iCal format”, then press Paste link.	复制“iCal 格式的秘密地址”，然后点击粘贴链接。
 Couldn't be opened	无法打开
 Couldn't keep a copy of your own wallpaper, so nothing was changed	无法保留你自己的壁纸副本，因此未做任何更改
 Couldn't save the picture	无法保存图片
@@ -156,12 +156,12 @@ Data usage	数据使用量
 Date and time	日期和时间
 Date on the island's clock	灵动岛时钟上的日期
 Day and month	日和月
-Day rollover hour	Day rollover hour
-Days	Days
+Day rollover hour	每日重置时间
+Days	星期
 Default apps	默认应用
 Delete it?	删除？
 Delete settings and history too	同时删除设置和历史记录
-Deleted · Undo	Deleted · Undo
+Deleted · Undo	已删除 · 撤销
 Desktop PCs only	仅台式电脑
 Device Manager	设备管理器
 Disconnect	断开连接
@@ -176,22 +176,22 @@ Drives	驱动器
 Drizzle	毛毛雨
 Drop files here	将文件拖放到此处
 Drop pictures, videos or documents here	将图片、视频或文档拖放到此处
-Due	Due
-Due date	Due date
+Due	截止
+Due date	截止日期
 Duplicate	复制
 Dynamic Island and dock	灵动岛和程序坞
-Edit step	Edit step
-Edit task text or date, Enter to save	Edit task text or date, Enter to save
+Edit step	编辑步骤
+Edit task text or date, Enter to save	编辑任务内容或日期，按 Enter 保存
 Empty pill	空胶囊
 End	结束
 End task	结束任务
-End time	End time
+End time	结束时间
 Energy saver	节能模式
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter 打开  ·  Ctrl+Enter 显示所在文件夹  ·  Esc 关闭
 Environment variables	环境变量
-Evening	Evening
+Evening	晚上
 Events from the calendars you use	来自你所用日历的日程
-Every N days	Every N days
+Every N days	每 N 天
 Every screen	所有屏幕
 Export	导出
 Extend	扩展
@@ -199,12 +199,12 @@ Fetched from LRCLIB using only the song title and artist	仅凭歌曲名和歌�
 File shelf	文件架
 Files	文件
 Find an app	查找应用
-Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	Find “Calendar Subscription URL” (or a project's “Project calendar feed”).
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	找到“日历订阅 URL”（或项目的日历源）。
 Fit	适应
 Fitted to its apps, or along the whole edge like Windows' taskbar	适应应用，或像 Windows 任务栏一样占满整条边
 Floating	悬浮
 Floating shape only	仅限悬浮形状
-Focus session length	Focus session length
+Focus session length	专注时段长度
 Fog	雾
 Folder	文件夹
 Folder with 1 item	文件夹（1 个项目）
@@ -215,9 +215,9 @@ Fonts	字体
 For the weather in the Widgets tab	用于“小组件”标签页中的天气
 Force end	强制结束
 Forest	森林
-Found 1 event in {} ✓	Found 1 event in {} ✓
-Found {} events in {} ✓	Found {} events in {} ✓
-Frequency	Frequency
+Found 1 event in {} ✓	在 {} 中找到 1 个日程 ✓
+Found {} events in {} ✓	找到 {} 个日程 ({}) ✓
+Frequency	频率
 Frequent	常用
 From the section you switch "Daily" on for in the Wallpapers tab	来自你在“壁纸”标签页中开启了“每日”的分类
 From the top	顶部
@@ -234,13 +234,13 @@ Getting today's pictures…	正在获取今日图片…
 Ghibli	吉卜力
 GitHub couldn't be asked	无法连接 GitHub
 Glass	玻璃
-Goal	Goal
+Goal	目标
 Google Calendar, Outlook or Todoist, by their secret link	通过私密链接添加 Google 日历、Outlook 或 Todoist
 Graphite	石墨
 Group Policy	组策略
-Habit	Habit
-Habit name	Habit name
-Habit tracker	Habit tracker
+Habit	习惯
+Habit name	习惯名称
+Habit tracker	习惯追踪
 Hang from the edge like the notch, or float above it	像刘海一样贴住边缘，或悬浮在边缘上方
 Hanging	贴边
 Hanging joins the top edge like a laptop notch	贴边时会像笔记本电脑的刘海一样连接顶部边缘
@@ -249,12 +249,12 @@ Hidden	隐藏
 Hidden (password). Click to copy it again.	已隐藏（密码）。单击可再次复制。
 Hidden on screen and encrypted for your Windows account	在屏幕上隐藏，并针对你的 Windows 帐户加密
 Hide in fullscreen	全屏时隐藏
-Hide paused	Hide paused
+Hide paused	隐藏已暂停
 Hide the dock	隐藏程序坞
 Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	开启后会隐藏 Windows 任务栏。右键单击程序坞可选择“显示 Windows 任务栏”。
-High	High
+High	高
 Hold it down and drag	按住并拖动
-Hour when a new habit day starts (0 = midnight)	Hour when a new habit day starts (0 = midnight)
+Hour when a new habit day starts (0 = midnight)	新习惯日开始的小时 (0 = 午夜)
 Hover	悬停
 How fast the dock moves	程序坞的移动速度
 How large the app icons are	应用图标的大小
@@ -270,7 +270,7 @@ Icons grow under the pointer	指针下方的图标会放大
 Icons on a side dock	侧边程序坞上的图标
 Images	图片
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes	在文件资源管理器和桌面中；方向键切换，空格键或 Esc 关闭
-In progress	In progress
+In progress	进行中
 In {} days	{} 天后
 Install	安装
 Install and restart	安装并重启
@@ -281,8 +281,8 @@ Installing…	正在安装…
 Into Word it needs Office or LibreOffice	转换为 Word 需要 Office 或 LibreOffice
 Into another format	转为其他格式
 Island	灵动岛
-Island (Dark)	Island (Dark)
-Island (Light)	Island (Light)
+Island (Dark)	灵动岛 (深色)
+Island (Light)	灵动岛 (浅色)
 Island in the music's colour	灵动岛随音乐变色
 It couldn't be put in that folder: {}	无法放入该文件夹：{}
 It couldn't be saved	无法保存截图
@@ -320,13 +320,13 @@ Loading controls…	正在加载控件…
 Local Security Policy	本地安全策略
 Location	位置
 Lock screen	锁屏界面
-Long break after 4 focus sessions	Long break after 4 focus sessions
+Long break after 4 focus sessions	4 个专注时段后长休息
 Look for updates	自动检查更新
-Looking for apps on this PC…	Looking for apps on this PC…
+Looking for apps on this PC…	正在搜索此电脑上的应用…
 Looking outside…	正在获取天气…
 Looking…	正在查找…
 Looking… Windows may ask for your location first	正在查找… Windows 可能会先请求你的位置
-Low	Low
+Low	低
 Lower shows more of what is behind the island and the dock	越低，越能看到灵动岛和程序坞后面的内容
 Lyrics and colours while something plays	播放时显示歌词和颜色
 Lyrics on closed island	关闭状态的灵动岛显示歌词
@@ -336,7 +336,7 @@ Make it…	转换为…
 Make them… (one PDF for all)	转换为…（全部合成一个 PDF）
 Maximised and snapped windows stop below it	最大化和贴靠的窗口停在它下方
 Measuring…	正在测量…
-Medium	Medium
+Medium	中
 Memory	内存
 Microphone	麦克风
 Microphone in use	麦克风正在使用
@@ -345,19 +345,19 @@ Microphone mute	麦克风静音
 Microphone on the dock	程序坞上的麦克风
 Minimal	极简
 Mirror Windows notifications in the island	在灵动岛中同步显示 Windows 通知
-Missed {} — Mark skipped	Missed {} — Mark skipped
+Missed {} — Mark skipped	错过 {} 天 — 标记为跳过
 Mobile hotspot	移动热点
 Mobile hotspot isn't available on this connection	此连接无法使用移动热点
 Mono	黑白
 Mono audio	单声道音频
-Monthly	Monthly
+Monthly	每月
 More Bluetooth settings	更多蓝牙设置
 More Wi-Fi settings	更多 WLAN 设置
 More accessibility settings	更多辅助功能设置
 More apps	更多应用
 More display settings	更多显示设置
 More files	更多文件
-Morning	Morning
+Morning	上午
 Mostly clear	大部晴朗
 Mouse	鼠标
 Move	移动
@@ -389,8 +389,8 @@ No AI apps found on this PC.	此电脑上未找到 AI 应用。
 No Wi-Fi adapter	没有 WLAN 适配器
 No app is playing sound	没有应用在播放声音
 No app matches	没有匹配的应用
-No date	No date
-No habits yet	No habits yet
+No date	无日期
+No habits yet	暂无习惯
 No lyrics for this track	此曲目没有歌词
 No matches	无匹配项
 No more fit	已满
@@ -400,7 +400,7 @@ No paired devices	没有已配对的设备
 No place by that name	找不到该地点
 No screenshot	截图失败
 No sound device	没有声音设备
-No tasks yet — try "Pay rent friday"	No tasks yet — try "Pay rent friday"
+No tasks yet — try "Pay rent friday"	暂无任务 — 试试 "Pay rent friday"
 No wireless displays found	未找到无线显示器
 None. Use the bell-off button on a notification to mute its app.	无。在通知上使用静音铃铛按钮，即可将其应用静音。
 None. Use the button on a clipboard item to skip its app.	暂无。点击剪贴板条目旁的按钮，即可排除复制该内容的来源应用。
@@ -413,7 +413,7 @@ Not converted	未转换
 Not converted: {}	未转换：{}
 Not converted: {} and {} more	未转换：{} 及另外 {} 个
 Not read yet	尚未读取
-Not saved. PixelNotch can't write to its folder: {}	Not saved. PixelNotch can't write to its folder: {}
+Not saved. PixelNotch can't write to its folder: {}	未保存。PixelNotch 无法写入其文件夹: {}
 Not saved. There is a mistake in config.toml.	未保存。config.toml 中有错误。
 Not set up	未设置
 Not supported on this Windows build	此 Windows 版本不支持
@@ -445,17 +445,17 @@ On	开
 On GitHub, every hour; they are installed when you say so	每小时在 GitHub 上检查一次；经你同意后才安装
 On the closed island, between the cover and the bars	在收起的灵动岛上，位于封面和音柱之间
 On the island, 10 minutes before each one starts	在每个日程开始前 10 分钟显示在灵动岛上
-On the left, under “Settings for my calendars”, pick a calendar.	On the left, under “Settings for my calendars”, pick a calendar.
+On the left, under “Settings for my calendars”, pick a calendar.	在左侧“我的日历设置”下选择一个日历。
 One moment	请稍候
 Only icons on the buttons	按钮上仅显示图标
 Only open apps	仅已打开的应用
-Only read: PixelNotch never changes your calendar.	Only read: PixelNotch never changes your calendar.
+Only read: PixelNotch never changes your calendar.	只读：PixelNotch 绝不会修改您的日历。
 Only that screen's	仅该屏幕上的
 Opacity	不透明度
 Open	打开
 Open Google Calendar's settings with the button below.	使用下面的按钮打开 Google 日历的设置。
 Open Outlook's shared calendar settings with the button below.	使用下面的按钮打开 Outlook 的共享日历设置。
-Open PixelNotch when you sign in	Open PixelNotch when you sign in
+Open PixelNotch when you sign in	登录时打开 PixelNotch
 Open Todoist's integration settings with the button below.	使用下面的按钮打开 Todoist 的集成设置。
 Open after hovering	悬停后打开
 Open config file	打开配置文件
@@ -473,8 +473,8 @@ Opens the Search tab from any app	在任何应用中打开“搜索”标签页
 Or copy a website's link or a program's path, then press Paste link.	或复制网站链接或程序路径，然后按“粘贴链接”。
 Other screen	其他屏幕
 Over maximised windows	窗口最大化时
-Overdue	Overdue
-Overdue alert	Overdue alert
+Overdue	已逾期
+Overdue alert	逾期提醒
 PC screen only	仅电脑屏幕
 Paired	已配对
 Partly cloudy	多云
@@ -482,31 +482,31 @@ Paste link	粘贴链接
 Paste on click	单击即粘贴
 Pause notch	暂停刘海
 Paused	已暂停
-Paused · {}d	Paused · {}d
+Paused · {}d	已暂停 · {}天
 Permission wasn't given	未获得许可
 Photos	照片
 Pick an area or a window, from any app	在任何应用中选择区域或窗口
 Pin to taskbar	固定到任务栏
 Pinned	已固定
 Pinned items are always kept	已固定的项目始终保留
-PixelNotch Settings	PixelNotch Settings
-PixelNotch Setup	PixelNotch Setup
-PixelNotch is removed	PixelNotch is removed
-PixelNotch is running	PixelNotch is running
-PixelNotch is still in use: {}	PixelNotch is still in use: {}
-PixelNotch is still running and couldn't be closed: {}	PixelNotch is still running and couldn't be closed: {}
-PixelNotch isn't in that folder any more	PixelNotch isn't in that folder any more
-PixelNotch needs Windows 11, or Windows 10 version 2004 or later.	PixelNotch needs Windows 11, or Windows 10 version 2004 or later.
-PixelNotch's controls on the island, or Windows' quick settings	PixelNotch's controls on the island, or Windows' quick settings
-PixelNotch's own dock	PixelNotch's own dock
-Planned	Planned
+PixelNotch Settings	PixelNotch 设置
+PixelNotch Setup	PixelNotch 安装
+PixelNotch is removed	PixelNotch 已卸载
+PixelNotch is running	PixelNotch 正在运行
+PixelNotch is still in use: {}	PixelNotch 仍在使用中: {}
+PixelNotch is still running and couldn't be closed: {}	PixelNotch 仍在运行且无法关闭: {}
+PixelNotch isn't in that folder any more	PixelNotch 已不在该文件夹中
+PixelNotch needs Windows 11, or Windows 10 version 2004 or later.	PixelNotch 需要 Windows 11，或 Windows 10 版本 2004 及以上。
+PixelNotch's controls on the island, or Windows' quick settings	灵动岛上的 PixelNotch 控制，或 Windows 快速设置
+PixelNotch's own dock	PixelNotch 自带程序坞
+Planned	计划中
 Player doesn't report progress	该播放器未向系统上报进度
 Player to follow	优先显示的播放器
 Point at the closed island, or click it	将光标置于关闭的岛屿上，或点击它
-Pomodoro auto-start	Pomodoro auto-start
-Pomodoro focus	Pomodoro focus
-Pomodoro long break	Pomodoro long break
-Pomodoro short break	Pomodoro short break
+Pomodoro auto-start	番茄钟自动开始
+Pomodoro focus	番茄钟专注
+Pomodoro long break	番茄钟长休息
+Pomodoro short break	番茄钟短休息
 Pop up when Windows' banners are off	关闭 Windows 通知横幅后仍弹出提醒
 Popup time	弹窗时长
 Popups	弹窗
@@ -515,7 +515,7 @@ Power plans	电源计划
 Press Enter to save	按 Enter 保存
 Preview files with Space	按空格键预览文件
 Printers and scanners	打印机和扫描仪
-Priority	Priority
+Priority	优先级
 Privacy and security	隐私和安全性
 Programs and Features	程序和功能
 Project	投影
@@ -532,11 +532,11 @@ Ready to paste; each one is saved in your Screenshots folder too	可直接粘贴
 Recent	最近
 Recovery	恢复
 Reminder	提醒
-Reminders	Reminders
+Reminders	提醒
 Remote Desktop	远程桌面
 Remove	卸载
-Remove PixelNotch	Remove PixelNotch
-Remove PixelNotch from this PC?	Remove PixelNotch from this PC?
+Remove PixelNotch	卸载 PixelNotch
+Remove PixelNotch from this PC?	确定从此电脑卸载 PixelNotch？
 Removing. Windows may ask for your permission…	正在卸载。Windows 可能会请求你的许可…
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	将指针停在屏幕顶部的灵动岛上即可打开。它会随 Windows 启动；此项及其他所有选项都在其设置中。
 Restart	重启
@@ -545,13 +545,13 @@ Restore and restart	恢复并重启
 Right	右侧
 Rose	玫瑰
 Same as Windows	与 Windows 相同
-Saved	Saved
+Saved	已保存
 Saved as {}	已另存为 {}
 Saved just now	刚刚已保存
 Saved {} ago	{}前已保存
 Saved. Anyone who has the file can read the notes in it.	已保存。拿到这个文件的人都能看到里面的笔记。
 Say Yes when Windows asks	Windows 询问时，请选择“是”
-Schedule	Schedule
+Schedule	日程
 Screen	屏幕
 Screen time	屏幕使用时间
 Screen {}	屏幕 {}
@@ -573,20 +573,20 @@ Settings and clipboard history live here	设置和剪贴板历史记录保存在
 Settings error	设置错误
 Settings, notes, tasks and reminders in one file	设置、笔记、任务和提醒都在一个文件里
 Shape	形状
-Short break length	Short break length
+Short break length	短休息长度
 Show Windows taskbar	显示 Windows 任务栏
 Show Windows' taskbar	显示 Windows 任务栏
 Show desktop	显示桌面
 Show hidden icons	显示隐藏的图标
-Show installed AI apps	Show installed AI apps
-Show installed apps on this PC, or default players if none	Show installed apps on this PC, or default players if none
-Show installed apps on this PC, or default web list if none	Show installed apps on this PC, or default web list if none
-Show installed music apps	Show installed music apps
+Show installed AI apps	显示已安装的 AI 应用
+Show installed apps on this PC, or default players if none	显示此电脑上已安装的音乐应用，若无则显示默认播放器
+Show installed apps on this PC, or default web list if none	显示此电脑上已安装的 AI 应用，若无则显示默认网页列表
+Show installed music apps	显示已安装的音乐应用
 Show it	显示文件
 Show notch	显示刘海
 Show notifications	显示通知
-Show paused	Show paused
-Show the Habits tab in the island	Show the Habits tab in the island
+Show paused	显示已暂停
+Show the Habits tab in the island	在灵动岛中显示习惯标签页
 Show the current line on the closed island while playing	播放时在关闭状态的灵动岛上显示当前行
 Show tray icon	显示托盘图标
 Showers	阵雨
@@ -597,8 +597,8 @@ Shrink to a thin line so it never covers tabs	缩成细线，避免遮挡标签�
 Side	位置
 Sign-in options	登录选项
 Size	大小
-Skip	Skip
-Skipped	Skipped
+Skip	跳过
+Skipped	已跳过
 Snow	雪
 Solid when closed	收起时不透明
 Some files are still in use: {}	部分文件仍在使用中：{}
@@ -609,35 +609,35 @@ Sound on the dock	程序坞上的声音
 Sound output	声音输出
 Space	太空
 Space between an island dock and the screen edge	灵动岛样式程序坞与屏幕边缘的间距
-Spark	Spark
+Spark	火花
 Speakers	扬声器
 Start	开始
 Start at the top and add below, or centred along the side	从顶部开始并向下添加，或沿侧边居中
 Start button	开始按钮
 Start on the dock	在程序坞上显示“开始”
 Start settings	“开始”设置
-Start the next focus or break phase automatically	Start the next focus or break phase automatically
-Start time	Start time
+Start the next focus or break phase automatically	自动开始下一个专注或休息阶段
+Start time	开始时间
 Start with Windows	随 Windows 启动
 Startup apps	启动应用
 Startup, updates and where the island shows	启动、更新和灵动岛显示位置
-Status	Status
-Steady	Steady
+Status	状态
+Steady	稳定
 Sticky keys	粘滞键
 Sticky keys aren't available	粘滞键不可用
 Stopped; the rest wasn't converted	已停止；其余文件未转换
 Storage	存储
 Sunset	日落
-Support PixelNotch	Support PixelNotch
+Support PixelNotch	支持 PixelNotch
 Synced lyrics	同步歌词
 System properties	系统属性
 Tabs	标签页
-Task	Task
+Task	任务
 Task Manager	任务管理器
 Task Manager order	任务管理器排序
 Task Manager rows	任务管理器行数
-Task statuses	Task statuses
-Task title	Task title
+Task statuses	任务状态
+Task title	任务标题
 Taskbar	任务栏
 Taskbar settings	任务栏设置
 Tasks	任务
@@ -692,20 +692,20 @@ This file can't be made into that format	此文件无法转换为该格式
 This file can't be read: {}	无法读取此文件：{}
 This file couldn't be converted	无法转换此文件
 This file isn't whole ({} names)	此文件不完整（{} 个名称）
-This is PixelNotch {}	This is PixelNotch {}
-This is no PixelNotch backup, or it is damaged.	This is no PixelNotch backup, or it is damaged.
+This is PixelNotch {}	这是 PixelNotch {}
+This is no PixelNotch backup, or it is damaged.	这不是 PixelNotch 备份，或已损坏。
 This is the newest	已是最新版本
 This needs Microsoft Office or LibreOffice	需要 Microsoft Office 或 LibreOffice
 This replaces your settings, notes, tasks and reminders.	这会替换你的设置、笔记、任务和提醒。
 Thunderstorm	雷暴
-Time of day	Time of day
+Time of day	时段
 Time's up	时间到
 Timer	计时器
 To drag out again anywhere	可随时拖出到任意位置
 To {}  ·  {}%	转换为 {}  ·  {}%
 Today	今天
 Today {} to {}	今天 {} 至 {}
-Today {}/{}	Today {}/{}
+Today {}/{}	今天 {}/{}
 Today's	今日
 Tomorrow	明天
 Tools	工具
@@ -721,12 +721,12 @@ Turn auto-hide on	开启自动隐藏
 Turn off an app's banners in Windows to see it only here	在 Windows 中关闭该应用的通知横幅，即可只在灵动岛查看提醒
 Turn on location for desktop apps to see networks	开启桌面应用的位置访问权限以查看网络
 Turn on the color filter shortcut in Settings once	请先在设置中开启一次颜色滤镜快捷键
-Type	Type
-Type date (e.g. tomorrow, friday 6pm)	Type date (e.g. tomorrow, friday 6pm)
+Type	类型
+Type date (e.g. tomorrow, friday 6pm)	输入日期（如 tomorrow, friday 6pm）
 Type your town to see it here	输入你所在的城镇即可在此显示
 Typing	输入
 Under the record: the apps' icons, without their names	唱片下方：应用的图标，不显示名称
-Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	在“发布日历”下选择日历和“可查看所有详细信息”，然后发布。
 Unknown title	未知标题
 Unpin from taskbar	从任务栏取消固定
 Unread badges	未读徽章
@@ -737,11 +737,11 @@ Update	更新
 Update ready	更新已就绪
 Updated	已更新
 Updates	更新
-Urgent	Urgent
-Use PixelNotch's taskbar	Use PixelNotch's taskbar
-Use Planned, In Progress and Completed in Todo	Use Planned, In Progress and Completed in Todo
+Urgent	紧急
+Use PixelNotch's taskbar	使用 PixelNotch 任务栏
+Use Planned, In Progress and Completed in Todo	在待办中使用计划中、进行中和已完成
 VPN	VPN
-Vector logo shown in Settings	Vector logo shown in Settings
+Vector logo shown in Settings	设置中显示的矢量图标
 Version {}	版本 {}
 Violet	紫罗兰
 Voice access	语音访问
@@ -756,7 +756,7 @@ Wallpapers	壁纸
 Weather	天气
 Website	网站
 Weekday	星期
-Weekly	Weekly
+Weekly	每周
 What drops down from the island	从灵动岛下拉显示的内容
 What the closed island shows	灵动岛收起时显示的内容
 What you copy, kept for later	保留你复制的内容，供以后使用
@@ -764,7 +764,7 @@ Whatever you start shows up here	你启动的任何程序都会显示在这里
 When a network connects or disconnects	网络连接或断开时
 When nothing is playing	未播放时
 When several apps have music, the island shows this one	多个应用同时播放音乐时，灵动岛会显示所选播放器
-Where PixelNotch goes	Where PixelNotch goes
+Where PixelNotch goes	PixelNotch 安装位置
 Where things are kept, and the version	数据存放位置和版本
 Whether a Chinese, Japanese or Korean keyboard types its own letters or English	显示中文、日文或韩文键盘当前输入本国文字还是英文
 Which assistants the AI tab shows	AI 标签页显示哪些助手
@@ -777,13 +777,13 @@ Wi-Fi is off	WLAN 已关闭
 Wi-Fi or cable; a click shows how fast it is	显示 Wi-Fi 或有线连接，单击可查看网速
 Wider while music plays, with the title and artist beside the cover	播放音乐时变宽，在封面旁显示歌名和歌手
 Widgets	小组件
-Window	Window
+Window	窗口
 Windows	Windows
 Windows Security	Windows 安全中心
 Windows Update	Windows 更新
 Windows accent colour	Windows 强调色
 Windows asks for your permission once	Windows 会请求一次你的许可
-Windows asks once; PixelNotch then restarts	Windows asks once; PixelNotch then restarts
+Windows asks once; PixelNotch then restarts	Windows 确认一次后，PixelNotch 将重启
 Windows behind don't show through; music colours still do	后方窗口不会透出；音乐颜色仍会显示
 Windows blue	Windows 蓝色
 Windows can't read that picture	Windows 无法读取该图片
@@ -816,7 +816,7 @@ Without it, the strip lights up only under the pointer	关闭后，该区域仅�
 Working on it…	正在处理…
 Write something down…	写点什么…
 W{}	第 {} 周
-Yest	Yest
+Yest	昨天
 Yesterday	昨天
 You're all caught up	已全部查看
 Your calendars	你的日历
@@ -824,9 +824,9 @@ Your info	帐户信息
 Your {} minute timer	你的 {} 分钟计时器
 Yours	你的
 admin	管理员
-e.g. 15m, 1:30	e.g. 15m, 1:30
-e.g. 8:00 am, 20:30	e.g. 8:00 am, 20:30
-e.g. 9:30 am, 14:00	e.g. 9:30 am, 14:00
+e.g. 15m, 1:30	如 15m, 1:30
+e.g. 8:00 am, 20:30	如 8:00 am, 20:30
+e.g. 9:30 am, 14:00	如 9:30 am, 14:00
 min	分钟
 not on this PC yet	尚未下载到此电脑
 now	刚刚

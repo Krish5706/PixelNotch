@@ -5,14 +5,14 @@
 # One entry per line: the English text, exactly as in keys.txt, then ONE TAB, then the translation.
 # PixelPerch translations: हिन्दी (Hindi) (hi)
 # or write {0}, {1}... to put the values in another order.
-+ Checklist step	+ Checklist step
++ Checklist step	+ चेकलिस्ट चरण
 +{} background	+{} बैकग्राउंड
 +{} more	+{} और
 0 min	0 मिनट
 1 event	1 इवेंट
-30-Day	30-Day
+30-Day	30-दिन
 7 days	7 दिन
-7-Day	7-Day
+7-Day	7-दिन
 A note before events	इवेंट से पहले रिमाइंडर
 A thin strip at the end of the dock	डॉक के अंत में एक पतली पट्टी
 AI	AI
@@ -20,21 +20,21 @@ AI apps on this PC, a website, or any program	इस पीसी पर AI ऐ�
 About this PC	इस PC के बारे में
 Accent colour	एक्सेंट रंग
 Accessibility	पहुँच-योग्यता
-Actions	Actions
+Actions	कार्रवाई
 Activation	सक्रियण
-Add a habit, e.g. Drink water	Add a habit, e.g. Drink water
+Add a habit, e.g. Drink water	आदत जोड़ें, जैसे पानी पिएं
 Add a reminder, e.g. Meeting 15:30	रिमाइंडर जोड़ें, जैसे मीटिंग 15:30
-Add a step	Add a step
+Add a step	चरण जोड़ें
 Add a task, e.g. Pay rent friday	कार्य जोड़ें, जैसे किराया भरना 18:00
 Add a time, like 6pm or tomorrow	समय जोड़ें, जैसे 6pm या tomorrow
-Add alarm	Add alarm
-Add break time	Add break time
-Add end time	Add end time
-Add start time	Add start time
+Add alarm	अलार्म जोड़ें
+Add break time	ब्रेक समय जोड़ें
+Add end time	समाप्ति समय जोड़ें
+Add start time	प्रारंभ समय जोड़ें
 Add your own	अपने जोड़ें
-Afternoon	Afternoon
+Afternoon	दोपहर
 Airplane mode	हवाई जहाज़ मोड
-Alarm	Alarm
+Alarm	अलार्म
 All	सभी
 All apps	सभी ऐप्स
 All day	पूरे दिन
@@ -45,9 +45,9 @@ Always	हमेशा
 Always show clock in fullscreen	फ़ुलस्क्रीन में घड़ी हमेशा दिखाएँ
 Animation speed	एनिमेशन गति
 Anime	एनीमे
-Anytime	Anytime
+Anytime	कभी भी
 App	ऐप
-App logo	App logo
+App logo	ऐप लोगो
 Appearance	रूप
 Apps listed in the Task Manager tab	कार्य प्रबंधक टैब में दिखने वाले ऐप्स
 Apps not kept	बाहर रखे गए ऐप
@@ -57,12 +57,12 @@ Apps, Windows settings and your files, by name	ऐप्स, Windows सेट�
 Area	क्षेत्र
 Assistants	असिस्टेंट
 Auto	स्वतः
-Auto (Theme)	Auto (Theme)
+Auto (Theme)	ऑटो (थीम)
 Auto-hide	स्वतः छिपाएँ
 Automatic	अपने-आप
 Background	पृष्ठभूमि
 Backup	बैकअप
-Basics	Basics
+Basics	मूल बातें
 Battery opens	बैटरी क्लिक पर खुले
 Behaviour	व्यवहार
 Black	काला
@@ -72,8 +72,8 @@ Bluetooth devices	Bluetooth डिवाइस
 Bluetooth devices disconnecting	ब्लूटूथ डिवाइस डिस्कनेक्ट होने पर
 Bluetooth is off	Bluetooth बंद है
 Bottom	नीचे
-Break	Break
-Break time	Break time
+Break	ब्रेक
+Break time	ब्रेक का समय
 Brightness	चमक
 Brightness can't be changed on this screen	इस स्क्रीन पर चमक नहीं बदली जा सकती
 Built-in screen	बिल्ट-इन स्क्रीन
@@ -86,13 +86,13 @@ Can't be read	पढ़ा नहीं जा सकता
 Cancel	रद्द करें
 Caps Lock	Caps Lock
 Cast	कास्ट करें
-Category	Category
+Category	श्रेणी
 Centred	केंद्रित
 Change	बदलें
 Changing…	बदला जा रहा है…
 Check for updates	अपडेट की जाँच करें
-Checking the link…	Checking the link…
-Checklist	Checklist
+Checking the link…	लिंक जांचा जा रहा है…
+Checklist	चेकलिस्ट
 Choose files	फ़ाइलें चुनें
 City	शहर
 Clear	साफ़ करें
@@ -125,7 +125,7 @@ Cloudy	बादल
 Color filters	रंग फ़िल्टर
 Colors	रंग
 Colours of the island	आइलैंड के रंग
-Completed	Completed
+Completed	पूर्ण
 Connect	कनेक्ट करें
 Connected	कनेक्ट है
 Connected, secured	कनेक्ट है, सुरक्षित
@@ -138,7 +138,7 @@ Copy screenshots	स्क्रीनशॉट कॉपी करें
 Copy text, links, pictures or files and they show up here	टेक्स्ट, लिंक, चित्र या फ़ाइलें कॉपी करें, वे यहाँ दिखेंगे
 Copy the ICS link, then press Paste link.	ICS लिंक कॉपी करें, फिर लिंक पेस्ट करें दबाएँ।
 Copy the link, then press Paste link.	लिंक कॉपी करें, फिर लिंक पेस्ट करें दबाएँ।
-Copy “Secret address in iCal format”, then press Paste link.	Copy “Secret address in iCal format”, then press Paste link.
+Copy “Secret address in iCal format”, then press Paste link.	“Secret address in iCal format” कॉपी करें, फिर लिंक पेस्ट करें दबाएं।
 Couldn't be opened	खोला नहीं जा सका
 Couldn't keep a copy of your own wallpaper, so nothing was changed	आपके अपने वॉलपेपर की कॉपी नहीं रखी जा सकी, इसलिए कुछ नहीं बदला गया
 Couldn't save the picture	चित्र सहेजा नहीं जा सका
@@ -156,12 +156,12 @@ Data usage	डेटा उपयोग
 Date and time	दिनांक और समय
 Date on the island's clock	आइलैंड की घड़ी पर तारीख
 Day and month	दिन और महीना
-Day rollover hour	Day rollover hour
-Days	Days
+Day rollover hour	दिन बदलने का घंटा
+Days	दिन
 Default apps	डिफ़ॉल्ट ऐप्स
 Delete it?	हटाएँ?
 Delete settings and history too	सेटिंग्स और इतिहास भी हटाएँ
-Deleted · Undo	Deleted · Undo
+Deleted · Undo	हटाया गया · पूर्ववत करें
 Desktop PCs only	सिर्फ़ डेस्कटॉप PC
 Device Manager	डिवाइस मैनेजर
 Disconnect	डिस्कनेक्ट करें
@@ -176,22 +176,22 @@ Drives	ड्राइव
 Drizzle	बूँदाबाँदी
 Drop files here	फ़ाइलें यहाँ छोड़ें
 Drop pictures, videos or documents here	चित्र, वीडियो या दस्तावेज़ यहाँ छोड़ें
-Due	Due
-Due date	Due date
+Due	नियत
+Due date	नियत तारीख
 Duplicate	डुप्लिकेट
 Dynamic Island and dock	डायनामिक आइलैंड और डॉक
-Edit step	Edit step
-Edit task text or date, Enter to save	Edit task text or date, Enter to save
+Edit step	चरण संपादित करें
+Edit task text or date, Enter to save	कार्य या तारीख संपादित करें, सहेजने के लिए Enter दबाएं
 Empty pill	खाली कैप्सूल
 End	समाप्त करें
 End task	कार्य समाप्त करें
-End time	End time
+End time	समाप्ति समय
 Energy saver	ऊर्जा बचतकर्ता
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter: खोलें  ·  Ctrl+Enter: फ़ोल्डर दिखाएँ  ·  Esc: बंद करें
 Environment variables	एनवायरनमेंट वैरिएबल
-Evening	Evening
+Evening	शाम
 Events from the calendars you use	आपके कैलेंडर के इवेंट
-Every N days	Every N days
+Every N days	हर N दिन
 Every screen	हर स्क्रीन
 Export	निर्यात करें
 Extend	विस्तारित करें
@@ -199,12 +199,12 @@ Fetched from LRCLIB using only the song title and artist	केवल गान�
 File shelf	फ़ाइल शेल्फ़
 Files	फ़ाइलें
 Find an app	ऐप ढूँढें
-Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	Find “Calendar Subscription URL” (or a project's “Project calendar feed”).
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	“Calendar Subscription URL” (या प्रोजेक्ट का कैलेंडर फ़ीड) ढूंढें।
 Fit	फ़िट
 Fitted to its apps, or along the whole edge like Windows' taskbar	ऐप्स जितना, या Windows टास्कबार की तरह पूरे किनारे पर
 Floating	तैरता हुआ
 Floating shape only	केवल तैरते आकार के लिए
-Focus session length	Focus session length
+Focus session length	फ़ोकस सत्र की अवधि
 Fog	कोहरा
 Folder	फ़ोल्डर
 Folder with 1 item	1 आइटम वाला फ़ोल्डर
@@ -215,9 +215,9 @@ Fonts	फ़ॉन्ट
 For the weather in the Widgets tab	विजेट टैब में मौसम के लिए
 Force end	ज़बरदस्ती बंद करें
 Forest	वन
-Found 1 event in {} ✓	Found 1 event in {} ✓
-Found {} events in {} ✓	Found {} events in {} ✓
-Frequency	Frequency
+Found 1 event in {} ✓	{} में 1 इवेंट मिला ✓
+Found {} events in {} ✓	{} इवेंट मिले ({}) ✓
+Frequency	आवृत्ति
 Frequent	बार-बार
 From the section you switch "Daily" on for in the Wallpapers tab	वॉलपेपर टैब में जिस अनुभाग के लिए आप "रोज़ाना" चालू करते हैं, उससे
 From the top	ऊपर से
@@ -234,13 +234,13 @@ Getting today's pictures…	आज के चित्र लाए जा र�
 Ghibli	Ghibli
 GitHub couldn't be asked	GitHub से पूछा नहीं जा सका
 Glass	ग्लास
-Goal	Goal
+Goal	लक्ष्य
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook या Todoist, उनके गुप्त लिंक से
 Graphite	ग्रेफ़ाइट
 Group Policy	समूह नीति
-Habit	Habit
-Habit name	Habit name
-Habit tracker	Habit tracker
+Habit	आदत
+Habit name	आदत का नाम
+Habit tracker	आदत ट्रैकर
 Hang from the edge like the notch, or float above it	नॉच की तरह किनारे से लटकाएँ या उसके ऊपर तैराएँ
 Hanging	लटका हुआ
 Hanging joins the top edge like a laptop notch	लटका हुआ आकार लैपटॉप नॉच की तरह ऊपरी किनारे से जुड़ता है
@@ -249,12 +249,12 @@ Hidden	छिपा हुआ
 Hidden (password). Click to copy it again.	छिपा है (पासवर्ड)। फिर से कॉपी करने के लिए क्लिक करें।
 Hidden on screen and encrypted for your Windows account	स्क्रीन पर छिपा और आपके Windows खाते के लिए एन्क्रिप्ट किया हुआ
 Hide in fullscreen	फ़ुल स्क्रीन में छिपाएँ
-Hide paused	Hide paused
+Hide paused	रुकी हुई छिपाएं
 Hide the dock	डॉक छिपाएँ
 Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	चालू होने पर Windows का टास्कबार छिपाता है। Windows टास्कबार दिखाएँ के लिए डॉक पर राइट-क्लिक करें।
-High	High
+High	उच्च
 Hold it down and drag	दबाए रखें और खींचें
-Hour when a new habit day starts (0 = midnight)	Hour when a new habit day starts (0 = midnight)
+Hour when a new habit day starts (0 = midnight)	नया आदत दिन शुरू होने का घंटा (0 = आधी रात)
 Hover	होवर
 How fast the dock moves	डॉक कितनी तेज़ी से चलता है
 How large the app icons are	ऐप आइकन कितने बड़े हों
@@ -270,7 +270,7 @@ Icons grow under the pointer	पॉइंटर के नीचे आइकन
 Icons on a side dock	किनारे के डॉक पर आइकन
 Images	चित्र
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes	Explorer और डेस्कटॉप में; तीर कुंजियों से आगे बढ़ें, Space या Esc से बंद करें
-In progress	In progress
+In progress	प्रगति पर
 In {} days	{} दिन में
 Install	इंस्टॉल करें
 Install and restart	इंस्टॉल करें और पुनः प्रारंभ करें
@@ -281,8 +281,8 @@ Installing…	इंस्टॉल हो रहा है…
 Into Word it needs Office or LibreOffice	Word में बदलने के लिए Office या LibreOffice चाहिए
 Into another format	दूसरे फ़ॉर्मेट में
 Island	आइलैंड
-Island (Dark)	Island (Dark)
-Island (Light)	Island (Light)
+Island (Dark)	आइलैंड (डार्क)
+Island (Light)	आइलैंड (लाइट)
 Island in the music's colour	संगीत के रंग में आइलैंड
 It couldn't be put in that folder: {}	उस फ़ोल्डर में नहीं रखा जा सका: {}
 It couldn't be saved	स्क्रीनशॉट सहेजा नहीं जा सका
@@ -320,13 +320,13 @@ Loading controls…	नियंत्रण लोड हो रहे है�
 Local Security Policy	स्थानीय सुरक्षा नीति
 Location	स्थान
 Lock screen	लॉक स्क्रीन
-Long break after 4 focus sessions	Long break after 4 focus sessions
+Long break after 4 focus sessions	4 फ़ोकस सत्रों के बाद लंबा ब्रेक
 Look for updates	अपडेट देखें
-Looking for apps on this PC…	Looking for apps on this PC…
+Looking for apps on this PC…	इस पीसी पर ऐप्स खोजे जा रहे हैं…
 Looking outside…	बाहर का मौसम देखा जा रहा है…
 Looking…	खोजा जा रहा है…
 Looking… Windows may ask for your location first	खोजा जा रहा है… Windows पहले आपका स्थान पूछ सकता है
-Low	Low
+Low	कम
 Lower shows more of what is behind the island and the dock	कम करने पर आइलैंड और डॉक के पीछे का ज़्यादा दिखता है
 Lyrics and colours while something plays	कुछ चलने पर बोल और रंग
 Lyrics on closed island	बंद आइलैंड पर लिरिक्स
@@ -336,7 +336,7 @@ Make it…	इसे बनाएँ…
 Make them… (one PDF for all)	इन्हें बनाएँ… (सभी का एक PDF)
 Maximised and snapped windows stop below it	बड़ी और स्नैप की गई विंडो उसके नीचे रुकती हैं
 Measuring…	मापा जा रहा है…
-Medium	Medium
+Medium	मध्यम
 Memory	मेमोरी
 Microphone	माइक्रोफ़ोन
 Microphone in use	माइक्रोफ़ोन उपयोग में है
@@ -345,19 +345,19 @@ Microphone mute	माइक्रोफ़ोन म्यूट
 Microphone on the dock	डॉक पर माइक्रोफ़ोन
 Minimal	न्यूनतम
 Mirror Windows notifications in the island	आइलैंड में Windows सूचनाएँ दिखाएँ
-Missed {} — Mark skipped	Missed {} — Mark skipped
+Missed {} — Mark skipped	{} छूटे — छोड़ा हुआ चिह्नित करें
 Mobile hotspot	मोबाइल हॉटस्पॉट
 Mobile hotspot isn't available on this connection	इस कनेक्शन पर मोबाइल हॉटस्पॉट उपलब्ध नहीं है
 Mono	मोनो
 Mono audio	मोनो ऑडियो
-Monthly	Monthly
+Monthly	मासिक
 More Bluetooth settings	अधिक Bluetooth सेटिंग्स
 More Wi-Fi settings	अधिक Wi-Fi सेटिंग्स
 More accessibility settings	अधिक पहुँच-योग्यता सेटिंग्स
 More apps	अधिक ऐप्स
 More display settings	अधिक डिस्प्ले सेटिंग्स
 More files	अधिक फ़ाइलें
-Morning	Morning
+Morning	सुबह
 Mostly clear	अधिकतर साफ़
 Mouse	माउस
 Move	ले जाएँ
@@ -389,8 +389,8 @@ No AI apps found on this PC.	इस पीसी पर कोई AI ऐप न�
 No Wi-Fi adapter	कोई Wi-Fi एडैप्टर नहीं
 No app is playing sound	कोई ऐप आवाज़ नहीं चला रहा
 No app matches	कोई ऐप नहीं मिला
-No date	No date
-No habits yet	No habits yet
+No date	कोई तारीख नहीं
+No habits yet	अभी तक कोई आदत नहीं
 No lyrics for this track	इस गाने के बोल नहीं हैं
 No matches	कोई मिलान नहीं
 No more fit	और जगह नहीं
@@ -400,7 +400,7 @@ No paired devices	कोई युग्मित डिवाइस नही�
 No place by that name	इस नाम की कोई जगह नहीं
 No screenshot	स्क्रीनशॉट नहीं लिया जा सका
 No sound device	कोई ध्वनि डिवाइस नहीं
-No tasks yet — try "Pay rent friday"	No tasks yet — try "Pay rent friday"
+No tasks yet — try "Pay rent friday"	अभी कोई कार्य नहीं — "Pay rent friday" आज़माएं
 No wireless displays found	कोई वायरलेस डिस्प्ले नहीं मिला
 None. Use the bell-off button on a notification to mute its app.	कोई नहीं। किसी ऐप को म्यूट करने के लिए उसकी सूचना पर घंटी-बंद बटन का उपयोग करें।
 None. Use the button on a clipboard item to skip its app.	कोई नहीं। किसी ऐप को बाहर रखने के लिए उससे कॉपी किए गए आइटम के बटन पर क्लिक करें।
@@ -413,7 +413,7 @@ Not converted	कन्वर्ट नहीं हुआ
 Not converted: {}	कन्वर्ट नहीं हुआ: {}
 Not converted: {} and {} more	कन्वर्ट नहीं हुए: {} और {} अन्य
 Not read yet	अभी पढ़ा नहीं गया
-Not saved. PixelNotch can't write to its folder: {}	Not saved. PixelNotch can't write to its folder: {}
+Not saved. PixelNotch can't write to its folder: {}	सहेजा नहीं गया। PixelNotch अपने फ़ोल्डर में नहीं लिख सकता: {}
 Not saved. There is a mistake in config.toml.	सहेजा नहीं गया। config.toml में गलती है।
 Not set up	सेट अप नहीं है
 Not supported on this Windows build	इस Windows बिल्ड पर समर्थित नहीं
@@ -445,17 +445,17 @@ On	चालू
 On GitHub, every hour; they are installed when you say so	GitHub पर, हर घंटे; आपके कहने पर इंस्टॉल होते हैं
 On the closed island, between the cover and the bars	बंद आइलैंड पर, कवर और बार के बीच
 On the island, 10 minutes before each one starts	आइलैंड पर, हर इवेंट शुरू होने से 10 मिनट पहले
-On the left, under “Settings for my calendars”, pick a calendar.	On the left, under “Settings for my calendars”, pick a calendar.
+On the left, under “Settings for my calendars”, pick a calendar.	बाईं ओर “Settings for my calendars” के नीचे एक कैलेंडर चुनें।
 One moment	एक क्षण
 Only icons on the buttons	बटनों पर केवल आइकन
 Only open apps	केवल खुले ऐप
-Only read: PixelNotch never changes your calendar.	Only read: PixelNotch never changes your calendar.
+Only read: PixelNotch never changes your calendar.	केवल पढ़ने के लिए: PixelNotch कभी आपका कैलेंडर नहीं बदलता।
 Only that screen's	केवल उस स्क्रीन के
 Opacity	अपारदर्शिता
 Open	खोलें
 Open Google Calendar's settings with the button below.	नीचे दिए बटन से Google Calendar की सेटिंग्स खोलें।
 Open Outlook's shared calendar settings with the button below.	नीचे दिए बटन से Outlook की साझा कैलेंडर सेटिंग्स खोलें।
-Open PixelNotch when you sign in	Open PixelNotch when you sign in
+Open PixelNotch when you sign in	साइन इन करने पर PixelNotch खोलें
 Open Todoist's integration settings with the button below.	नीचे दिए बटन से Todoist की इंटीग्रेशन सेटिंग्स खोलें।
 Open after hovering	होवर करने के बाद खोलें
 Open config file	कॉन्फ़िग फ़ाइल खोलें
@@ -473,8 +473,8 @@ Opens the Search tab from any app	किसी भी ऐप से खोज �
 Or copy a website's link or a program's path, then press Paste link.	या किसी वेबसाइट का लिंक या किसी प्रोग्राम का पाथ कॉपी करें, फिर लिंक पेस्ट करें दबाएँ।
 Other screen	दूसरी स्क्रीन
 Over maximised windows	अधिकतम विंडो पर
-Overdue	Overdue
-Overdue alert	Overdue alert
+Overdue	अतिदेय
+Overdue alert	अतिदेय अलर्ट
 PC screen only	केवल PC स्क्रीन
 Paired	युग्मित
 Partly cloudy	आंशिक बादल
@@ -482,31 +482,31 @@ Paste link	लिंक पेस्ट करें
 Paste on click	क्लिक पर पेस्ट करें
 Pause notch	नॉच रोकें
 Paused	रुका हुआ
-Paused · {}d	Paused · {}d
+Paused · {}d	रुका हुआ · {}दि
 Permission wasn't given	अनुमति नहीं दी गई
 Photos	फ़ोटो
 Pick an area or a window, from any app	किसी भी ऐप से क्षेत्र या विंडो चुनें
 Pin to taskbar	टास्कबार पर पिन करें
 Pinned	पिन किए गए
 Pinned items are always kept	पिन किए गए आइटम हमेशा रखे जाते हैं
-PixelNotch Settings	PixelNotch Settings
-PixelNotch Setup	PixelNotch Setup
-PixelNotch is removed	PixelNotch is removed
-PixelNotch is running	PixelNotch is running
-PixelNotch is still in use: {}	PixelNotch is still in use: {}
-PixelNotch is still running and couldn't be closed: {}	PixelNotch is still running and couldn't be closed: {}
-PixelNotch isn't in that folder any more	PixelNotch isn't in that folder any more
-PixelNotch needs Windows 11, or Windows 10 version 2004 or later.	PixelNotch needs Windows 11, or Windows 10 version 2004 or later.
-PixelNotch's controls on the island, or Windows' quick settings	PixelNotch's controls on the island, or Windows' quick settings
-PixelNotch's own dock	PixelNotch's own dock
-Planned	Planned
+PixelNotch Settings	PixelNotch सेटिंग्स
+PixelNotch Setup	PixelNotch सेटअप
+PixelNotch is removed	PixelNotch हटा दिया गया है
+PixelNotch is running	PixelNotch चल रहा है
+PixelNotch is still in use: {}	PixelNotch अभी भी उपयोग में है: {}
+PixelNotch is still running and couldn't be closed: {}	PixelNotch अभी भी चल रहा है और बंद नहीं हो सका: {}
+PixelNotch isn't in that folder any more	PixelNotch अब उस फ़ोल्डर में नहीं है
+PixelNotch needs Windows 11, or Windows 10 version 2004 or later.	PixelNotch को Windows 11, या Windows 10 संस्करण 2004 या बाद का चाहिए।
+PixelNotch's controls on the island, or Windows' quick settings	आइलैंड पर PixelNotch नियंत्रण, या Windows की त्वरित सेटिंग्स
+PixelNotch's own dock	PixelNotch का अपना डॉक
+Planned	नियोजित
 Player doesn't report progress	प्लेयर प्रगति की जानकारी नहीं देता
 Player to follow	पसंदीदा प्लेयर
 Point at the closed island, or click it	बंद आइलैंड पर पॉइंट करें, या उस पर क्लिक करें
-Pomodoro auto-start	Pomodoro auto-start
-Pomodoro focus	Pomodoro focus
-Pomodoro long break	Pomodoro long break
-Pomodoro short break	Pomodoro short break
+Pomodoro auto-start	पोमोडोरो ऑटो-स्टार्ट
+Pomodoro focus	पोमोडोरो फ़ोकस
+Pomodoro long break	पोमोडोरो लंबा ब्रेक
+Pomodoro short break	पोमोडोरो छोटा ब्रेक
 Pop up when Windows' banners are off	Windows के बैनर बंद होने पर भी सूचनाएँ दिखाएँ
 Popup time	पॉपअप समय
 Popups	पॉपअप
@@ -515,7 +515,7 @@ Power plans	पावर प्लान
 Press Enter to save	सहेजने के लिए Enter दबाएँ
 Preview files with Space	Space से फ़ाइलों का पूर्वावलोकन
 Printers and scanners	प्रिंटर और स्कैनर
-Priority	Priority
+Priority	प्राथमिकता
 Privacy and security	गोपनीयता और सुरक्षा
 Programs and Features	प्रोग्राम और सुविधाएँ
 Project	प्रोजेक्ट
@@ -532,11 +532,11 @@ Ready to paste; each one is saved in your Screenshots folder too	पेस्ट
 Recent	हाल के
 Recovery	पुनर्प्राप्ति
 Reminder	रिमाइंडर
-Reminders	Reminders
+Reminders	रिमाइंडर
 Remote Desktop	रिमोट डेस्कटॉप
 Remove	हटाएँ
-Remove PixelNotch	Remove PixelNotch
-Remove PixelNotch from this PC?	Remove PixelNotch from this PC?
+Remove PixelNotch	PixelNotch हटाएं
+Remove PixelNotch from this PC?	क्या इस पीसी से PixelNotch हटाएं?
 Removing. Windows may ask for your permission…	हटाया जा रहा है। Windows आपकी अनुमति माँग सकता है…
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	इसे खोलने के लिए स्क्रीन के ऊपर आइलैंड पर पॉइंटर रखें। यह Windows के साथ शुरू होता है; यह और बाकी सब इसकी सेटिंग्स में है।
 Restart	पुनः प्रारंभ करें
@@ -545,13 +545,13 @@ Restore and restart	पुनर्स्थापित करके पुन�
 Right	दाएँ
 Rose	गुलाबी
 Same as Windows	Windows के समान
-Saved	Saved
+Saved	सहेजा गया
 Saved as {}	{} के रूप में सहेजा गया
 Saved just now	अभी सहेजा गया
 Saved {} ago	{} पहले सहेजा गया
 Saved. Anyone who has the file can read the notes in it.	सहेजा गया। जिसके पास यह फ़ाइल है, वह इसके नोट्स पढ़ सकता है।
 Say Yes when Windows asks	Windows पूछे तो हाँ चुनें
-Schedule	Schedule
+Schedule	समय-सारणी
 Screen	स्क्रीन
 Screen time	स्क्रीन टाइम
 Screen {}	स्क्रीन {}
@@ -573,20 +573,20 @@ Settings and clipboard history live here	सेटिंग्स और क्�
 Settings error	सेटिंग्स त्रुटि
 Settings, notes, tasks and reminders in one file	सेटिंग्स, नोट्स, कार्य और रिमाइंडर एक ही फ़ाइल में
 Shape	आकृति
-Short break length	Short break length
+Short break length	छोटे ब्रेक की अवधि
 Show Windows taskbar	Windows टास्कबार दिखाएँ
 Show Windows' taskbar	Windows का टास्कबार दिखाएँ
 Show desktop	डेस्कटॉप दिखाएँ
 Show hidden icons	छिपे हुए आइकन दिखाएँ
-Show installed AI apps	Show installed AI apps
-Show installed apps on this PC, or default players if none	Show installed apps on this PC, or default players if none
-Show installed apps on this PC, or default web list if none	Show installed apps on this PC, or default web list if none
-Show installed music apps	Show installed music apps
+Show installed AI apps	इंस्टॉल किए गए AI ऐप्स दिखाएं
+Show installed apps on this PC, or default players if none	इस पीसी पर इंस्टॉल ऐप्स दिखाएं, या न मिलने पर डिफ़ॉल्ट प्लेयर
+Show installed apps on this PC, or default web list if none	इस पीसी पर इंस्टॉल ऐप्स दिखाएं, या न मिलने पर डिफ़ॉल्ट वेब सूची
+Show installed music apps	इंस्टॉल किए गए संगीत ऐप्स दिखाएं
 Show it	फ़ोल्डर में दिखाएँ
 Show notch	नॉच दिखाएँ
 Show notifications	सूचनाएँ दिखाएँ
-Show paused	Show paused
-Show the Habits tab in the island	Show the Habits tab in the island
+Show paused	रुके हुए दिखाएं
+Show the Habits tab in the island	आइलैंड में आदत टैब दिखाएं
 Show the current line on the closed island while playing	प्ले करते समय बंद आइलैंड पर वर्तमान लाइन दिखाएं
 Show tray icon	ट्रे आइकन दिखाएँ
 Showers	बौछारें
@@ -597,8 +597,8 @@ Shrink to a thin line so it never covers tabs	पतली लाइन मे�
 Side	किनारा
 Sign-in options	साइन-इन विकल्प
 Size	आकार
-Skip	Skip
-Skipped	Skipped
+Skip	छोड़ें
+Skipped	छोड़ा गया
 Snow	बर्फ़
 Solid when closed	बंद होने पर ठोस
 Some files are still in use: {}	कुछ फ़ाइलें अभी भी उपयोग में हैं: {}
@@ -609,35 +609,35 @@ Sound on the dock	डॉक पर ध्वनि
 Sound output	ध्वनि आउटपुट
 Space	अंतरिक्ष
 Space between an island dock and the screen edge	आइलैंड डॉक और स्क्रीन के किनारे के बीच की दूरी
-Spark	Spark
+Spark	चिंगारी
 Speakers	स्पीकर
 Start	प्रारंभ
 Start at the top and add below, or centred along the side	ऊपर से शुरू करें और नीचे जोड़ें, या किनारे के साथ केंद्र में रखें
 Start button	स्टार्ट बटन
 Start on the dock	डॉक पर Start
 Start settings	प्रारंभ सेटिंग्स
-Start the next focus or break phase automatically	Start the next focus or break phase automatically
-Start time	Start time
+Start the next focus or break phase automatically	अगला फ़ोकस या ब्रेक चरण अपने आप शुरू करें
+Start time	प्रारंभ समय
 Start with Windows	Windows के साथ प्रारंभ करें
 Startup apps	स्टार्टअप ऐप्स
 Startup, updates and where the island shows	स्टार्टअप, अपडेट और आइलैंड कहाँ दिखे
-Status	Status
-Steady	Steady
+Status	स्थिति
+Steady	नियमित
 Sticky keys	स्टिकी कुंजियाँ
 Sticky keys aren't available	स्टिकी कुंजियाँ उपलब्ध नहीं हैं
 Stopped; the rest wasn't converted	रोका गया; बाकी कन्वर्ट नहीं हुए
 Storage	संग्रहण
 Sunset	सूर्यास्त
-Support PixelNotch	Support PixelNotch
+Support PixelNotch	PixelNotch का समर्थन करें
 Synced lyrics	सिंक किए गए बोल
 System properties	सिस्टम गुण
 Tabs	टैब
-Task	Task
+Task	कार्य
 Task Manager	कार्य प्रबंधक
 Task Manager order	कार्य प्रबंधक क्रम
 Task Manager rows	कार्य प्रबंधक पंक्तियाँ
-Task statuses	Task statuses
-Task title	Task title
+Task statuses	कार्य स्थितियां
+Task title	कार्य शीर्षक
 Taskbar	टास्कबार
 Taskbar settings	टास्कबार सेटिंग्स
 Tasks	कार्य
@@ -692,20 +692,20 @@ This file can't be made into that format	यह फ़ाइल उस फ़ॉ
 This file can't be read: {}	यह फ़ाइल पढ़ी नहीं जा सकती: {}
 This file couldn't be converted	यह फ़ाइल कन्वर्ट नहीं हो सकी
 This file isn't whole ({} names)	यह फ़ाइल पूरी नहीं है ({} नाम)
-This is PixelNotch {}	This is PixelNotch {}
-This is no PixelNotch backup, or it is damaged.	This is no PixelNotch backup, or it is damaged.
+This is PixelNotch {}	यह PixelNotch {} है
+This is no PixelNotch backup, or it is damaged.	यह PixelNotch बैकअप नहीं है, या क्षतिग्रस्त है।
 This is the newest	यह नवीनतम है
 This needs Microsoft Office or LibreOffice	इसके लिए Microsoft Office या LibreOffice चाहिए
 This replaces your settings, notes, tasks and reminders.	यह आपकी सेटिंग्स, नोट्स, कार्य और रिमाइंडर को बदल देगा।
 Thunderstorm	आँधी-तूफ़ान
-Time of day	Time of day
+Time of day	दिन का समय
 Time's up	समय समाप्त
 Timer	टाइमर
 To drag out again anywhere	कहीं भी फिर से बाहर खींचने के लिए
 To {}  ·  {}%	{} में  ·  {}%
 Today	आज
 Today {} to {}	आज {} से {}
-Today {}/{}	Today {}/{}
+Today {}/{}	आज {}/{}
 Today's	आज का
 Tomorrow	कल
 Tools	टूल्स
@@ -721,12 +721,12 @@ Turn auto-hide on	स्वतः छिपाना चालू करें
 Turn off an app's banners in Windows to see it only here	सूचनाएँ सिर्फ़ आइलैंड पर देखने के लिए Windows में उस ऐप के बैनर बंद करें
 Turn on location for desktop apps to see networks	नेटवर्क देखने के लिए डेस्कटॉप ऐप्स के लिए स्थान चालू करें
 Turn on the color filter shortcut in Settings once	सेटिंग्स में एक बार रंग फ़िल्टर शॉर्टकट चालू करें
-Type	Type
-Type date (e.g. tomorrow, friday 6pm)	Type date (e.g. tomorrow, friday 6pm)
+Type	प्रकार
+Type date (e.g. tomorrow, friday 6pm)	तारीख लिखें (जैसे tomorrow, friday 6pm)
 Type your town to see it here	यहाँ देखने के लिए अपना शहर लिखें
 Typing	टाइपिंग
 Under the record: the apps' icons, without their names	रिकॉर्ड के नीचे: ऐप्स के आइकन, उनके नाम के बिना
-Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	“Publish a calendar” के नीचे कैलेंडर और “Can view all details” चुनें, फिर Publish करें।
 Unknown title	अज्ञात शीर्षक
 Unpin from taskbar	टास्कबार से अनपिन करें
 Unread badges	अपठित बैज
@@ -737,11 +737,11 @@ Update	अपडेट
 Update ready	अपडेट तैयार है
 Updated	अपडेट हो गया
 Updates	अपडेट
-Urgent	Urgent
-Use PixelNotch's taskbar	Use PixelNotch's taskbar
-Use Planned, In Progress and Completed in Todo	Use Planned, In Progress and Completed in Todo
+Urgent	अत्यावश्यक
+Use PixelNotch's taskbar	PixelNotch की टास्कबार उपयोग करें
+Use Planned, In Progress and Completed in Todo	कार्य में नियोजित, प्रगति पर और पूर्ण का उपयोग करें
 VPN	VPN
-Vector logo shown in Settings	Vector logo shown in Settings
+Vector logo shown in Settings	सेटिंग्स में दिखाया गया वेक्टर लोगो
 Version {}	संस्करण {}
 Violet	बैंगनी
 Voice access	वॉइस एक्सेस
@@ -756,7 +756,7 @@ Wallpapers	वॉलपेपर
 Weather	मौसम
 Website	वेबसाइट
 Weekday	वार
-Weekly	Weekly
+Weekly	साप्ताहिक
 What drops down from the island	आइलैंड से क्या नीचे आता है
 What the closed island shows	बंद आइलैंड क्या दिखाता है
 What you copy, kept for later	आप जो कॉपी करते हैं, वह बाद के लिए रखा जाता है
@@ -764,7 +764,7 @@ Whatever you start shows up here	आप जो भी चलाएँगे, व
 When a network connects or disconnects	जब कोई नेटवर्क कनेक्ट या डिस्कनेक्ट हो
 When nothing is playing	जब कुछ नहीं चल रहा हो
 When several apps have music, the island shows this one	कई ऐप में संगीत चलने पर आइलैंड में चुना हुआ प्लेयर दिखता है
-Where PixelNotch goes	Where PixelNotch goes
+Where PixelNotch goes	PixelNotch कहाँ इंस्टॉल हो
 Where things are kept, and the version	चीज़ें कहाँ रखी हैं, और संस्करण
 Whether a Chinese, Japanese or Korean keyboard types its own letters or English	चीनी, जापानी या कोरियाई कीबोर्ड अपने अक्षर लिख रहा है या अंग्रेज़ी
 Which assistants the AI tab shows	AI टैब कौन से असिस्टेंट दिखाता है
@@ -777,13 +777,13 @@ Wi-Fi is off	Wi-Fi बंद है
 Wi-Fi or cable; a click shows how fast it is	Wi-Fi या केबल कनेक्शन की गति देखने के लिए क्लिक करें
 Wider while music plays, with the title and artist beside the cover	संगीत चलते समय चौड़ा, कवर के पास गाने का नाम और कलाकार के साथ
 Widgets	विजेट
-Window	Window
+Window	विंडो
 Windows	Windows
 Windows Security	Windows सुरक्षा
 Windows Update	Windows अपडेट
 Windows accent colour	Windows का एक्सेंट रंग
 Windows asks for your permission once	Windows एक बार आपकी अनुमति माँगता है
-Windows asks once; PixelNotch then restarts	Windows asks once; PixelNotch then restarts
+Windows asks once; PixelNotch then restarts	Windows एक बार पूछेगा; फिर PixelNotch पुनः प्रारंभ होगा
 Windows behind don't show through; music colours still do	पीछे की विंडो नहीं झलकतीं; संगीत के रंग फिर भी दिखते हैं
 Windows blue	Windows नीला
 Windows can't read that picture	Windows वह चित्र नहीं पढ़ सकता
@@ -816,7 +816,7 @@ Without it, the strip lights up only under the pointer	इसके बिना
 Working on it…	काम चल रहा है…
 Write something down…	कुछ लिखें…
 W{}	सप्ताह {}
-Yest	Yest
+Yest	कल
 Yesterday	बीता कल
 You're all caught up	आपने सब देख लिया
 Your calendars	आपके कैलेंडर
@@ -824,9 +824,9 @@ Your info	आपकी जानकारी
 Your {} minute timer	आपका {} मिनट का टाइमर
 Yours	आपका
 admin	व्यवस्थापक
-e.g. 15m, 1:30	e.g. 15m, 1:30
-e.g. 8:00 am, 20:30	e.g. 8:00 am, 20:30
-e.g. 9:30 am, 14:00	e.g. 9:30 am, 14:00
+e.g. 15m, 1:30	जैसे 15m, 1:30
+e.g. 8:00 am, 20:30	जैसे 8:00 am, 20:30
+e.g. 9:30 am, 14:00	जैसे 9:30 am, 14:00
 min	मिनट
 not on this PC yet	अभी इस PC पर नहीं
 now	अभी
