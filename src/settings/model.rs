@@ -398,6 +398,7 @@ pub fn pages() -> Vec<Page> {
                 row(k!("Magnification"), "", slider("taskbar", "magnification", 1.0, 2.0, 0.1, "x", |c| c.taskbar.magnification)),
                 row(k!("Liquid glass"), k!("Specular top-edge rim and glass status pill"), toggle("taskbar", "liquid_glass", |c| c.taskbar.liquid_glass)),
                 row(k!("Lock dock"), k!("Prevent reordering and drag-to-pin"), toggle("taskbar", "lock", |c| c.taskbar.lock)),
+                row(k!("Control Center"), k!("Open Quick Controls from dock system icons"), toggle("taskbar", "control_center", |c| c.taskbar.control_center)),
                 row(
                     k!("Shape"),
                     k!("Hang from the edge like the notch, or float above it"),
@@ -820,7 +821,7 @@ mod tests {
             .collect();
         assert_eq!(
             keys,
-            ["enabled", "style", "icon_size", "magnification", "liquid_glass", "lock", "shape", "width", "edge", "vertical_align", "autohide", "hide", "under", "monitors", "apps", "tray", "badges", "start_logo", "start", "search", "mic", "network", "net_speed", "sound", "language", "ime", "battery", "quick", "clock", "wheel_volume", "desktop", "desktop_line", "zoom", "speed", "height", "icons", "gap"]
+            ["enabled", "style", "icon_size", "magnification", "liquid_glass", "lock", "control_center", "shape", "width", "edge", "vertical_align", "autohide", "hide", "under", "monitors", "apps", "tray", "badges", "start_logo", "start", "search", "mic", "network", "net_speed", "sound", "language", "ime", "battery", "quick", "clock", "wheel_volume", "desktop", "desktop_line", "zoom", "speed", "height", "icons", "gap"]
         );
     }
 

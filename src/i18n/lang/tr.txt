@@ -130,6 +130,7 @@ Completed	Tamamlandı
 Connect	Bağlan
 Connected	Bağlı
 Connected, secured	Bağlı, güvenli
+Control Center	Denetim Merkezi
 Convert	Dönüştür
 Convert files	Dosyaları dönüştür
 Converted	Dönüştürüldü
@@ -471,6 +472,7 @@ Open	Aç
 Open Google Calendar's settings with the button below.	Aşağıdaki düğmeyle Google Takvim ayarlarını açın.
 Open Outlook's shared calendar settings with the button below.	Aşağıdaki düğmeyle Outlook paylaşılan takvim ayarlarını açın.
 Open PixelNotch when you sign in	Oturum açıldığında PixelNotch'u başlat
+Open Quick Controls from dock system icons	Dock sistem simgelerinden Hızlı Denetimleri aç
 Open Todoist's integration settings with the button below.	Aşağıdaki düğmeyle Todoist tümleştirme ayarlarını açın.
 Open after hovering	Üzerine gelince açılma süresi
 Open config file	Yapılandırma dosyasını aç

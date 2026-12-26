@@ -130,6 +130,7 @@ Completed	પૂર્ણ
 Connect	Connect
 Connected	જોડાયેલ
 Connected, secured	Connected, secured
+Control Center	કંટ્રોલ સેન્ટર
 Convert	રૂપાંતરિત કરો
 Convert files	ફાઇલો રૂપાંતરિત કરો
 Converted	રૂપાંતરિત
@@ -471,6 +472,7 @@ Open	ખોલો
 Open Google Calendar's settings with the button below.	Open Google Calendar's settings with the button below.
 Open Outlook's shared calendar settings with the button below.	Open Outlook's shared calendar settings with the button below.
 Open PixelNotch when you sign in	સાઇન ઇન કરતી વખતે PixelNotch ખોલો
+Open Quick Controls from dock system icons	ડોક સિસ્ટમ આઇકન્સથી ઝડપી નિયંત્રણો ખોલો
 Open Todoist's integration settings with the button below.	Open Todoist's integration settings with the button below.
 Open after hovering	Open after hovering
 Open config file	Open config file

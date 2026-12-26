@@ -130,6 +130,7 @@ Completed	완료됨
 Connect	연결
 Connected	연결됨
 Connected, secured	연결됨, 보안
+Control Center	제어 센터
 Convert	변환
 Convert files	파일 변환
 Converted	변환됨
@@ -471,6 +472,7 @@ Open	열기
 Open Google Calendar's settings with the button below.	아래 단추로 Google Calendar 설정을 여세요.
 Open Outlook's shared calendar settings with the button below.	아래 단추로 Outlook의 공유 캘린더 설정을 여세요.
 Open PixelNotch when you sign in	로그인할 때 PixelNotch 열기
+Open Quick Controls from dock system icons	독 시스템 아이콘에서 빠른 제어 열기
 Open Todoist's integration settings with the button below.	아래 단추로 Todoist의 통합 설정을 여세요.
 Open after hovering	마우스를 올린 후 열기
 Open config file	구성 파일 열기

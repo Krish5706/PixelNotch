@@ -130,6 +130,7 @@ Completed	Hoàn thành
 Connect	Kết nối
 Connected	Đã kết nối
 Connected, secured	Đã kết nối, có bảo mật
+Control Center	Trung tâm điều khiển
 Convert	Chuyển đổi
 Convert files	Chuyển đổi tệp
 Converted	Đã chuyển đổi
@@ -471,6 +472,7 @@ Open	Mở
 Open Google Calendar's settings with the button below.	Mở cài đặt Google Calendar bằng nút bên dưới.
 Open Outlook's shared calendar settings with the button below.	Mở cài đặt lịch chia sẻ của Outlook bằng nút bên dưới.
 Open PixelNotch when you sign in	Mở PixelNotch khi đăng nhập
+Open Quick Controls from dock system icons	Mở Điều khiển nhanh từ các biểu tượng hệ thống trên dock
 Open Todoist's integration settings with the button below.	Mở cài đặt tích hợp của Todoist bằng nút bên dưới.
 Open after hovering	Mở sau khi di chuột
 Open config file	Mở tệp cấu hình

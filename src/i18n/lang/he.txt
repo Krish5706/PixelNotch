@@ -130,6 +130,7 @@ Completed	הושלם
 Connect	התחבר
 Connected	מחובר
 Connected, secured	מחובר, מאובטח
+Control Center	מרכז הבקרה
 Convert	המר
 Convert files	המרת קבצים
 Converted	הומר
@@ -471,6 +472,7 @@ Open	פתח
 Open Google Calendar's settings with the button below.	פתח את ההגדרות של Google Calendar באמצעות הלחצן שלמטה.
 Open Outlook's shared calendar settings with the button below.	פתח את הגדרות לוחות השנה המשותפים של Outlook באמצעות הלחצן שלמטה.
 Open PixelNotch when you sign in	פתח את PixelNotch בכניסה
+Open Quick Controls from dock system icons	פתח פקדים מהירים מסמלי המערכת של העגינה
 Open Todoist's integration settings with the button below.	פתח את הגדרות השילוב של Todoist באמצעות הלחצן שלמטה.
 Open after hovering	פתיחה אחרי ריחוף
 Open config file	פתח את קובץ התצורה

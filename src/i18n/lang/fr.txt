@@ -130,6 +130,7 @@ Completed	Terminée
 Connect	Se connecter
 Connected	Connecté
 Connected, secured	Connecté, sécurisé
+Control Center	Centre de contrôle
 Convert	Convertir
 Convert files	Convertir des fichiers
 Converted	Converti
@@ -471,6 +472,7 @@ Open	Ouvrir
 Open Google Calendar's settings with the button below.	Ouvrez les paramètres de Google Agenda avec le bouton ci-dessous.
 Open Outlook's shared calendar settings with the button below.	Ouvrez les paramètres des calendriers partagés d'Outlook avec le bouton ci-dessous.
 Open PixelNotch when you sign in	Ouvrir PixelNotch à la connexion
+Open Quick Controls from dock system icons	Ouvrir les contrôles rapides depuis les icônes système du dock
 Open Todoist's integration settings with the button below.	Ouvrez les paramètres d'intégration de Todoist avec le bouton ci-dessous.
 Open after hovering	Délai avant ouverture
 Open config file	Ouvrir le fichier de configuration

@@ -767,6 +767,9 @@ pub struct TaskbarCfg {
     pub liquid_glass: bool,
     /// Lock floating dock item positions (blocks reorder and drag-to-pin).
     pub lock: bool,
+    /// Open Quick Controls from dock system icons (floating dock).
+    #[serde(default = "default_true")]
+    pub control_center: bool,
     /// Pinned apps: paths or `shell:AppsFolder\<id>`. Absent until imported
     /// once from Windows' own pins.
     pub pinned: Option<Vec<String>>,
@@ -820,6 +823,7 @@ impl Default for TaskbarCfg {
             magnification: 1.8,
             liquid_glass: false,
             lock: false,
+            control_center: true,
             pinned: None,
             windows_pins: None,
             tray_order: Vec::new(),
@@ -852,6 +856,11 @@ impl TaskbarCfg {
     /// Whether floating-dock item positions are locked.
     pub fn position_locked(&self) -> bool {
         self.floating_features() && self.lock
+    }
+
+    /// Whether dock system icons open Quick Controls (Control Center).
+    pub fn control_center_on(&self) -> bool {
+        self.floating_features() && self.control_center
     }
 
     pub fn effective_shape(&self) -> BarShape {

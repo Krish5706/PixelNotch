@@ -130,6 +130,7 @@ Completed	完了
 Connect	接続
 Connected	接続済み
 Connected, secured	接続済み、セキュリティ保護あり
+Control Center	コントロールセンター
 Convert	変換
 Convert files	ファイルを変換
 Converted	変換しました
@@ -471,6 +472,7 @@ Open	開く
 Open Google Calendar's settings with the button below.	下のボタンで Google カレンダーの設定を開きます。
 Open Outlook's shared calendar settings with the button below.	下のボタンで Outlook の共有カレンダーの設定を開きます。
 Open PixelNotch when you sign in	サインイン時にPixelNotchを起動
+Open Quick Controls from dock system icons	ドックのシステムアイコンからクイックコントロールを開く
 Open Todoist's integration settings with the button below.	下のボタンで Todoist の連携設定を開きます。
 Open after hovering	ホバーしてから開くまで
 Open config file	構成ファイルを開く

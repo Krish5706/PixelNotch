@@ -130,6 +130,7 @@ Completed
 Connect
 Connected
 Connected, secured
+Control Center
 Convert
 Convert files
 Converted
@@ -471,6 +472,7 @@ Open
 Open Google Calendar's settings with the button below.
 Open Outlook's shared calendar settings with the button below.
 Open PixelNotch when you sign in
+Open Quick Controls from dock system icons
 Open Todoist's integration settings with the button below.
 Open after hovering
 Open config file

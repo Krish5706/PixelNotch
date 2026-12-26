@@ -130,6 +130,7 @@ Completed	已完成
 Connect	连接
 Connected	已连接
 Connected, secured	已连接，安全
+Control Center	控制中心
 Convert	转换
 Convert files	转换文件
 Converted	已转换
@@ -471,6 +472,7 @@ Open	打开
 Open Google Calendar's settings with the button below.	使用下面的按钮打开 Google 日历的设置。
 Open Outlook's shared calendar settings with the button below.	使用下面的按钮打开 Outlook 的共享日历设置。
 Open PixelNotch when you sign in	登录时打开 PixelNotch
+Open Quick Controls from dock system icons	从程序坞系统图标打开快速控制
 Open Todoist's integration settings with the button below.	使用下面的按钮打开 Todoist 的集成设置。
 Open after hovering	悬停后打开
 Open config file	打开配置文件

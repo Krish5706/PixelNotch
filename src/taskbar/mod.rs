@@ -232,15 +232,17 @@ enum RightMenu {
     WinX,
     Task(usize),
     Tray(usize),
+    NetSpeed,
     Nothing,
     Dock,
 }
 
-fn right_menu(hit: Option<BarHit>) -> RightMenu {
+fn right_menu(hit: Option<BarHit>, control_center: bool) -> RightMenu {
     match hit {
         Some(BarHit::Start) => RightMenu::WinX,
         Some(BarHit::Task(g)) => RightMenu::Task(g),
         Some(BarHit::Tray(k)) => RightMenu::Tray(k),
+        Some(BarHit::Net) if control_center => RightMenu::NetSpeed,
         Some(BarHit::More) => RightMenu::Nothing,
         _ => RightMenu::Dock,
     }
@@ -1428,7 +1430,9 @@ pub(super) fn lang_watch_needed(places: &[Place]) -> bool {
             WM_LBUTTONDOWN => {
                 let (x, y) = point(lp);
                 let hit = self.bars[i].hit(x, y);
-                self.quick_was_open = matches!(hit, Some(BarHit::Battery | BarHit::Quick | BarHit::Sound)) && quick::is_open();
+                self.quick_was_open = (matches!(hit, Some(BarHit::Battery | BarHit::Quick | BarHit::Sound))
+                    || (self.cfg.control_center_on() && hit == Some(BarHit::Net)))
+                    && quick::is_open();
                 self.start_was_open = hit == Some(BarHit::Start) && winwatch::start_is_open();
                 self.search_was_open = hit == Some(BarHit::Search) && winwatch::search_is_open();
                 self.on_press(i, x, y);
@@ -1470,7 +1474,7 @@ pub(super) fn lang_watch_needed(places: &[Place]) -> bool {
                     }
                     Some(BarHit::More) => self.more_menu(i),
                     Some(BarHit::Lang) => self.lang_menu(i),
-                    Some(BarHit::Net) => self.toggle_speed(i),
+                    Some(BarHit::Net) if !self.cfg.control_center_on() => self.toggle_speed(i),
                     Some(BarHit::Start) if self.start_was_open => winwatch::close_start(),
                     Some(BarHit::Search) if self.search_was_open => winwatch::close_search(),
                     Some(h) => click(h, &self.tx, self.cfg.battery, self.quick_was_open),
@@ -1490,10 +1494,11 @@ pub(super) fn lang_watch_needed(places: &[Place]) -> bool {
             WM_RBUTTONUP => {
                 self.tip.hide();
                 let (x, y) = point(lp);
-                match right_menu(self.bars[i].hit(x, y)) {
+                match right_menu(self.bars[i].hit(x, y), self.cfg.control_center_on()) {
                     RightMenu::WinX => send_keys(&WIN_X),
                     RightMenu::Task(g) => self.task_menu(i, g),
                     RightMenu::Tray(k) => self.click_tray(i, k, msg),
+                    RightMenu::NetSpeed => self.toggle_speed(i),
                     RightMenu::Nothing => {}
                     RightMenu::Dock => self.dock_menu(i, x, y),
                 }
@@ -1603,11 +1608,11 @@ fn click(h: BarHit, tx: &EventSender, battery: BatteryOpens, quick_was_open: boo
         BarHit::Clock => send_keys(&[win, u16::from(b'N')]),
         BarHit::Desktop => send_keys(&[win, u16::from(b'D')]),
         BarHit::Mic => crate::controls::system::open(tray::MIC_SETTINGS),
-        BarHit::Battery | BarHit::Quick | BarHit::Sound => match battery {
+        BarHit::Battery | BarHit::Quick | BarHit::Sound | BarHit::Net => match battery {
             BatteryOpens::Island => tx.send(AppEvent::OpenControls),
             BatteryOpens::Windows => quick::toggle(quick_was_open),
         },
-        BarHit::Task(_) | BarHit::More | BarHit::Tray(_) | BarHit::Chevron | BarHit::Lang | BarHit::Net => {}
+        BarHit::Task(_) | BarHit::More | BarHit::Tray(_) | BarHit::Chevron | BarHit::Lang => {}
     }
 }
 
@@ -1706,6 +1711,12 @@ mod tests {
         assert!(!lang_watch_needed(&[Place::Tucked, Place::Gone]));
         assert!(lang_watch_needed(&[Place::Tucked, Place::Out]));
         assert!(lang_watch_needed(&[Place::Out]));
+    }
+
+    #[test]
+    fn control_center_routes_network_right_click_to_speed_only_when_enabled() {
+        assert!(matches!(right_menu(Some(BarHit::Net), false), RightMenu::Dock));
+        assert!(matches!(right_menu(Some(BarHit::Net), true), RightMenu::NetSpeed));
     }
 
     #[test]
