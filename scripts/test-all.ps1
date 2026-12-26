@@ -140,7 +140,7 @@ public static class WinSmoke {
             Add-Result "smoke-test" "FAIL" "pixelnotch.exe crashed before 30s (exit $($proc.ExitCode))"
         } else {
             # WM_APP + 11 = 0x800B (WM_APP_QUIT)
-            $hwnd = [WinSmoke]::FindWindowW('PixelNotchIsland', $null)
+            $hwnd = [WinSmoke]::FindWindowW('PixelNotchOverlay', $null)
             if ($hwnd -ne [IntPtr]::Zero) {
                 [void][WinSmoke]::PostMessageW($hwnd, 0x800B, [IntPtr]::Zero, [IntPtr]::Zero)
             }

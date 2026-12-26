@@ -9,6 +9,8 @@ fn main() {
     // Its DLLs come from System32 only: the setup runs in the downloads
     // folder, where anyone's DLL may lie, and asks for an administrator.
     println!("cargo:rustc-link-arg-bins=/DEPENDENTLOADFLAG:0x800");
+    println!("cargo:rustc-link-arg-bins=/OPT:REF");
+    println!("cargo:rustc-link-arg-bins=/OPT:ICF");
     let store = std::env::var_os("CARGO_FEATURE_STORE").is_some();
     let arm = std::env::var("CARGO_CFG_TARGET_ARCH").is_ok_and(|a| a == "aarch64");
     let rc = if store || arm { other_resources(store, arm) } else { "res/app.rc".into() };
