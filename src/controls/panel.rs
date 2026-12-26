@@ -1655,8 +1655,8 @@ mod tests {
         assert!(has(CtlAction::Toggle(TileId::LiveCaptions)));
         // What there is fills the first places.
         let order = present_first(tiles(c.state.as_ref().unwrap()));
-        let ids: Vec<TileId> = order.iter().take(5).map(|t| t.id).collect();
-        assert_eq!(ids, [TileId::Accessibility, TileId::LiveCaptions, TileId::Cast, TileId::Project, TileId::Wifi]);
+        let ids: Vec<TileId> = order.iter().take(8).map(|t| t.id).collect();
+        assert_eq!(ids, [TileId::Accessibility, TileId::LiveCaptions, TileId::Cast, TileId::Project, TileId::Focus, TileId::ScreenRecord, TileId::Media, TileId::Wifi]);
     }
 
     #[test]
