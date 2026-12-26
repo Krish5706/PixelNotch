@@ -196,6 +196,10 @@ impl Host {
         let (x, y) = (x - self.bars[i].rect.left, y - self.bars[i].rect.top);
         let part = self.bars[i].hit(x, y);
         self.set_hover(i, part);
+        if part == Some(BarHit::Trash) && self.cfg.trash_on() {
+            self.over = DragOver::default();
+            return if carried.files { DROPEFFECT_COPY } else { DROPEFFECT_NONE };
+        }
         let Some(BarHit::Task(g)) = part else {
             self.over = DragOver::default();
             return if carried.can_pin && !self.cfg.position_locked() { DROPEFFECT_LINK } else { DROPEFFECT_NONE };
@@ -238,6 +242,9 @@ impl Host {
                 {
                     log::debug("taskbar: dropped files failed to open");
                 }
+            }
+            Some(BarHit::Trash) if self.cfg.trash_on() => {
+                super::trash::recycle_files(hwnd.0 as isize, files);
             }
             _ => {
                 if self.cfg.position_locked() {

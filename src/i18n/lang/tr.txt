@@ -185,6 +185,7 @@ Duplicate	Çoğalt
 Dynamic Island and dock	Dynamic Island ve dock
 Edit step	Adımı düzenle
 Edit task text or date, Enter to save	Görevi veya tarihi düzenle, kaydetmek için Enter
+Empty Recycle Bin	Geri Dönüşüm Kutusunu boşalt
 Empty pill	Boş kapsül
 End	Sonlandır
 End task	Görevi sonlandır
@@ -551,6 +552,7 @@ Rain	Yağmur
 Ready to paste; each one is saved in your Screenshots folder too	Yapıştırmaya hazır; her biri Ekran Görüntüleri klasörünüze de kaydedilir
 Recent	Son kullanılanlar
 Recovery	Kurtarma
+Recycle Bin	Geri Dönüşüm Kutusu
 Reminder	Anımsatıcı
 Reminders	Hatırlatıcılar
 Remote Desktop	Uzak Masaüstü
@@ -598,6 +600,7 @@ Settings, notes, tasks and reminders in one file	Ayarlar, notlar, görevler ve a
 Shape	Şekil
 Short break length	Kısa mola süresi
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Recycle Bin on the floating dock	Yüzen dockta Geri Dönüşüm Kutusunu göster
 Show Windows taskbar	Windows görev çubuğunu göster
 Show Windows' taskbar	Windows görev çubuğunu göster
 Show a Join button on Meet, Teams or Zoom events	Show a Join button on Meet, Teams or Zoom events

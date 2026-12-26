@@ -71,6 +71,8 @@ pub enum MenuOf {
     More,
     /// Right click on the dock itself.
     Dock,
+    /// Right click on the Recycle Bin.
+    Trash,
     /// Right click on a tray icon whose app can't be reached.
     Tray(TrayId),
     /// The keyboard languages.

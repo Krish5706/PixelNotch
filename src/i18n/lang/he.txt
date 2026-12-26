@@ -185,6 +185,7 @@ Duplicate	שכפל
 Dynamic Island and dock	אי דינמי ותחנת עגינה
 Edit step	ערוך שלב
 Edit task text or date, Enter to save	ערוך טקסט או תאריך, Enter לשמירה
+Empty Recycle Bin	רוקן את סל המיחזור
 Empty pill	גלולה ריקה
 End	סיים
 End task	סיים משימה
@@ -551,6 +552,7 @@ Rain	גשם
 Ready to paste; each one is saved in your Screenshots folder too	מוכן להדבקה; כל אחד נשמר גם בתיקיית צילומי המסך שלך
 Recent	אחרונים
 Recovery	שחזור
+Recycle Bin	סל המיחזור
 Reminder	תזכורת
 Reminders	תזכורות
 Remote Desktop	שולחן עבודה מרוחק
@@ -598,6 +600,7 @@ Settings, notes, tasks and reminders in one file	הגדרות, פתקים, מש�
 Shape	צורה
 Short break length	אורך הפסקה קצרה
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Recycle Bin on the floating dock	הצג את סל המיחזור בעגינה הצפה
 Show Windows taskbar	הצג את שורת המשימות של Windows
 Show Windows' taskbar	הצג את שורת המשימות של Windows
 Show a Join button on Meet, Teams or Zoom events	Show a Join button on Meet, Teams or Zoom events

@@ -185,6 +185,7 @@ Duplicate	복제
 Dynamic Island and dock	다이내믹 아일랜드와 독
 Edit step	단계 편집
 Edit task text or date, Enter to save	작업 내용이나 날짜 편집, Enter로 저장
+Empty Recycle Bin	휴지통 비우기
 Empty pill	빈 캡슐
 End	끝내기
 End task	작업 끝내기
@@ -551,6 +552,7 @@ Rain	비
 Ready to paste; each one is saved in your Screenshots folder too	바로 붙여넣기 가능, 스크린샷 폴더에도 저장됩니다
 Recent	최근 항목
 Recovery	복구
+Recycle Bin	휴지통
 Reminder	미리 알림
 Reminders	알림
 Remote Desktop	원격 데스크톱
@@ -598,6 +600,7 @@ Settings, notes, tasks and reminders in one file	설정, 메모, 작업, 미리 
 Shape	모양
 Short break length	짧은 휴식 길이
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Recycle Bin on the floating dock	플로팅 독에 휴지통 표시
 Show Windows taskbar	Windows 작업 표시줄 표시
 Show Windows' taskbar	Windows 작업 표시줄 표시
 Show a Join button on Meet, Teams or Zoom events	Show a Join button on Meet, Teams or Zoom events

@@ -185,6 +185,7 @@ Duplicate	डुप्लिकेट
 Dynamic Island and dock	डायनामिक आइलैंड और डॉक
 Edit step	चरण संपादित करें
 Edit task text or date, Enter to save	कार्य या तारीख संपादित करें, सहेजने के लिए Enter दबाएं
+Empty Recycle Bin	रीसायकल बिन खाली करें
 Empty pill	खाली कैप्सूल
 End	समाप्त करें
 End task	कार्य समाप्त करें
@@ -551,6 +552,7 @@ Rain	बारिश
 Ready to paste; each one is saved in your Screenshots folder too	पेस्ट के लिए तैयार; हर एक आपके Screenshots फ़ोल्डर में भी सहेजा जाता है
 Recent	हाल के
 Recovery	पुनर्प्राप्ति
+Recycle Bin	रीसायकल बिन
 Reminder	रिमाइंडर
 Reminders	रिमाइंडर
 Remote Desktop	रिमोट डेस्कटॉप
@@ -598,6 +600,7 @@ Settings, notes, tasks and reminders in one file	सेटिंग्स, न�
 Shape	आकृति
 Short break length	छोटे ब्रेक की अवधि
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Recycle Bin on the floating dock	फ़्लोटिंग डॉक पर रीसायकल बिन दिखाएं
 Show Windows taskbar	Windows टास्कबार दिखाएँ
 Show Windows' taskbar	Windows का टास्कबार दिखाएँ
 Show a Join button on Meet, Teams or Zoom events	Show a Join button on Meet, Teams or Zoom events

@@ -185,6 +185,7 @@ Duplicate	Duplizieren
 Dynamic Island and dock	Dynamic Island und Dock
 Edit step	Schritt bearbeiten
 Edit task text or date, Enter to save	Aufgabentext oder Datum bearbeiten, Enter zum Speichern
+Empty Recycle Bin	Papierkorb leeren
 Empty pill	Leere Pille
 End	Beenden
 End task	Task beenden
@@ -551,6 +552,7 @@ Rain	Regen
 Ready to paste; each one is saved in your Screenshots folder too	Bereit zum Einfügen; jeder wird auch in deinem Screenshots-Ordner gespeichert
 Recent	Zuletzt verwendet
 Recovery	Wiederherstellung
+Recycle Bin	Papierkorb
 Reminder	Erinnerung
 Reminders	Erinnerungen
 Remote Desktop	Remotedesktop
@@ -598,6 +600,7 @@ Settings, notes, tasks and reminders in one file	Einstellungen, Notizen, Aufgabe
 Shape	Form
 Short break length	Länge der kurzen Pause
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Recycle Bin on the floating dock	Papierkorb im schwebenden Dock anzeigen
 Show Windows taskbar	Windows-Taskleiste anzeigen
 Show Windows' taskbar	Windows-Taskleiste anzeigen
 Show a Join button on Meet, Teams or Zoom events	Show a Join button on Meet, Teams or Zoom events

@@ -185,6 +185,7 @@ Duplicate	复制
 Dynamic Island and dock	灵动岛和程序坞
 Edit step	编辑步骤
 Edit task text or date, Enter to save	编辑任务内容或日期，按 Enter 保存
+Empty Recycle Bin	清空回收站
 Empty pill	空胶囊
 End	结束
 End task	结束任务
@@ -551,6 +552,7 @@ Rain	雨
 Ready to paste; each one is saved in your Screenshots folder too	可直接粘贴；每张也会保存在“屏幕截图”文件夹中
 Recent	最近
 Recovery	恢复
+Recycle Bin	回收站
 Reminder	提醒
 Reminders	提醒
 Remote Desktop	远程桌面
@@ -598,6 +600,7 @@ Settings, notes, tasks and reminders in one file	设置、笔记、任务和提�
 Shape	形状
 Short break length	短休息长度
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Recycle Bin on the floating dock	在浮动程序坞上显示回收站
 Show Windows taskbar	显示 Windows 任务栏
 Show Windows' taskbar	显示 Windows 任务栏
 Show a Join button on Meet, Teams or Zoom events	Show a Join button on Meet, Teams or Zoom events

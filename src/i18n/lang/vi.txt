@@ -185,6 +185,7 @@ Duplicate	Lặp lại
 Dynamic Island and dock	Dynamic Island và dock
 Edit step	Sửa bước
 Edit task text or date, Enter to save	Sửa nội dung hoặc ngày, nhấn Enter để lưu
+Empty Recycle Bin	Dọn sạch Thùng rác
 Empty pill	Dạng con nhộng trống
 End	Kết thúc
 End task	Kết thúc tác vụ
@@ -551,6 +552,7 @@ Rain	Mưa
 Ready to paste; each one is saved in your Screenshots folder too	Sẵn sàng để dán; mỗi ảnh cũng được lưu vào thư mục Ảnh chụp màn hình
 Recent	Gần đây
 Recovery	Khôi phục
+Recycle Bin	Thùng rác
 Reminder	Lời nhắc
 Reminders	Lời nhắc
 Remote Desktop	Máy tính từ xa
@@ -598,6 +600,7 @@ Settings, notes, tasks and reminders in one file	Cài đặt, ghi chú, tác v�
 Shape	Hình dạng
 Short break length	Thời lượng nghỉ ngắn
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Recycle Bin on the floating dock	Hiển thị Thùng rác trên dock nổi
 Show Windows taskbar	Hiện thanh tác vụ Windows
 Show Windows' taskbar	Hiện thanh tác vụ của Windows
 Show a Join button on Meet, Teams or Zoom events	Show a Join button on Meet, Teams or Zoom events

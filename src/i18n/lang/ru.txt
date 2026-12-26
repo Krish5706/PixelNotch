@@ -185,6 +185,7 @@ Duplicate	Повторяющийся
 Dynamic Island and dock	Динамический остров и док
 Edit step	Изменить шаг
 Edit task text or date, Enter to save	Измените текст или дату, Enter для сохранения
+Empty Recycle Bin	Очистить корзину
 Empty pill	Пустая капсула
 End	Завершить
 End task	Снять задачу
@@ -551,6 +552,7 @@ Rain	Дождь
 Ready to paste; each one is saved in your Screenshots folder too	Готовы для вставки; каждый также сохраняется в папке «Снимки экрана»
 Recent	Недавние
 Recovery	Восстановление
+Recycle Bin	Корзина
 Reminder	Напоминание
 Reminders	Напоминания
 Remote Desktop	Удаленный рабочий стол
@@ -598,6 +600,7 @@ Settings, notes, tasks and reminders in one file	Параметры, замет�
 Shape	Форма
 Short break length	Длительность короткого перерыва
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Recycle Bin on the floating dock	Показывать Корзину в плавающем доке
 Show Windows taskbar	Показать панель задач Windows
 Show Windows' taskbar	Показать панель задач Windows
 Show a Join button on Meet, Teams or Zoom events	Show a Join button on Meet, Teams or Zoom events

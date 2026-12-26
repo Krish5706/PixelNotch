@@ -185,6 +185,7 @@ Duplicate	Duplicar
 Dynamic Island and dock	Dynamic Island e dock
 Edit step	Editar etapa
 Edit task text or date, Enter to save	Edite o texto ou a data, Enter para salvar
+Empty Recycle Bin	Esvaziar Lixeira
 Empty pill	Pílula vazia
 End	Finalizar
 End task	Finalizar tarefa
@@ -551,6 +552,7 @@ Rain	Chuva
 Ready to paste; each one is saved in your Screenshots folder too	Prontas para colar; cada uma também é salva na sua pasta Capturas de Tela
 Recent	Recentes
 Recovery	Recuperação
+Recycle Bin	Lixeira
 Reminder	Lembrete
 Reminders	Lembretes
 Remote Desktop	Área de Trabalho Remota
@@ -598,6 +600,7 @@ Settings, notes, tasks and reminders in one file	Configurações, notas, tarefas
 Shape	Forma
 Short break length	Duração da pausa curta
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Recycle Bin on the floating dock	Mostrar Lixeira no dock flutuante
 Show Windows taskbar	Mostrar barra de tarefas do Windows
 Show Windows' taskbar	Mostrar a barra de tarefas do Windows
 Show a Join button on Meet, Teams or Zoom events	Show a Join button on Meet, Teams or Zoom events

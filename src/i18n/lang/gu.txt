@@ -185,6 +185,7 @@ Duplicate	Duplicate
 Dynamic Island and dock	Dynamic Island and dock
 Edit step	પગલું સંપાદિત કરો
 Edit task text or date, Enter to save	કાર્ય અથવા તારીખ સંપાદિત કરો, સાચવવા માટે Enter દબાવો
+Empty Recycle Bin	રિસાયકલ બિન ખાલી કરો
 Empty pill	Empty pill
 End	અંત
 End task	End task
@@ -551,6 +552,7 @@ Rain	Rain
 Ready to paste; each one is saved in your Screenshots folder too	Ready to paste; each one is saved in your Screenshots folder too
 Recent	Recent
 Recovery	Recovery
+Recycle Bin	રિસાયકલ બિન
 Reminder	Reminder
 Reminders	રિમાઇન્ડર્સ
 Remote Desktop	Remote Desktop
@@ -598,6 +600,7 @@ Settings, notes, tasks and reminders in one file	Settings, notes, tasks and remi
 Shape	આકાર
 Short break length	ટૂંકા બ્રેકની લંબાઈ
 Show 7-day summary of tasks, habits and focus time	કાર્યો, આદતો અને ફોકસ સમયનો 7-દિવસનો સારાંશ બતાવો
+Show Recycle Bin on the floating dock	ફ્લોટિંગ ડોક પર રિસાયકલ બિન બતાવો
 Show Windows taskbar	Show Windows taskbar
 Show Windows' taskbar	Show Windows' taskbar
 Show a Join button on Meet, Teams or Zoom events	Meet, Teams અથવા Zoom ઇવેન્ટ્સ પર Join બટન બતાવો

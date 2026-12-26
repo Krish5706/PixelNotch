@@ -37,6 +37,7 @@ pub mod pins;
 mod relaunch;
 pub mod tasks;
 pub mod tip;
+mod trash;
 pub mod tray;
 mod traybar;
 mod tuck;
@@ -72,7 +73,7 @@ use windows::core::w;
 
 use crate::config::{BatteryOpens, Config, TaskbarCfg, Theme};
 use crate::controls::system::send_keys;
-use crate::events::{AppEvent, EventSender, WM_APP_ANIM_DONE, WM_APP_APPBAR, WM_APP_NET, WM_APP_NUMBER, WM_APP_PINS, WM_APP_TASKS};
+use crate::events::{AppEvent, EventSender, WM_APP_ANIM_DONE, WM_APP_APPBAR, WM_APP_NET, WM_APP_NUMBER, WM_APP_PINS, WM_APP_TASKS, WM_APP_TRASH};
 use windows::Win32::UI::Shell::ABN_POSCHANGED;
 use crate::layout::RectI;
 use crate::log;
@@ -232,6 +233,7 @@ enum RightMenu {
     WinX,
     Task(usize),
     Tray(usize),
+    Trash,
     NetSpeed,
     Nothing,
     Dock,
@@ -242,6 +244,7 @@ fn right_menu(hit: Option<BarHit>, control_center: bool) -> RightMenu {
         Some(BarHit::Start) => RightMenu::WinX,
         Some(BarHit::Task(g)) => RightMenu::Task(g),
         Some(BarHit::Tray(k)) => RightMenu::Tray(k),
+        Some(BarHit::Trash) => RightMenu::Trash,
         Some(BarHit::Net) if control_center => RightMenu::NetSpeed,
         Some(BarHit::More) => RightMenu::Nothing,
         _ => RightMenu::Dock,
@@ -355,6 +358,10 @@ struct Host {
     over: drop::DragOver,
     /// Win+1 to 9, while ours replaces Windows' taskbar.
     number_keys: Option<numkeys::NumberKeys>,
+    /// Recycle Bin shell watch, state and cached icon.
+    trash_watch: Option<trash::Watch>,
+    trash_full: bool,
+    trash_icon: Option<windows::Win32::Graphics::Direct2D::ID2D1Bitmap1>,
 }
 
 /// Runs `f` on the host unless it is already running; `None` when busy.
@@ -618,6 +625,9 @@ impl Host {
             flyout_press: None,
             over: drop::DragOver::default(),
             number_keys: None,
+            trash_watch: None,
+            trash_full: false,
+            trash_icon: None,
         };
         if mode == Mode::Real {
             // The watchdog first: from the moment Windows' bar is hidden,
@@ -650,6 +660,7 @@ impl Host {
         h.arm_clock();
         h.arm_live_speed();
         h.watch_power();
+        h.watch_trash();
         Some(h)
     }
 
@@ -723,6 +734,39 @@ impl Host {
         self.watch_power();
         self.watch_tasks();
         self.place_tray();
+        self.watch_trash();
+    }
+
+    fn watch_trash(&mut self) {
+        self.trash_watch = None;
+        if !self.cfg.trash_on() {
+            self.trash_icon = None;
+            return;
+        }
+        if let Some(b) = self.bars.first() {
+            self.trash_watch = trash::Watch::start(b.hwnd);
+            if self.trash_icon.is_none() {
+                let px = icons::native_icon_px(22.0 * self.cfg.icons / 100.0, b.monitor.scale);
+                self.trash_icon = trash::icon_bitmap(&self.dev, self.trash_full, px);
+            }
+            trash::refresh_async(b.hwnd.0 as isize);
+        }
+    }
+
+    fn on_trash_msg(&mut self, hwnd: HWND, wp: WPARAM, lp: LPARAM) {
+        if wp.0 == 1 {
+            let full = lp.0 != 0;
+            let changed = full != self.trash_full || self.trash_icon.is_none();
+            self.trash_full = full;
+            if changed {
+                let scale = self.bars.first().map(|b| b.monitor.scale).unwrap_or(1.0);
+                let px = icons::native_icon_px(22.0 * self.cfg.icons / 100.0, scale);
+                self.trash_icon = trash::icon_bitmap(&self.dev, full, px);
+                self.redraw_all();
+            }
+        } else if self.cfg.trash_on() {
+            trash::refresh_async(hwnd.0 as isize);
+        }
     }
 
     fn add_bars(&mut self, mons: Vec<MonitorInfo>) {
@@ -869,6 +913,7 @@ impl Host {
             tasks,
             tray,
             chevron,
+            trash: self.cfg.trash_on().then(|| self.trash_icon.clone()),
             desktop: self.cfg.desktop,
             desktop_line: self.cfg.desktop_line,
         }.with_tray(self.bar_has_tray(i))
@@ -1386,6 +1431,7 @@ pub(super) fn lang_watch_needed(places: &[Place]) -> bool {
             WM_APP_NUMBER => self.on_number(wp.0, lp.0 != 0),
             WM_APP_PINS => self.on_windows_pins(),
             WM_APP_NET => self.on_net_changed(),
+            WM_APP_TRASH => self.on_trash_msg(hwnd, wp, lp),
             WM_TIMER if wp.0 == TIMER_NET => self.on_speed_timer(),
             WM_TIMER if wp.0 == TIMER_NET_LIVE => self.on_live_timer(),
             // The end of a drag isn't a click.
@@ -1474,6 +1520,7 @@ pub(super) fn lang_watch_needed(places: &[Place]) -> bool {
                     }
                     Some(BarHit::More) => self.more_menu(i),
                     Some(BarHit::Lang) => self.lang_menu(i),
+                    Some(BarHit::Trash) => trash::open(),
                     Some(BarHit::Net) if !self.cfg.control_center_on() => self.toggle_speed(i),
                     Some(BarHit::Start) if self.start_was_open => winwatch::close_start(),
                     Some(BarHit::Search) if self.search_was_open => winwatch::close_search(),
@@ -1498,6 +1545,7 @@ pub(super) fn lang_watch_needed(places: &[Place]) -> bool {
                     RightMenu::WinX => send_keys(&WIN_X),
                     RightMenu::Task(g) => self.task_menu(i, g),
                     RightMenu::Tray(k) => self.click_tray(i, k, msg),
+                    RightMenu::Trash => self.trash_menu(i),
                     RightMenu::NetSpeed => self.toggle_speed(i),
                     RightMenu::Nothing => {}
                     RightMenu::Dock => self.dock_menu(i, x, y),
@@ -1612,7 +1660,7 @@ fn click(h: BarHit, tx: &EventSender, battery: BatteryOpens, quick_was_open: boo
             BatteryOpens::Island => tx.send(AppEvent::OpenControls),
             BatteryOpens::Windows => quick::toggle(quick_was_open),
         },
-        BarHit::Task(_) | BarHit::More | BarHit::Tray(_) | BarHit::Chevron | BarHit::Lang => {}
+        BarHit::Task(_) | BarHit::More | BarHit::Tray(_) | BarHit::Chevron | BarHit::Lang | BarHit::Trash => {}
     }
 }
 

@@ -185,6 +185,7 @@ Duplicate
 Dynamic Island and dock
 Edit step
 Edit task text or date, Enter to save
+Empty Recycle Bin
 Empty pill
 End
 End task
@@ -551,6 +552,7 @@ Rain
 Ready to paste; each one is saved in your Screenshots folder too
 Recent
 Recovery
+Recycle Bin
 Reminder
 Reminders
 Remote Desktop
@@ -598,6 +600,7 @@ Settings, notes, tasks and reminders in one file
 Shape
 Short break length
 Show 7-day summary of tasks, habits and focus time
+Show Recycle Bin on the floating dock
 Show Windows taskbar
 Show Windows' taskbar
 Show a Join button on Meet, Teams or Zoom events

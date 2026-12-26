@@ -185,6 +185,7 @@ Duplicate	Dupliquer
 Dynamic Island and dock	Dynamic Island et dock
 Edit step	Modifier l'étape
 Edit task text or date, Enter to save	Modifier le texte ou la date, Entrée pour enregistrer
+Empty Recycle Bin	Vider la Corbeille
 Empty pill	Pilule vide
 End	Terminer
 End task	Fin de tâche
@@ -551,6 +552,7 @@ Rain	Pluie
 Ready to paste; each one is saved in your Screenshots folder too	Prêtes à coller ; chacune est aussi enregistrée dans votre dossier Captures d'écran
 Recent	Récents
 Recovery	Récupération
+Recycle Bin	Corbeille
 Reminder	Rappel
 Reminders	Rappels
 Remote Desktop	Bureau à distance
@@ -598,6 +600,7 @@ Settings, notes, tasks and reminders in one file	Paramètres, notes, tâches et 
 Shape	Forme
 Short break length	Durée de la pause courte
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Recycle Bin on the floating dock	Afficher la Corbeille dans le dock flottant
 Show Windows taskbar	Afficher la barre des tâches Windows
 Show Windows' taskbar	Afficher la barre des tâches Windows
 Show a Join button on Meet, Teams or Zoom events	Show a Join button on Meet, Teams or Zoom events

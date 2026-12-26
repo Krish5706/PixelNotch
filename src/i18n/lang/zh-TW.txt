@@ -185,6 +185,7 @@ Duplicate	複製
 Dynamic Island and dock	靈動島和工作列
 Edit step	編輯步驟
 Edit task text or date, Enter to save	編輯任務文字或日期，按 Enter 儲存
+Empty Recycle Bin	清空資源回收筒
 Empty pill	空膠囊
 End	結束
 End task	結束任務
@@ -551,6 +552,7 @@ Rain	雨
 Ready to paste; each one is saved in your Screenshots folder too	可直接貼上；每張也會儲存在“螢幕截圖”資料夾中
 Recent	最近
 Recovery	復原
+Recycle Bin	資源回收筒
 Reminder	提醒
 Reminders	提醒
 Remote Desktop	遠端桌面
@@ -598,6 +600,7 @@ Settings, notes, tasks and reminders in one file	設定、筆記、任務和提�
 Shape	形狀
 Short break length	短休息長度
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Recycle Bin on the floating dock	在浮動 Dock 上顯示資源回收筒
 Show Windows taskbar	顯示 Windows 工作列
 Show Windows' taskbar	顯示 Windows 工作列
 Show a Join button on Meet, Teams or Zoom events	Show a Join button on Meet, Teams or Zoom events

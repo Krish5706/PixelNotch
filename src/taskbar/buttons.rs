@@ -290,6 +290,8 @@ pub(super) enum MenuCmd {
     Run(TrayCommand),
     SetAutohide(bool),
     SetDockLock(bool),
+    OpenTrash,
+    EmptyTrash,
     /// Start this program (one already running then shows itself).
     Start(String),
     /// Type with this keyboard layout.
@@ -730,6 +732,15 @@ impl Host {
     /// Right click on the dock itself, at (`x`, `y`) in bar `i` (client px).
     /// PixelNotch's own commands are here as well as on the tray icon, so the
     /// icon can be hidden without losing Settings, Pause, Restart and Quit.
+    pub(super) fn trash_menu(&mut self, i: usize) {
+        let items = vec![
+            MenuItem::item(tr("Open").into(), Some('\u{E8E5}'), None, false, MenuCmd::OpenTrash),
+            MenuItem::item(tr("Empty Recycle Bin").into(), Some('\u{E74D}'), None, false, MenuCmd::EmptyTrash),
+        ];
+        let anchor = self.bars[i].part_on_screen(BarHit::Trash);
+        self.toggle_menu(i, MenuOf::Trash, items, anchor, flyout::MENU_W);
+    }
+
     pub(super) fn dock_menu(&mut self, i: usize, x: i32, y: i32) {
         let hides = self.cfg.hiding() != BarHide::Off;
         let update = matches!(crate::update::status(), crate::update::Status::Ready(_));
@@ -858,6 +869,12 @@ impl Host {
             MenuCmd::Start(exe) => crate::controls::system::open(&exe),
             MenuCmd::SetAutohide(on) => self.save("autohide", if on { "true" } else { "false" }),
             MenuCmd::SetDockLock(locked) => self.save("lock", if locked { "true" } else { "false" }),
+            MenuCmd::OpenTrash => super::trash::open(),
+            MenuCmd::EmptyTrash => {
+                if let Some(b) = self.bars.get(i) {
+                    super::trash::empty(b.hwnd.0 as isize);
+                }
+            }
             MenuCmd::Language(hkl) => {
                 lang::switch_to(self.lang_target, hkl);
                 // The app takes it a moment later; the label follows then.

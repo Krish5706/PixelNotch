@@ -146,6 +146,8 @@ pub enum BarHit {
     Quick,
     Battery,
     Clock,
+    /// The Recycle Bin cell, before Show desktop.
+    Trash,
     /// The strip that shows the desktop.
     Desktop,
 }
@@ -225,6 +227,8 @@ pub struct BarScene {
     /// The "^" button when icons are kept off the dock: whether its
     /// flyout is open.
     pub chevron: Option<bool>,
+    /// With the Recycle Bin cell before Show desktop.
+    pub trash: Option<Option<ID2D1Bitmap1>>,
     /// With the "Show desktop" strip at the end.
     pub desktop: bool,
     /// Its short line; without it the strip shows only under the pointer.
@@ -245,6 +249,7 @@ impl BarScene {
             self.net_rates = None;
             self.sound = None;
             self.quick = false;
+            self.trash = None;
             self.desktop = false;
             self.desktop_line = false;
         }
@@ -781,6 +786,7 @@ impl Bar {
             quick: scene.quick,
             battery: scene.battery.is_some(),
             clock: scene.clock.is_some(),
+            trash: scene.trash.is_some(),
             desktop: scene.desktop,
             status_order: self.status_order,
         };
@@ -978,6 +984,7 @@ pub(super) fn hits_of(p: &DockParts) -> Vec<(RectF, BarHit)> {
     v.extend(p.lang.map(|r| (r, BarHit::Lang)));
     v.extend(p.battery.map(|r| (r, BarHit::Battery)));
     v.extend(p.clock.map(|r| (r, BarHit::Clock)));
+    v.extend(p.trash.map(|r| (r, BarHit::Trash)));
     v.extend(p.desktop.map(|r| (to_the_end(r), BarHit::Desktop)));
     v
 }
@@ -1129,6 +1136,12 @@ fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &BarScene, look
     }
     if let (Some(cell), Some(now)) = (parts.clock, &scene.clock) {
         clock(p, cell, theme, now, look.icons);
+    }
+    if let (Some(cell), Some(icon)) = (parts.trash, &scene.trash) {
+        match icon {
+            Some(bmp) => p.crisp_image(bmp, cell),
+            None => p.icon('\u{E74D}', cell, MIC_ICON * look.icons, theme.text),
+        }
     }
     if let Some(cell) = parts.desktop.filter(|_| scene.desktop_line) {
         p.round_rect(desktop_mark(cell, side), 1.0, faint);
@@ -1522,7 +1535,7 @@ mod tests {
             lang: Some(super::super::lang::LangLabel { lang: "ZHO".into(), region: "CN".into() }),
             battery: Some((80, true)), net: Some(Net::Wired), net_rates: Some((1.0, 2.0)),
             sound: Some(Sound::of(0.5, false)), quick: true, tray: vec![None], chevron: Some(false),
-            desktop: true, desktop_line: true,
+            trash: None, desktop: true, desktop_line: true,
             tasks: vec![TaskCell { icon: None, large: None, running: true, active: false, flashing: false, badge: None }],
         };
         let main = make().with_tray(true);
@@ -1746,6 +1759,7 @@ mod tests {
                 tasks,
                 tray: Vec::new(),
                 chevron: Some(false),
+                trash: None,
                 desktop: true,
                 desktop_line: true,
             };

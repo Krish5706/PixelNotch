@@ -185,6 +185,7 @@ Duplicate	複製
 Dynamic Island and dock	Dynamic Island とドック
 Edit step	ステップを編集
 Edit task text or date, Enter to save	タスクや日付を編集し、Enterで保存
+Empty Recycle Bin	ごみ箱を空にする
 Empty pill	空のピル
 End	終了
 End task	タスクの終了
@@ -551,6 +552,7 @@ Rain	雨
 Ready to paste; each one is saved in your Screenshots folder too	すぐに貼り付け可能。スクリーンショット フォルダーにも保存されます
 Recent	最近
 Recovery	回復
+Recycle Bin	ごみ箱
 Reminder	リマインダー
 Reminders	リマインダー
 Remote Desktop	リモート デスクトップ
@@ -598,6 +600,7 @@ Settings, notes, tasks and reminders in one file	設定、メモ、タスク、�
 Shape	形状
 Short break length	小休憩の長さ
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Recycle Bin on the floating dock	フローティングドックにごみ箱を表示
 Show Windows taskbar	Windows タスクバーを表示
 Show Windows' taskbar	Windows のタスクバーを表示
 Show a Join button on Meet, Teams or Zoom events	Show a Join button on Meet, Teams or Zoom events
