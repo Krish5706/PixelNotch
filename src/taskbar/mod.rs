@@ -1447,7 +1447,7 @@ impl Host {
                         let anchor = self.bars[i].part_on_screen(h);
                         if self.bar_groups(i).get(g).is_some_and(|gr| gr.windows.is_empty()) {
                             self.bars[i].trigger_bounce(g);
-                            self.bars[i].draw_lens(&self.dev, &self.text, self.cfg.theme());
+                            self.bars[i].draw_lens(&self.dev, &self.text, &self.theme);
                         }
                         self.click_task(i, g, anchor);
                     }

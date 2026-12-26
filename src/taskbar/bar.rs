@@ -837,9 +837,6 @@ impl Bar {
             let t = at.elapsed().as_secs_f32() / 0.45;
             (t < 1.0).then_some((idx, -((t * std::f32::consts::TAU).sin().abs() * (1.0 - t) * 10.0)))
         });
-        if bounce.is_none() {
-            self.bounce = None;
-        }
         let look = Look { theme, side: self.side, lens: self.lens, hair: 1.0 / s, icons: self.icons, growth: self.growth, liquid_glass: self.liquid_glass, bounce, radius: self.radius_dip() };
         let res = draw_on(self.visual.content_surface(), &dev.dwrite, text, theme, s, |p| paint(p, &self.parts, body, scene, &look));
         if let Err(e) = res {
