@@ -256,6 +256,7 @@ Heavy rain	大雨
 Hidden	隐藏
 Hidden (password). Click to copy it again.	已隐藏（密码）。单击可再次复制。
 Hidden on screen and encrypted for your Windows account	在屏幕上隐藏，并针对你的 Windows 帐户加密
+Hide	隐藏
 Hide in fullscreen	全屏时隐藏
 Hide paused	隐藏已暂停
 Hide the dock	隐藏程序坞
@@ -318,6 +319,7 @@ Language	语言
 Language and region	语言和区域
 Last: {}	上次：{}
 Last: {} · {}	上次：{} · {}
+Launchpad	启动台
 Left	左侧
 Length	长度
 LibreOffice couldn't convert that file	LibreOffice 无法转换该文件
@@ -330,6 +332,7 @@ Liquid glass	Liquid glass
 List	列表
 Live captions	实时辅助字幕
 Loading controls…	正在加载控件…
+Loading...	正在加载...
 Local Security Policy	本地安全策略
 Location	位置
 Lock dock	锁定程序坞
@@ -411,6 +414,7 @@ No date	无日期
 No habits yet	暂无习惯
 No lyrics for this track	此曲目没有歌词
 No matches	无匹配项
+No matching apps	没有匹配的应用
 No more fit	已满
 No networks found	未找到网络
 No output device	没有输出设备
@@ -512,6 +516,7 @@ Permission wasn't given	未获得许可
 Photos	照片
 Pick an area or a window, from any app	在任何应用中选择区域或窗口
 Pick any pixel on screen to copy #RRGGBB	Pick any pixel on screen to copy #RRGGBB
+Pin	固定
 Pin to taskbar	固定到任务栏
 Pinned	已固定
 Pinned items are always kept	已固定的项目始终保留
@@ -591,6 +596,7 @@ Screenshot key	截图快捷键
 Screenshot taken	已截图
 Scroll over the dock to turn the volume	在程序坞上滚动以调节音量
 Search	搜索
+Search apps...	搜索应用...
 Search key	搜索快捷键
 Search on the dock	程序坞上的搜索
 Search the web for “{}”	在网上搜索“{}”
@@ -607,6 +613,7 @@ Settings, notes, tasks and reminders in one file	设置、笔记、任务和提�
 Shape	形状
 Short break length	短休息长度
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Launchpad app drawer button after Start	在开始按钮后显示启动台按钮
 Show Recycle Bin on the floating dock	在浮动程序坞上显示回收站
 Show Windows taskbar	显示 Windows 任务栏
 Show Windows' taskbar	显示 Windows 任务栏

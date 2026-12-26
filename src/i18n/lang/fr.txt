@@ -256,6 +256,7 @@ Heavy rain	Fortes pluies
 Hidden	Masqué
 Hidden (password). Click to copy it again.	Masqué (mot de passe). Cliquez pour le recopier.
 Hidden on screen and encrypted for your Windows account	Masqués à l'écran et chiffrés pour votre compte Windows
+Hide	Masquer
 Hide in fullscreen	Masquer en plein écran
 Hide paused	Masquer en pause
 Hide the dock	Masquer le dock
@@ -318,6 +319,7 @@ Language	Langue
 Language and region	Langue et région
 Last: {}	Dernier : {}
 Last: {} · {}	Dernier : {} · {}
+Launchpad	Launchpad
 Left	Gauche
 Length	Longueur
 LibreOffice couldn't convert that file	LibreOffice n'a pas pu convertir ce fichier
@@ -330,6 +332,7 @@ Liquid glass	Liquid glass
 List	Liste
 Live captions	Sous-titres en direct
 Loading controls…	Chargement des contrôles…
+Loading...	Chargement...
 Local Security Policy	Stratégie de sécurité locale
 Location	Localisation
 Lock dock	Verrouiller le dock
@@ -411,6 +414,7 @@ No date	Sans date
 No habits yet	Aucune habitude pour le moment
 No lyrics for this track	Pas de paroles pour ce titre
 No matches	Aucun résultat
+No matching apps	Aucune app correspondante
 No more fit	Plus de place
 No networks found	Aucun réseau trouvé
 No output device	Aucun périphérique de sortie
@@ -512,6 +516,7 @@ Permission wasn't given	Autorisation refusée
 Photos	Photos
 Pick an area or a window, from any app	Choisissez une zone ou une fenêtre, depuis n'importe quelle application
 Pick any pixel on screen to copy #RRGGBB	Pick any pixel on screen to copy #RRGGBB
+Pin	Épingler
 Pin to taskbar	Épingler à la barre des tâches
 Pinned	Épinglés
 Pinned items are always kept	Les éléments épinglés sont toujours conservés
@@ -591,6 +596,7 @@ Screenshot key	Touche de capture
 Screenshot taken	Capture effectuée
 Scroll over the dock to turn the volume	Faites défiler sur le dock pour régler le volume
 Search	Recherche
+Search apps...	Rechercher des apps...
 Search key	Touche de recherche
 Search on the dock	Recherche sur le dock
 Search the web for “{}”	Rechercher « {} » sur le web
@@ -607,6 +613,7 @@ Settings, notes, tasks and reminders in one file	Paramètres, notes, tâches et 
 Shape	Forme
 Short break length	Durée de la pause courte
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Launchpad app drawer button after Start	Afficher le bouton Launchpad après Démarrer
 Show Recycle Bin on the floating dock	Afficher la Corbeille dans le dock flottant
 Show Windows taskbar	Afficher la barre des tâches Windows
 Show Windows' taskbar	Afficher la barre des tâches Windows

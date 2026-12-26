@@ -256,6 +256,7 @@ Heavy rain
 Hidden
 Hidden (password). Click to copy it again.
 Hidden on screen and encrypted for your Windows account
+Hide
 Hide in fullscreen
 Hide paused
 Hide the dock
@@ -318,6 +319,7 @@ Language
 Language and region
 Last: {}
 Last: {} · {}
+Launchpad
 Left
 Length
 LibreOffice couldn't convert that file
@@ -330,6 +332,7 @@ Liquid glass
 List
 Live captions
 Loading controls…
+Loading...
 Local Security Policy
 Location
 Lock dock
@@ -411,6 +414,7 @@ No date
 No habits yet
 No lyrics for this track
 No matches
+No matching apps
 No more fit
 No networks found
 No output device
@@ -512,6 +516,7 @@ Permission wasn't given
 Photos
 Pick an area or a window, from any app
 Pick any pixel on screen to copy #RRGGBB
+Pin
 Pin to taskbar
 Pinned
 Pinned items are always kept
@@ -591,6 +596,7 @@ Screenshot key
 Screenshot taken
 Scroll over the dock to turn the volume
 Search
+Search apps...
 Search key
 Search on the dock
 Search the web for “{}”
@@ -607,6 +613,7 @@ Settings, notes, tasks and reminders in one file
 Shape
 Short break length
 Show 7-day summary of tasks, habits and focus time
+Show Launchpad app drawer button after Start
 Show Recycle Bin on the floating dock
 Show Windows taskbar
 Show Windows' taskbar

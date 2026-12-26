@@ -26,6 +26,7 @@ pub mod geometry;
 pub mod hide;
 pub mod icons;
 pub mod jumplist;
+mod launchpad;
 pub mod layout;
 pub mod lang;
 pub mod lens;
@@ -75,7 +76,7 @@ use windows::core::w;
 
 use crate::config::{BatteryOpens, Config, TaskbarCfg, Theme};
 use crate::controls::system::send_keys;
-use crate::events::{AppEvent, EventSender, WM_APP_ANIM_DONE, WM_APP_APPBAR, WM_APP_NET, WM_APP_NUMBER, WM_APP_PINS, WM_APP_STACK, WM_APP_TASKS, WM_APP_TRASH};
+use crate::events::{AppEvent, EventSender, WM_APP_ANIM_DONE, WM_APP_APPBAR, WM_APP_LAUNCHPAD, WM_APP_NET, WM_APP_NUMBER, WM_APP_PINS, WM_APP_STACK, WM_APP_TASKS, WM_APP_TRASH};
 use windows::Win32::UI::Shell::ABN_POSCHANGED;
 use crate::layout::RectI;
 use crate::log;
@@ -367,6 +368,8 @@ struct Host {
     /// Active folder-stack request sequence and anchor (bar index, screen rect).
     stack_seq: usize,
     stack_anchor: Option<(usize, RectI)>,
+    /// Open Launchpad applications panel (None when closed).
+    launchpad: Option<launchpad::Launchpad>,
 }
 
 /// Runs `f` on the host unless it is already running; `None` when busy.
@@ -635,6 +638,7 @@ impl Host {
             trash_icon: None,
             stack_seq: 0,
             stack_anchor: None,
+            launchpad: None,
         };
         if mode == Mode::Real {
             // The watchdog first: from the moment Windows' bar is hidden,
@@ -819,6 +823,62 @@ impl Host {
         self.toggle_menu(i, flyout::MenuOf::Stack(folder), menu_items, Some(anchor), flyout::MENU_W);
     }
 
+    fn toggle_launchpad(&mut self, i: usize) {
+        if self.launchpad.is_some() {
+            self.launchpad = None;
+            return;
+        }
+        if !self.cfg.launchpad_on() {
+            return;
+        }
+        self.close_flyout();
+        self.close_peek();
+        let Some(b) = self.bars.get(i) else { return };
+        let Some(anchor) = b.part_on_screen(BarHit::Launchpad) else { return };
+        match launchpad::Launchpad::open(&self.dev, &self.text, &self.theme, i, anchor, &b.monitor, self.side, b.hwnd) {
+            Ok(lp) => self.launchpad = Some(lp),
+            Err(e) => log::debug(&format!("taskbar: launchpad failed: {e}")),
+        }
+    }
+
+    fn on_launchpad_msg(&mut self, wp: usize, lp: isize) {
+        match wp {
+            0 => self.launchpad = None,
+            1 => {
+                if lp != 0 {
+                    let apps = *unsafe { Box::from_raw(lp as *mut Vec<crate::search::AppItem>) };
+                    if let Some(panel) = &mut self.launchpad {
+                        panel.set_apps(apps, &self.dev, &self.text, &self.theme);
+                    }
+                }
+            }
+            2 => {
+                if let Some((msg, w, l)) = launchpad::take_input_msg()
+                    && let Some(panel) = &mut self.launchpad
+                {
+                    match panel.handle_input(msg, w, l, &self.dev, &self.text, &self.theme) {
+                        launchpad::LaunchpadEvent::None => {}
+                        launchpad::LaunchpadEvent::Close => self.launchpad = None,
+                        launchpad::LaunchpadEvent::Launch(id) => {
+                            self.launchpad = None;
+                            stacks::open_path(&format!("shell:AppsFolder\\{id}"));
+                        }
+                        launchpad::LaunchpadEvent::Pin(id) => {
+                            let entry = format!("shell:AppsFolder\\{id}");
+                            let list = self.cfg.pinned.clone().unwrap_or_default();
+                            let new = pins::pinned_with(&list, &entry);
+                            if new != list {
+                                self.set_pinned(new);
+                            }
+                            self.launchpad = None;
+                        }
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+
     fn add_bars(&mut self, mons: Vec<MonitorInfo>) {
         for m in mons {
             match Bar::new(&self.dev, &m, &self.cfg, self.side) {
@@ -986,6 +1046,7 @@ impl Host {
             clock: self.cfg.clock.then(|| if self.side.is_vertical() { clock::clock_text_short() } else { clock::clock_text() }),
             accent: self.theme.accent,
             hover: self.hover.filter(|(h, _)| *h == hwnd.0 as isize).map(|(_, p)| p),
+            launchpad: self.cfg.launchpad_on(),
             search: self.cfg.search,
             mic: self.mic_button(),
             lang: self.lang.clone(),
@@ -1520,6 +1581,7 @@ pub(super) fn lang_watch_needed(places: &[Place]) -> bool {
             WM_APP_NET => self.on_net_changed(),
             WM_APP_TRASH => self.on_trash_msg(hwnd, wp, lp),
             WM_APP_STACK => self.on_stack_ready(wp.0, lp.0),
+            WM_APP_LAUNCHPAD => self.on_launchpad_msg(wp.0, lp.0),
             WM_TIMER if wp.0 == TIMER_NET => self.on_speed_timer(),
             WM_TIMER if wp.0 == TIMER_NET_LIVE => self.on_live_timer(),
             // The end of a drag isn't a click.
@@ -1616,6 +1678,7 @@ pub(super) fn lang_watch_needed(places: &[Place]) -> bool {
                     Some(BarHit::Trash) => trash::open(),
                     Some(BarHit::Net) if !self.cfg.control_center_on() => self.toggle_speed(i),
                     Some(BarHit::Start) if self.start_was_open => winwatch::close_start(),
+                    Some(BarHit::Launchpad) => self.toggle_launchpad(i),
                     Some(BarHit::Search) if self.search_was_open => winwatch::close_search(),
                     Some(h) => click(h, &self.tx, self.cfg.battery, self.quick_was_open),
                     None => {}
@@ -1753,7 +1816,7 @@ fn click(h: BarHit, tx: &EventSender, battery: BatteryOpens, quick_was_open: boo
             BatteryOpens::Island => tx.send(AppEvent::OpenControls),
             BatteryOpens::Windows => quick::toggle(quick_was_open),
         },
-        BarHit::Task(_) | BarHit::More | BarHit::Tray(_) | BarHit::Chevron | BarHit::Lang | BarHit::MinThumb(_) | BarHit::Trash => {}
+        BarHit::Task(_) | BarHit::More | BarHit::Tray(_) | BarHit::Chevron | BarHit::Lang | BarHit::MinThumb(_) | BarHit::Trash | BarHit::Launchpad => {}
     }
 }
 

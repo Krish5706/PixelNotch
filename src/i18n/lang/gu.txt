@@ -256,6 +256,7 @@ Heavy rain	Heavy rain
 Hidden	Hidden
 Hidden (password). Click to copy it again.	Hidden (password). Click to copy it again.
 Hidden on screen and encrypted for your Windows account	Hidden on screen and encrypted for your Windows account
+Hide	છુપાવો
 Hide in fullscreen	Hide in fullscreen
 Hide paused	રોકેલી છુપાવો
 Hide the dock	Hide the dock
@@ -318,6 +319,7 @@ Language	ભાષા
 Language and region	Language and region
 Last: {}	છેલ્લું: {}
 Last: {} · {}	છેલ્લું: {} · {}
+Launchpad	લોન્ચપેડ
 Left	ડાબું
 Length	લંબાઈ
 LibreOffice couldn't convert that file	LibreOffice couldn't convert that file
@@ -330,6 +332,7 @@ Liquid glass	Liquid glass
 List	લિસ્ટ
 Live captions	Live captions
 Loading controls…	Loading controls…
+Loading...	લોડ થઈ રહ્યું છે...
 Local Security Policy	Local Security Policy
 Location	Location
 Lock dock	ડોક લૉક કરો
@@ -411,6 +414,7 @@ No date	તારીખ નથી
 No habits yet	હજુ સુધી કોઈ આદત નથી
 No lyrics for this track	આ ટ્રેક માટે કોઈ ગીતના બોલ નથી
 No matches	No matches
+No matching apps	કોઈ મેળ ખાતી એપ નથી
 No more fit	No more fit
 No networks found	No networks found
 No output device	No output device
@@ -512,6 +516,7 @@ Permission wasn't given	Permission wasn't given
 Photos	Photos
 Pick an area or a window, from any app	Pick an area or a window, from any app
 Pick any pixel on screen to copy #RRGGBB	#RRGGBB કૉપિ કરવા માટે સ્ક્રીન પર કોઈપણ પિક્સેલ પસંદ કરો
+Pin	પિન કરો
 Pin to taskbar	Pin to taskbar
 Pinned	Pinned
 Pinned items are always kept	Pinned items are always kept
@@ -591,6 +596,7 @@ Screenshot key	Screenshot key
 Screenshot taken	સ્ક્રીનશોટ લેવાયો
 Scroll over the dock to turn the volume	Scroll over the dock to turn the volume
 Search	શોધો
+Search apps...	એપ્સ શોધો...
 Search key	Search key
 Search on the dock	Search on the dock
 Search the web for “{}”	Search the web for “{}”
@@ -607,6 +613,7 @@ Settings, notes, tasks and reminders in one file	Settings, notes, tasks and remi
 Shape	આકાર
 Short break length	ટૂંકા બ્રેકની લંબાઈ
 Show 7-day summary of tasks, habits and focus time	કાર્યો, આદતો અને ફોકસ સમયનો 7-દિવસનો સારાંશ બતાવો
+Show Launchpad app drawer button after Start	સ્ટાર્ટ પછી લોન્ચપેડ એપ બટન બતાવો
 Show Recycle Bin on the floating dock	ફ્લોટિંગ ડોક પર રિસાયકલ બિન બતાવો
 Show Windows taskbar	Show Windows taskbar
 Show Windows' taskbar	Show Windows' taskbar

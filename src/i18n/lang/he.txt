@@ -256,6 +256,7 @@ Heavy rain	גשם כבד
 Hidden	מוסתר
 Hidden (password). Click to copy it again.	מוסתר (סיסמה). לחץ כדי להעתיק שוב.
 Hidden on screen and encrypted for your Windows account	מוסתרים במסך ומוצפנים עבור חשבון Windows שלך
+Hide	הסתר
 Hide in fullscreen	הסתר במסך מלא
 Hide paused	הסתר מושהים
 Hide the dock	הסתר את תחנת העגינה
@@ -318,6 +319,7 @@ Language	שפה
 Language and region	שפה ואזור
 Last: {}	אחרון: {}
 Last: {} · {}	אחרון: {} · {}
+Launchpad	משטח ההפעלה
 Left	שמאל
 Length	אורך
 LibreOffice couldn't convert that file	LibreOffice לא הצליח להמיר את הקובץ
@@ -330,6 +332,7 @@ Liquid glass	Liquid glass
 List	רשימה
 Live captions	כתוביות חיות
 Loading controls…	טוען פקדים…
+Loading...	טוען...
 Local Security Policy	מדיניות אבטחה מקומית
 Location	מיקום
 Lock dock	נעל עגינה
@@ -411,6 +414,7 @@ No date	ללא תאריך
 No habits yet	אין הרגלים עדיין
 No lyrics for this track	אין מילים לשיר הזה
 No matches	אין תוצאות
+No matching apps	אין אפליקציות תואמות
 No more fit	אין מקום ליותר
 No networks found	לא נמצאו רשתות
 No output device	אין התקן פלט
@@ -512,6 +516,7 @@ Permission wasn't given	ההרשאה לא ניתנה
 Photos	תמונות
 Pick an area or a window, from any app	בחר אזור או חלון, מכל יישום
 Pick any pixel on screen to copy #RRGGBB	Pick any pixel on screen to copy #RRGGBB
+Pin	הצמד
 Pin to taskbar	הצמד לשורת המשימות
 Pinned	מוצמד
 Pinned items are always kept	פריטים מוצמדים נשמרים תמיד
@@ -591,6 +596,7 @@ Screenshot key	מקש צילום מסך
 Screenshot taken	צילום המסך בוצע
 Scroll over the dock to turn the volume	גלול מעל תחנת העגינה כדי לשנות את עוצמת הקול
 Search	חיפוש
+Search apps...	חפש אפליקציות...
 Search key	מקש חיפוש
 Search on the dock	חיפוש בתחנת העגינה
 Search the web for “{}”	חפש באינטרנט את "{}"
@@ -607,6 +613,7 @@ Settings, notes, tasks and reminders in one file	הגדרות, פתקים, מש�
 Shape	צורה
 Short break length	אורך הפסקה קצרה
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Launchpad app drawer button after Start	הצג כפתור Launchpad אחרי התחל
 Show Recycle Bin on the floating dock	הצג את סל המיחזור בעגינה הצפה
 Show Windows taskbar	הצג את שורת המשימות של Windows
 Show Windows' taskbar	הצג את שורת המשימות של Windows

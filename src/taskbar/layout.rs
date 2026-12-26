@@ -40,6 +40,8 @@ pub struct DockParts {
     /// The dock's length.
     pub len: f32,
     pub start: RectF,
+    /// Launchpad button after Start, when enabled.
+    pub launchpad: Option<RectF>,
     /// None when it's switched off.
     pub search: Option<RectF>,
     pub tasks: Vec<RectF>,
@@ -76,6 +78,7 @@ pub struct DockParts {
 pub struct Contents {
     /// Start's button switched off: it takes no room (#40).
     pub no_start: bool,
+    pub launchpad: bool,
     pub search: bool,
     pub tasks: usize,
     pub tray: usize,
@@ -98,7 +101,7 @@ pub struct Contents {
 
 impl Contents {
     const EMPTY: Self = Self {
-        no_start: false, search: false, tasks: 0, tray: 0, chevron: false,
+        no_start: false, launchpad: false, search: false, tasks: 0, tray: 0, chevron: false,
         mic: false, lang: false, net: false, net_speed: false, sound: false,
         quick: false, battery: false, clock: false, min_thumbs: 0, trash: false, desktop: false,
         status_order: DEFAULT_STATUS_ORDER,
@@ -114,7 +117,7 @@ impl Default for Contents {
 /// Lays out a dock `thick` DIPs thick that may be at most `max_len` long,
 /// with Start's and the apps' buttons `button` long.
 pub fn layout_dock(thick: f32, max_len: f32, vertical: bool, contents: Contents, button: f32) -> DockParts {
-    let Contents { no_start, search, tasks, tray, chevron, mic, lang, net, net_speed, sound, quick, battery, clock, min_thumbs, trash, desktop, status_order } = contents;
+    let Contents { no_start, launchpad, search, tasks, tray, chevron, mic, lang, net, net_speed, sound, quick, battery, clock, min_thumbs, trash, desktop, status_order } = contents;
     // The status area grows with the apps' icons, so the tray and the rest
     // stay in the same proportion to them.
     let k = button / BUTTON_W;
@@ -146,9 +149,10 @@ pub fn layout_dock(thick: f32, max_len: f32, vertical: bool, contents: Contents,
         (true, true) => LANG_LEN_V * k,
     };
     let tail = divider_len + if chevron { chevron_w } else { 0.0 } + tray_w * tray as f32 + mic_len + lang_len + icons_len + battery_len + clock_len + trash_len + desktop_len;
+    let launchpad_len = if launchpad { button } else { 0.0 };
     let search_len = if search { button } else { 0.0 };
     let start_len = if no_start { 0.0 } else { button };
-    let fixed = DOCK_PAD + start_len + search_len + tail + DOCK_PAD;
+    let fixed = DOCK_PAD + start_len + launchpad_len + search_len + tail + DOCK_PAD;
 
     // When the apps don't fit, keep a slot for "more".
     let (shown, more) = if fixed + button * tasks as f32 <= max_len {
@@ -167,11 +171,12 @@ pub fn layout_dock(thick: f32, max_len: f32, vertical: bool, contents: Contents,
         r
     };
     let start = take(start_len);
+    let launchpad = launchpad.then(|| take(launchpad_len));
     let search = search.then(|| take(search_len));
     let task_cells = (0..shown).map(|_| take(button)).collect();
     let more = more.then(|| take(button));
     let divider = take(divider_len);
-    let mut parts = DockParts { start, search, tasks: task_cells, more, divider, ..DockParts::default() };
+    let mut parts = DockParts { start, launchpad, search, tasks: task_cells, more, divider, ..DockParts::default() };
     for item in status_order {
         match item {
             StatusItem::Tray => {
@@ -214,6 +219,7 @@ pub fn stretch(parts: &DockParts, span: f32, vertical: bool, top: bool) -> DockP
     DockParts {
         len: span,
         start: h(parts.start),
+        launchpad: parts.launchpad.map(h),
         search: parts.search.map(h),
         tasks: parts.tasks.iter().copied().map(h).collect(),
         more: parts.more.map(h),
@@ -241,6 +247,7 @@ impl DockParts {
         DockParts {
             len: self.len,
             start: m(self.start),
+            launchpad: self.launchpad.map(m),
             search: self.search.map(m),
             tasks: self.tasks.iter().copied().map(m).collect(),
             more: self.more.map(m),

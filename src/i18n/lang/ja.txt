@@ -256,6 +256,7 @@ Heavy rain	大雨
 Hidden	非表示
 Hidden (password). Click to copy it again.	非表示（パスワード）。クリックすると再度コピーします。
 Hidden on screen and encrypted for your Windows account	画面には表示せず、Windows アカウント用に暗号化します
+Hide	非表示
 Hide in fullscreen	全画面表示で隠す
 Hide paused	一時停止を隠す
 Hide the dock	ドックを隠す
@@ -318,6 +319,7 @@ Language	言語
 Language and region	言語と地域
 Last: {}	前回：{}
 Last: {} · {}	前回：{} · {}
+Launchpad	Launchpad
 Left	左
 Length	長さ
 LibreOffice couldn't convert that file	LibreOffice でそのファイルを変換できませんでした
@@ -330,6 +332,7 @@ Liquid glass	Liquid glass
 List	リスト
 Live captions	ライブ キャプション
 Loading controls…	コントロールを読み込み中…
+Loading...	読み込み中...
 Local Security Policy	ローカル セキュリティ ポリシー
 Location	位置情報
 Lock dock	ドックをロック
@@ -411,6 +414,7 @@ No date	日付なし
 No habits yet	習慣はまだありません
 No lyrics for this track	この曲の歌詞はありません
 No matches	一致する項目はありません
+No matching apps	一致するアプリがありません
 No more fit	いっぱいです
 No networks found	ネットワークが見つかりません
 No output device	出力デバイスがありません
@@ -512,6 +516,7 @@ Permission wasn't given	許可されませんでした
 Photos	写真
 Pick an area or a window, from any app	どのアプリからでも範囲やウィンドウを選択
 Pick any pixel on screen to copy #RRGGBB	Pick any pixel on screen to copy #RRGGBB
+Pin	ピン留め
 Pin to taskbar	タスクバーにピン留めする
 Pinned	ピン留め済み
 Pinned items are always kept	ピン留めした項目は常に保持されます
@@ -591,6 +596,7 @@ Screenshot key	スクリーンショットのキー
 Screenshot taken	スクリーンショットを撮りました
 Scroll over the dock to turn the volume	ドックの上でスクロールして音量を変えます
 Search	検索
+Search apps...	アプリを検索...
 Search key	検索のキー
 Search on the dock	ドックの検索
 Search the web for “{}”	「{}」を Web で検索
@@ -607,6 +613,7 @@ Settings, notes, tasks and reminders in one file	設定、メモ、タスク、�
 Shape	形状
 Short break length	小休憩の長さ
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Launchpad app drawer button after Start	スタートの後にLaunchpadボタンを表示
 Show Recycle Bin on the floating dock	フローティングドックにごみ箱を表示
 Show Windows taskbar	Windows タスクバーを表示
 Show Windows' taskbar	Windows のタスクバーを表示

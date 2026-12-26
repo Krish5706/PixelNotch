@@ -256,6 +256,7 @@ Heavy rain	Ливень
 Hidden	Скрыт
 Hidden (password). Click to copy it again.	Скрыто (пароль). Щелкните, чтобы скопировать снова.
 Hidden on screen and encrypted for your Windows account	Скрыто на экране и зашифровано для вашей учетной записи Windows
+Hide	Скрыть
 Hide in fullscreen	Скрывать в полноэкранном режиме
 Hide paused	Скрыть на паузе
 Hide the dock	Скрывать док
@@ -318,6 +319,7 @@ Language	Язык
 Language and region	Язык и регион
 Last: {}	Последнее: {}
 Last: {} · {}	Последнее: {} · {}
+Launchpad	Launchpad
 Left	Слева
 Length	Длина
 LibreOffice couldn't convert that file	LibreOffice не удалось преобразовать этот файл
@@ -330,6 +332,7 @@ Liquid glass	Liquid glass
 List	Список
 Live captions	Динамические субтитры
 Loading controls…	Загрузка элементов управления…
+Loading...	Загрузка...
 Local Security Policy	Локальная политика безопасности
 Location	Расположение
 Lock dock	Закрепить док
@@ -411,6 +414,7 @@ No date	Без даты
 No habits yet	Привычек пока нет
 No lyrics for this track	Нет текста для этой песни
 No matches	Нет совпадений
+No matching apps	Подходящие приложения не найдены
 No more fit	Больше не помещается
 No networks found	Сети не найдены
 No output device	Нет устройства вывода
@@ -512,6 +516,7 @@ Permission wasn't given	Разрешение не получено
 Photos	Фотографии
 Pick an area or a window, from any app	Выберите область или окно в любом приложении
 Pick any pixel on screen to copy #RRGGBB	Pick any pixel on screen to copy #RRGGBB
+Pin	Закрепить
 Pin to taskbar	Закрепить на панели задач
 Pinned	Закреплённые
 Pinned items are always kept	Закрепленные элементы сохраняются всегда
@@ -591,6 +596,7 @@ Screenshot key	Клавиши снимка экрана
 Screenshot taken	Снимок экрана сделан
 Scroll over the dock to turn the volume	Прокрутите над доком, чтобы изменить громкость
 Search	Поиск
+Search apps...	Поиск приложений...
 Search key	Клавиши поиска
 Search on the dock	Поиск в доке
 Search the web for “{}”	Искать «{}» в Интернете
@@ -607,6 +613,7 @@ Settings, notes, tasks and reminders in one file	Параметры, замет�
 Shape	Форма
 Short break length	Длительность короткого перерыва
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Launchpad app drawer button after Start	Показывать кнопку Launchpad после Пуска
 Show Recycle Bin on the floating dock	Показывать Корзину в плавающем доке
 Show Windows taskbar	Показать панель задач Windows
 Show Windows' taskbar	Показать панель задач Windows

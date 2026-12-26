@@ -47,6 +47,8 @@ pub const WM_APP_GPU_LOST: u32 = WM_APP + 16;
 pub const WM_APP_TRASH: u32 = WM_APP + 17;
 /// Off-thread folder stack enumeration completed.
 pub const WM_APP_STACK: u32 = WM_APP + 18;
+/// Launchpad app list loaded or action requested (Pin/Close).
+pub const WM_APP_LAUNCHPAD: u32 = WM_APP + 19;
 
 #[derive(Debug)]
 pub enum AppEvent {

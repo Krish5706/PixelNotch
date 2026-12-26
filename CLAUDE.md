@@ -379,9 +379,11 @@ it.
   (`support.rs`).
 - Don't take code or layouts from other notch apps; several have licences that
   forbid it.
-- **Also declined:** progress bars on dock icons (#13), an app drawer, our own
+- **Also declined:** progress bars on dock icons (#13), our own
   Start or Search, one switch to hide all Windows banners (#24), and anything
-  built on undocumented Windows parts that break with updates.
+  built on undocumented Windows parts that break with updates. *(Note: dock
+  magnification, Launchpad app drawer, and pinned folder stacks are implemented
+  exclusively when `taskbar.floating_features()` is active.)*
 - **New popups start off** (Wi-Fi, a Bluetooth device going away): sleep and
   wake would otherwise show them every time.
 - **Contributors' PRs are run locally and tried by the owner before merging.**

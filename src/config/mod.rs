@@ -779,6 +779,9 @@ pub struct TaskbarCfg {
     /// Show minimised window thumbnails on the floating dock.
     #[serde(default = "default_true")]
     pub minimized_thumbs: bool,
+    /// Show Launchpad button after Start on the floating dock.
+    #[serde(default = "default_true")]
+    pub launchpad: bool,
     /// Pinned apps: paths or `shell:AppsFolder\<id>`. Absent until imported
     /// once from Windows' own pins.
     pub pinned: Option<Vec<String>>,
@@ -836,6 +839,7 @@ impl Default for TaskbarCfg {
             trash: true,
             stacks: true,
             minimized_thumbs: true,
+            launchpad: true,
             pinned: None,
             windows_pins: None,
             tray_order: Vec::new(),
@@ -888,6 +892,11 @@ impl TaskbarCfg {
     /// Whether minimised window thumbnails are shown on the floating dock.
     pub fn minimized_thumbs_on(&self) -> bool {
         self.floating_features() && self.minimized_thumbs
+    }
+
+    /// Whether Launchpad is shown on the floating dock.
+    pub fn launchpad_on(&self) -> bool {
+        self.floating_features() && self.launchpad
     }
 
     pub fn effective_shape(&self) -> BarShape {

@@ -256,6 +256,7 @@ Heavy rain	폭우
 Hidden	숨김
 Hidden (password). Click to copy it again.	숨김(암호). 클릭하면 다시 복사합니다.
 Hidden on screen and encrypted for your Windows account	화면에서 숨기고 Windows 계정용으로 암호화합니다
+Hide	숨기기
 Hide in fullscreen	전체 화면에서 숨기기
 Hide paused	일시정지 숨기기
 Hide the dock	독 숨기기
@@ -318,6 +319,7 @@ Language	언어
 Language and region	언어 및 지역
 Last: {}	마지막: {}
 Last: {} · {}	마지막: {} · {}
+Launchpad	런치패드
 Left	왼쪽
 Length	길이
 LibreOffice couldn't convert that file	LibreOffice에서 이 파일을 변환할 수 없습니다
@@ -330,6 +332,7 @@ Liquid glass	Liquid glass
 List	목록
 Live captions	실시간 자막
 Loading controls…	컨트롤 불러오는 중…
+Loading...	불러오는 중...
 Local Security Policy	로컬 보안 정책
 Location	위치
 Lock dock	독 잠금
@@ -411,6 +414,7 @@ No date	날짜 없음
 No habits yet	아직 습관이 없습니다
 No lyrics for this track	이 곡의 가사가 없습니다
 No matches	일치 항목 없음
+No matching apps	일치하는 앱 없음
 No more fit	더 이상 추가할 수 없음
 No networks found	네트워크를 찾을 수 없음
 No output device	출력 장치 없음
@@ -512,6 +516,7 @@ Permission wasn't given	권한이 부여되지 않았습니다
 Photos	사진
 Pick an area or a window, from any app	어느 앱에서나 영역이나 창을 선택
 Pick any pixel on screen to copy #RRGGBB	Pick any pixel on screen to copy #RRGGBB
+Pin	고정
 Pin to taskbar	작업 표시줄에 고정
 Pinned	고정됨
 Pinned items are always kept	고정된 항목은 항상 보관됩니다
@@ -591,6 +596,7 @@ Screenshot key	스크린샷 키
 Screenshot taken	스크린샷을 찍었습니다
 Scroll over the dock to turn the volume	독 위에서 스크롤하여 볼륨을 조절합니다
 Search	검색
+Search apps...	앱 검색...
 Search key	검색 키
 Search on the dock	독에 검색 표시
 Search the web for “{}”	웹에서 “{}” 검색
@@ -607,6 +613,7 @@ Settings, notes, tasks and reminders in one file	설정, 메모, 작업, 미리 
 Shape	모양
 Short break length	짧은 휴식 길이
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Launchpad app drawer button after Start	시작 뒤에 런치패드 앱 버튼 표시
 Show Recycle Bin on the floating dock	플로팅 독에 휴지통 표시
 Show Windows taskbar	Windows 작업 표시줄 표시
 Show Windows' taskbar	Windows 작업 표시줄 표시

@@ -256,6 +256,7 @@ Heavy rain	Starkregen
 Hidden	Ausgeblendet
 Hidden (password). Click to copy it again.	Ausgeblendet (Kennwort). Zum erneuten Kopieren klicken.
 Hidden on screen and encrypted for your Windows account	Ausgeblendet und für Ihr Windows-Konto verschlüsselt
+Hide	Ausblenden
 Hide in fullscreen	Im Vollbild ausblenden
 Hide paused	Pausierte ausblenden
 Hide the dock	Dock ausblenden
@@ -318,6 +319,7 @@ Language	Sprache
 Language and region	Sprache und Region
 Last: {}	Zuletzt: {}
 Last: {} · {}	Zuletzt: {} · {}
+Launchpad	Launchpad
 Left	Links
 Length	Länge
 LibreOffice couldn't convert that file	LibreOffice konnte die Datei nicht konvertieren
@@ -330,6 +332,7 @@ Liquid glass	Liquid glass
 List	Liste
 Live captions	Liveuntertitel
 Loading controls…	Steuerelemente werden geladen…
+Loading...	Wird geladen...
 Local Security Policy	Lokale Sicherheitsrichtlinie
 Location	Standort
 Lock dock	Dock sperren
@@ -411,6 +414,7 @@ No date	Kein Datum
 No habits yet	Noch keine Gewohnheiten
 No lyrics for this track	Kein Songtext für diesen Titel
 No matches	Keine Treffer
+No matching apps	Keine passenden Apps
 No more fit	Kein Platz mehr
 No networks found	Keine Netzwerke gefunden
 No output device	Kein Ausgabegerät
@@ -512,6 +516,7 @@ Permission wasn't given	Keine Erlaubnis erteilt
 Photos	Fotos
 Pick an area or a window, from any app	Bereich oder Fenster wählen, aus jeder App
 Pick any pixel on screen to copy #RRGGBB	Pick any pixel on screen to copy #RRGGBB
+Pin	Anheften
 Pin to taskbar	An Taskleiste anheften
 Pinned	Angeheftet
 Pinned items are always kept	Angeheftete Elemente bleiben immer erhalten
@@ -591,6 +596,7 @@ Screenshot key	Screenshot-Taste
 Screenshot taken	Screenshot erstellt
 Scroll over the dock to turn the volume	Über dem Dock scrollen, um die Lautstärke zu ändern
 Search	Suche
+Search apps...	Apps suchen...
 Search key	Suchtaste
 Search on the dock	Suche im Dock
 Search the web for “{}”	Im Web nach „{}“ suchen
@@ -607,6 +613,7 @@ Settings, notes, tasks and reminders in one file	Einstellungen, Notizen, Aufgabe
 Shape	Form
 Short break length	Länge der kurzen Pause
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Launchpad app drawer button after Start	Launchpad-App-Schaltfläche nach Start anzeigen
 Show Recycle Bin on the floating dock	Papierkorb im schwebenden Dock anzeigen
 Show Windows taskbar	Windows-Taskleiste anzeigen
 Show Windows' taskbar	Windows-Taskleiste anzeigen

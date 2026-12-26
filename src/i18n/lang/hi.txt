@@ -256,6 +256,7 @@ Heavy rain	भारी बारिश
 Hidden	छिपा हुआ
 Hidden (password). Click to copy it again.	छिपा है (पासवर्ड)। फिर से कॉपी करने के लिए क्लिक करें।
 Hidden on screen and encrypted for your Windows account	स्क्रीन पर छिपा और आपके Windows खाते के लिए एन्क्रिप्ट किया हुआ
+Hide	छिपाएँ
 Hide in fullscreen	फ़ुल स्क्रीन में छिपाएँ
 Hide paused	रुकी हुई छिपाएं
 Hide the dock	डॉक छिपाएँ
@@ -318,6 +319,7 @@ Language	भाषा
 Language and region	भाषा और क्षेत्र
 Last: {}	पिछला: {}
 Last: {} · {}	पिछला: {} · {}
+Launchpad	लॉन्चपैड
 Left	बाएँ
 Length	लंबाई
 LibreOffice couldn't convert that file	LibreOffice वह फ़ाइल कन्वर्ट नहीं कर सका
@@ -330,6 +332,7 @@ Liquid glass	Liquid glass
 List	सूची
 Live captions	लाइव कैप्शन
 Loading controls…	नियंत्रण लोड हो रहे हैं…
+Loading...	लोड हो रहा है...
 Local Security Policy	स्थानीय सुरक्षा नीति
 Location	स्थान
 Lock dock	डॉक लॉक करें
@@ -411,6 +414,7 @@ No date	कोई तारीख नहीं
 No habits yet	अभी तक कोई आदत नहीं
 No lyrics for this track	इस गाने के बोल नहीं हैं
 No matches	कोई मिलान नहीं
+No matching apps	कोई मेल खाने वाला ऐप नहीं
 No more fit	और जगह नहीं
 No networks found	कोई नेटवर्क नहीं मिला
 No output device	कोई आउटपुट डिवाइस नहीं
@@ -512,6 +516,7 @@ Permission wasn't given	अनुमति नहीं दी गई
 Photos	फ़ोटो
 Pick an area or a window, from any app	किसी भी ऐप से क्षेत्र या विंडो चुनें
 Pick any pixel on screen to copy #RRGGBB	Pick any pixel on screen to copy #RRGGBB
+Pin	पिन करें
 Pin to taskbar	टास्कबार पर पिन करें
 Pinned	पिन किए गए
 Pinned items are always kept	पिन किए गए आइटम हमेशा रखे जाते हैं
@@ -591,6 +596,7 @@ Screenshot key	स्क्रीनशॉट कुंजी
 Screenshot taken	स्क्रीनशॉट लिया गया
 Scroll over the dock to turn the volume	वॉल्यूम बदलने के लिए डॉक पर स्क्रॉल करें
 Search	खोज
+Search apps...	ऐप्स खोजें...
 Search key	खोज कुंजी
 Search on the dock	डॉक पर खोज
 Search the web for “{}”	वेब पर “{}” खोजें
@@ -607,6 +613,7 @@ Settings, notes, tasks and reminders in one file	सेटिंग्स, न�
 Shape	आकृति
 Short break length	छोटे ब्रेक की अवधि
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Launchpad app drawer button after Start	स्टार्ट के बाद लॉन्चपैड ऐप बटन दिखाएं
 Show Recycle Bin on the floating dock	फ़्लोटिंग डॉक पर रीसायकल बिन दिखाएं
 Show Windows taskbar	Windows टास्कबार दिखाएँ
 Show Windows' taskbar	Windows का टास्कबार दिखाएँ

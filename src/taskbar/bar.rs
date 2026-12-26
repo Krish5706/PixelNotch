@@ -130,6 +130,7 @@ const GLYPH_APP: char = '\u{ECAA}';
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum BarHit {
     Start,
+    Launchpad,
     Search,
     Task(usize),
     More,
@@ -202,6 +203,8 @@ pub struct BarScene {
     pub clock: Option<(String, String)>,
     pub accent: Rgba,
     pub hover: Option<BarHit>,
+    /// With the Launchpad button after Start.
+    pub launchpad: bool,
     /// With the button for Windows' search.
     pub search: bool,
     /// `None` on a PC without one, or when its button is off.
@@ -785,6 +788,7 @@ impl Bar {
         let span = if vertical { self.area.height() } else { self.area.width() } as f32 / s - 2.0 * self.shoulder();
         let contents = Contents {
             no_start: !scene.start,
+            launchpad: scene.launchpad,
             tasks: scene.tasks.len(),
             tray: scene.tray.len(),
             chevron: scene.chevron.is_some(),
@@ -990,6 +994,7 @@ fn without_the_end(hit: RectF, side: Side) -> RectF {
 /// Every clickable part, in DIPs.
 pub(super) fn hits_of(p: &DockParts) -> Vec<(RectF, BarHit)> {
     let mut v: Vec<(RectF, BarHit)> = has_room(p.start).then_some((p.start, BarHit::Start)).into_iter().collect();
+    v.extend(p.launchpad.map(|r| (r, BarHit::Launchpad)));
     v.extend(p.search.map(|r| (r, BarHit::Search)));
     v.extend(p.tasks.iter().enumerate().map(|(i, r)| (*r, BarHit::Task(i))));
     v.extend(p.more.map(|r| (r, BarHit::More)));
@@ -1081,6 +1086,9 @@ fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &BarScene, look
     }
     if has_room(parts.start) {
         windows_logo(p, parts.start, logo_colours(scene.start_logo, scene.accent), look.zoom(parts.start));
+    }
+    if let Some(cell) = parts.launchpad {
+        p.icon('\u{E80A}', cell, ICON * look.zoom(cell) * 0.72, theme.text);
     }
     if let Some(cell) = parts.search {
         p.icon(GLYPH_SEARCH, cell, SEARCH_ICON * look.zoom(cell), theme.text);
@@ -1559,7 +1567,7 @@ mod tests {
     fn a_secondary_dock_without_a_tray_keeps_only_the_clock_after_apps() {
         let make = || BarScene {
             clock: Some(("16:00".into(), "17/12/2026".into())),
-            accent: Theme::default().accent, hover: None, search: true, start: true, start_logo: StartLogo::Accent,
+            accent: Theme::default().accent, hover: None, launchpad: false, search: true, start: true, start_logo: StartLogo::Accent,
             mic: Some(Mic { muted: false, in_use: false }),
             lang: Some(super::super::lang::LangLabel { lang: "ZHO".into(), region: "CN".into() }),
             battery: Some((80, true)), net: Some(Net::Wired), net_rates: Some((1.0, 2.0)),
@@ -1775,6 +1783,7 @@ mod tests {
                 clock: Some(super::super::clock::clock_text()),
                 accent: theme.accent,
                 hover: None,
+                launchpad: false,
                 search: true,
                 mic: Some(Mic { muted: false, in_use: false }),
                 lang: Some(super::super::lang::LangLabel { lang: "ENG".into(), region: "IN".into() }),

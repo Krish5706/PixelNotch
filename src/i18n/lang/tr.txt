@@ -256,6 +256,7 @@ Heavy rain	Şiddetli yağmur
 Hidden	Gizli
 Hidden (password). Click to copy it again.	Gizli (parola). Yeniden kopyalamak için tıklayın.
 Hidden on screen and encrypted for your Windows account	Ekranda gizlenir ve Windows hesabınız için şifrelenir
+Hide	Gizle
 Hide in fullscreen	Tam ekranda gizle
 Hide paused	Duraklatılanları gizle
 Hide the dock	Dock'u gizle
@@ -318,6 +319,7 @@ Language	Dil
 Language and region	Dil ve bölge
 Last: {}	Son çalan: {}
 Last: {} · {}	Son çalan: {} · {}
+Launchpad	Launchpad
 Left	Sol
 Length	Uzunluk
 LibreOffice couldn't convert that file	LibreOffice bu dosyayı dönüştüremedi
@@ -330,6 +332,7 @@ Liquid glass	Liquid glass
 List	Liste
 Live captions	Canlı altyazılar
 Loading controls…	Denetimler yükleniyor…
+Loading...	Yükleniyor...
 Local Security Policy	Yerel Güvenlik İlkesi
 Location	Konum
 Lock dock	Docku kilitle
@@ -411,6 +414,7 @@ No date	Tarih yok
 No habits yet	Henüz alışkanlık yok
 No lyrics for this track	Bu parça için şarkı sözü yok
 No matches	Eşleşme yok
+No matching apps	Eşleşen uygulama yok
 No more fit	Yer kalmadı
 No networks found	Ağ bulunamadı
 No output device	Çıkış cihazı yok
@@ -512,6 +516,7 @@ Permission wasn't given	İzin verilmedi
 Photos	Fotoğraflar
 Pick an area or a window, from any app	Herhangi bir uygulamadan bir alan veya pencere seçin
 Pick any pixel on screen to copy #RRGGBB	Pick any pixel on screen to copy #RRGGBB
+Pin	Sabitle
 Pin to taskbar	Görev çubuğuna sabitle
 Pinned	Sabitlenenler
 Pinned items are always kept	Sabitlenen öğeler her zaman saklanır
@@ -591,6 +596,7 @@ Screenshot key	Ekran görüntüsü tuşu
 Screenshot taken	Ekran görüntüsü alındı
 Scroll over the dock to turn the volume	Ses düzeyini değiştirmek için dock üzerinde kaydırın
 Search	Ara
+Search apps...	Uygulama ara...
 Search key	Arama tuşu
 Search on the dock	Dock'ta arama
 Search the web for “{}”	Web'de ara: “{}”
@@ -607,6 +613,7 @@ Settings, notes, tasks and reminders in one file	Ayarlar, notlar, görevler ve a
 Shape	Şekil
 Short break length	Kısa mola süresi
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Launchpad app drawer button after Start	Başlat’tan sonra Launchpad düğmesini göster
 Show Recycle Bin on the floating dock	Yüzen dockta Geri Dönüşüm Kutusunu göster
 Show Windows taskbar	Windows görev çubuğunu göster
 Show Windows' taskbar	Windows görev çubuğunu göster

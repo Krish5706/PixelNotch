@@ -94,6 +94,10 @@ fn name_of(item: &IShellItem, kind: SIGDN) -> Option<String> {
 }
 
 /// Every app in Windows' Applications folder (what Start lists).
+pub(crate) fn list_apps() -> Vec<AppItem> {
+    apps().unwrap_or_default()
+}
+
 fn apps() -> Result<Vec<AppItem>> {
     let mut out = Vec::new();
     unsafe {

@@ -256,6 +256,7 @@ Heavy rain	大雨
 Hidden	隱藏
 Hidden (password). Click to copy it again.	已隱藏（密碼）。按一下可再次複製。
 Hidden on screen and encrypted for your Windows account	在螢幕上隱藏，並針對你的 Windows 帳戶加密
+Hide	隱藏
 Hide in fullscreen	全螢幕時隱藏
 Hide paused	隱藏已暫停
 Hide the dock	隱藏工作列
@@ -318,6 +319,7 @@ Language	語言
 Language and region	語言與地區
 Last: {}	上次：{}
 Last: {} · {}	上次：{} · {}
+Launchpad	啟動台
 Left	左側
 Length	長度
 LibreOffice couldn't convert that file	LibreOffice 無法轉換該檔案
@@ -330,6 +332,7 @@ Liquid glass	Liquid glass
 List	清單
 Live captions	即時字幕
 Loading controls…	正在載入控制元件…
+Loading...	載入中...
 Local Security Policy	本機安全性原則
 Location	位置
 Lock dock	鎖定 Dock
@@ -411,6 +414,7 @@ No date	無日期
 No habits yet	尚無習慣
 No lyrics for this track	此曲目沒有歌詞
 No matches	無相符的結果
+No matching apps	沒有相符的應用程式
 No more fit	已滿
 No networks found	未找到網路
 No output device	沒有輸出裝置
@@ -512,6 +516,7 @@ Permission wasn't given	未取得權限
 Photos	照片
 Pick an area or a window, from any app	在任何應用程式中選擇區域或視窗
 Pick any pixel on screen to copy #RRGGBB	Pick any pixel on screen to copy #RRGGBB
+Pin	釘選
 Pin to taskbar	固定到工作列
 Pinned	已固定
 Pinned items are always kept	已固定的項目始終保留
@@ -591,6 +596,7 @@ Screenshot key	截圖快速鍵
 Screenshot taken	已截圖
 Scroll over the dock to turn the volume	在工作列上捲動以調整音量
 Search	搜尋
+Search apps...	搜尋應用程式...
 Search key	搜尋快速鍵
 Search on the dock	工作列上的搜尋
 Search the web for “{}”	在網路上搜尋「{}」
@@ -607,6 +613,7 @@ Settings, notes, tasks and reminders in one file	設定、筆記、任務和提�
 Shape	形狀
 Short break length	短休息長度
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Launchpad app drawer button after Start	在開始按鈕後顯示啟動台按鈕
 Show Recycle Bin on the floating dock	在浮動 Dock 上顯示資源回收筒
 Show Windows taskbar	顯示 Windows 工作列
 Show Windows' taskbar	顯示 Windows 工作列

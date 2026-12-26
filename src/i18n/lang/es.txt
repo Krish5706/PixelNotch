@@ -256,6 +256,7 @@ Heavy rain	Lluvia intensa
 Hidden	Oculta
 Hidden (password). Click to copy it again.	Oculto (contraseña). Haz clic para volver a copiarlo.
 Hidden on screen and encrypted for your Windows account	Ocultas en pantalla y cifradas para tu cuenta de Windows
+Hide	Ocultar
 Hide in fullscreen	Ocultar en pantalla completa
 Hide paused	Ocultar pausados
 Hide the dock	Ocultar el dock
@@ -318,6 +319,7 @@ Language	Idioma
 Language and region	Idioma y región
 Last: {}	Última: {}
 Last: {} · {}	Última: {} · {}
+Launchpad	Launchpad
 Left	Izquierda
 Length	Longitud
 LibreOffice couldn't convert that file	LibreOffice no pudo convertir ese archivo
@@ -330,6 +332,7 @@ Liquid glass	Liquid glass
 List	Lista
 Live captions	Subtítulos en directo
 Loading controls…	Cargando controles…
+Loading...	Cargando...
 Local Security Policy	Directiva de seguridad local
 Location	Ubicación
 Lock dock	Bloquear dock
@@ -411,6 +414,7 @@ No date	Sin fecha
 No habits yet	Aún no hay hábitos
 No lyrics for this track	No hay letra para esta canción
 No matches	Sin resultados
+No matching apps	No hay apps coincidentes
 No more fit	No caben más
 No networks found	No se encontraron redes
 No output device	Ningún dispositivo de salida
@@ -512,6 +516,7 @@ Permission wasn't given	No se concedió el permiso
 Photos	Fotos
 Pick an area or a window, from any app	Elige un área o una ventana, desde cualquier aplicación
 Pick any pixel on screen to copy #RRGGBB	Pick any pixel on screen to copy #RRGGBB
+Pin	Anclar
 Pin to taskbar	Anclar a la barra de tareas
 Pinned	Anclados
 Pinned items are always kept	Los elementos anclados siempre se guardan
@@ -591,6 +596,7 @@ Screenshot key	Tecla de captura
 Screenshot taken	Captura realizada
 Scroll over the dock to turn the volume	Desplázate sobre el dock para cambiar el volumen
 Search	Buscar
+Search apps...	Buscar aplicaciones...
 Search key	Tecla de búsqueda
 Search on the dock	Búsqueda en el dock
 Search the web for “{}”	Buscar “{}” en la web
@@ -607,6 +613,7 @@ Settings, notes, tasks and reminders in one file	Configuración, notas, tareas y
 Shape	Forma
 Short break length	Duración del descanso corto
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Launchpad app drawer button after Start	Mostrar botón de Launchpad después de Inicio
 Show Recycle Bin on the floating dock	Mostrar Papelera en el dock flotante
 Show Windows taskbar	Mostrar barra de tareas de Windows
 Show Windows' taskbar	Mostrar la barra de tareas de Windows

@@ -256,6 +256,7 @@ Heavy rain	Mưa lớn
 Hidden	Ẩn
 Hidden (password). Click to copy it again.	Đã ẩn (mật khẩu). Nhấp để sao chép lại.
 Hidden on screen and encrypted for your Windows account	Được ẩn trên màn hình và mã hóa cho tài khoản Windows của bạn
+Hide	Ẩn
 Hide in fullscreen	Ẩn khi toàn màn hình
 Hide paused	Ẩn tạm dừng
 Hide the dock	Ẩn dock
@@ -318,6 +319,7 @@ Language	Ngôn ngữ
 Language and region	Ngôn ngữ & vùng
 Last: {}	Gần nhất: {}
 Last: {} · {}	Gần nhất: {} · {}
+Launchpad	Launchpad
 Left	Trái
 Length	Độ dài
 LibreOffice couldn't convert that file	LibreOffice không thể chuyển đổi tệp đó
@@ -330,6 +332,7 @@ Liquid glass	Liquid glass
 List	Danh sách
 Live captions	Phụ đề trực tiếp
 Loading controls…	Đang tải các điều khiển…
+Loading...	Đang tải...
 Local Security Policy	Chính sách bảo mật cục bộ
 Location	Vị trí
 Lock dock	Khóa thanh dock
@@ -411,6 +414,7 @@ No date	Không có ngày
 No habits yet	Chưa có thói quen nào
 No lyrics for this track	Không có lời cho bài hát này
 No matches	Không có kết quả khớp
+No matching apps	Không có ứng dụng phù hợp
 No more fit	Không còn chỗ chứa thêm
 No networks found	Không tìm thấy mạng nào
 No output device	Không có thiết bị đầu ra
@@ -512,6 +516,7 @@ Permission wasn't given	Chưa được cấp quyền
 Photos	Ảnh
 Pick an area or a window, from any app	Chọn một vùng hoặc cửa sổ, từ bất kỳ ứng dụng nào
 Pick any pixel on screen to copy #RRGGBB	Pick any pixel on screen to copy #RRGGBB
+Pin	Ghim
 Pin to taskbar	Ghim vào thanh tác vụ
 Pinned	Đã ghim
 Pinned items are always kept	Các mục đã ghim luôn được giữ lại
@@ -591,6 +596,7 @@ Screenshot key	Phím chụp màn hình
 Screenshot taken	Đã chụp màn hình
 Scroll over the dock to turn the volume	Cuộn trên dock để chỉnh âm lượng
 Search	Tìm kiếm
+Search apps...	Tìm kiếm ứng dụng...
 Search key	Phím tìm kiếm
 Search on the dock	Tìm kiếm trên thanh dock
 Search the web for “{}”	Tìm “{}” trên web
@@ -607,6 +613,7 @@ Settings, notes, tasks and reminders in one file	Cài đặt, ghi chú, tác v�
 Shape	Hình dạng
 Short break length	Thời lượng nghỉ ngắn
 Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
+Show Launchpad app drawer button after Start	Hiển thị nút Launchpad sau Start
 Show Recycle Bin on the floating dock	Hiển thị Thùng rác trên dock nổi
 Show Windows taskbar	Hiện thanh tác vụ Windows
 Show Windows' taskbar	Hiện thanh tác vụ của Windows
