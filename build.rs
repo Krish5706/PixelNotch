@@ -12,7 +12,6 @@ fn main() {
     println!("cargo:rustc-link-arg-bins=/DEBUG:NONE");
     println!("cargo:rustc-link-arg-bins=/OPT:REF");
     println!("cargo:rustc-link-arg-bins=/OPT:ICF=10");
-    println!("cargo:rustc-link-arg-bins=/MAP:pixelnotch.map");
     let store = std::env::var_os("CARGO_FEATURE_STORE").is_some();
     let arm = std::env::var("CARGO_CFG_TARGET_ARCH").is_ok_and(|a| a == "aarch64");
     let rc = if store || arm { other_resources(store, arm) } else { "res/app.rc".into() };

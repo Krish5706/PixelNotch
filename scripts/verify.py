@@ -159,71 +159,6 @@ def check_exe_binary(exe_path):
         check(bad not in dlls, f"{exe_path} does not import {bad} (+crt-static)")
 
 
-def report_x64_breakdown(exe_path):
-    print("== x64 Size Breakdown (Phase 0A) ==")
-    with open(exe_path, "rb") as fp:
-        data = fp.read()
-    pe = struct.unpack_from("<I", data, 0x3C)[0]
-    nsec = struct.unpack_from("<H", data, pe + 6)[0]
-    opt = struct.unpack_from("<H", data, pe + 20)[0]
-    sec_off = pe + 24 + opt
-    print(f"  PE total={len(data):,} bytes")
-    for i in range(nsec):
-        s = sec_off + i * 40
-        name = data[s : s + 8].split(b"\x00", 1)[0].decode("ascii", "replace")
-        vsize, _vaddr, rsize, _roff = struct.unpack_from("<IIII", data, s + 8)
-        print(f"    {name:8s} raw={rsize:9,d}  virt={vsize:9,d}")
-
-    map_path = os.path.join(ROOT, "pixelnotch.map")
-    if os.path.isfile(map_path):
-        syms = []
-        in_syms = False
-        with open(map_path, "r", encoding="utf-8", errors="replace") as fp:
-            for line in fp:
-                s = line.strip()
-                if s.startswith("Address") and "Publics by Value" in s:
-                    in_syms = True
-                    continue
-                if not in_syms:
-                    continue
-                if s.startswith("entry point at") or s.startswith("Static symbols"):
-                    break
-                parts = s.split()
-                if len(parts) >= 3 and ":" in parts[0]:
-                    try:
-                        rva = int(parts[2], 16)
-                        syms.append((rva, parts[1]))
-                    except ValueError:
-                        pass
-        syms.sort(key=lambda x: x[0])
-        sized = []
-        crates = {}
-        for i in range(len(syms) - 1):
-            sz = syms[i + 1][0] - syms[i][0]
-            if 0 < sz < 512_000:
-                name = syms[i][1]
-                sized.append((sz, name))
-                head = name.lstrip("_?").split("$", 1)[0].split("::", 1)[0][:32]
-                crates[head] = crates.get(head, 0) + sz
-        sized.sort(reverse=True)
-        print("  Top 20 symbols by RVA gap:")
-        for sz, name in sized[:20]:
-            print(f"    {sz:7,d}  {name[:100]}")
-        print("  Top 15 symbol prefixes:")
-        for head, sz in sorted(crates.items(), key=lambda x: x[1], reverse=True)[:15]:
-            print(f"    {sz:8,d}  {head}")
-
-    print("  Embedded data inventory (source/package):")
-    for label, paths in [
-        ("package/*.msix+cer (x64)", [os.path.join(ROOT, "package", n) for n in ("pixelnotch.msix", "pixelnotch-win10.msix", "pixelnotch.cer", "pixelnotch-others.cer")]),
-        ("res/pixelnotch-island*.ico", [os.path.join(ROOT, "res", "pixelnotch-island.ico"), os.path.join(ROOT, "res", "pixelnotch-island-dark.ico")]),
-        ("res/pixelnotch-island*.svg", [os.path.join(ROOT, "res", "pixelnotch-island.svg"), os.path.join(ROOT, "res", "pixelnotch-island-dark.svg")]),
-        ("res/brands/*.svg", [os.path.join(ROOT, "res", "brands", n) for n in sorted(os.listdir(os.path.join(ROOT, "res", "brands"))) if n.endswith(".svg")]),
-    ]:
-        total = sum(os.path.getsize(p) for p in paths if os.path.isfile(p))
-        print(f"    {label:28s} {total:8,d} bytes")
-
-
 def check_cargo_and_exe(require_build):
     print("== Checking Rust Build & <3 MB Executable ==")
     cargo = shutil.which("cargo")
@@ -238,9 +173,7 @@ def check_cargo_and_exe(require_build):
     subprocess.run([cargo, "test", "--quiet"], cwd=ROOT, check=True)
     print("  [PASS] cargo test --quiet")
     subprocess.run([cargo, "build", "--release"], cwd=ROOT, check=True)
-    exe = os.path.join(ROOT, "target", "release", "pixelnotch.exe")
-    check_exe_binary(exe)
-    report_x64_breakdown(exe)
+    check_exe_binary(os.path.join(ROOT, "target", "release", "pixelnotch.exe"))
 
 
 if __name__ == "__main__":
