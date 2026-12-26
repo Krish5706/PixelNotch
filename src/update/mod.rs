@@ -23,8 +23,8 @@ use offer::{Found, Offer};
 pub const PAGE: &str = "https://github.com/Krish5706/PixelNotch";
 /// The videos about PixelNotch.
 pub const CHANNEL: &str = "https://github.com/Krish5706/PixelNotch/releases";
-/// Where people can find support, guides, and sponsor PixelNotch.
-pub const SPONSOR: &str = "https://krish5706.github.io/PixelNotch/support.html";
+/// Where people can sponsor the project (GitHub Sponsors).
+pub const SPONSOR: &str = "https://github.com/sponsors/Krish5706";
 /// Where the newest release keeps its files. Set while building to try
 /// updates without GitHub.
 const FEED: &str = match option_env!("PIXELNOTCH_FEED") {

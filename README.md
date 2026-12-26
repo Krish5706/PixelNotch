@@ -4,6 +4,7 @@
   <p><strong>A Dynamic Island and a glass dock (taskbar replacement) for Windows 11 and Windows 10, on x64 and ARM64: Tasks, Habits, Music, Calendar, Timer, AI, Clipboard, Screenshots and more. One small file, written in Rust.</strong></p>
   <p>
     <a href="https://github.com/Krish5706/PixelNotch/releases/tag/v1.0.0">Download v1.0.0 (GitHub Releases)</a> ·
+    <a href="https://github.com/sponsors/Krish5706">Sponsor</a> ·
     <a href="https://krish5706.github.io/PixelNotch/support.html">Support Page</a> ·
     <a href="CHANGELOG.md">Release Notes</a> ·
     <a href="https://github.com/Krish5706/PixelNotch/issues">Issues</a>
