@@ -16,34 +16,37 @@ pub fn recognize_png(png: &[u8]) -> Result<String, String> {
     let engine = OcrEngine::TryCreateFromUserProfileLanguages().map_err(|_| {
         "No Windows OCR language pack is installed. Add a language in Windows Settings → Time & language → Language & region.".to_string()
     })?;
-    let stream = InMemoryRandomAccessStream::new().map_err(|e| e.to_string())?;
-    let writer = DataWriter::CreateDataWriter(&stream).map_err(|e| e.to_string())?;
-    writer.WriteBytes(png).map_err(|e| e.to_string())?;
-    writer.StoreAsync().map_err(|e| e.to_string())?.join().map_err(|e| e.to_string())?;
-    writer.FlushAsync().map_err(|e| e.to_string())?.join().map_err(|e| e.to_string())?;
-    stream.Seek(0).map_err(|e| e.to_string())?;
-
-    let decoder = BitmapDecoder::CreateAsync(&stream).map_err(|e| e.to_string())?.join().map_err(|e| e.to_string())?;
-    let bmp = decoder
-        .GetSoftwareBitmapTransformedAsync(
-            BitmapPixelFormat::Bgra8,
-            windows::Graphics::Imaging::BitmapAlphaMode::Premultiplied,
-            &windows::Graphics::Imaging::BitmapTransform::new().map_err(|e| e.to_string())?,
-            windows::Graphics::Imaging::ExifOrientationMode::IgnoreExifOrientation,
-            windows::Graphics::Imaging::ColorManagementMode::DoNotColorManage,
-        )
-        .map_err(|e| e.to_string())?
-        .join()
-        .map_err(|e| e.to_string())?;
-
-    let res = engine.RecognizeAsync(&bmp).map_err(|e| e.to_string())?.join().map_err(|e| e.to_string())?;
-    let text = res.Text().map_err(|e| e.to_string())?.to_string_lossy();
+    let text = recognize_with_engine(&engine, png).map_err(|e| e.to_string())?;
     let trimmed = text.trim().to_string();
     if trimmed.is_empty() {
         Err("No text detected in the selected area.".into())
     } else {
         Ok(trimmed)
     }
+}
+
+fn recognize_with_engine(engine: &OcrEngine, png: &[u8]) -> windows::core::Result<String> {
+    let stream = InMemoryRandomAccessStream::new()?;
+    let writer = DataWriter::CreateDataWriter(&stream)?;
+    writer.WriteBytes(png)?;
+    writer.StoreAsync()?.join()?;
+    writer.FlushAsync()?.join()?;
+    stream.Seek(0)?;
+
+    let decoder = BitmapDecoder::CreateAsync(&stream)?.join()?;
+    let transform = windows::Graphics::Imaging::BitmapTransform::new()?;
+    let bmp = decoder
+        .GetSoftwareBitmapTransformedAsync(
+            BitmapPixelFormat::Bgra8,
+            windows::Graphics::Imaging::BitmapAlphaMode::Premultiplied,
+            &transform,
+            windows::Graphics::Imaging::ExifOrientationMode::IgnoreExifOrientation,
+            windows::Graphics::Imaging::ColorManagementMode::DoNotColorManage,
+        )?
+        .join()?;
+
+    let res = engine.RecognizeAsync(&bmp)?.join()?;
+    Ok(res.Text()?.to_string_lossy())
 }
 
 /// Runs OCR on a temporary capture file on a background thread, then deletes the file.
