@@ -326,6 +326,7 @@ Live captions	即時字幕
 Loading controls…	正在載入控制元件…
 Local Security Policy	本機安全性原則
 Location	位置
+Lock dock	鎖定 Dock
 Lock screen	鎖定畫面
 Long break after 4 focus sessions	4 個專注時段後長休息
 Look for updates	自動檢查更新
@@ -528,6 +529,7 @@ Popups	快顯視窗
 Power and battery	電源和電池
 Power plans	電源計畫
 Press Enter to save	按 Enter 儲存
+Prevent reordering and drag-to-pin	防止重新排序與拖放釘選
 Prevent sleep for 30 min, 1 hour or until turned off	Prevent sleep for 30 min, 1 hour or until turned off
 Preview files with Space	按空白鍵預覽檔案
 Printers and scanners	印表機和掃描器
@@ -752,6 +754,7 @@ Typing	輸入
 Under the record: the apps' icons, without their names	唱片下方：應用程式的圖示，不顯示名稱
 Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	在「發佈行事曆」下選擇行事曆與「可檢視所有詳細資料」，然後發佈。
 Unknown title	未知標題
+Unlock dock	解鎖 Dock
 Unpin from taskbar	從工作列取消固定
 Unread badges	未讀徽章
 Until {}	直到 {}

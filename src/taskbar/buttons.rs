@@ -120,6 +120,8 @@ enum DockLine {
     Pause(bool),
     /// Turn the dock's auto-hide on or off.
     Autohide(bool),
+    /// Lock or unlock floating dock item positions.
+    Lock(bool),
     WindowsTaskbar,
     Restart,
     Quit,
@@ -133,6 +135,7 @@ impl DockLine {
             DockLine::Settings => k!("Settings"),
             DockLine::Pause(paused) => if paused { k!("Show notch") } else { k!("Pause notch") },
             DockLine::Autohide(on) => if on { k!("Turn auto-hide on") } else { k!("Turn auto-hide off") },
+            DockLine::Lock(locked) => if locked { k!("Unlock dock") } else { k!("Lock dock") },
             DockLine::WindowsTaskbar => k!("Show Windows' taskbar"),
             DockLine::Restart => k!("Restart"),
             DockLine::Quit => k!("Quit"),
@@ -146,6 +149,7 @@ impl DockLine {
             DockLine::Settings => Some(GLYPH_SETTINGS),
             DockLine::Pause(paused) => Some(if paused { GLYPH_PLAY } else { GLYPH_PAUSE }),
             DockLine::Autohide(on) => Some(if on { GLYPH_UNPIN } else { GLYPH_PIN }),
+            DockLine::Lock(locked) => Some(if locked { '\u{E785}' } else { '\u{E72E}' }),
             DockLine::WindowsTaskbar => Some(GLYPH_TASKBAR),
             DockLine::Restart => Some(GLYPH_REFRESH),
             DockLine::Quit => Some(GLYPH_CLOSE),
@@ -159,6 +163,7 @@ impl DockLine {
             DockLine::Settings => MenuCmd::Run(TrayCommand::OpenSettings),
             DockLine::Pause(_) => MenuCmd::Run(TrayCommand::TogglePause),
             DockLine::Autohide(on) => MenuCmd::SetAutohide(on),
+            DockLine::Lock(locked) => MenuCmd::SetDockLock(!locked),
             DockLine::WindowsTaskbar => MenuCmd::Run(TrayCommand::ShowWindowsTaskbar),
             DockLine::Restart => MenuCmd::Run(TrayCommand::Restart),
             DockLine::Quit => MenuCmd::Run(TrayCommand::Quit),
@@ -169,7 +174,7 @@ impl DockLine {
 /// The dock menu's lines, top to bottom: a ready update first, Task Manager,
 /// then Settings and Pause, auto-hide, Windows' taskbar back while ours replaces
 /// it, and Restart and Quit last.
-fn dock_lines(paused: bool, hides: bool, windows_taskbar: bool, update: bool) -> Vec<DockLine> {
+fn dock_lines(paused: bool, hides: bool, windows_taskbar: bool, update: bool, lock: Option<bool>) -> Vec<DockLine> {
     let mut v = Vec::new();
     if update {
         v.push(DockLine::Update);
@@ -178,6 +183,9 @@ fn dock_lines(paused: bool, hides: bool, windows_taskbar: bool, update: bool) ->
     v.push(DockLine::Settings);
     v.push(DockLine::Pause(paused));
     v.push(DockLine::Autohide(!hides));
+    if let Some(locked) = lock {
+        v.push(DockLine::Lock(locked));
+    }
     if windows_taskbar {
         v.push(DockLine::WindowsTaskbar);
     }
@@ -281,6 +289,7 @@ pub(super) enum MenuCmd {
     Open(String),
     Run(TrayCommand),
     SetAutohide(bool),
+    SetDockLock(bool),
     /// Start this program (one already running then shows itself).
     Start(String),
     /// Type with this keyboard layout.
@@ -724,7 +733,8 @@ impl Host {
     pub(super) fn dock_menu(&mut self, i: usize, x: i32, y: i32) {
         let hides = self.cfg.hiding() != BarHide::Off;
         let update = matches!(crate::update::status(), crate::update::Status::Ready(_));
-        let items = dock_lines(super::paused(), hides, super::enabled(), update)
+        let lock = self.cfg.floating_features().then_some(self.cfg.lock);
+        let items = dock_lines(super::paused(), hides, super::enabled(), update, lock)
             .into_iter()
             .map(|l| MenuItem::item(tr(l.label()).into(), l.glyph(), None, l == DockLine::Update, l.cmd()))
             .collect();
@@ -847,6 +857,7 @@ impl Host {
             MenuCmd::Run(c) => self.tx.send(AppEvent::Run(c)),
             MenuCmd::Start(exe) => crate::controls::system::open(&exe),
             MenuCmd::SetAutohide(on) => self.save("autohide", if on { "true" } else { "false" }),
+            MenuCmd::SetDockLock(locked) => self.save("lock", if locked { "true" } else { "false" }),
             MenuCmd::Language(hkl) => {
                 lang::switch_to(self.lang_target, hkl);
                 // The app takes it a moment later; the label follows then.
@@ -1327,19 +1338,19 @@ mod tests {
 
     #[test]
     fn the_dock_menu_opens_windows_task_manager_like_windows_taskbar_does() {
-        let lines = dock_lines(false, true, true, false);
+        let lines = dock_lines(false, true, true, false, None);
         assert_eq!(lines[0], DockLine::TaskManager);
         assert_eq!(DockLine::TaskManager.label(), "Task Manager");
         assert!(matches!(DockLine::TaskManager.cmd(), MenuCmd::Start(ref e) if e == "taskmgr.exe"));
         // A ready update still comes first.
-        assert_eq!(dock_lines(false, true, true, true)[..2], [DockLine::Update, DockLine::TaskManager]);
+        assert_eq!(dock_lines(false, true, true, true, None)[..2], [DockLine::Update, DockLine::TaskManager]);
     }
 
     #[test]
     fn the_dock_menu_keeps_pixelnotchs_commands_for_a_hidden_tray_icon() {
         // No update ready, notch showing, auto-hide on, our bar replacing Windows'.
         assert_eq!(
-            dock_lines(false, true, true, false),
+            dock_lines(false, true, true, false, None),
             [
                 DockLine::TaskManager,
                 DockLine::Settings,
@@ -1351,13 +1362,15 @@ mod tests {
             ]
         );
         // A ready update goes first; a paused notch offers to show again.
-        let lines = dock_lines(true, false, false, true);
+        let lines = dock_lines(true, false, false, true, Some(false));
         assert_eq!(lines[0], DockLine::Update);
         assert!(lines.contains(&DockLine::Pause(true)));
         assert!(lines.contains(&DockLine::Autohide(true)));
+        assert!(lines.contains(&DockLine::Lock(false)));
         // Windows' taskbar is offered only while ours replaces it.
         assert!(!lines.contains(&DockLine::WindowsTaskbar));
         assert_eq!((DockLine::Pause(true).label(), DockLine::Pause(false).label()), ("Show notch", "Pause notch"));
+        assert_eq!((DockLine::Lock(true).label(), DockLine::Lock(false).label()), ("Unlock dock", "Lock dock"));
         // Settings, Restart and Quit are always there, Restart and Quit last.
         assert_eq!(lines[lines.len() - 2..], [DockLine::Restart, DockLine::Quit]);
     }

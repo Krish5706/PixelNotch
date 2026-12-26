@@ -326,6 +326,7 @@ Live captions	Phụ đề trực tiếp
 Loading controls…	Đang tải các điều khiển…
 Local Security Policy	Chính sách bảo mật cục bộ
 Location	Vị trí
+Lock dock	Khóa thanh dock
 Lock screen	Màn hình khóa
 Long break after 4 focus sessions	Nghỉ dài sau 4 phiên tập trung
 Look for updates	Tìm bản cập nhật
@@ -528,6 +529,7 @@ Popups	Popup
 Power and battery	Nguồn & pin
 Power plans	Gói nguồn điện
 Press Enter to save	Nhấn Enter để lưu
+Prevent reordering and drag-to-pin	Ngăn sắp xếp lại và kéo để ghim
 Prevent sleep for 30 min, 1 hour or until turned off	Prevent sleep for 30 min, 1 hour or until turned off
 Preview files with Space	Xem trước tệp bằng Space
 Printers and scanners	Máy in & máy quét
@@ -752,6 +754,7 @@ Typing	Nhập liệu
 Under the record: the apps' icons, without their names	Dưới đĩa: biểu tượng của các ứng dụng, không có tên
 Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	Dưới “Publish a calendar”, chọn lịch và “Can view all details”, rồi Publish.
 Unknown title	Không rõ tiêu đề
+Unlock dock	Mở khóa thanh dock
 Unpin from taskbar	Bỏ ghim khỏi thanh tác vụ
 Unread badges	Huy hiệu chưa đọc
 Until {}	Đến {}

@@ -765,6 +765,8 @@ pub struct TaskbarCfg {
     pub magnification: f32,
     /// Liquid Glass specular top-edge rim and glass status pill.
     pub liquid_glass: bool,
+    /// Lock floating dock item positions (blocks reorder and drag-to-pin).
+    pub lock: bool,
     /// Pinned apps: paths or `shell:AppsFolder\<id>`. Absent until imported
     /// once from Windows' own pins.
     pub pinned: Option<Vec<String>>,
@@ -817,6 +819,7 @@ impl Default for TaskbarCfg {
             icon_size: 48.0,
             magnification: 1.8,
             liquid_glass: false,
+            lock: false,
             pinned: None,
             windows_pins: None,
             tray_order: Vec::new(),
@@ -838,6 +841,17 @@ impl TaskbarCfg {
 
     pub fn is_floating(&self) -> bool {
         self.style == DockStyle::Floating
+    }
+
+    /// Gate for floating-dock features (position lock, Control Center, Trash,
+    /// Folder stacks, Minimised thumbnails, Launchpad).
+    pub fn floating_features(&self) -> bool {
+        (self.enabled || self.preview) && self.is_floating()
+    }
+
+    /// Whether floating-dock item positions are locked.
+    pub fn position_locked(&self) -> bool {
+        self.floating_features() && self.lock
     }
 
     pub fn effective_shape(&self) -> BarShape {

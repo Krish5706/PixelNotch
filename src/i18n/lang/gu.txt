@@ -326,6 +326,7 @@ Live captions	Live captions
 Loading controls…	Loading controls…
 Local Security Policy	Local Security Policy
 Location	Location
+Lock dock	ડોક લૉક કરો
 Lock screen	Lock screen
 Long break after 4 focus sessions	4 ફોકસ સત્રો પછી લાંબો બ્રેક
 Look for updates	Look for updates
@@ -528,6 +529,7 @@ Popups	Popups
 Power and battery	Power and battery
 Power plans	Power plans
 Press Enter to save	Press Enter to save
+Prevent reordering and drag-to-pin	ક્રમ બદલવો અને પિન કરવા ખેંચવાનું અટકાવો
 Prevent sleep for 30 min, 1 hour or until turned off	30 મિનિટ, 1 કલાક અથવા બંધ ન થાય ત્યાં સુધી સ્લીપ અટકાવો
 Preview files with Space	Preview files with Space
 Printers and scanners	Printers and scanners
@@ -752,6 +754,7 @@ Typing	Typing
 Under the record: the apps' icons, without their names	Under the record: the apps' icons, without their names
 Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.
 Unknown title	Unknown title
+Unlock dock	ડોક અનલૉક કરો
 Unpin from taskbar	Unpin from taskbar
 Unread badges	Unread badges
 Until {}	Until {}

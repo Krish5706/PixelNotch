@@ -326,6 +326,7 @@ Live captions	Динамические субтитры
 Loading controls…	Загрузка элементов управления…
 Local Security Policy	Локальная политика безопасности
 Location	Расположение
+Lock dock	Закрепить док
 Lock screen	Экран блокировки
 Long break after 4 focus sessions	Длинный перерыв после 4 сессий
 Look for updates	Искать обновления
@@ -528,6 +529,7 @@ Popups	Всплывающие окна
 Power and battery	Питание и батарея
 Power plans	Схемы электропитания
 Press Enter to save	Нажмите Enter, чтобы сохранить
+Prevent reordering and drag-to-pin	Запретить перестановку и закрепление перетаскиванием
 Prevent sleep for 30 min, 1 hour or until turned off	Prevent sleep for 30 min, 1 hour or until turned off
 Preview files with Space	Просмотр файлов клавишей Пробел
 Printers and scanners	Принтеры и сканеры
@@ -752,6 +754,7 @@ Typing	Ввод
 Under the record: the apps' icons, without their names	Под пластинкой: значки приложений, без их названий
 Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	В разделе «Опубликовать календарь» выберите календарь и «Просмотр всех сведений», затем Опубликовать.
 Unknown title	Без названия
+Unlock dock	Открепить док
 Unpin from taskbar	Открепить от панели задач
 Unread badges	Значки непрочитанного
 Until {}	До {}

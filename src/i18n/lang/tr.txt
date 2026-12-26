@@ -326,6 +326,7 @@ Live captions	Canlı altyazılar
 Loading controls…	Denetimler yükleniyor…
 Local Security Policy	Yerel Güvenlik İlkesi
 Location	Konum
+Lock dock	Docku kilitle
 Lock screen	Kilit ekranı
 Long break after 4 focus sessions	4 odak oturumundan sonra uzun mola
 Look for updates	Güncellemeleri ara
@@ -528,6 +529,7 @@ Popups	Açılır pencereler
 Power and battery	Güç ve pil
 Power plans	Güç planları
 Press Enter to save	Kaydetmek için Enter'a basın
+Prevent reordering and drag-to-pin	Yeniden sıralamayı ve sürükleyip sabitlemeyi engelle
 Prevent sleep for 30 min, 1 hour or until turned off	Prevent sleep for 30 min, 1 hour or until turned off
 Preview files with Space	Space ile dosya önizleme
 Printers and scanners	Yazıcılar ve tarayıcılar
@@ -752,6 +754,7 @@ Typing	Yazma
 Under the record: the apps' icons, without their names	Plağın altında: uygulamaların simgeleri, adları olmadan
 Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	“Takvim yayınla” altında bir takvim ve “Tüm ayrıntıları görüntüleyebilir” seçip Yayınla'ya basın.
 Unknown title	Bilinmeyen başlık
+Unlock dock	Dock kilidini aç
 Unpin from taskbar	Görev çubuğundan sabitlemeyi kaldır
 Unread badges	Okunmamış rozetleri
 Until {}	{} saatine kadar

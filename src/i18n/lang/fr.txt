@@ -326,6 +326,7 @@ Live captions	Sous-titres en direct
 Loading controls…	Chargement des contrôles…
 Local Security Policy	Stratégie de sécurité locale
 Location	Localisation
+Lock dock	Verrouiller le dock
 Lock screen	Écran de verrouillage
 Long break after 4 focus sessions	Longue pause après 4 sessions
 Look for updates	Rechercher les mises à jour
@@ -528,6 +529,7 @@ Popups	Popups
 Power and battery	Alimentation et batterie
 Power plans	Modes de gestion de l’alimentation
 Press Enter to save	Appuyez sur Entrée pour enregistrer
+Prevent reordering and drag-to-pin	Empêcher la réorganisation et le glisser-épingler
 Prevent sleep for 30 min, 1 hour or until turned off	Prevent sleep for 30 min, 1 hour or until turned off
 Preview files with Space	Aperçu des fichiers avec Espace
 Printers and scanners	Imprimantes et scanners
@@ -752,6 +754,7 @@ Typing	Saisie
 Under the record: the apps' icons, without their names	Sous le disque : les icônes des applis, sans leurs noms
 Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	Sous « Publier un calendrier », choisissez un calendrier et « Peut afficher tous les détails », puis Publier.
 Unknown title	Titre inconnu
+Unlock dock	Déverrouiller le dock
 Unpin from taskbar	Détacher de la barre des tâches
 Unread badges	Badges non lus
 Until {}	Jusqu'à {}

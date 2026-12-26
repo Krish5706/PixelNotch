@@ -326,6 +326,7 @@ Live captions	Liveuntertitel
 Loading controls…	Steuerelemente werden geladen…
 Local Security Policy	Lokale Sicherheitsrichtlinie
 Location	Standort
+Lock dock	Dock sperren
 Lock screen	Sperrbildschirm
 Long break after 4 focus sessions	Lange Pause nach 4 Fokus-Sitzungen
 Look for updates	Nach Updates suchen
@@ -528,6 +529,7 @@ Popups	Popups
 Power and battery	Netzbetrieb und Akku
 Power plans	Energiesparpläne
 Press Enter to save	Zum Speichern Eingabe drücken
+Prevent reordering and drag-to-pin	Neuanordnen und Ziehen zum Anheften verhindern
 Prevent sleep for 30 min, 1 hour or until turned off	Prevent sleep for 30 min, 1 hour or until turned off
 Preview files with Space	Dateivorschau mit Leertaste
 Printers and scanners	Drucker und Scanner
@@ -752,6 +754,7 @@ Typing	Eingabe
 Under the record: the apps' icons, without their names	Unter der Platte: die Symbole der Apps, ohne ihre Namen
 Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	Wähle unter „Kalender veröffentlichen“ einen Kalender und „Alle Details anzeigen“ und klicke auf Veröffentlichen.
 Unknown title	Unbekannter Titel
+Unlock dock	Dock entsperren
 Unpin from taskbar	Von Taskleiste lösen
 Unread badges	Ungelesen-Zähler
 Until {}	Bis {}

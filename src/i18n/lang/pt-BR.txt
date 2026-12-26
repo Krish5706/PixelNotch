@@ -326,6 +326,7 @@ Live captions	Legenda ao vivo
 Loading controls…	Carregando controles…
 Local Security Policy	Política de Segurança Local
 Location	Localização
+Lock dock	Bloquear dock
 Lock screen	Tela de bloqueio
 Long break after 4 focus sessions	Pausa longa após 4 sessões de foco
 Look for updates	Procurar atualizações
@@ -528,6 +529,7 @@ Popups	Pop-ups
 Power and battery	Energia e bateria
 Power plans	Planos de energia
 Press Enter to save	Pressione Enter para salvar
+Prevent reordering and drag-to-pin	Impedir reordenação e arrastar para fixar
 Prevent sleep for 30 min, 1 hour or until turned off	Prevent sleep for 30 min, 1 hour or until turned off
 Preview files with Space	Visualizar arquivos com Espaço
 Printers and scanners	Impressoras e scanners
@@ -752,6 +754,7 @@ Typing	Digitação
 Under the record: the apps' icons, without their names	Sob o disco: os ícones dos apps, sem os nomes
 Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	Em “Publicar uma agenda”, escolha uma agenda e “Pode ver todos os detalhes”, depois Publicar.
 Unknown title	Título desconhecido
+Unlock dock	Desbloquear dock
 Unpin from taskbar	Desafixar da barra de tarefas
 Unread badges	Selos de não lidas
 Until {}	Até {}

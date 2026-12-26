@@ -326,6 +326,7 @@ Live captions	ライブ キャプション
 Loading controls…	コントロールを読み込み中…
 Local Security Policy	ローカル セキュリティ ポリシー
 Location	位置情報
+Lock dock	ドックをロック
 Lock screen	ロック画面
 Long break after 4 focus sessions	4回の集中後に長い休憩
 Look for updates	更新を自動確認
@@ -528,6 +529,7 @@ Popups	ポップアップ
 Power and battery	電源とバッテリー
 Power plans	電源プラン
 Press Enter to save	Enter で保存
+Prevent reordering and drag-to-pin	並び替えとドラッグによるピン留めを防止
 Prevent sleep for 30 min, 1 hour or until turned off	Prevent sleep for 30 min, 1 hour or until turned off
 Preview files with Space	Space でファイルをプレビュー
 Printers and scanners	プリンターとスキャナー
@@ -752,6 +754,7 @@ Typing	入力
 Under the record: the apps' icons, without their names	レコードの下：アプリのアイコンだけ、名前なし
 Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	「カレンダーを公開」でカレンダーと「すべての詳細を表示」を選び、「公開」をクリックします。
 Unknown title	不明なタイトル
+Unlock dock	ドックのロック解除
 Unpin from taskbar	タスクバーからピン留めを外す
 Unread badges	未読バッジ
 Until {}	{} まで

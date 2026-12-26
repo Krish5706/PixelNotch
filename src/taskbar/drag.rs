@@ -105,6 +105,10 @@ impl Host {
     }
 
     pub(super) fn on_press(&mut self, i: usize, x: i32, y: i32) {
+        if self.cfg.position_locked() {
+            self.press = None;
+            return;
+        }
         self.press = match self.bars[i].hit(x, y) {
             Some(BarHit::Task(g)) => self.bar_groups(i).get(g).map(|g| Press { bar: i, key: g.key.clone(), at: (x, y), dragging: false, tray: false }),
             Some(BarHit::Tray(k)) => self.tray_view.shown.get(k).map(|ic| Press { bar: i, key: order_key(ic), at: (x, y), dragging: false, tray: true }),
@@ -114,6 +118,10 @@ impl Host {
 
     /// The pointer moved with the button down; whether a drag is on.
     pub(super) fn on_drag(&mut self, i: usize, x: i32, y: i32) -> bool {
+        if self.cfg.position_locked() {
+            self.press = None;
+            return false;
+        }
         let far = unsafe { GetSystemMetrics(SM_CXDRAG) }.max(4) * 2;
         let Some(p) = self.press.as_mut().filter(|p| p.bar == i) else { return false };
         if !p.dragging {

@@ -198,7 +198,7 @@ impl Host {
         self.set_hover(i, part);
         let Some(BarHit::Task(g)) = part else {
             self.over = DragOver::default();
-            return if carried.can_pin { DROPEFFECT_LINK } else { DROPEFFECT_NONE };
+            return if carried.can_pin && !self.cfg.position_locked() { DROPEFFECT_LINK } else { DROPEFFECT_NONE };
         };
         let Some(group) = self.bar_groups(i).get(g).cloned() else { return DROPEFFECT_NONE };
         self.spring(&group);
@@ -240,6 +240,9 @@ impl Host {
                 }
             }
             _ => {
+                if self.cfg.position_locked() {
+                    return;
+                }
                 let list = self.cfg.pinned.clone().unwrap_or_default();
                 let new = pinnable(&files).fold(list.clone(), |l, f| pins::pinned_with(&l, f));
                 if new != list {

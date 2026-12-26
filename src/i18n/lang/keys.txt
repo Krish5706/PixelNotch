@@ -326,6 +326,7 @@ Live captions
 Loading controls…
 Local Security Policy
 Location
+Lock dock
 Lock screen
 Long break after 4 focus sessions
 Look for updates
@@ -528,6 +529,7 @@ Popups
 Power and battery
 Power plans
 Press Enter to save
+Prevent reordering and drag-to-pin
 Prevent sleep for 30 min, 1 hour or until turned off
 Preview files with Space
 Printers and scanners
@@ -752,6 +754,7 @@ Typing
 Under the record: the apps' icons, without their names
 Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.
 Unknown title
+Unlock dock
 Unpin from taskbar
 Unread badges
 Until {}

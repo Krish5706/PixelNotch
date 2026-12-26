@@ -326,6 +326,7 @@ Live captions	实时辅助字幕
 Loading controls…	正在加载控件…
 Local Security Policy	本地安全策略
 Location	位置
+Lock dock	锁定程序坞
 Lock screen	锁屏界面
 Long break after 4 focus sessions	4 个专注时段后长休息
 Look for updates	自动检查更新
@@ -528,6 +529,7 @@ Popups	弹窗
 Power and battery	电源和电池
 Power plans	电源计划
 Press Enter to save	按 Enter 保存
+Prevent reordering and drag-to-pin	防止重新排序和拖放固定
 Prevent sleep for 30 min, 1 hour or until turned off	Prevent sleep for 30 min, 1 hour or until turned off
 Preview files with Space	按空格键预览文件
 Printers and scanners	打印机和扫描仪
@@ -752,6 +754,7 @@ Typing	输入
 Under the record: the apps' icons, without their names	唱片下方：应用的图标，不显示名称
 Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	在“发布日历”下选择日历和“可查看所有详细信息”，然后发布。
 Unknown title	未知标题
+Unlock dock	解锁程序坞
 Unpin from taskbar	从任务栏取消固定
 Unread badges	未读徽章
 Until {}	直到 {}

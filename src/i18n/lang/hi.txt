@@ -326,6 +326,7 @@ Live captions	लाइव कैप्शन
 Loading controls…	नियंत्रण लोड हो रहे हैं…
 Local Security Policy	स्थानीय सुरक्षा नीति
 Location	स्थान
+Lock dock	डॉक लॉक करें
 Lock screen	लॉक स्क्रीन
 Long break after 4 focus sessions	4 फ़ोकस सत्रों के बाद लंबा ब्रेक
 Look for updates	अपडेट देखें
@@ -528,6 +529,7 @@ Popups	पॉपअप
 Power and battery	पावर और बैटरी
 Power plans	पावर प्लान
 Press Enter to save	सहेजने के लिए Enter दबाएँ
+Prevent reordering and drag-to-pin	पुनर्क्रम और पिन करने के लिए खींचना रोकें
 Prevent sleep for 30 min, 1 hour or until turned off	Prevent sleep for 30 min, 1 hour or until turned off
 Preview files with Space	Space से फ़ाइलों का पूर्वावलोकन
 Printers and scanners	प्रिंटर और स्कैनर
@@ -752,6 +754,7 @@ Typing	टाइपिंग
 Under the record: the apps' icons, without their names	रिकॉर्ड के नीचे: ऐप्स के आइकन, उनके नाम के बिना
 Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	“Publish a calendar” के नीचे कैलेंडर और “Can view all details” चुनें, फिर Publish करें।
 Unknown title	अज्ञात शीर्षक
+Unlock dock	डॉक अनलॉक करें
 Unpin from taskbar	टास्कबार से अनपिन करें
 Unread badges	अपठित बैज
 Until {}	{} तक
