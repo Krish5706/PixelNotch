@@ -1094,7 +1094,7 @@ impl App {
         if size != SizeClass::Expanded {
             self.hide_tip();
         }
-        set_eco_qos(!self.polling || matches!(size, SizeClass::Closed | SizeClass::Idle | SizeClass::Collapsed));
+        set_eco_qos(!self.polling || matches!(size, SizeClass::Slim | SizeClass::Idle | SizeClass::Collapsed | SizeClass::Music));
         // Clipping to the smaller target would cut the spring short.
         self.shrinking = animate && size != SizeClass::Expanded
             && (self.shrinking || target.width() < self.target_rect.width() || target.height() < self.target_rect.height());
@@ -2055,7 +2055,7 @@ impl App {
             return;
         }
         self.polling = on;
-        set_eco_qos(!on || matches!(self.size, SizeClass::Closed | SizeClass::Idle | SizeClass::Collapsed));
+        set_eco_qos(!on || matches!(self.size, SizeClass::Slim | SizeClass::Idle | SizeClass::Collapsed | SizeClass::Music));
         unsafe {
             if on {
                 SetTimer(Some(self.hwnd()), TIMER_POLL, POLL_MS, None);

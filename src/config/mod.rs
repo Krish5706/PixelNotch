@@ -972,6 +972,10 @@ impl Default for PreviewCfg {
     }
 }
 
+fn default_true() -> bool {
+    true
+}
+
 /// Todo tab settings (status workflow on by default).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
 #[serde(default, deny_unknown_fields)]
