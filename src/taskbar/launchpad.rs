@@ -192,7 +192,7 @@ impl Launchpad {
         parent_hwnd: HWND,
     ) -> Result<Self> {
         register_class();
-        let hinst = GetModuleHandleW(None)?;
+        let hinst = unsafe { GetModuleHandleW(None) }?;
         let w = (PANEL_W * mon.scale).round() as i32;
         let h = (PANEL_H * mon.scale).round() as i32;
         let gap = (8.0 * mon.scale).round() as i32;
@@ -225,7 +225,7 @@ impl Launchpad {
             );
             SetWindowLongPtrW(hwnd, GWLP_USERDATA, parent_hwnd.0 as isize);
         }
-        let visual = IslandVisual::new(dev, hwnd)?;
+        let mut visual = IslandVisual::new(dev, hwnd)?;
         visual.set_theme(theme)?;
         visual.set_shape(
             Vector2 { x: w as f32, y: h as f32 },

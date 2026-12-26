@@ -311,15 +311,15 @@ pub(super) struct MenuItem {
 }
 
 impl MenuItem {
-    fn item(label: String, glyph: Option<char>, icon: Option<ID2D1Bitmap1>, bold: bool, cmd: MenuCmd) -> Self {
+    pub(super) fn item(label: String, glyph: Option<char>, icon: Option<ID2D1Bitmap1>, bold: bool, cmd: MenuCmd) -> Self {
         Self { kind: MenuRowKind::Item, label, glyph, icon, bold, cmd: Some(cmd) }
     }
 
-    fn header(label: String) -> Self {
+    pub(super) fn header(label: String) -> Self {
         Self { kind: MenuRowKind::Header, label, glyph: None, icon: None, bold: false, cmd: None }
     }
 
-    fn separator() -> Self {
+    pub(super) fn separator() -> Self {
         Self { kind: MenuRowKind::Separator, label: String::new(), glyph: None, icon: None, bold: false, cmd: None }
     }
 }
