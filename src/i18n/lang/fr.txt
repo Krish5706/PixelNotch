@@ -396,6 +396,7 @@ Night light	Éclairage nocturne
 Night light can't be changed on this Windows build	Impossible de modifier l'éclairage nocturne sur cette build de Windows
 No AI apps found on this PC.	Aucune app d'IA trouvée sur ce PC.
 No Wi-Fi adapter	Aucune carte Wi-Fi
+No Windows OCR language pack is installed. Add a language in Windows Settings → Time & language → Language & region.	Aucun module linguistique OCR Windows n’est installé. Ajoutez une langue dans Paramètres Windows → Heure et langue → Langue et région.
 No app is playing sound	Aucune application ne joue de son
 No app matches	Aucune app ne correspond
 No date	Sans date
@@ -410,6 +411,7 @@ No place by that name	Aucun lieu de ce nom
 No screenshot	Échec de la capture
 No sound device	Aucun périphérique audio
 No tasks yet — try "Pay rent friday"	Aucune tâche — essayez « Payer le loyer vendredi »
+No text detected in the selected area.	Aucun texte détecté dans la zone sélectionnée.
 No wireless displays found	Aucun écran sans fil trouvé
 None. Use the bell-off button on a notification to mute its app.	Aucune. Utilisez le bouton cloche barrée d'une notification pour mettre son application en sourdine.
 None. Use the button on a clipboard item to skip its app.	Aucune. Pour exclure une application, utilisez le bouton de l’un de ses éléments dans le presse-papiers.

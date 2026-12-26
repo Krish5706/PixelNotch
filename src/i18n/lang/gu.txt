@@ -396,6 +396,7 @@ Night light	Night light
 Night light can't be changed on this Windows build	Night light can't be changed on this Windows build
 No AI apps found on this PC.	આ PC પર કોઈ AI એપ મળી નથી.
 No Wi-Fi adapter	No Wi-Fi adapter
+No Windows OCR language pack is installed. Add a language in Windows Settings → Time & language → Language & region.	કોઈ Windows OCR ભાષા પૅક ઇન્સ્ટોલ કરેલ નથી. Windows સેટિંગ્સ → સમય અને ભાષા → ભાષા અને પ્રદેશમાં ભાષા ઉમેરો.
 No app is playing sound	No app is playing sound
 No app matches	No app matches
 No date	તારીખ નથી
@@ -410,6 +411,7 @@ No place by that name	No place by that name
 No screenshot	કોઈ સ્ક્રીનશોટ નથી
 No sound device	No sound device
 No tasks yet — try "Pay rent friday"	હજુ કોઈ કાર્ય નથી — "Pay rent friday" અજમાવો
+No text detected in the selected area.	પસંદ કરેલા વિસ્તારમાં કોઈ ટેક્સ્ટ મળ્યું નથી.
 No wireless displays found	No wireless displays found
 None. Use the bell-off button on a notification to mute its app.	None. Use the bell-off button on a notification to mute its app.
 None. Use the button on a clipboard item to skip its app.	None. Use the button on a clipboard item to skip its app.

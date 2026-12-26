@@ -9,17 +9,18 @@ use windows::Storage::Streams::{DataWriter, InMemoryRandomAccessStream};
 
 use super::News;
 use crate::events::{AppEvent, EventSender};
+use crate::i18n::tr;
 
 /// Runs local Windows OCR on PNG bytes (`png`), returning recognized text or an
 /// explanation if no OCR language is installed.
 pub fn recognize_png(png: &[u8]) -> Result<String, String> {
     let engine = OcrEngine::TryCreateFromUserProfileLanguages().map_err(|_| {
-        "No Windows OCR language pack is installed. Add a language in Windows Settings → Time & language → Language & region.".to_string()
+        tr("No Windows OCR language pack is installed. Add a language in Windows Settings → Time & language → Language & region.").to_string()
     })?;
     let text = recognize_with_engine(&engine, png).map_err(|e| e.to_string())?;
     let trimmed = text.trim().to_string();
     if trimmed.is_empty() {
-        Err("No text detected in the selected area.".into())
+        Err(tr("No text detected in the selected area.").into())
     } else {
         Ok(trimmed)
     }

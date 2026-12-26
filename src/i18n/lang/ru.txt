@@ -396,6 +396,7 @@ Night light	Ночной свет
 Night light can't be changed on this Windows build	В этой сборке Windows нельзя изменить ночной свет
 No AI apps found on this PC.	ИИ-приложения на этом ПК не найдены.
 No Wi-Fi adapter	Нет адаптера Wi-Fi
+No Windows OCR language pack is installed. Add a language in Windows Settings → Time & language → Language & region.	Языковой пакет Windows OCR не установлен. Добавьте язык в Параметрах Windows → Время и язык → Язык и регион.
 No app is playing sound	Ни одно приложение не воспроизводит звук
 No app matches	Нет подходящих приложений
 No date	Без даты
@@ -410,6 +411,7 @@ No place by that name	Место с таким названием не найд�
 No screenshot	Не удалось сделать снимок
 No sound device	Нет звукового устройства
 No tasks yet — try "Pay rent friday"	Задач пока нет — попробуйте "Pay rent friday"
+No text detected in the selected area.	В выбранной области текст не обнаружен.
 No wireless displays found	Беспроводные дисплеи не найдены
 None. Use the bell-off button on a notification to mute its app.	Нет. Чтобы заглушить приложение, нажмите кнопку с перечеркнутым колокольчиком в его уведомлении.
 None. Use the button on a clipboard item to skip its app.	Нет. Чтобы исключить приложение, нажмите кнопку у скопированного из него элемента буфера обмена.

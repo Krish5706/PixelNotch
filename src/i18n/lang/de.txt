@@ -396,6 +396,7 @@ Night light	Nachtmodus
 Night light can't be changed on this Windows build	Nachtmodus kann in diesem Windows-Build nicht geändert werden
 No AI apps found on this PC.	Keine KI-Apps auf diesem PC gefunden.
 No Wi-Fi adapter	Kein WLAN-Adapter
+No Windows OCR language pack is installed. Add a language in Windows Settings → Time & language → Language & region.	Es ist kein Windows-OCR-Sprachpaket installiert. Fügen Sie eine Sprache unter Windows-Einstellungen → Zeit und Sprache → Sprache und Region hinzu.
 No app is playing sound	Keine App gibt Ton aus
 No app matches	Keine App passt
 No date	Kein Datum
@@ -410,6 +411,7 @@ No place by that name	Kein Ort mit diesem Namen
 No screenshot	Screenshot fehlgeschlagen
 No sound device	Kein Audiogerät
 No tasks yet — try "Pay rent friday"	Noch keine Aufgaben — versuche „Miete Freitag zahlen“
+No text detected in the selected area.	Im ausgewählten Bereich wurde kein Text erkannt.
 No wireless displays found	Keine Drahtlosanzeigen gefunden
 None. Use the bell-off button on a notification to mute its app.	Keine. Klicken Sie bei einer Benachrichtigung auf die durchgestrichene Glocke, um die App stummzuschalten.
 None. Use the button on a clipboard item to skip its app.	Keine. Klicken Sie zum Ausschließen einer App auf die Schaltfläche am jeweiligen Zwischenablageeintrag.

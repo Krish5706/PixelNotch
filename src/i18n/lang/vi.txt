@@ -396,6 +396,7 @@ Night light	Ánh sáng ban đêm
 Night light can't be changed on this Windows build	Không thể đổi Ánh sáng ban đêm trên bản dựng Windows này
 No AI apps found on this PC.	Không tìm thấy ứng dụng AI nào trên máy này.
 No Wi-Fi adapter	Không có bộ điều hợp Wi-Fi
+No Windows OCR language pack is installed. Add a language in Windows Settings → Time & language → Language & region.	Chưa cài đặt gói ngôn ngữ OCR của Windows. Hãy thêm ngôn ngữ trong Cài đặt Windows → Giờ & ngôn ngữ → Ngôn ngữ & vùng.
 No app is playing sound	Không có ứng dụng nào đang phát âm thanh
 No app matches	Không có ứng dụng nào khớp
 No date	Không có ngày
@@ -410,6 +411,7 @@ No place by that name	Không có địa điểm nào mang tên đó
 No screenshot	Không thể chụp màn hình
 No sound device	Không có thiết bị âm thanh
 No tasks yet — try "Pay rent friday"	Chưa có việc nào — thử "Pay rent friday"
+No text detected in the selected area.	Không phát hiện thấy văn bản trong vùng đã chọn.
 No wireless displays found	Không tìm thấy màn hình không dây
 None. Use the bell-off button on a notification to mute its app.	Không có. Dùng nút chuông gạch chéo trên thông báo để tắt thông báo của ứng dụng đó.
 None. Use the button on a clipboard item to skip its app.	Chưa có. Để loại trừ một ứng dụng, hãy dùng nút bên cạnh mục đã sao chép từ ứng dụng đó trong bảng nhớ tạm.

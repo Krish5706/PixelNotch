@@ -396,6 +396,7 @@ Night light	Luz nocturna
 Night light can't be changed on this Windows build	La luz nocturna no se puede cambiar en esta compilación de Windows
 No AI apps found on this PC.	No se encontraron apps de IA en este PC.
 No Wi-Fi adapter	No hay adaptador Wi-Fi
+No Windows OCR language pack is installed. Add a language in Windows Settings → Time & language → Language & region.	No hay ningún paquete de idioma OCR de Windows instalado. Agregue un idioma en Configuración de Windows → Hora e idioma → Idioma y región.
 No app is playing sound	Ninguna aplicación está reproduciendo sonido
 No app matches	Ninguna app coincide
 No date	Sin fecha
@@ -410,6 +411,7 @@ No place by that name	Ningún lugar con ese nombre
 No screenshot	Error de captura
 No sound device	Ningún dispositivo de sonido
 No tasks yet — try "Pay rent friday"	Sin tareas aún — prueba «Pagar alquiler viernes»
+No text detected in the selected area.	No se detectó texto en el área seleccionada.
 No wireless displays found	No se encontraron pantallas inalámbricas
 None. Use the bell-off button on a notification to mute its app.	Ninguna. Usa el botón de campana tachada de una notificación para silenciar su aplicación.
 None. Use the button on a clipboard item to skip its app.	Ninguna. Para excluir una app, usa el botón de uno de sus elementos en el portapapeles.

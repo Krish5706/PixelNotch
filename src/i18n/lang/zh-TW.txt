@@ -396,6 +396,7 @@ Night light	夜間光線
 Night light can't be changed on this Windows build	此 Windows 版本無法更改夜間光線
 No AI apps found on this PC.	此電腦上未找到 AI 應用程式。
 No Wi-Fi adapter	沒有 Wi-Fi 介面卡
+No Windows OCR language pack is installed. Add a language in Windows Settings → Time & language → Language & region.	未安裝 Windows OCR 語言套件。請在 Windows 設定 → 時間與語言 → 語言與地區中新增語言。
 No app is playing sound	沒有應用程式在播放聲音
 No app matches	沒有相符的應用程式
 No date	無日期
@@ -410,6 +411,7 @@ No place by that name	找不到該地點
 No screenshot	截圖失敗
 No sound device	沒有聲音裝置
 No tasks yet — try "Pay rent friday"	尚無任務 — 試試 "Pay rent friday"
+No text detected in the selected area.	在選取的區域中未偵測到文字。
 No wireless displays found	未找到無線顯示器
 None. Use the bell-off button on a notification to mute its app.	無。在通知上按靜音鈴鐺按鈕，即可將其應用程式靜音。
 None. Use the button on a clipboard item to skip its app.	暫無。在剪貼簿項目上按按鈕，即可略過其來源應用程式。

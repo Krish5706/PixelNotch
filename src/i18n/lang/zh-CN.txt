@@ -396,6 +396,7 @@ Night light	夜间模式
 Night light can't be changed on this Windows build	此 Windows 版本无法更改夜间模式
 No AI apps found on this PC.	此电脑上未找到 AI 应用。
 No Wi-Fi adapter	没有 WLAN 适配器
+No Windows OCR language pack is installed. Add a language in Windows Settings → Time & language → Language & region.	未安装 Windows OCR 语言包。请在 Windows 设置 → 时间和语言 → 语言和区域中添加语言。
 No app is playing sound	没有应用在播放声音
 No app matches	没有匹配的应用
 No date	无日期
@@ -410,6 +411,7 @@ No place by that name	找不到该地点
 No screenshot	截图失败
 No sound device	没有声音设备
 No tasks yet — try "Pay rent friday"	暂无任务 — 试试 "Pay rent friday"
+No text detected in the selected area.	在所选区域中未检测到文本。
 No wireless displays found	未找到无线显示器
 None. Use the bell-off button on a notification to mute its app.	无。在通知上使用静音铃铛按钮，即可将其应用静音。
 None. Use the button on a clipboard item to skip its app.	暂无。点击剪贴板条目旁的按钮，即可排除复制该内容的来源应用。

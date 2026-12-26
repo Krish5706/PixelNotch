@@ -396,6 +396,7 @@ Night light
 Night light can't be changed on this Windows build
 No AI apps found on this PC.
 No Wi-Fi adapter
+No Windows OCR language pack is installed. Add a language in Windows Settings → Time & language → Language & region.
 No app is playing sound
 No app matches
 No date
@@ -410,6 +411,7 @@ No place by that name
 No screenshot
 No sound device
 No tasks yet — try "Pay rent friday"
+No text detected in the selected area.
 No wireless displays found
 None. Use the bell-off button on a notification to mute its app.
 None. Use the button on a clipboard item to skip its app.

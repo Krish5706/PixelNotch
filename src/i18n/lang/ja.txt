@@ -396,6 +396,7 @@ Night light	夜間モード
 Night light can't be changed on this Windows build	この Windows ビルドでは夜間モードを変更できません
 No AI apps found on this PC.	この PC に AI アプリは見つかりませんでした。
 No Wi-Fi adapter	Wi-Fi アダプターがありません
+No Windows OCR language pack is installed. Add a language in Windows Settings → Time & language → Language & region.	Windows OCR 言語パックがインストールされていません。Windows の設定 → 時刻と言語 → 言語と地域 から言語を追加してください。
 No app is playing sound	音を再生しているアプリはありません
 No app matches	一致するアプリはありません
 No date	日付なし
@@ -410,6 +411,7 @@ No place by that name	その名前の場所は見つかりません
 No screenshot	スクリーンショットの撮影に失敗
 No sound device	サウンド デバイスがありません
 No tasks yet — try "Pay rent friday"	タスクはありません — 例: "Pay rent friday"
+No text detected in the selected area.	選択した領域にテキストが検出されませんでした。
 No wireless displays found	ワイヤレス ディスプレイが見つかりません
 None. Use the bell-off button on a notification to mute its app.	ありません。通知のベル オフ ボタンで、そのアプリをミュートできます。
 None. Use the button on a clipboard item to skip its app.	なし。クリップボードの項目にあるボタンで、コピー元のアプリを除外できます。
