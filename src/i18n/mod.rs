@@ -171,6 +171,31 @@ impl Lang {
         }
     }
 
+    #[cfg(test)]
+    pub(super) fn file(self) -> &'static str {
+        let packed: &[u8] = match self {
+            Lang::En => return "",
+            Lang::PtBr => include_bytes!(concat!(env!("OUT_DIR"), "/pt-BR.packed")),
+            Lang::ZhCn => include_bytes!(concat!(env!("OUT_DIR"), "/zh-CN.packed")),
+            Lang::ZhTw => include_bytes!(concat!(env!("OUT_DIR"), "/zh-TW.packed")),
+            Lang::Es => include_bytes!(concat!(env!("OUT_DIR"), "/es.packed")),
+            Lang::Fr => include_bytes!(concat!(env!("OUT_DIR"), "/fr.packed")),
+            Lang::De => include_bytes!(concat!(env!("OUT_DIR"), "/de.packed")),
+            Lang::Hi => include_bytes!(concat!(env!("OUT_DIR"), "/hi.packed")),
+            Lang::Gu => include_bytes!(concat!(env!("OUT_DIR"), "/gu.packed")),
+            Lang::Ja => include_bytes!(concat!(env!("OUT_DIR"), "/ja.packed")),
+            Lang::Ko => include_bytes!(concat!(env!("OUT_DIR"), "/ko.packed")),
+            Lang::Ru => include_bytes!(concat!(env!("OUT_DIR"), "/ru.packed")),
+            Lang::Vi => include_bytes!(concat!(env!("OUT_DIR"), "/vi.packed")),
+            Lang::Tr => include_bytes!(concat!(env!("OUT_DIR"), "/tr.packed")),
+            Lang::He => include_bytes!(concat!(env!("OUT_DIR"), "/he.packed")),
+        };
+        match pack::unpack(packed).map(String::from_utf8) {
+            Some(Ok(text)) => text.leak(),
+            _ => "",
+        }
+    }
+
     fn from_u8(v: u8) -> Lang {
         Lang::ALL.get(v as usize).copied().unwrap_or(Lang::En)
     }
