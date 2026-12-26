@@ -20,20 +20,21 @@
 - **Music** — Album art, media controls, seek bar, synced lyrics (LRCLIB), and installed music app detection (Spotify, Apple Music, Media Player, VLC, Tidal, Deezer, etc.) with automatic fallback to YouTube Music &amp; YouTube (toggleable in Settings).
 - **Search** — Instant local file &amp; app search, web search, and quick math with `Ctrl+C`/`Ctrl+X`/`Ctrl+V`.
 - **AI** — Quick-launch tiles for installed AI desktop apps (ChatGPT, Claude, Copilot, Perplexity, Jan) or 14 built-in web assistants + custom apps (toggleable in Settings).
-- **Calendar** — Upcoming events from ICS feeds (Google Calendar, Outlook, Todoist) with 10-minute island reminders.
+- **Calendar** — Upcoming events from ICS feeds (Google Calendar, Outlook, Todoist) with 10-minute island reminders and optional **Join meeting** button for Meet, Teams, and Zoom links (OFF by default).
 - **Tasks (`Task` tab, ON by default)** — `Planned`, `In Progress`, `Completed`, and `Skipped` statuses; Priority (`Low`–`Urgent`); Categories; Overdue alerts; visual **Calendar Date Picker** &amp; **Time Stepper**; natural-language typing (`Pay rent friday 6pm`); full **Checklist CRUD**; and **Task Alarms** with Windows built-in sounds.
-- **Habits (`Habits` tab, ON by default)** — `Build`, `Quit`, and `Measure` habit types; `Daily`, `Weekly`, `Monthly`, `Days`, and `Every N days` schedules; 7-day strip; Yesterday &amp; Skip actions; Missed-days catch-up banner; Rollover hour (`0–6`); Vacation/Pause mode; Streak badges; Checklist CRUD; and **Habit Alarms**.
+- **Habits (`Habits` tab, ON by default)** — `Build`, `Quit`, and `Measure` habit types; `Daily`, `Weekly` (any weekday), `Monthly` (day `1–31`, clamped to short months), `Days`, and `Every N days` schedules; 7-day strip; Yesterday &amp; Skip actions; Missed-days catch-up banner (from creation date); Rollover hour (`0–6`); Vacation/Pause mode; Streak badges; Checklist CRUD; and **Habit Alarms**.
 - **Notes** — Quick scratchpad notes kept locally.
 - **Widgets &amp; Timer** — Weather forecast, Drive space bars, and **Timer CRUD** (custom duration input like `15m`, `1:30`, `90s`, Edit, Pause/Resume, Cancel icons) + Pomodoro linked to your active In-Progress task.
 - **Wallpapers** — Browse and apply local or curated wallpapers, including daily auto-rotation.
-- **Tools &amp; Screenshots** — **Area**, active **Window**, and full **Screen** capture (with automatic `%LOCALAPPDATA%\PixelNotch\screenshots` fallback if Controlled Folder Access blocks `Pictures\Screenshots`) + built-in file converter (images, audio, video, PDF, Office/LibreOffice).
+- **Tools &amp; Screenshots** — **Area**, active **Window**, and full **Screen** capture (with automatic `%LOCALAPPDATA%\PixelNotch\screenshots` fallback if Controlled Folder Access blocks `Pictures\Screenshots`), built-in file converter (images, audio, video, PDF, Office/LibreOffice), plus optional **Keep awake**, **Color picker** (`#RRGGBB`), **Local OCR** (`Windows.Media.Ocr`), and **Weekly review** (all OFF by default in Settings).
 - **File Shelf** — Drag-and-drop temporary file holding tray.
 - **Task Manager** — Live CPU/RAM process list with one-click End Task.
 - **Screen Time** — Local per-app daily usage tracking.
 - **Clipboard** — Searchable history (text, links, files, images) with pin, skip-app rules, and encrypted private copies.
 - **Notifications** — Windows notification mirror with mute-app rules and ultra-low-power tab-aware polling.
 - **Controls** — Volume, brightness, Wi-Fi, Bluetooth, Night Light, and power controls.
-- **Glass Dock** — Optional taskbar replacement with pinned apps, running windows, per-monitor minimize animations, and Windows 10 + Windows 11 tray icon support.
+- **Glass Dock** — Optional taskbar replacement (`Classic` or macOS-style **Floating** with optional **Liquid Glass** rim &amp; launch bounce) with pinned apps, running windows, per-monitor minimize animations, and Windows 10 + Windows 11 tray icon support.
+- **15 Languages &amp; Accessibility** — English plus 14 packed translations (including **Gujarati** and RTL **Hebrew**), automatic hover tooltips when button/label text is truncated, and Windows Efficiency Mode (**EcoQoS**) when closed.
 
 ---
 
@@ -118,6 +119,7 @@ cd PixelNotch
 cargo test --quiet
 cargo build --release
 python scripts/verify.py --build
+pwsh -File scripts/test-all.ps1
 ```
 
 ---
