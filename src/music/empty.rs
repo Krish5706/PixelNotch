@@ -37,11 +37,17 @@ const ICON_PX: i32 = 32;
 const GLYPH_APP: char = '\u{E8D6}';
 
 /// Music apps, by the names Windows gives them.
-const APPS: [(&str, &str); 4] = [
+const APPS: [(&str, &str); 10] = [
     ("Spotify", r"shell:AppsFolder\SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify"),
     ("Spotify", r"shell:AppsFolder\Spotify"),
     ("Apple Music", r"shell:AppsFolder\AppleInc.AppleMusicWin_nzyj5cx40ttqa!App"),
     ("Media Player", r"shell:AppsFolder\Microsoft.ZuneMusic_8wekyb3d8bbwe!Microsoft.ZuneMusic"),
+    ("VLC", r"shell:AppsFolder\VideoLAN.VLC_paz6r1rewnh0a!App"),
+    ("Tidal", r"shell:AppsFolder\TIDALMusicAS.TIDAL_z374082148070!TIDAL"),
+    ("Deezer", r"shell:AppsFolder\Deezer.62021768415AF_q7m176656456c!App"),
+    ("Amazon Music", r"shell:AppsFolder\AmazonMobileLLC.AmazonMusic_kc7n4c6222156!App"),
+    ("iTunes", r"shell:AppsFolder\AppleInc.iTunes_nzyj5cx40ttqa!iTunes"),
+    ("Foobar2000", r"shell:AppsFolder\PeterPawlowski.foobar2000_2782012445598!foobar2000"),
 ];
 const YOUTUBE_MUSIC: &str = "https://music.youtube.com/";
 const YOUTUBE: &str = "https://www.youtube.com/";
@@ -83,12 +89,33 @@ fn same_program(entry: &str, player: &str) -> bool {
         }
 }
 
-/// What to offer: the player the island follows (or one music app that is on
-/// this PC), then websites, which work on every PC.
-fn choose(there: impl Fn(&str) -> bool, player: &str, pinned: &[String]) -> Vec<(String, String)> {
+/// What to offer: when `show_installed` is on, list installed music apps on
+/// this PC first and fall back to default web players if none are found.
+fn choose_with(there: impl Fn(&str) -> bool, player: &str, pinned: &[String], show_installed: bool) -> Vec<(String, String)> {
     let followed = player_target(player, pinned, &there).map(|t| (app_name(player), t));
+    if show_installed {
+        let mut out: Vec<(String, String)> = Vec::new();
+        if let Some(f) = followed {
+            out.push(f);
+        }
+        for (name, target) in APPS {
+            if there(target) && !out.iter().any(|(n, _)| n == name) {
+                out.push((name.to_string(), target.to_string()));
+            }
+            if out.len() >= PILLS {
+                break;
+            }
+        }
+        if !out.is_empty() {
+            return out;
+        }
+    }
     let app = followed.or_else(|| APPS.into_iter().find(|(_, t)| there(t)).map(|(n, t)| (n.to_string(), t.to_string())));
     app.into_iter().chain(SITES.iter().map(|(n, t)| (n.to_string(), t.to_string()))).take(PILLS).collect()
+}
+
+fn choose(there: impl Fn(&str) -> bool, player: &str, pinned: &[String]) -> Vec<(String, String)> {
+    choose_with(there, player, pinned, false)
 }
 
 /// Spotify from its website, as it names itself to Windows.
@@ -122,7 +149,7 @@ fn start_menu(player: &str) -> Option<String> {
     shortcut_in(["ProgramData", "APPDATA"].into_iter().filter_map(folder).collect(), player)
 }
 
-pub fn places(dev: &RenderDevice, player: &str, pinned: &[String], icons_only: bool) -> Vec<Place> {
+pub fn places(dev: &RenderDevice, player: &str, pinned: &[String], icons_only: bool, show_installed: bool) -> Vec<Place> {
     let mut known = pinned.to_vec();
     let mut player = player;
     // Neither the Applications folder nor the pins know every player: Spotify
@@ -135,7 +162,7 @@ pub fn places(dev: &RenderDevice, player: &str, pinned: &[String], icons_only: b
     } else if !player.is_empty() && player_target(player, &known, opens).is_none() {
         known.extend(start_menu(player));
     }
-    choose(opens, player, &known)
+    choose_with(opens, player, &known, show_installed)
         .into_iter()
         .map(|(name, target)| Place {
             icon: if logo(&target).is_some() { None } else { shell_icon(dev, &target, ICON_PX).ok() },

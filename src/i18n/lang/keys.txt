@@ -571,6 +571,10 @@ Show Windows taskbar
 Show Windows' taskbar
 Show desktop
 Show hidden icons
+Show installed AI apps
+Show installed apps on this PC, or default players if none
+Show installed apps on this PC, or default web list if none
+Show installed music apps
 Show it
 Show notch
 Show notifications
@@ -726,7 +730,6 @@ Update
 Update ready
 Updated
 Updates
-Updates come from the Microsoft Store
 Urgent
 Use PixelNotch's taskbar
 Use Planned, In Progress and Completed in Todo

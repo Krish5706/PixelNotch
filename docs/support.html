@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelNotch Support &amp; Help — v1.0.0</title>
+  <style>
+    :root {
+      --bg: #0c0a18;
+      --surface: rgba(255, 255, 255, 0.05);
+      --surface-hover: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f3f0fd;
+      --sub: #a8a2c2;
+      --accent: #8f76ec;
+      --cyan: #4dd0e1;
+      --amber: #f5a623;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 10%, #241b4d 0%, #0c0a18 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 48px 24px 72px; }
+    .hero {
+      display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 28px 32px; margin-bottom: 28px;
+      backdrop-filter: blur(18px);
+    }
+    .hero svg { width: 72px; height: 72px; flex-shrink: 0; border-radius: 18px; }
+    .hero h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
+    .hero p { color: var(--sub); margin-top: 4px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .badge {
+      font-size: 0.78rem; font-weight: 600; padding: 4px 11px; border-radius: 999px;
+      background: rgba(143, 118, 236, 0.18); color: #cbbcff; border: 1px solid rgba(143, 118, 236, 0.35);
+    }
+    .badge.win { background: rgba(77, 208, 225, 0.14); color: #9be7f2; border-color: rgba(77, 208, 225, 0.3); }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
+      border-radius: 10px; font-weight: 600; font-size: 0.92rem; text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: var(--surface-hover); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .card h2 { font-size: 1.08rem; margin-bottom: 10px; color: #fff; }
+    .card p, .card li { font-size: 0.92rem; color: var(--sub); }
+    .card ul { padding-left: 18px; display: grid; gap: 6px; }
+    code {
+      background: rgba(255, 255, 255, 0.08); padding: 2px 6px; border-radius: 6px;
+      font-family: Consolas, monospace; font-size: 0.85em; color: #e2dcff;
+    }
+    .section-title { font-size: 1.28rem; font-weight: 700; margin: 28px 0 14px; }
+    .faq { display: grid; gap: 12px; }
+    details {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 20px;
+    }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.96rem; }
+    details p { margin-top: 10px; font-size: 0.92rem; color: var(--sub); }
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      color: var(--sub); font-size: 0.86rem;
+    }
+    footer a { color: #cbbcff; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-label="PixelNotch logo">
+        <defs>
+          <radialGradient id="bg" cx=".28" cy=".18" r="1"><stop offset="0" stop-color="#2E2757"/><stop offset="1" stop-color="#0C0A18"/></radialGradient>
+          <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9A4FF"/><stop offset="1" stop-color="#7C55F0"/></linearGradient>
+          <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD166"/><stop offset="1" stop-color="#FF9A2E"/></linearGradient>
+        </defs>
+        <rect width="1024" height="1024" rx="232" fill="url(#bg)"/>
+        <rect x="212" y="300" width="600" height="230" rx="115" fill="#3D3178" transform="rotate(-15 512 415)"/>
+        <rect x="188" y="370" width="650" height="240" rx="120" fill="#5B45B8" transform="rotate(-7 513 490)"/>
+        <rect x="147" y="436" width="730" height="260" rx="130" fill="url(#dark)" transform="rotate(3 512 566)"/>
+        <g transform="rotate(3 512 566)">
+          <circle cx="742" cy="566" r="92" fill="#FFB13D" opacity=".18"/>
+          <circle cx="742" cy="566" r="60" fill="url(#sun)"/>
+          <g fill="#5B45B8"><rect x="250" y="536" width="34" height="60" rx="17"/><rect x="306" y="506" width="34" height="120" rx="17"/><rect x="362" y="524" width="34" height="84" rx="17"/></g>
+        </g>
+      </svg>
+      <div>
+        <h1>PixelNotch Support</h1>
+        <p>Lightweight Dynamic Island &amp; Glass Dock for Windows 10 and Windows 11</p>
+        <div class="badges">
+          <span class="badge">Version v1.0.0</span>
+          <span class="badge win">Windows 10 &amp; Windows 11</span>
+          <span class="badge">GitHub Exclusive (&lt; 3 MB)</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/Krish5706/PixelNotch/releases/latest">Download Latest Release</a>
+          <a class="btn btn-secondary" href="https://github.com/Krish5706/PixelNotch/issues/new/choose">Report Bug / Request Feature</a>
+          <a class="btn btn-secondary" href="https://github.com/Krish5706/PixelNotch">GitHub Repository</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Tasks &amp; Habits</h2>
+        <ul>
+          <li>Cycle statuses: <code>Planned → In Progress → Completed → Skipped</code>.</li>
+          <li>Type dates like <code>Pay rent friday 6pm</code> or use the built-in Calendar &amp; Time pickers.</li>
+          <li>Full Checklist CRUD, Priority, Categories, and Windows sound alarms.</li>
+          <li>Habit tracker supports Daily, Weekly, Monthly, Weekdays, Every N days, Vacation/Pause, and Rollover hour (0–6).</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>Timer, Music &amp; AI</h2>
+        <ul>
+          <li>Timer supports custom durations (<code>15m</code>, <code>1:30</code>, <code>90s</code>), Edit, Pause/Resume, Cancel, and Pomodoro.</li>
+          <li>Music &amp; AI tabs auto-detect installed desktop apps on your PC with fallback to defaults (toggleable in Settings).</li>
+          <li>Use <code>Ctrl+C</code>, <code>Ctrl+X</code>, <code>Ctrl+V</code>, and <code>Ctrl+A</code> in any input box.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>Screenshots &amp; Tools</h2>
+        <ul>
+          <li>Capture <strong>Area</strong>, active <strong>Window</strong>, or full <strong>Screen</strong> from Tools.</li>
+          <li>Automatically copies to clipboard and saves to <code>Pictures\Screenshots</code> (with automatic fallback to <code>%LOCALAPPDATA%\PixelNotch\screenshots</code> if Controlled Folder Access blocks it).</li>
+          <li>Zero background polling while tabs are closed.</li>
+        </ul>
+      </article>
+    </section>
+
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <section class="faq">
+      <details open>
+        <summary>Where do I download PixelNotch and updates?</summary>
+        <p>PixelNotch is distributed exclusively on <a href="https://github.com/Krish5706/PixelNotch/releases" style="color:#cbbcff">GitHub Releases</a> for Windows 10 and Windows 11 (x64 &amp; ARM64). It is not published on the Microsoft Store.</p>
+      </details>
+      <details>
+        <summary>Why did Windows Defender Controlled Folder Access block saving a screenshot?</summary>
+        <p>Windows protects <code>Pictures\Screenshots</code> from unsigned executables. PixelNotch automatically saves screenshots to <code>%LOCALAPPDATA%\PixelNotch\screenshots</code> when blocked, or you can allow <code>pixelnotch.exe</code> in Windows Security → Ransomware protection → Controlled folder access.</p>
+      </details>
+      <details>
+        <summary>How do I switch between Light and Dark app icons?</summary>
+        <p>Open <strong>Settings → General → App icon</strong> and choose <code>Auto</code>, <code>Light</code>, or <code>Dark</code>. The Settings window, tray icon, and branding update immediately.</p>
+      </details>
+      <details>
+        <summary>Does PixelNotch collect telemetry or upload my tasks/habits?</summary>
+        <p>No. All tasks, habits, notes, and screenshots are stored locally in your Windows user data folder with zero telemetry.</p>
+      </details>
+    </section>
+
+    <footer>
+      <span>PixelNotch Dev · MIT License · Built for Windows 10 &amp; Windows 11</span>
+      <span><a href="https://github.com/Krish5706/PixelNotch">GitHub</a> · <a href="https://github.com/Krish5706/PixelNotch/releases">Releases</a> · <a href="https://github.com/Krish5706/PixelNotch/issues">Issues</a></span>
+    </footer>
+  </main>
+</body>
+</html>

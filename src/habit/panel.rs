@@ -3,12 +3,9 @@
 
 use std::path::PathBuf;
 
-use windows::Win32::System::Diagnostics::Debug::MessageBeep;
-use windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION;
-
 use super::{
-    ChecklistItem, Frequency, Habit, HabitType, ICONS, MOST, TimeOfDay, apply_detail_input, duration_text, effective_day, extract_time_meta, flip_ampm, fmt_12h, fmt_hhmm, local_hhmm,
-    next_end_time, next_time_slot, parse_hhmm, weekday_initial,
+    ChecklistItem, Frequency, Habit, HabitType, ICONS, MOST, TimeOfDay, TimeTarget, adjust_time, apply_detail_input, duration_text, effective_day, extract_time_meta, flip_ampm, fmt_12h, fmt_hhmm, local_hhmm,
+    next_end_time, next_time_slot, parse_hhmm, play_alarm_sound, weekday_initial,
 };
 use crate::todo::TaskStatus;
 use crate::calendar::remind;
@@ -82,6 +79,11 @@ pub enum HabitAction {
     EditAlarm,
     ToggleAlarmPause,
     ClearAlarm,
+    CycleAlarmSound,
+    TestAlarmSound,
+    ToggleTimePicker(TimeTarget),
+    AdjustTime(TimeTarget, i32),
+    ClearTime(TimeTarget),
 }
 
 const CONFIRM_MS: u64 = 3000;
@@ -108,6 +110,7 @@ pub struct HabitPanel {
     /// When `Some(i)`, shows the detail/editor view for habit `i`.
     selected: Option<usize>,
     detail_field: DetailField,
+    time_picker: Option<TimeTarget>,
     /// Delete confirmation `(index, armed_at_ms)`.
     confirm_delete: Option<(usize, u64)>,
     show_paused: bool,
@@ -509,12 +512,12 @@ impl HabitPanel {
         }
         y += row_h + 6.0;
 
-        let sched_rows: [(&str, &str, Option<&str>, DetailField, HabitAction, HabitAction, HabitAction); 3] = [
-            (tr("Start time"), tr("Add start time"), h.start_time.as_deref(), DetailField::Start, HabitAction::EditStartTime, HabitAction::CycleStartTime, HabitAction::FlipStartAmPm),
-            (tr("End time"), tr("Add end time"), h.end_time.as_deref(), DetailField::End, HabitAction::EditEndTime, HabitAction::CycleEndTime, HabitAction::FlipEndAmPm),
-            (tr("Break time"), tr("Add break time"), h.break_time.as_deref(), DetailField::Break, HabitAction::EditBreakTime, HabitAction::CycleBreakTime, HabitAction::FlipBreakAmPm),
+        let sched_rows: [(&str, &str, Option<&str>, DetailField, TimeTarget, HabitAction, HabitAction, HabitAction); 3] = [
+            (tr("Start time"), tr("Add start time"), h.start_time.as_deref(), DetailField::Start, TimeTarget::Start, HabitAction::EditStartTime, HabitAction::CycleStartTime, HabitAction::FlipStartAmPm),
+            (tr("End time"), tr("Add end time"), h.end_time.as_deref(), DetailField::End, TimeTarget::End, HabitAction::EditEndTime, HabitAction::CycleEndTime, HabitAction::FlipEndAmPm),
+            (tr("Break time"), tr("Add break time"), h.break_time.as_deref(), DetailField::Break, TimeTarget::Break, HabitAction::EditBreakTime, HabitAction::CycleBreakTime, HabitAction::FlipBreakAmPm),
         ];
-        for (label, add_lbl, val_opt, df, edit_act, cycle_act, flip_act) in sched_rows {
+        for (label, add_lbl, val_opt, df, target, edit_act, _cycle_act, flip_act) in sched_rows {
             if self.detail_field == df {
                 let r = RectF { x: body.x, y, w: cw, h: row_h };
                 p.round_rect(r, 7.0, faint(theme.accent, 0x22));
@@ -530,13 +533,13 @@ impl HabitPanel {
                     None => format!("{label}: {add_lbl}"),
                 };
                 p.text(&shown, RectF { x: r.x + 10.0, w: r.w - 20.0, ..r }, &TextStyle { size: 11.5, color: if has_val { theme.text } else { theme.subtext }, ..TextStyle::default() });
-                push_hit(hits, r, Action::Habit(edit_act));
-                let cyc = RectF { x: r.x + r.w + 4.0, y, w: 26.0, h: row_h };
-                p.round_rect(cyc, 7.0, faint(theme.text, 0x14));
-                p.icon('\u{E823}', cyc, 11.0, theme.subtext);
-                push_hit(hits, cyc, Action::Habit(cycle_act));
+                push_hit(hits, r, Action::Habit(HabitAction::ToggleTimePicker(target)));
+                let edit_b = RectF { x: r.x + r.w + 4.0, y, w: 26.0, h: row_h };
+                p.round_rect(edit_b, 7.0, faint(theme.text, 0x14));
+                p.icon(GLYPH_EDIT, edit_b, 10.5, theme.subtext);
+                push_hit(hits, edit_b, Action::Habit(edit_act));
                 if let Some(v) = val_opt {
-                    let ap = RectF { x: cyc.x + 30.0, y, w: 42.0, h: row_h };
+                    let ap = RectF { x: edit_b.x + 30.0, y, w: 42.0, h: row_h };
                     let ap_lbl = parse_hhmm(v).map(|m| if m >= 12 * 60 { "PM" } else { "AM" }).unwrap_or("AM");
                     p.round_rect(ap, 7.0, faint(theme.accent, 0x22));
                     p.text(ap_lbl, ap, &TextStyle { size: 10.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
@@ -544,6 +547,23 @@ impl HabitPanel {
                 }
             }
             y += row_h + 6.0;
+            if self.time_picker == Some(target) {
+                let steps: [(&str, HabitAction); 5] = [
+                    ("-1h", HabitAction::AdjustTime(target, -60)),
+                    ("+1h", HabitAction::AdjustTime(target, 60)),
+                    ("-5m", HabitAction::AdjustTime(target, -5)),
+                    ("+5m", HabitAction::AdjustTime(target, 5)),
+                    (tr("Clear"), HabitAction::ClearTime(target)),
+                ];
+                let sw = (cw - 16.0) / 5.0;
+                for (k, (lbl, act)) in steps.into_iter().enumerate() {
+                    let sr = RectF { x: body.x + k as f32 * (sw + 4.0), y, w: sw, h: 22.0 };
+                    p.round_rect(sr, 6.0, faint(theme.accent, 0x1E));
+                    p.text(lbl, sr, &TextStyle { size: 10.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
+                    push_hit(hits, sr, Action::Habit(act));
+                }
+                y += 26.0;
+            }
         }
         if let Some(win) = duration_text(h.start_time.as_deref(), h.end_time.as_deref()) {
             p.text(&win, RectF { x: body.x, y, w: cw, h: 18.0 }, &TextStyle { size: 11.5, weight: 600, color: theme.accent, ..TextStyle::default() });
@@ -574,7 +594,7 @@ impl HabitPanel {
                 (None, _) => format!("{}: {}", tr("Alarm"), tr("Add alarm")),
             };
             p.text(&alarm_txt, RectF { x: alarm_r.x + 10.0, w: alarm_r.w - 20.0, ..alarm_r }, &TextStyle { size: 11.5, color: if has_alarm && !h.alarm_paused { theme.text } else { theme.subtext }, ..TextStyle::default() });
-            push_hit(hits, alarm_r, Action::Habit(HabitAction::EditAlarm));
+            push_hit(hits, alarm_r, Action::Habit(HabitAction::ToggleTimePicker(TimeTarget::Alarm)));
             let edit_b = RectF { x: alarm_r.x + alarm_r.w + 4.0, y, w: 26.0, h: row_h };
             p.round_rect(edit_b, 7.0, faint(theme.text, 0x14));
             p.icon(GLYPH_EDIT, edit_b, 10.5, theme.subtext);
@@ -596,6 +616,32 @@ impl HabitPanel {
                 push_hit(hits, ap, Action::Habit(HabitAction::FlipAlarmAmPm));
             }
         }
+        y += row_h + 6.0;
+        if self.time_picker == Some(TimeTarget::Alarm) {
+            let steps: [(&str, HabitAction); 5] = [
+                ("-1h", HabitAction::AdjustTime(TimeTarget::Alarm, -60)),
+                ("+1h", HabitAction::AdjustTime(TimeTarget::Alarm, 60)),
+                ("-5m", HabitAction::AdjustTime(TimeTarget::Alarm, -5)),
+                ("+5m", HabitAction::AdjustTime(TimeTarget::Alarm, 5)),
+                (tr("Clear"), HabitAction::ClearTime(TimeTarget::Alarm)),
+            ];
+            let sw = (cw - 16.0) / 5.0;
+            for (k, (lbl, act)) in steps.into_iter().enumerate() {
+                let sr = RectF { x: body.x + k as f32 * (sw + 4.0), y, w: sw, h: 22.0 };
+                p.round_rect(sr, 6.0, faint(theme.accent, 0x1E));
+                p.text(lbl, sr, &TextStyle { size: 10.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
+                push_hit(hits, sr, Action::Habit(act));
+            }
+            y += 26.0;
+        }
+        let snd_r = RectF { x: body.x, y, w: cw - 30.0, h: row_h };
+        p.round_rect(snd_r, 7.0, faint(theme.text, 0x14));
+        p.text(&format!("{}: {}", tr("Sound"), tr(h.alarm_sound.label())), RectF { x: snd_r.x + 10.0, w: snd_r.w - 20.0, ..snd_r }, &TextStyle { size: 11.5, color: theme.text, ..TextStyle::default() });
+        push_hit(hits, snd_r, Action::Habit(HabitAction::CycleAlarmSound));
+        let tst_r = RectF { x: snd_r.x + snd_r.w + 4.0, y, w: 26.0, h: row_h };
+        p.round_rect(tst_r, 7.0, faint(theme.accent, 0x1E));
+        p.icon('\u{E768}', tst_r, 10.5, theme.accent);
+        push_hit(hits, tst_r, Action::Habit(HabitAction::TestAlarmSound));
         y += row_h + 12.0;
 
         // Section 4: Checklist
@@ -679,10 +725,10 @@ impl Panel for HabitPanel {
         let now = remind::now();
         if self.last_alarm_min != now {
             let hhmm = local_hhmm(now);
-            let due = self.items.iter().any(|h| !h.paused && !h.alarm_paused && h.reminder.as_deref() == Some(hhmm.as_str()));
+            let due = self.items.iter().find(|h| !h.paused && !h.alarm_paused && h.reminder.as_deref() == Some(hhmm.as_str())).map(|h| h.alarm_sound);
             self.last_alarm_min = now;
-            if due {
-                unsafe { let _ = MessageBeep(MB_ICONINFORMATION); }
+            if let Some(sound) = due {
+                play_alarm_sound(sound);
             }
         }
         if let Some(idx) = self.selected {
@@ -750,8 +796,52 @@ impl Panel for HabitPanel {
                     h.reminder = None;
                     h.alarm_paused = false;
                     self.detail_field = DetailField::Checklist;
+                    self.time_picker = None;
                     self.field.text.clear();
                     self.field.release();
+                    self.save();
+                }
+            }
+            HabitAction::CycleAlarmSound => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    h.alarm_sound = h.alarm_sound.next();
+                    self.save();
+                }
+            }
+            HabitAction::TestAlarmSound => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get(i)) {
+                    play_alarm_sound(h.alarm_sound);
+                }
+            }
+            HabitAction::ToggleTimePicker(target) => {
+                self.time_picker = if self.time_picker == Some(target) { None } else { Some(target) };
+            }
+            HabitAction::AdjustTime(target, delta) => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    match target {
+                        TimeTarget::Start => adjust_time(&mut h.start_time, delta, "09:00"),
+                        TimeTarget::End => adjust_time(&mut h.end_time, delta, h.start_time.as_deref().unwrap_or("09:30")),
+                        TimeTarget::Break => adjust_time(&mut h.break_time, delta, "12:00"),
+                        TimeTarget::Alarm => {
+                            adjust_time(&mut h.reminder, delta, "08:00");
+                            h.alarm_paused = false;
+                        }
+                    }
+                    self.save();
+                }
+            }
+            HabitAction::ClearTime(target) => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    match target {
+                        TimeTarget::Start => h.start_time = None,
+                        TimeTarget::End => h.end_time = None,
+                        TimeTarget::Break => h.break_time = None,
+                        TimeTarget::Alarm => {
+                            h.reminder = None;
+                            h.alarm_paused = false;
+                        }
+                    }
+                    self.time_picker = None;
                     self.save();
                 }
             }

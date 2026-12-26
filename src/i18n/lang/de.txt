@@ -578,6 +578,10 @@ Show Windows taskbar	Windows-Taskleiste anzeigen
 Show Windows' taskbar	Windows-Taskleiste anzeigen
 Show desktop	Desktop anzeigen
 Show hidden icons	Ausgeblendete Symbole anzeigen
+Show installed AI apps	Show installed AI apps
+Show installed apps on this PC, or default players if none	Show installed apps on this PC, or default players if none
+Show installed apps on this PC, or default web list if none	Show installed apps on this PC, or default web list if none
+Show installed music apps	Show installed music apps
 Show it	Anzeigen
 Show notch	Notch anzeigen
 Show notifications	Benachrichtigungen anzeigen
@@ -733,7 +737,6 @@ Update	Update
 Update ready	Update bereit
 Updated	Aktualisiert
 Updates	Updates
-Updates come from the Microsoft Store	Updates kommen aus dem Microsoft Store
 Urgent	Urgent
 Use PixelNotch's taskbar	Use PixelNotch's taskbar
 Use Planned, In Progress and Completed in Todo	Use Planned, In Progress and Completed in Todo

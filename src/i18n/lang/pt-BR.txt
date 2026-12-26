@@ -578,6 +578,10 @@ Show Windows taskbar	Mostrar barra de tarefas do Windows
 Show Windows' taskbar	Mostrar a barra de tarefas do Windows
 Show desktop	Mostrar área de trabalho
 Show hidden icons	Mostrar ícones ocultos
+Show installed AI apps	Show installed AI apps
+Show installed apps on this PC, or default players if none	Show installed apps on this PC, or default players if none
+Show installed apps on this PC, or default web list if none	Show installed apps on this PC, or default web list if none
+Show installed music apps	Show installed music apps
 Show it	Mostrar
 Show notch	Mostrar notch
 Show notifications	Mostrar notificações
@@ -733,7 +737,6 @@ Update	Atualizar
 Update ready	Atualização pronta
 Updated	Atualizado
 Updates	Atualizações
-Updates come from the Microsoft Store	As atualizações vêm da Microsoft Store
 Urgent	Urgent
 Use PixelNotch's taskbar	Use PixelNotch's taskbar
 Use Planned, In Progress and Completed in Todo	Use Planned, In Progress and Completed in Todo

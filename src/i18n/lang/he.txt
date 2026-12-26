@@ -579,6 +579,10 @@ Show Windows taskbar	הצג את שורת המשימות של Windows
 Show Windows' taskbar	הצג את שורת המשימות של Windows
 Show desktop	הצג את שולחן העבודה
 Show hidden icons	הצג סמלים מוסתרים
+Show installed AI apps	Show installed AI apps
+Show installed apps on this PC, or default players if none	Show installed apps on this PC, or default players if none
+Show installed apps on this PC, or default web list if none	Show installed apps on this PC, or default web list if none
+Show installed music apps	Show installed music apps
 Show it	הצג
 Show notch	הצג את האי
 Show notifications	הצג הודעות
@@ -734,7 +738,6 @@ Update	עדכן
 Update ready	העדכון מוכן
 Updated	עודכן
 Updates	עדכונים
-Updates come from the Microsoft Store	העדכונים מגיעים מ-Microsoft Store
 Urgent	Urgent
 Use PixelNotch's taskbar	Use PixelNotch's taskbar
 Use Planned, In Progress and Completed in Todo	Use Planned, In Progress and Completed in Todo

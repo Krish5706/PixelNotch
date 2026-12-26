@@ -20,16 +20,16 @@ use crate::store::STORE;
 use crate::window::tray::TrayCommand;
 use offer::{Found, Offer};
 
-pub const PAGE: &str = "https://github.com/Rover1218/PixelNotch";
+pub const PAGE: &str = "https://github.com/Krish5706/PixelNotch";
 /// The videos about PixelNotch.
-pub const CHANNEL: &str = "https://www.youtube.com/@Rover_Op";
-/// Where people can support the project with a coffee or a monthly amount.
-pub const SPONSOR: &str = "https://github.com/sponsors/Rover1218";
+pub const CHANNEL: &str = "https://github.com/Krish5706/PixelNotch/releases";
+/// Where people can find support, guides, and sponsor PixelNotch.
+pub const SPONSOR: &str = "https://krish5706.github.io/PixelNotch/support.html";
 /// Where the newest release keeps its files. Set while building to try
 /// updates without GitHub.
 const FEED: &str = match option_env!("PIXELNOTCH_FEED") {
     Some(f) => f,
-    None => "https://github.com/Rover1218/PixelNotch/releases/latest/download/",
+    None => "https://github.com/Krish5706/PixelNotch/releases/latest/download/",
 };
 /// Each kind of PC fetches its own; x64's names are the ones there always were.
 const SETUP: &str = if cfg!(target_arch = "aarch64") { "PixelNotch-Setup-arm64.exe" } else { "PixelNotch-Setup.exe" };

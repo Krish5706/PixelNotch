@@ -622,6 +622,7 @@ pub fn pages() -> Vec<Page> {
             subtitle: k!("Which assistants the AI tab shows"),
             colour: Rgba(0x6E, 0x5B, 0xF0, 0xFF),
             rows: vec![
+                row(k!("Show installed AI apps"), k!("Show installed apps on this PC, or default web list if none"), toggle("ai", "show_installed", |c| c.ai.show_installed)),
                 row(k!("Assistants"), k!("Click one to show or hide it in the AI tab"), Control::AiAssistants),
                 row(k!("Add your own"), k!("AI apps on this PC, a website, or any program"), Control::AiAdd),
             ],
@@ -645,6 +646,7 @@ pub fn pages() -> Vec<Page> {
                 row(k!("Island in the music's colour"), k!("While something plays"), toggle("music", "tint", |c| c.music.tint)),
                 row(k!("Clock while music plays"), k!("On the closed island, between the cover and the bars"), toggle("music", "clock", |c| c.music.clock)),
                 row(k!("Only icons on the buttons"), k!("Under the record: the apps' icons, without their names"), toggle("music", "icons_only", |c| c.music.icons_only)),
+                row(k!("Show installed music apps"), k!("Show installed apps on this PC, or default players if none"), toggle("music", "show_installed", |c| c.music.show_installed)),
                 row(k!("Player to follow"), k!("When several apps have music, the island shows this one"), Control::Player),
             ],
         },

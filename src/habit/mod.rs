@@ -59,6 +59,73 @@ impl HabitType {
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+pub enum AlarmSound {
+    #[default]
+    Default,
+    Chime,
+    Alert,
+    Gentle,
+    Silent,
+}
+
+impl AlarmSound {
+    pub fn next(self) -> Self {
+        match self {
+            AlarmSound::Default => AlarmSound::Chime,
+            AlarmSound::Chime => AlarmSound::Alert,
+            AlarmSound::Alert => AlarmSound::Gentle,
+            AlarmSound::Gentle => AlarmSound::Silent,
+            AlarmSound::Silent => AlarmSound::Default,
+        }
+    }
+
+    pub fn label(self) -> &'static str {
+        match self {
+            AlarmSound::Default => "Default",
+            AlarmSound::Chime => "Chime",
+            AlarmSound::Alert => "Alert",
+            AlarmSound::Gentle => "Gentle",
+            AlarmSound::Silent => "Silent",
+        }
+    }
+}
+
+/// Plays a built-in Windows system alarm sound asynchronously (zero bundled audio).
+pub fn play_alarm_sound(sound: AlarmSound) {
+    use windows::Win32::Media::Audio::{PlaySoundW, SND_ALIAS, SND_ASYNC};
+    use windows::Win32::System::Diagnostics::Debug::MessageBeep;
+    use windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION;
+    use windows::core::w;
+    let alias = match sound {
+        AlarmSound::Default => w!("SystemNotification"),
+        AlarmSound::Chime => w!("SystemAsterisk"),
+        AlarmSound::Alert => w!("SystemExclamation"),
+        AlarmSound::Gentle => w!("SystemQuestion"),
+        AlarmSound::Silent => return,
+    };
+    unsafe {
+        if !PlaySoundW(alias, None, SND_ALIAS | SND_ASYNC).as_bool() {
+            let _ = MessageBeep(MB_ICONINFORMATION);
+        }
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum TimeTarget {
+    Start,
+    End,
+    Break,
+    Alarm,
+}
+
+/// Steps `slot` by `delta_min` minutes (initializing to `default` if unset).
+pub fn adjust_time(slot: &mut Option<String>, delta_min: i32, default: &str) {
+    let base = slot.as_deref().and_then(parse_hhmm).or_else(|| parse_hhmm(default)).unwrap_or(9 * 60);
+    *slot = Some(fmt_hhmm(base + delta_min));
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum TimeOfDay {
     #[default]
     Anytime,
@@ -158,6 +225,8 @@ pub struct Habit {
     pub reminder: Option<String>,
     #[serde(default)]
     pub alarm_paused: bool,
+    #[serde(default)]
+    pub alarm_sound: AlarmSound,
     #[serde(default)]
     pub checklist: Vec<ChecklistItem>,
     #[serde(default)]
@@ -393,6 +462,7 @@ impl Habit {
             custom_type: None,
             reminder: None,
             alarm_paused: false,
+            alarm_sound: AlarmSound::Default,
             checklist: Vec::new(),
             category: "General".into(),
             icon: default_icon(),
@@ -581,9 +651,9 @@ pub fn weekday_initial(day: i64) -> &'static str {
     LETTERS[(day + 3).rem_euclid(7) as usize]
 }
 
-/// Earliest upcoming task or habit alarm at or after `now_min`: `(fire_at_min, title, detail)`.
+/// Earliest upcoming task or habit alarm at or after `now_min`: `(fire_at_min, title, detail, sound)`.
 /// Returns `None` without touching disk if neither Task nor Habit tab is enabled.
-pub fn next_alarm_event(cfg: &crate::config::Config, now_min: i64) -> Option<(i64, String, String)> {
+pub fn next_alarm_event(cfg: &crate::config::Config, now_min: i64) -> Option<(i64, String, String, AlarmSound)> {
     let want_todo = cfg.panels.iter().any(|p| p.eq_ignore_ascii_case("todo"));
     let want_habit = cfg.panels.iter().any(|p| p.eq_ignore_ascii_case("habits"));
     if !want_todo && !want_habit {
@@ -597,10 +667,10 @@ pub fn next_alarm_event(cfg: &crate::config::Config, now_min: i64) -> Option<(i6
         let day = if m >= now_tod { today } else { today + 1 };
         Some(day * DAY_MIN + i64::from(m))
     };
-    let mut best: Option<(i64, String, String)> = None;
-    let mut consider = |at: i64, title: String, detail: String| {
+    let mut best: Option<(i64, String, String, AlarmSound)> = None;
+    let mut consider = |at: i64, title: String, detail: String, sound: AlarmSound| {
         if best.as_ref().is_none_or(|(b, ..)| at < *b) {
-            best = Some((at, title, detail));
+            best = Some((at, title, detail, sound));
         }
     };
     if want_todo {
@@ -611,7 +681,7 @@ pub fn next_alarm_event(cfg: &crate::config::Config, now_min: i64) -> Option<(i6
                 && let Some(rem) = &t.reminder
                 && let Some(at) = next_occ(rem)
             {
-                consider(at, t.text, fmt_12h(rem));
+                consider(at, t.text, fmt_12h(rem), t.alarm_sound);
             }
         }
     }
@@ -623,7 +693,7 @@ pub fn next_alarm_event(cfg: &crate::config::Config, now_min: i64) -> Option<(i6
                 && let Some(rem) = &h.reminder
                 && let Some(at) = next_occ(rem)
             {
-                consider(at, h.name, fmt_12h(rem));
+                consider(at, h.name, fmt_12h(rem), h.alarm_sound);
             }
         }
     }

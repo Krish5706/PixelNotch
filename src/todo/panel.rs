@@ -3,16 +3,14 @@
 
 use std::path::PathBuf;
 
-use windows::Win32::System::Diagnostics::Debug::MessageBeep;
-use windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION;
-
 use super::{MOST, TaskPriority, TaskStatus, Todo, daily_streak, ordered, overdue, parse};
+use crate::calendar::dates::Day;
 use crate::calendar::remind::{self, when_text};
 use crate::calendar::words::DAY_MIN;
 use crate::clipboard::panel::{now_unix_ms, tick_ms};
 use crate::config::{Rgba, data_dir};
 use crate::events::AppEvent;
-use crate::habit::{ChecklistItem, TimeOfDay, apply_detail_input, duration_text, extract_time_meta, flip_ampm, fmt_12h, fmt_hhmm, local_hhmm, next_end_time, next_time_slot, parse_hhmm};
+use crate::habit::{AlarmSound, ChecklistItem, TimeOfDay, TimeTarget, adjust_time, apply_detail_input, duration_text, extract_time_meta, flip_ampm, fmt_12h, fmt_hhmm, local_hhmm, next_end_time, next_time_slot, parse_hhmm, play_alarm_sound};
 use crate::i18n::{tr, trf};
 use crate::kept;
 use crate::layout::RectF;
@@ -69,6 +67,14 @@ pub enum TodoAction {
     EditAlarm,
     ToggleAlarmPause,
     ClearAlarm,
+    CycleAlarmSound,
+    TestAlarmSound,
+    ToggleDatePicker,
+    ShiftPickerMonth(i32),
+    PickDueDay(i64),
+    ToggleTimePicker(TimeTarget),
+    AdjustTime(TimeTarget, i32),
+    ClearTime(TimeTarget),
     EditChecklist(usize),
     Back,
     SetStatus(TaskStatus),
@@ -124,6 +130,8 @@ pub struct TodoPanel {
     /// When `Some(i)`, shows detail view (start/end duration, alarm, checklist).
     selected: Option<usize>,
     detail_field: DetailField,
+    date_picker: Option<(i32, u8)>,
+    time_picker: Option<TimeTarget>,
     show_done: bool,
     /// Bitmask of collapsed sections (`0=Planned, 1=InProgress, 2=Completed, 3=Skipped`).
     collapsed_sections: u8,
@@ -179,6 +187,7 @@ impl TodoPanel {
             time_of_day: TimeOfDay::Anytime,
             reminder,
             alarm_paused: false,
+            alarm_sound: AlarmSound::Default,
             overdue_alert: true,
             checklist: Vec::new(),
             added_ms,
@@ -481,11 +490,11 @@ impl TodoPanel {
             self.field.draw(p, RectF { x: due_box.x + 10.0, w: due_box.w - 20.0, ..due_box }, tr("Type date (e.g. tomorrow, friday 6pm)"), 11.5);
         } else {
             let btns: [(&str, f32, TodoAction); 5] = [
-                (tr("Today"), 56.0, TodoAction::SetDueToday),
-                (tr("Tomorrow"), 70.0, TodoAction::SetDueTomorrow),
-                ("-", 26.0, TodoAction::ShiftDueDays(-1)),
-                (&format!("{}: {due_lbl}", tr("Due date")), (cw - 194.0).max(96.0), TodoAction::EditDue),
-                ("+", 26.0, TodoAction::ShiftDueDays(1)),
+                (tr("Today"), 54.0, TodoAction::SetDueToday),
+                (tr("Tomorrow"), 68.0, TodoAction::SetDueTomorrow),
+                ("-", 24.0, TodoAction::ShiftDueDays(-1)),
+                (&format!("{}: {due_lbl}", tr("Due date")), (cw - 216.0).max(86.0), TodoAction::ToggleDatePicker),
+                ("+", 24.0, TodoAction::ShiftDueDays(1)),
             ];
             let mut dx = body.x;
             for (lbl, bw, act) in btns {
@@ -495,15 +504,53 @@ impl TodoPanel {
                 push_hit(hits, r, Action::Todo(act));
                 dx += bw + 4.0;
             }
+            let cal_edit = RectF { x: dx, y, w: 26.0, h: row_h };
+            p.round_rect(cal_edit, 7.0, faint(theme.text, 0x14));
+            p.icon(GLYPH_EDIT, cal_edit, 10.5, theme.subtext);
+            push_hit(hits, cal_edit, Action::Todo(TodoAction::EditDue));
         }
         y += row_h + 6.0;
 
-        let sched_rows: [(&str, &str, Option<&str>, DetailField, TodoAction, TodoAction, TodoAction); 3] = [
-            (tr("Start time"), tr("Add start time"), t.start_time.as_deref(), DetailField::Start, TodoAction::EditStartTime, TodoAction::CycleStartTime, TodoAction::FlipStartAmPm),
-            (tr("End time"), tr("Add end time"), t.end_time.as_deref(), DetailField::End, TodoAction::EditEndTime, TodoAction::CycleEndTime, TodoAction::FlipEndAmPm),
-            (tr("Break time"), tr("Add break time"), t.break_time.as_deref(), DetailField::Break, TodoAction::EditBreakTime, TodoAction::CycleBreakTime, TodoAction::FlipBreakAmPm),
+        if let Some((py, pm)) = self.date_picker {
+            let first = Day { year: py, month: pm, day: 1 };
+            let head_r = RectF { x: body.x, y, w: cw, h: 24.0 };
+            p.round_rect(head_r, 7.0, faint(theme.text, 0x10));
+            let prev_r = RectF { x: head_r.x, y, w: 28.0, h: 24.0 };
+            let next_r = RectF { x: head_r.x + head_r.w - 76.0, y, w: 28.0, h: 24.0 };
+            let clr_r = RectF { x: head_r.x + head_r.w - 46.0, y, w: 46.0, h: 24.0 };
+            p.text("<", prev_r, &TextStyle { size: 11.5, weight: 700, color: theme.text, align: Align::Center, ..TextStyle::default() });
+            p.text(&first.text("MMMM yyyy"), RectF { x: prev_r.x + 28.0, y, w: (head_r.w - 108.0).max(60.0), h: 24.0 }, &TextStyle { size: 11.0, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() });
+            p.text(">", next_r, &TextStyle { size: 11.5, weight: 700, color: theme.text, align: Align::Center, ..TextStyle::default() });
+            p.text(tr("Clear"), clr_r, &TextStyle { size: 10.5, weight: 600, color: theme.subtext, align: Align::Center, ..TextStyle::default() });
+            push_hit(hits, prev_r, Action::Todo(TodoAction::ShiftPickerMonth(-1)));
+            push_hit(hits, next_r, Action::Todo(TodoAction::ShiftPickerMonth(1)));
+            push_hit(hits, clr_r, Action::Todo(TodoAction::ClearDue));
+            y += 26.0;
+            let cell_w = (cw - 12.0) / 7.0;
+            let mut d = first.number() - i64::from(first.weekday());
+            let sel_day = t.due.map(|m| m.div_euclid(DAY_MIN));
+            for _row in 0..6 {
+                for col in 0..7 {
+                    let day = Day::from_number(d);
+                    let r = RectF { x: body.x + col as f32 * (cell_w + 2.0), y, w: cell_w, h: 20.0 };
+                    let in_month = day.month == pm;
+                    let is_sel = sel_day == Some(d);
+                    p.round_rect(r, 5.0, faint(if is_sel { theme.accent } else { theme.text }, if is_sel { 0x3A } else if in_month { 0x10 } else { 0x06 }));
+                    p.text(&day.day.to_string(), r, &TextStyle { size: 10.0, weight: if is_sel { 700 } else { 500 }, color: if is_sel { theme.accent } else if in_month { theme.text } else { theme.subtext }, align: Align::Center, ..TextStyle::default() });
+                    push_hit(hits, r, Action::Todo(TodoAction::PickDueDay(d)));
+                    d += 1;
+                }
+                y += 22.0;
+            }
+            y += 4.0;
+        }
+
+        let sched_rows: [(&str, &str, Option<&str>, DetailField, TimeTarget, TodoAction, TodoAction, TodoAction); 3] = [
+            (tr("Start time"), tr("Add start time"), t.start_time.as_deref(), DetailField::Start, TimeTarget::Start, TodoAction::EditStartTime, TodoAction::CycleStartTime, TodoAction::FlipStartAmPm),
+            (tr("End time"), tr("Add end time"), t.end_time.as_deref(), DetailField::End, TimeTarget::End, TodoAction::EditEndTime, TodoAction::CycleEndTime, TodoAction::FlipEndAmPm),
+            (tr("Break time"), tr("Add break time"), t.break_time.as_deref(), DetailField::Break, TimeTarget::Break, TodoAction::EditBreakTime, TodoAction::CycleBreakTime, TodoAction::FlipBreakAmPm),
         ];
-        for (label, add_lbl, val_opt, df, edit_act, cycle_act, flip_act) in sched_rows {
+        for (label, add_lbl, val_opt, df, target, edit_act, _cycle_act, flip_act) in sched_rows {
             if self.detail_field == df {
                 let r = RectF { x: body.x, y, w: cw, h: row_h };
                 p.round_rect(r, 7.0, faint(theme.accent, 0x22));
@@ -519,13 +566,13 @@ impl TodoPanel {
                     None => format!("{label}: {add_lbl}"),
                 };
                 p.text(&txt, RectF { x: r.x + 10.0, w: r.w - 20.0, ..r }, &TextStyle { size: 11.5, color: if has_val { theme.text } else { theme.subtext }, ..TextStyle::default() });
-                push_hit(hits, r, Action::Todo(edit_act));
-                let cyc = RectF { x: r.x + r.w + 4.0, y, w: 26.0, h: row_h };
-                p.round_rect(cyc, 7.0, faint(theme.text, 0x14));
-                p.icon('\u{E823}', cyc, 11.0, theme.subtext);
-                push_hit(hits, cyc, Action::Todo(cycle_act));
+                push_hit(hits, r, Action::Todo(TodoAction::ToggleTimePicker(target)));
+                let edit_b = RectF { x: r.x + r.w + 4.0, y, w: 26.0, h: row_h };
+                p.round_rect(edit_b, 7.0, faint(theme.text, 0x14));
+                p.icon(GLYPH_EDIT, edit_b, 10.5, theme.subtext);
+                push_hit(hits, edit_b, Action::Todo(edit_act));
                 if let Some(v) = val_opt {
-                    let ap = RectF { x: cyc.x + 30.0, y, w: 42.0, h: row_h };
+                    let ap = RectF { x: edit_b.x + 30.0, y, w: 42.0, h: row_h };
                     let ap_lbl = parse_hhmm(v).map(|m| if m >= 12 * 60 { "PM" } else { "AM" }).unwrap_or("AM");
                     p.round_rect(ap, 7.0, faint(theme.accent, 0x22));
                     p.text(ap_lbl, ap, &TextStyle { size: 10.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
@@ -533,6 +580,23 @@ impl TodoPanel {
                 }
             }
             y += row_h + 6.0;
+            if self.time_picker == Some(target) {
+                let steps: [(&str, TodoAction); 5] = [
+                    ("-1h", TodoAction::AdjustTime(target, -60)),
+                    ("+1h", TodoAction::AdjustTime(target, 60)),
+                    ("-5m", TodoAction::AdjustTime(target, -5)),
+                    ("+5m", TodoAction::AdjustTime(target, 5)),
+                    (tr("Clear"), TodoAction::ClearTime(target)),
+                ];
+                let sw = (cw - 16.0) / 5.0;
+                for (k, (lbl, act)) in steps.into_iter().enumerate() {
+                    let sr = RectF { x: body.x + k as f32 * (sw + 4.0), y, w: sw, h: 22.0 };
+                    p.round_rect(sr, 6.0, faint(theme.accent, 0x1E));
+                    p.text(lbl, sr, &TextStyle { size: 10.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
+                    push_hit(hits, sr, Action::Todo(act));
+                }
+                y += 26.0;
+            }
         }
         if let Some(win) = duration_text(t.start_time.as_deref(), t.end_time.as_deref()) {
             p.text(&win, RectF { x: body.x, y, w: cw, h: 18.0 }, &TextStyle { size: 11.5, weight: 600, color: theme.accent, ..TextStyle::default() });
@@ -563,7 +627,7 @@ impl TodoPanel {
                 (None, _) => format!("{}: {}", tr("Alarm"), tr("Add alarm")),
             };
             p.text(&alarm_txt, RectF { x: alarm_r.x + 10.0, w: alarm_r.w - 20.0, ..alarm_r }, &TextStyle { size: 11.5, color: if has_alarm && !t.alarm_paused { theme.text } else { theme.subtext }, ..TextStyle::default() });
-            push_hit(hits, alarm_r, Action::Todo(TodoAction::EditAlarm));
+            push_hit(hits, alarm_r, Action::Todo(TodoAction::ToggleTimePicker(TimeTarget::Alarm)));
             let edit_b = RectF { x: alarm_r.x + alarm_r.w + 4.0, y, w: 26.0, h: row_h };
             p.round_rect(edit_b, 7.0, faint(theme.text, 0x14));
             p.icon(GLYPH_EDIT, edit_b, 10.5, theme.subtext);
@@ -585,6 +649,32 @@ impl TodoPanel {
                 push_hit(hits, ap, Action::Todo(TodoAction::FlipAlarmAmPm));
             }
         }
+        y += row_h + 6.0;
+        if self.time_picker == Some(TimeTarget::Alarm) {
+            let steps: [(&str, TodoAction); 5] = [
+                ("-1h", TodoAction::AdjustTime(TimeTarget::Alarm, -60)),
+                ("+1h", TodoAction::AdjustTime(TimeTarget::Alarm, 60)),
+                ("-5m", TodoAction::AdjustTime(TimeTarget::Alarm, -5)),
+                ("+5m", TodoAction::AdjustTime(TimeTarget::Alarm, 5)),
+                (tr("Clear"), TodoAction::ClearTime(TimeTarget::Alarm)),
+            ];
+            let sw = (cw - 16.0) / 5.0;
+            for (k, (lbl, act)) in steps.into_iter().enumerate() {
+                let sr = RectF { x: body.x + k as f32 * (sw + 4.0), y, w: sw, h: 22.0 };
+                p.round_rect(sr, 6.0, faint(theme.accent, 0x1E));
+                p.text(lbl, sr, &TextStyle { size: 10.5, weight: 600, color: theme.accent, align: Align::Center, ..TextStyle::default() });
+                push_hit(hits, sr, Action::Todo(act));
+            }
+            y += 26.0;
+        }
+        let snd_r = RectF { x: body.x, y, w: cw - 30.0, h: row_h };
+        p.round_rect(snd_r, 7.0, faint(theme.text, 0x14));
+        p.text(&format!("{}: {}", tr("Sound"), tr(t.alarm_sound.label())), RectF { x: snd_r.x + 10.0, w: snd_r.w - 20.0, ..snd_r }, &TextStyle { size: 11.5, color: theme.text, ..TextStyle::default() });
+        push_hit(hits, snd_r, Action::Todo(TodoAction::CycleAlarmSound));
+        let tst_r = RectF { x: snd_r.x + snd_r.w + 4.0, y, w: 26.0, h: row_h };
+        p.round_rect(tst_r, 7.0, faint(theme.accent, 0x1E));
+        p.icon('\u{E768}', tst_r, 10.5, theme.accent);
+        push_hit(hits, tst_r, Action::Todo(TodoAction::TestAlarmSound));
         y += row_h + 12.0;
 
         // Section 4: Checklist
@@ -786,10 +876,10 @@ impl Panel for TodoPanel {
         let now = remind::now();
         if self.last_alarm_min != now {
             let hhmm = local_hhmm(now);
-            let due = self.items.iter().any(|t| !t.status.is_done() && !t.alarm_paused && t.reminder.as_deref() == Some(hhmm.as_str()));
+            let due = self.items.iter().find(|t| !t.status.is_done() && !t.alarm_paused && t.reminder.as_deref() == Some(hhmm.as_str())).map(|t| t.alarm_sound);
             self.last_alarm_min = now;
-            if due {
-                unsafe { let _ = MessageBeep(MB_ICONINFORMATION); }
+            if let Some(sound) = due {
+                play_alarm_sound(sound);
             }
         }
         if let Some(idx) = self.selected {
@@ -865,8 +955,74 @@ impl Panel for TodoPanel {
                     t.reminder = None;
                     t.alarm_paused = false;
                     self.detail_field = DetailField::Checklist;
+                    self.time_picker = None;
                     self.field.text.clear();
                     self.field.release();
+                    self.changed();
+                }
+            }
+            TodoAction::CycleAlarmSound => {
+                if let Some(t) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    t.alarm_sound = t.alarm_sound.next();
+                    self.changed();
+                }
+            }
+            TodoAction::TestAlarmSound => {
+                if let Some(t) = self.selected.and_then(|i| self.items.get(i)) {
+                    play_alarm_sound(t.alarm_sound);
+                }
+            }
+            TodoAction::ToggleDatePicker => {
+                if self.date_picker.is_some() {
+                    self.date_picker = None;
+                } else {
+                    let base = self.selected.and_then(|i| self.items.get(i)).and_then(|t| t.due).map(|d| Day::from_number(d.div_euclid(DAY_MIN))).unwrap_or_else(Day::today);
+                    self.date_picker = Some((base.year, base.month));
+                }
+            }
+            TodoAction::ShiftPickerMonth(delta) => {
+                if let Some((y, m)) = self.date_picker {
+                    let total = y * 12 + (m as i32 - 1) + delta;
+                    self.date_picker = Some((total.div_euclid(12), (total.rem_euclid(12) + 1) as u8));
+                }
+            }
+            TodoAction::PickDueDay(day_num) => {
+                if let Some(t) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    let tod = t.due.map(|m| m.rem_euclid(DAY_MIN)).unwrap_or(18 * 60);
+                    t.due = Some(day_num * DAY_MIN + tod);
+                    self.date_picker = None;
+                    self.changed();
+                }
+            }
+            TodoAction::ToggleTimePicker(target) => {
+                self.time_picker = if self.time_picker == Some(*target) { None } else { Some(*target) };
+            }
+            TodoAction::AdjustTime(target, delta) => {
+                if let Some(t) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    match target {
+                        TimeTarget::Start => adjust_time(&mut t.start_time, *delta, "09:00"),
+                        TimeTarget::End => adjust_time(&mut t.end_time, *delta, t.start_time.as_deref().unwrap_or("09:30")),
+                        TimeTarget::Break => adjust_time(&mut t.break_time, *delta, "12:00"),
+                        TimeTarget::Alarm => {
+                            adjust_time(&mut t.reminder, *delta, "08:00");
+                            t.alarm_paused = false;
+                        }
+                    }
+                    self.changed();
+                }
+            }
+            TodoAction::ClearTime(target) => {
+                if let Some(t) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    match target {
+                        TimeTarget::Start => t.start_time = None,
+                        TimeTarget::End => t.end_time = None,
+                        TimeTarget::Break => t.break_time = None,
+                        TimeTarget::Alarm => {
+                            t.reminder = None;
+                            t.alarm_paused = false;
+                        }
+                    }
+                    self.time_picker = None;
                     self.changed();
                 }
             }
@@ -1319,7 +1475,7 @@ mod tests {
     #[test]
     fn no_more_than_the_most_are_taken() {
         let mut t = TodoPanel::new();
-        t.items = (0..MOST).map(|i| Todo { text: i.to_string(), due: None, status: TaskStatus::Planned, priority: TaskPriority::Medium, category: "General".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, overdue_alert: true, checklist: Vec::new(), added_ms: 0 }).collect();
+        t.items = (0..MOST).map(|i| Todo { text: i.to_string(), due: None, status: TaskStatus::Planned, priority: TaskPriority::Medium, category: "General".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, alarm_sound: AlarmSound::Default, overdue_alert: true, checklist: Vec::new(), added_ms: 0 }).collect();
         assert!(!t.add("one too many", NOW));
     }
 
@@ -1331,11 +1487,11 @@ mod tests {
         t.statuses = true;
         let ms = now_unix_ms() as u64;
         t.items = ordered(&[
-            Todo { text: "Pay rent".into(), due: Some(now + 3 * DAY_MIN), status: TaskStatus::InProgress, priority: TaskPriority::High, category: "General".into(), start_time: Some("09:00".into()), end_time: Some("09:30".into()), break_time: None, time_of_day: TimeOfDay::Morning, reminder: Some("08:55".into()), alarm_paused: false, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
-            Todo { text: "Call the dentist".into(), due: Some(now - 60), status: TaskStatus::Planned, priority: TaskPriority::Urgent, category: "Personal".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
-            Todo { text: "Buy a birthday present for Mira".into(), due: None, status: TaskStatus::Planned, priority: TaskPriority::Medium, category: "Personal".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
-            Todo { text: "Water the plants".into(), due: None, status: TaskStatus::Completed, priority: TaskPriority::Low, category: "General".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
-            Todo { text: "Send the report".into(), due: None, status: TaskStatus::Completed, priority: TaskPriority::Medium, category: "Work".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
+            Todo { text: "Pay rent".into(), due: Some(now + 3 * DAY_MIN), status: TaskStatus::InProgress, priority: TaskPriority::High, category: "General".into(), start_time: Some("09:00".into()), end_time: Some("09:30".into()), break_time: None, time_of_day: TimeOfDay::Morning, reminder: Some("08:55".into()), alarm_paused: false, alarm_sound: AlarmSound::Default, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
+            Todo { text: "Call the dentist".into(), due: Some(now - 60), status: TaskStatus::Planned, priority: TaskPriority::Urgent, category: "Personal".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, alarm_sound: AlarmSound::Default, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
+            Todo { text: "Buy a birthday present for Mira".into(), due: None, status: TaskStatus::Planned, priority: TaskPriority::Medium, category: "Personal".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, alarm_sound: AlarmSound::Default, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
+            Todo { text: "Water the plants".into(), due: None, status: TaskStatus::Completed, priority: TaskPriority::Low, category: "General".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, alarm_sound: AlarmSound::Default, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
+            Todo { text: "Send the report".into(), due: None, status: TaskStatus::Completed, priority: TaskPriority::Medium, category: "Work".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, alarm_sound: AlarmSound::Default, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
         ]);
         crate::ui::painter::shot::tab(PanelId::Todo, |p, area, hits| t.draw(p, area, hits));
     }

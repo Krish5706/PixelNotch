@@ -578,6 +578,10 @@ Show Windows taskbar	Windows 작업 표시줄 표시
 Show Windows' taskbar	Windows 작업 표시줄 표시
 Show desktop	바탕 화면 보기
 Show hidden icons	숨겨진 아이콘 표시
+Show installed AI apps	Show installed AI apps
+Show installed apps on this PC, or default players if none	Show installed apps on this PC, or default players if none
+Show installed apps on this PC, or default web list if none	Show installed apps on this PC, or default web list if none
+Show installed music apps	Show installed music apps
 Show it	폴더에서 보기
 Show notch	노치 표시
 Show notifications	알림 표시
@@ -733,7 +737,6 @@ Update	업데이트
 Update ready	업데이트 준비됨
 Updated	업데이트됨
 Updates	업데이트
-Updates come from the Microsoft Store	업데이트는 Microsoft Store에서 제공됩니다
 Urgent	Urgent
 Use PixelNotch's taskbar	Use PixelNotch's taskbar
 Use Planned, In Progress and Completed in Todo	Use Planned, In Progress and Completed in Todo

@@ -578,6 +578,10 @@ Show Windows taskbar	Windows टास्कबार दिखाएँ
 Show Windows' taskbar	Windows का टास्कबार दिखाएँ
 Show desktop	डेस्कटॉप दिखाएँ
 Show hidden icons	छिपे हुए आइकन दिखाएँ
+Show installed AI apps	Show installed AI apps
+Show installed apps on this PC, or default players if none	Show installed apps on this PC, or default players if none
+Show installed apps on this PC, or default web list if none	Show installed apps on this PC, or default web list if none
+Show installed music apps	Show installed music apps
 Show it	फ़ोल्डर में दिखाएँ
 Show notch	नॉच दिखाएँ
 Show notifications	सूचनाएँ दिखाएँ
@@ -733,7 +737,6 @@ Update	अपडेट
 Update ready	अपडेट तैयार है
 Updated	अपडेट हो गया
 Updates	अपडेट
-Updates come from the Microsoft Store	अपडेट Microsoft Store से आते हैं
 Urgent	Urgent
 Use PixelNotch's taskbar	Use PixelNotch's taskbar
 Use Planned, In Progress and Completed in Todo	Use Planned, In Progress and Completed in Todo

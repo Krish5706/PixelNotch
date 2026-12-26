@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::calendar::dates::Day;
 use crate::calendar::words::{self, DAY_MIN};
-use crate::habit::{ChecklistItem, TimeOfDay};
+use crate::habit::{AlarmSound, ChecklistItem, TimeOfDay};
 
 /// The most tasks there are; more are not taken.
 pub const MOST: usize = 300;
@@ -90,6 +90,8 @@ struct TodoWire {
     reminder: Option<String>,
     #[serde(default)]
     alarm_paused: bool,
+    #[serde(default)]
+    alarm_sound: AlarmSound,
     #[serde(default = "default_true")]
     overdue_alert: bool,
     #[serde(default)]
@@ -128,6 +130,8 @@ pub struct Todo {
     pub reminder: Option<String>,
     #[serde(default)]
     pub alarm_paused: bool,
+    #[serde(default)]
+    pub alarm_sound: AlarmSound,
     #[serde(default = "default_true")]
     pub overdue_alert: bool,
     #[serde(default)]
@@ -150,6 +154,7 @@ impl From<TodoWire> for Todo {
             time_of_day: w.time_of_day,
             reminder: w.reminder,
             alarm_paused: w.alarm_paused,
+            alarm_sound: w.alarm_sound,
             overdue_alert: w.overdue_alert,
             checklist: w.checklist,
             added_ms: w.added_ms,
@@ -239,6 +244,7 @@ mod tests {
             time_of_day: TimeOfDay::Anytime,
             reminder: None,
             alarm_paused: false,
+            alarm_sound: AlarmSound::Default,
             overdue_alert: true,
             checklist: Vec::new(),
             added_ms,

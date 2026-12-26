@@ -9,9 +9,11 @@ use crate::layout::RectF;
 use crate::ui::painter::{Painter, TextStyle};
 
 pub const MAX_TEXT: usize = 64;
-/// What Windows types for Ctrl+A.
+/// What Windows types for Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+X, and Ctrl+Backspace.
 const CTRL_A: char = '\u{1}';
-/// And for Ctrl+Backspace.
+const CTRL_C: char = '\u{3}';
+const CTRL_V: char = '\u{16}';
+const CTRL_X: char = '\u{18}';
 const CTRL_BACKSPACE: char = '\u{7f}';
 const CARET_H: f32 = 14.0;
 
@@ -122,6 +124,34 @@ impl Field {
         if c == CTRL_A {
             self.selected = !self.text.is_empty();
             return;
+        }
+        let hwnd = HWND(self.keys.own as _);
+        match c {
+            CTRL_C => {
+                if !self.text.is_empty() && self.keys.own != 0 {
+                    let _ = crate::clipboard::watch::write(hwnd, crate::clipboard::watch::Payload::Text(&self.text));
+                }
+                return;
+            }
+            CTRL_X => {
+                if !self.text.is_empty() {
+                    if self.keys.own != 0 {
+                        let _ = crate::clipboard::watch::write(hwnd, crate::clipboard::watch::Payload::Text(&self.text));
+                    }
+                    self.text.clear();
+                    self.selected = false;
+                }
+                return;
+            }
+            CTRL_V => {
+                if self.keys.own != 0
+                    && let Some(t) = crate::clipboard::watch::read_text(hwnd)
+                {
+                    self.paste(&t);
+                }
+                return;
+            }
+            _ => {}
         }
         let was = std::mem::take(&mut self.selected);
         self.text = match c {

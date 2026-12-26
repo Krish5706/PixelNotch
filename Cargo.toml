@@ -1,8 +1,8 @@
 [package]
 name = "pixelnotch"
-version = "1.4.0"
+version = "1.0.0"
 authors = ["Rover1218", "Krish5706"]
-description = "PixelNotch — a light Dynamic-Island-style notch and dock for Windows 11"
+description = "PixelNotch — a light Dynamic-Island-style notch and dock for Windows 10 and Windows 11"
 license = "MIT"
 repository = "https://github.com/Krish5706/PixelNotch"
 edition = "2024"

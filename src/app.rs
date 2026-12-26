@@ -147,7 +147,7 @@ const FADE_IN_DELAY_MS: i64 = 90;
 
 pub struct App {
     pub cfg: ConfigHolder,
-    next_alarm: Option<(i64, String, String)>,
+    next_alarm: Option<(i64, String, String, crate::habit::AlarmSound)>,
     started: std::time::Instant,
     /// The graphics device is gone, and a new start waits for one.
     gpu_lost: bool,
@@ -2419,10 +2419,8 @@ impl App {
                 unsafe {
                     let _ = KillTimer(Some(self.hwnd()), TIMER_ALARM);
                 }
-                if let Some((_, title, detail)) = self.next_alarm.take() {
-                    unsafe {
-                        let _ = windows::Win32::System::Diagnostics::Debug::MessageBeep(windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION);
-                    }
+                if let Some((_, title, detail, sound)) = self.next_alarm.take() {
+                    crate::habit::play_alarm_sound(sound);
                     self.note('\u{EA8F}', &title, &detail);
                 }
                 self.arm_alarm();

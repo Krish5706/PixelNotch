@@ -623,7 +623,7 @@ impl Panel for MusicPanel {
 
     fn on_open(&mut self, ctx: &mut Ctx) {
         if self.snap.is_none() {
-            self.places = empty::places(ctx.dev, &ctx.cfg.music.player, ctx.cfg.taskbar.pinned.as_deref().unwrap_or_default(), ctx.cfg.music.icons_only);
+            self.places = empty::places(ctx.dev, &ctx.cfg.music.player, ctx.cfg.taskbar.pinned.as_deref().unwrap_or_default(), ctx.cfg.music.icons_only, ctx.cfg.music.show_installed);
         }
     }
 
@@ -747,7 +747,7 @@ impl Panel for MusicPanel {
                 let before = std::mem::replace(&mut self.snap, snap.clone());
                 if let (Some(s), None) = (before, snap) {
                     self.last = Some(empty::Last { title: s.title, artist: s.artist, art: self.art.clone() });
-                    self.places = empty::places(ctx.dev, &ctx.cfg.music.player, ctx.cfg.taskbar.pinned.as_deref().unwrap_or_default(), ctx.cfg.music.icons_only);
+                    self.places = empty::places(ctx.dev, &ctx.cfg.music.player, ctx.cfg.taskbar.pinned.as_deref().unwrap_or_default(), ctx.cfg.music.icons_only, ctx.cfg.music.show_installed);
                 }
                 self.update_art(ctx);
                 self.maybe_fetch_lyrics(ctx);

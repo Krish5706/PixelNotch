@@ -578,6 +578,10 @@ Show Windows taskbar	Показать панель задач Windows
 Show Windows' taskbar	Показать панель задач Windows
 Show desktop	Показать рабочий стол
 Show hidden icons	Показать скрытые значки
+Show installed AI apps	Show installed AI apps
+Show installed apps on this PC, or default players if none	Show installed apps on this PC, or default players if none
+Show installed apps on this PC, or default web list if none	Show installed apps on this PC, or default web list if none
+Show installed music apps	Show installed music apps
 Show it	Показать
 Show notch	Показать вырез
 Show notifications	Показывать уведомления
@@ -733,7 +737,6 @@ Update	Обновить
 Update ready	Обновление готово
 Updated	Обновлено
 Updates	Обновления
-Updates come from the Microsoft Store	Обновления приходят из Microsoft Store
 Urgent	Urgent
 Use PixelNotch's taskbar	Use PixelNotch's taskbar
 Use Planned, In Progress and Completed in Todo	Use Planned, In Progress and Completed in Todo

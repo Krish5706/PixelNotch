@@ -123,7 +123,7 @@ impl Finder {
     fn read_settings(&mut self, whose: Whose) {
         let stamp = settings::stamp();
         if whose == Whose::Everyone || stamp.is_none() || stamp != self.stamp {
-            self.settings = settings::read_settings();
+            self.settings = settings::read_settings().unwrap_or_default();
             self.stamp = stamp;
         }
     }
@@ -386,7 +386,7 @@ mod tests {
     #[ignore]
     fn live_explorers_own_icons_held() {
         let explorer = crate::taskbar::explorer::explorer_main_tray().expect("taskbar");
-        let settings = super::super::settings::read_settings();
+        let settings = super::super::settings::read_settings().unwrap_or_default();
         let own: Vec<_> = settings.iter().filter(|s| s.exe.to_ascii_lowercase().ends_with("\\explorer.exe") && s.uid.is_some()).collect();
         let windows = Finder::default().windows();
         let held: usize = own.iter().map(|s| candidates(s, &windows).iter().filter(|w| s.uid.is_some_and(|u| holds(explorer, w.hwnd, u))).count()).sum();

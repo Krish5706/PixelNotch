@@ -578,6 +578,10 @@ Show Windows taskbar	Windows görev çubuğunu göster
 Show Windows' taskbar	Windows görev çubuğunu göster
 Show desktop	Masaüstünü göster
 Show hidden icons	Gizli simgeleri göster
+Show installed AI apps	Show installed AI apps
+Show installed apps on this PC, or default players if none	Show installed apps on this PC, or default players if none
+Show installed apps on this PC, or default web list if none	Show installed apps on this PC, or default web list if none
+Show installed music apps	Show installed music apps
 Show it	Göster
 Show notch	Çentiği göster
 Show notifications	Bildirimleri göster
@@ -733,7 +737,6 @@ Update	Güncelle
 Update ready	Güncelleme hazır
 Updated	Güncellendi
 Updates	Güncellemeler
-Updates come from the Microsoft Store	Güncellemeler Microsoft Store'dan gelir
 Urgent	Urgent
 Use PixelNotch's taskbar	Use PixelNotch's taskbar
 Use Planned, In Progress and Completed in Todo	Use Planned, In Progress and Completed in Todo

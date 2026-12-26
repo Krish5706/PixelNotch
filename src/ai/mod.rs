@@ -123,9 +123,45 @@ pub fn reordered(saved: &[String], shown: &[String]) -> Vec<String> {
     out
 }
 
-/// The tiles the AI tab shows: built-in ones not hidden and added ones that
-/// can be opened, in `cfg.order`, as many as there is room for.
+const INSTALLED_APPS: [(&str, &str, &str); 5] = [
+    ("chatgpt", "ChatGPT", r"shell:AppsFolder\OpenAI.ChatGPT-Desktop_2p2nqsd0c76g0!ChatGPT"),
+    ("claude", "Claude", r"shell:AppsFolder\Claude_pzs8sxrjxfjjc!Claude"),
+    ("copilot", "Copilot", r"shell:AppsFolder\Microsoft.Copilot_8wekyb3d8bbwe!App"),
+    ("perplexity", "Perplexity", r"shell:AppsFolder\Perplexity.Perplexity_0s3130833840!App"),
+    ("jan", "Jan", r"shell:AppsFolder\Jan.Jan_8wekyb3d8bbwe!Jan"),
+];
+
+/// The tiles the AI tab shows: when `cfg.show_installed` is on, shows
+/// installed desktop AI apps (falling back to defaults if none are installed);
+/// otherwise shows built-in and user-added assistants in `cfg.order`.
 pub fn tiles(cfg: &AiCfg) -> Vec<Tile> {
+    if cfg.show_installed {
+        let mut inst: Vec<Tile> = Vec::new();
+        for (id, name, target) in INSTALLED_APPS {
+            if !is_hidden(cfg, id) && opens(target) {
+                inst.push(Tile {
+                    key: id.into(),
+                    name: name.into(),
+                    target: target.into(),
+                    face: Face::App(target.into()),
+                });
+            }
+        }
+        for app in &cfg.apps {
+            if opens(&app.target) && !is_site(&app.target) {
+                inst.push(Tile {
+                    key: app_order_key(&app.target),
+                    name: app.name.chars().take(MAX_NAME).collect(),
+                    target: app.target.clone(),
+                    face: Face::App(app.target.clone()),
+                });
+            }
+        }
+        if !inst.is_empty() {
+            inst.truncate(MAX_TILES);
+            return inst;
+        }
+    }
     ordered_entries(cfg)
         .into_iter()
         .filter_map(|entry| match entry {

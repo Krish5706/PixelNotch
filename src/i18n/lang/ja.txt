@@ -578,6 +578,10 @@ Show Windows taskbar	Windows タスクバーを表示
 Show Windows' taskbar	Windows のタスクバーを表示
 Show desktop	デスクトップの表示
 Show hidden icons	隠れているインジケーターを表示
+Show installed AI apps	Show installed AI apps
+Show installed apps on this PC, or default players if none	Show installed apps on this PC, or default players if none
+Show installed apps on this PC, or default web list if none	Show installed apps on this PC, or default web list if none
+Show installed music apps	Show installed music apps
 Show it	ファイルを表示
 Show notch	ノッチを表示
 Show notifications	通知を表示
@@ -733,7 +737,6 @@ Update	更新
 Update ready	更新の準備ができました
 Updated	更新しました
 Updates	更新
-Updates come from the Microsoft Store	更新は Microsoft Store から配信されます
 Urgent	Urgent
 Use PixelNotch's taskbar	Use PixelNotch's taskbar
 Use Planned, In Progress and Completed in Todo	Use Planned, In Progress and Completed in Todo

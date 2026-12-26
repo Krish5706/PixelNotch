@@ -573,7 +573,7 @@ mod tests {
             count(&|i| i.callback != 0),
             count(&|i| i.hidden),
             count(&|i| matches!(i.id, TrayId::Guid(_))),
-            count(&|i| super::super::settings::is_promoted(&settings, match i.id { TrayId::Guid(g) => Some(g), _ => None }, i.uid, &i.exe)),
+            count(&|i| super::super::settings::is_promoted(settings.as_deref(), match i.id { TrayId::Guid(g) => Some(g), _ => None }, i.uid, &i.exe)),
         );
         assert!(!icons.is_empty());
     }

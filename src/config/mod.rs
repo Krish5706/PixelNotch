@@ -420,6 +420,8 @@ pub struct MusicCfg {
     pub icons_only: bool,
     /// The time between the cover and the bars on the closed island (#57).
     pub clock: bool,
+    /// Show currently installed music apps (falls back to defaults if none).
+    pub show_installed: bool,
 }
 
 /// The AI tab (#27): which of the well-known assistants it shows, and the
@@ -433,6 +435,8 @@ pub struct AiCfg {
     pub order: Vec<String>,
     /// Added ones, after the built-in ones.
     pub apps: Vec<AiApp>,
+    /// Show currently installed AI desktop apps (falls back to defaults if none).
+    pub show_installed: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Deserialize, Default)]
