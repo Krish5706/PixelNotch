@@ -373,6 +373,8 @@ struct Host {
     stack_anchor: Option<(usize, RectI)>,
     /// Open Launchpad applications panel (None when closed).
     launchpad: Option<launchpad::Launchpad>,
+    /// Whether Launchpad was open when the pointer pressed down on the dock.
+    launchpad_was_open: bool,
 }
 
 /// Runs `f` on the host unless it is already running; `None` when busy.
@@ -642,6 +644,7 @@ impl Host {
             stack_seq: 0,
             stack_anchor: None,
             launchpad: None,
+            launchpad_was_open: false,
         };
         if mode == Mode::Real {
             // The watchdog first: from the moment Windows' bar is hidden,
@@ -827,7 +830,7 @@ impl Host {
     }
 
     fn toggle_launchpad(&mut self, i: usize) {
-        if self.launchpad.is_some() {
+        if self.launchpad.is_some() || self.launchpad_was_open {
             self.launchpad = None;
             return;
         }
@@ -856,15 +859,18 @@ impl Host {
                 }
             }
             2 => {
-                if let Some((msg, w, l)) = launchpad::take_input_msg()
-                    && let Some(panel) = &mut self.launchpad
-                {
+                while let Some((msg, w, l)) = launchpad::take_input_msg() {
+                    let Some(panel) = &mut self.launchpad else { break };
                     match panel.handle_input(msg, w, l, &self.dev, &self.text, &self.theme) {
                         launchpad::LaunchpadEvent::None => {}
-                        launchpad::LaunchpadEvent::Close => self.launchpad = None,
+                        launchpad::LaunchpadEvent::Close => {
+                            self.launchpad = None;
+                            break;
+                        }
                         launchpad::LaunchpadEvent::Launch(id) => {
                             self.launchpad = None;
                             stacks::open_path(&format!("shell:AppsFolder\\{id}"));
+                            break;
                         }
                         launchpad::LaunchpadEvent::Pin(id) => {
                             let entry = format!("shell:AppsFolder\\{id}");
@@ -874,6 +880,7 @@ impl Host {
                                 self.set_pinned(new);
                             }
                             self.launchpad = None;
+                            break;
                         }
                     }
                 }
@@ -1633,6 +1640,7 @@ pub(super) fn lang_watch_needed(places: &[Place]) -> bool {
                     || (self.cfg.control_center_on() && hit == Some(BarHit::Net)))
                     && quick::is_open();
                 self.start_was_open = hit == Some(BarHit::Start) && winwatch::start_is_open();
+                self.launchpad_was_open = hit == Some(BarHit::Launchpad) && self.launchpad.is_some();
                 self.search_was_open = hit == Some(BarHit::Search) && winwatch::search_is_open();
                 self.on_press(i, x, y);
             }

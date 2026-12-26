@@ -2,29 +2,30 @@
 //! from the button after Start, with live search, keyboard navigation, lazy
 //! visible-row icon loading, Pin and Hide, and zero state while closed.
 
-use std::collections::HashMap;
+use std::cell::RefCell;
+use std::collections::{HashMap, VecDeque};
 use std::path::PathBuf;
 use std::sync::Once;
 
 use windows::Foundation::Numerics::Vector2;
-use windows::Win32::Foundation::{COLORREF, HWND, LPARAM, LRESULT, WPARAM};
+use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
 use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
 use windows::Win32::Graphics::Dwm::{DWMWA_USE_HOSTBACKDROPBRUSH, DwmSetWindowAttribute};
 use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx, CoUninitialize};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::Input::KeyboardAndMouse::{
-    VK_BACK, VK_DOWN, VK_ESCAPE, VK_LEFT, VK_RETURN, VK_RIGHT, VK_UP,
+    SetFocus, VK_BACK, VK_DOWN, VK_ESCAPE, VK_LEFT, VK_RETURN, VK_RIGHT, VK_UP,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, DestroyWindow, GWLP_USERDATA, GetWindowLongPtrW,
-    HWND_TOPMOST, LWA_ALPHA, PostMessageW, RegisterClassExW, SWP_SHOWWINDOW,
-    SetForegroundWindow, SetLayeredWindowAttributes, SetWindowLongPtrW, SetWindowPos,
-    WA_INACTIVE, WM_ACTIVATE, WM_CHAR, WM_KEYDOWN, WM_LBUTTONUP, WM_MOUSEWHEEL, WM_RBUTTONUP,
-    WNDCLASSEXW, WS_EX_LAYERED, WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW, WS_EX_TOPMOST,
-    WS_POPUP,
+    HWND_TOPMOST, PostMessageW, RegisterClassExW, SWP_NOMOVE, SWP_NOSIZE, SWP_SHOWWINDOW,
+    SetForegroundWindow, SetWindowLongPtrW, SetWindowPos, WA_INACTIVE, WM_ACTIVATE, WM_CHAR,
+    WM_KEYDOWN, WM_LBUTTONUP, WM_MOUSEMOVE, WM_MOUSEWHEEL, WM_RBUTTONUP, WNDCLASSEXW,
+    WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_POPUP,
 };
 use windows::core::{BOOL, PCWSTR, Result, w};
 
+use super::flyout::pop_origin;
 use super::geometry::{self, Side};
 use super::icons;
 use crate::config::{Rgba, Theme};
@@ -40,14 +41,14 @@ use crate::ui::painter::{Align, TextCache, TextStyle, draw_on};
 
 pub const CLASS: PCWSTR = w!("PixelNotchLaunchpad");
 
-const PANEL_W: f32 = 460.0;
-const PANEL_H: f32 = 340.0;
-const COLS: usize = 5;
-const PAD: f32 = 14.0;
-const SEARCH_H: f32 = 32.0;
-const CELL_H: f32 = 76.0;
-const RADIUS: f32 = 14.0;
-const MAX_CACHED_ICONS: usize = 45;
+const PANEL_W: f32 = 540.0;
+const PANEL_H: f32 = 400.0;
+const COLS: usize = 6;
+const PAD: f32 = 16.0;
+const SEARCH_H: f32 = 34.0;
+const CELL_H: f32 = 78.0;
+const RADIUS: f32 = 16.0;
+const MAX_CACHED_ICONS: usize = 60;
 
 /// Pure filter: case-insensitive substring match, excluding hidden IDs, sorted by name.
 pub fn filter_apps(apps: &[AppItem], query: &str, hidden: &[String]) -> Vec<AppItem> {
@@ -143,8 +144,8 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
                 }
                 return LRESULT(0);
             }
-            WM_KEYDOWN | WM_CHAR | WM_LBUTTONUP | WM_RBUTTONUP | WM_MOUSEWHEEL => {
-                LAST_MSG.with(|c| c.set(Some((msg, wp.0, lp.0))));
+            WM_KEYDOWN | WM_CHAR | WM_LBUTTONUP | WM_RBUTTONUP | WM_MOUSEMOVE | WM_MOUSEWHEEL => {
+                INPUT_QUEUE.with_borrow_mut(|q| q.push_back((msg, wp.0, lp.0)));
                 unsafe {
                     let _ = PostMessageW(Some(HWND(target as *mut _)), WM_APP_LAUNCHPAD, WPARAM(2), LPARAM(0));
                 }
@@ -157,11 +158,11 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
 }
 
 thread_local! {
-    static LAST_MSG: std::cell::Cell<Option<(u32, usize, isize)>> = const { std::cell::Cell::new(None) };
+    static INPUT_QUEUE: RefCell<VecDeque<(u32, usize, isize)>> = const { RefCell::new(VecDeque::new()) };
 }
 
 pub fn take_input_msg() -> Option<(u32, usize, isize)> {
-    LAST_MSG.with(|c| c.take())
+    INPUT_QUEUE.with_borrow_mut(|q| q.pop_front())
 }
 
 /// Live Launchpad glass panel; destroyed and freed on Drop.
@@ -175,6 +176,7 @@ pub struct Launchpad {
     hidden: Vec<String>,
     query: String,
     selected: usize,
+    hover: Option<usize>,
     scroll: f32,
     icons: HashMap<String, ID2D1Bitmap1>,
     context_idx: Option<usize>,
@@ -198,9 +200,10 @@ impl Launchpad {
         let gap = (8.0 * mon.scale).round() as i32;
         let r = geometry::flyout_rect(anchor, w, h, mon.rect, gap, side);
         let (x, y) = (r.left, r.top);
+        let origin = pop_origin(r, anchor);
         let hwnd = unsafe {
             CreateWindowExW(
-                WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOREDIRECTIONBITMAP | WS_EX_LAYERED,
+                WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOREDIRECTIONBITMAP,
                 CLASS,
                 w!("PixelNotchLaunchpad"),
                 WS_POPUP,
@@ -215,7 +218,6 @@ impl Launchpad {
             )?
         };
         unsafe {
-            let _ = SetLayeredWindowAttributes(hwnd, COLORREF(0), 255, LWA_ALPHA);
             let on = BOOL(1);
             let _ = DwmSetWindowAttribute(
                 hwnd,
@@ -226,7 +228,9 @@ impl Launchpad {
             SetWindowLongPtrW(hwnd, GWLP_USERDATA, parent_hwnd.0 as isize);
         }
         let mut visual = IslandVisual::new(dev, hwnd)?;
+        visual.set_pace(super::pace());
         visual.set_theme(theme)?;
+        visual.resize_content(dev, w as f32, h as f32)?;
         visual.set_shape(
             Vector2 { x: w as f32, y: h as f32 },
             Vector2 { x: 0.0, y: 0.0 },
@@ -235,11 +239,6 @@ impl Launchpad {
             0.0,
             false,
         )?;
-        visual.set_seen(true, false)?;
-        unsafe {
-            let _ = SetWindowPos(hwnd, Some(HWND_TOPMOST), x, y, w, h, SWP_SHOWWINDOW);
-            let _ = SetForegroundWindow(hwnd);
-        }
         let hidden = load_hidden();
         let mut lp = Self {
             hwnd,
@@ -251,11 +250,18 @@ impl Launchpad {
             hidden,
             query: String::new(),
             selected: 0,
+            hover: None,
             scroll: 0.0,
             icons: HashMap::new(),
             context_idx: None,
         };
         lp.redraw(dev, text, theme);
+        let _ = lp.visual.pop(Vector2 { x: origin.0, y: origin.1 }, true);
+        unsafe {
+            let _ = SetWindowPos(hwnd, Some(HWND_TOPMOST), 0, 0, 0, 0, SWP_SHOWWINDOW | SWP_NOMOVE | SWP_NOSIZE);
+            let _ = SetForegroundWindow(hwnd);
+            let _ = SetFocus(Some(hwnd));
+        }
         load_apps_async(parent_hwnd.0 as isize);
         Ok(lp)
     }
@@ -326,6 +332,24 @@ impl Launchpad {
                 self.scroll = (self.scroll - (delta as f32 / 120.0) * 44.0).clamp(0.0, max_s);
                 self.redraw(dev, text, theme);
             }
+            WM_MOUSEMOVE => {
+                let px = (lp & 0xFFFF) as i16 as f32 / self.mon.scale;
+                let py = ((lp >> 16) & 0xFFFF) as i16 as f32 / self.mon.scale;
+                let grid_y = PAD * 2.0 + SEARCH_H;
+                let next = if py >= grid_y && px >= PAD && px <= PANEL_W - PAD {
+                    let col_w = (PANEL_W - PAD * 2.0) / COLS as f32;
+                    let col = ((px - PAD) / col_w).floor() as usize;
+                    let row = ((py - grid_y + self.scroll) / CELL_H).floor() as usize;
+                    let idx = row * COLS + col;
+                    (idx < self.filtered.len()).then_some(idx)
+                } else {
+                    None
+                };
+                if next != self.hover {
+                    self.hover = next;
+                    self.redraw(dev, text, theme);
+                }
+            }
             WM_LBUTTONUP | WM_RBUTTONUP => {
                 let px = (lp & 0xFFFF) as i16 as f32 / self.mon.scale;
                 let py = ((lp >> 16) & 0xFFFF) as i16 as f32 / self.mon.scale;
@@ -378,7 +402,7 @@ impl Launchpad {
         let last_row = ((self.scroll + view_h) / CELL_H).ceil().max(0.0) as usize;
         let start_i = first_row * COLS;
         let end_i = ((last_row + 1) * COLS).min(self.filtered.len());
-        let icon_px = icons::native_icon_px(32.0, s);
+        let icon_px = icons::native_icon_px(36.0, s);
         if self.icons.len() > MAX_CACHED_ICONS {
             self.icons.clear();
         }
@@ -392,11 +416,17 @@ impl Launchpad {
         }
         let col_w = (PANEL_W - PAD * 2.0) / COLS as f32;
         let _ = draw_on(self.visual.content_surface(), &dev.dwrite, text, theme, s, |p| {
+            let body = RectF { x: 0.0, y: 0.0, w: PANEL_W, h: PANEL_H };
+            p.sheen(body, RADIUS, theme.text, 0x16);
+            p.round_stroke(RectF { x: 0.5, y: 0.5, w: PANEL_W - 1.0, h: PANEL_H - 1.0 }, RADIUS, 1.0, Rgba(0xFF, 0xFF, 0xFF, 0x30));
+
             let sr = RectF { x: PAD, y: PAD, w: PANEL_W - PAD * 2.0, h: SEARCH_H };
-            p.round_rect(sr, 8.0, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x16));
+            p.round_rect(sr, SEARCH_H * 0.5, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x14));
+            p.round_stroke(sr, SEARCH_H * 0.5, 1.0, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x24));
+            p.icon('\u{E721}', RectF { x: sr.x + 12.0, y: sr.y, w: 16.0, h: sr.h }, 13.0, theme.subtext);
             let placeholder = if self.query.is_empty() { tr("Search apps...") } else { &self.query };
             let scol = if self.query.is_empty() { theme.subtext } else { theme.text };
-            p.text(placeholder, RectF { x: sr.x + 10.0, w: sr.w - 20.0, ..sr }, &TextStyle { size: 12.5, color: scol, ..TextStyle::default() });
+            p.text(placeholder, RectF { x: sr.x + 34.0, w: sr.w - 46.0, ..sr }, &TextStyle { size: 12.5, color: scol, ..TextStyle::default() });
 
             let clip_r = RectF { x: PAD, y: view_y, w: PANEL_W - PAD * 2.0, h: view_h };
             p.push_clip(clip_r);
@@ -415,16 +445,20 @@ impl Launchpad {
                         w: col_w,
                         h: CELL_H,
                     };
+                    let tile = RectF { x: cell.x + 3.0, y: cell.y + 2.0, w: cell.w - 6.0, h: cell.h - 4.0 };
                     if idx == self.selected {
-                        p.round_rect(RectF { x: cell.x + 3.0, y: cell.y + 2.0, w: cell.w - 6.0, h: cell.h - 4.0 }, 8.0, Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x2A));
+                        p.round_rect(tile, 10.0, Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x26));
+                        p.round_stroke(tile, 10.0, 1.0, Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x60));
+                    } else if self.hover == Some(idx) {
+                        p.round_rect(tile, 10.0, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x16));
                     }
-                    let ir = RectF { x: cell.x + (cell.w - 32.0) * 0.5, y: cell.y + 8.0, w: 32.0, h: 32.0 };
+                    let ir = RectF { x: cell.x + (cell.w - 36.0) * 0.5, y: cell.y + 8.0, w: 36.0, h: 36.0 };
                     if let Some(bmp) = self.icons.get(&app.id) {
                         p.crisp_image(bmp, ir);
                     } else {
-                        p.icon('\u{E71D}', ir, 24.0, theme.text);
+                        p.icon('\u{E71D}', ir, 26.0, theme.text);
                     }
-                    let lr = RectF { x: cell.x + 4.0, y: cell.y + 44.0, w: cell.w - 8.0, h: 26.0 };
+                    let lr = RectF { x: cell.x + 4.0, y: cell.y + 47.0, w: cell.w - 8.0, h: 26.0 };
                     p.text(&app.name, lr, &TextStyle { size: 10.5, color: theme.text, align: Align::Center, ellipsis: true, ..TextStyle::default() });
                 }
             }

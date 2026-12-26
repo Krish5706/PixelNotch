@@ -1088,7 +1088,7 @@ fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &BarScene, look
         windows_logo(p, parts.start, logo_colours(scene.start_logo, scene.accent), look.zoom(parts.start));
     }
     if let Some(cell) = parts.launchpad {
-        p.icon('\u{E80A}', cell, ICON * look.zoom(cell) * 0.72, theme.text);
+        launchpad_icon(p, cell, look.zoom(cell));
     }
     if let Some(cell) = parts.search {
         p.icon(GLYPH_SEARCH, cell, SEARCH_ICON * look.zoom(cell), theme.text);
@@ -1322,6 +1322,34 @@ fn windows_logo(p: &mut Painter, cell: RectF, colours: [Rgba; 4], zoom: f32) {
     for ((dx, dy), c) in [(0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (1.0, 1.0)].into_iter().zip(colours) {
         let r = RectF { x: x0 + dx * (sq + LOGO_GAP), y: y0 + dy * (sq + LOGO_GAP), w: sq, h: sq };
         p.round_rect(r, 1.5, c);
+    }
+}
+
+/// 3x3 colourful app-grid icon, centred in the Launchpad cell.
+fn launchpad_icon(p: &mut Painter, cell: RectF, zoom: f32) {
+    let box_sz = 20.0 * zoom;
+    let bx = cell.x + (cell.w - box_sz) / 2.0;
+    let by = cell.y + (cell.h - box_sz) / 2.0;
+    p.round_rect(RectF { x: bx, y: by, w: box_sz, h: box_sz }, 5.0 * zoom, Rgba(0x28, 0x2C, 0x38, 0xD0));
+    p.round_stroke(RectF { x: bx, y: by, w: box_sz, h: box_sz }, 5.0 * zoom, 1.0, Rgba(0xFF, 0xFF, 0xFF, 0x36));
+    let pad = 3.2 * zoom;
+    let gap = 1.6 * zoom;
+    let dot = (box_sz - pad * 2.0 - gap * 2.0) / 3.0;
+    const COLS: [Rgba; 9] = [
+        Rgba(0xFF, 0x5F, 0x56, 0xFF), Rgba(0xFF, 0xBD, 0x2E, 0xFF), Rgba(0x27, 0xC9, 0x3F, 0xFF),
+        Rgba(0x3B, 0x82, 0xF6, 0xFF), Rgba(0xA8, 0x55, 0xF7, 0xFF), Rgba(0xEC, 0x48, 0x99, 0xFF),
+        Rgba(0x06, 0xB6, 0xD4, 0xFF), Rgba(0xF9, 0x73, 0x16, 0xFF), Rgba(0xE5, 0xE7, 0xEB, 0xFF),
+    ];
+    for (idx, c) in COLS.into_iter().enumerate() {
+        let col = (idx % 3) as f32;
+        let row = (idx / 3) as f32;
+        let r = RectF {
+            x: bx + pad + col * (dot + gap),
+            y: by + pad + row * (dot + gap),
+            w: dot,
+            h: dot,
+        };
+        p.round_rect(r, 1.1 * zoom, c);
     }
 }
 
