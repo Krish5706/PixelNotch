@@ -220,10 +220,13 @@ impl Host {
         self.raise_later();
         let done = if next.place() == Place::Out {
             // Drawn before it slides in: it may be out of date.
+            self.refresh_lang();
+            self.sync_lang_watch();
             let ready = self.bars[i].open_up();
             self.redraw(i);
             ready.and_then(|_| self.bars[i].slide_in())
         } else {
+            self.sync_lang_watch();
             self.tip.hide();
             self.close_peek();
             self.set_hover(i, None);

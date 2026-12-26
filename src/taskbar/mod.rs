@@ -890,12 +890,29 @@ impl Host {
         }
     }
 
-    /// One-shot timer for the next minute; re-armed on every tick.
+/// Whether `TIMER_LANG_WATCH` should be armed: only while at least one dock is out.
+pub(super) fn lang_watch_needed(places: &[Place]) -> bool {
+    places.iter().any(|&p| p == Place::Out)
+}
+
+/// One-shot timer for the next minute; re-armed on every tick.
     fn arm_clock(&self) {
         if let Some(b) = self.bars.first() {
             unsafe {
                 SetTimer(Some(b.hwnd), TIMER_CLOCK, clock::delay_now(), None);
+            }
+        }
+        self.sync_lang_watch();
+    }
+
+    pub(super) fn sync_lang_watch(&self) {
+        let Some(b) = self.bars.first() else { return };
+        let places: Vec<Place> = self.bars.iter().map(|bar| bar.hiding.place()).collect();
+        unsafe {
+            if lang_watch_needed(&places) {
                 SetTimer(Some(b.hwnd), TIMER_LANG_WATCH, LANG_WATCH_MS, None);
+            } else {
+                let _ = KillTimer(Some(b.hwnd), TIMER_LANG_WATCH);
             }
         }
     }
@@ -958,7 +975,7 @@ impl Host {
     }
 
     /// The keyboard language may have changed: draw it again if so.
-    fn refresh_lang(&mut self) {
+    pub(super) fn refresh_lang(&mut self) {
         if self.read_lang() {
             self.redraw_all();
         }
@@ -1685,6 +1702,10 @@ mod tests {
         // Win+Space changes it without a reliable word from Windows (#37),
         // and it should show at once (#60).
         assert!(LANG_WATCH_MS <= 300);
+        assert!(!lang_watch_needed(&[]));
+        assert!(!lang_watch_needed(&[Place::Tucked, Place::Gone]));
+        assert!(lang_watch_needed(&[Place::Tucked, Place::Out]));
+        assert!(lang_watch_needed(&[Place::Out]));
     }
 
     #[test]
