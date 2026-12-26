@@ -312,6 +312,11 @@ impl TaskList {
         self.groups.iter().position(|g| g.windows.contains(&hwnd))
     }
 
+    /// The key of the group holding `hwnd`.
+    pub fn group_key(&self, hwnd: isize) -> Option<&str> {
+        self.group_of(hwnd).map(|i| self.groups[i].key.as_str())
+    }
+
     fn rebuild(&mut self) {
         let mut groups: Vec<Group> = self
             .pins

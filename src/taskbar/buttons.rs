@@ -1183,7 +1183,7 @@ impl Host {
         // SAFETY: for HSHELL_GETMINRECT, lParam is a SHELLHOOKINFO Windows
         // keeps alive for this call.
         let hwnd = unsafe { (*info).hwnd.0 as isize };
-        let bar_monitors: Vec<&str> = self.bars.iter().map(|b| b.monitor.as_str()).collect();
+        let bar_monitors: Vec<&str> = self.bars.iter().map(|b| b.monitor.id.as_str()).collect();
         let win_mon = self.window_monitor(hwnd);
         let Some(bi) = pick_min_bar(&bar_monitors, hwnd, win_mon.as_deref(), self.min_bar, now_ms()) else {
             return LRESULT(0);
