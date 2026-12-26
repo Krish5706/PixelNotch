@@ -142,25 +142,25 @@ impl Lang {
         Lang::ALL.into_iter().find(|l| l.code().eq_ignore_ascii_case(code))
     }
 
-    /// The translations file. Built in packed (build.rs), unpacked when its
-    /// language is first shown.
-    fn file(self) -> &'static str {
+    /// The translations values file (aligned with `keys.packed`). Built in
+    /// `build.rs`, unpacked when its language is first shown.
+    fn vals(self) -> &'static str {
         let packed: &[u8] = match self {
             Lang::En => return "",
-            Lang::PtBr => include_bytes!(concat!(env!("OUT_DIR"), "/pt-BR.packed")),
-            Lang::ZhCn => include_bytes!(concat!(env!("OUT_DIR"), "/zh-CN.packed")),
-            Lang::ZhTw => include_bytes!(concat!(env!("OUT_DIR"), "/zh-TW.packed")),
-            Lang::Es => include_bytes!(concat!(env!("OUT_DIR"), "/es.packed")),
-            Lang::Fr => include_bytes!(concat!(env!("OUT_DIR"), "/fr.packed")),
-            Lang::De => include_bytes!(concat!(env!("OUT_DIR"), "/de.packed")),
-            Lang::Hi => include_bytes!(concat!(env!("OUT_DIR"), "/hi.packed")),
-            Lang::Gu => include_bytes!(concat!(env!("OUT_DIR"), "/gu.packed")),
-            Lang::Ja => include_bytes!(concat!(env!("OUT_DIR"), "/ja.packed")),
-            Lang::Ko => include_bytes!(concat!(env!("OUT_DIR"), "/ko.packed")),
-            Lang::Ru => include_bytes!(concat!(env!("OUT_DIR"), "/ru.packed")),
-            Lang::Vi => include_bytes!(concat!(env!("OUT_DIR"), "/vi.packed")),
-            Lang::Tr => include_bytes!(concat!(env!("OUT_DIR"), "/tr.packed")),
-            Lang::He => include_bytes!(concat!(env!("OUT_DIR"), "/he.packed")),
+            Lang::PtBr => include_bytes!(concat!(env!("OUT_DIR"), "/pt-BR.vals.packed")),
+            Lang::ZhCn => include_bytes!(concat!(env!("OUT_DIR"), "/zh-CN.vals.packed")),
+            Lang::ZhTw => include_bytes!(concat!(env!("OUT_DIR"), "/zh-TW.vals.packed")),
+            Lang::Es => include_bytes!(concat!(env!("OUT_DIR"), "/es.vals.packed")),
+            Lang::Fr => include_bytes!(concat!(env!("OUT_DIR"), "/fr.vals.packed")),
+            Lang::De => include_bytes!(concat!(env!("OUT_DIR"), "/de.vals.packed")),
+            Lang::Hi => include_bytes!(concat!(env!("OUT_DIR"), "/hi.vals.packed")),
+            Lang::Gu => include_bytes!(concat!(env!("OUT_DIR"), "/gu.vals.packed")),
+            Lang::Ja => include_bytes!(concat!(env!("OUT_DIR"), "/ja.vals.packed")),
+            Lang::Ko => include_bytes!(concat!(env!("OUT_DIR"), "/ko.vals.packed")),
+            Lang::Ru => include_bytes!(concat!(env!("OUT_DIR"), "/ru.vals.packed")),
+            Lang::Vi => include_bytes!(concat!(env!("OUT_DIR"), "/vi.vals.packed")),
+            Lang::Tr => include_bytes!(concat!(env!("OUT_DIR"), "/tr.vals.packed")),
+            Lang::He => include_bytes!(concat!(env!("OUT_DIR"), "/he.vals.packed")),
         };
         match pack::unpack(packed).map(String::from_utf8) {
             Some(Ok(text)) => text.leak(),
@@ -280,9 +280,29 @@ fn entry(line: &str) -> Option<(&str, &str)> {
     (!key.is_empty() && !text.trim().is_empty() && !text.contains('\t')).then_some((key, text))
 }
 
+fn keys_text() -> &'static str {
+    static KEYS_TEXT: OnceLock<&'static str> = OnceLock::new();
+    KEYS_TEXT.get_or_init(|| {
+        match pack::unpack(include_bytes!(concat!(env!("OUT_DIR"), "/keys.packed"))).map(String::from_utf8) {
+            Some(Ok(text)) => text.leak(),
+            _ => "",
+        }
+    })
+}
+
 fn table(lang: Lang) -> &'static HashMap<&'static str, &'static str> {
     static TABLES: [OnceLock<HashMap<&'static str, &'static str>>; Lang::ALL.len()] = [const { OnceLock::new() }; Lang::ALL.len()];
-    TABLES[lang as usize].get_or_init(|| parse(lang.file()))
+    TABLES[lang as usize].get_or_init(|| {
+        keys_text()
+            .lines()
+            .zip(lang.vals().lines())
+            .filter_map(|(k, v)| {
+                let k = k.trim_end_matches('\r');
+                let v = v.trim_end_matches('\r');
+                (!k.is_empty() && !v.trim().is_empty() && !v.contains('\t')).then_some((k, v))
+            })
+            .collect()
+    })
 }
 
 /// `key` in the current language; `key` itself when there is no translation.

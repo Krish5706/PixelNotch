@@ -9,8 +9,9 @@ fn main() {
     // Its DLLs come from System32 only: the setup runs in the downloads
     // folder, where anyone's DLL may lie, and asks for an administrator.
     println!("cargo:rustc-link-arg-bins=/DEPENDENTLOADFLAG:0x800");
+    println!("cargo:rustc-link-arg-bins=/DEBUG:NONE");
     println!("cargo:rustc-link-arg-bins=/OPT:REF");
-    println!("cargo:rustc-link-arg-bins=/OPT:ICF");
+    println!("cargo:rustc-link-arg-bins=/OPT:ICF=10");
     let store = std::env::var_os("CARGO_FEATURE_STORE").is_some();
     let arm = std::env::var("CARGO_CFG_TARGET_ARCH").is_ok_and(|a| a == "aarch64");
     let rc = if store || arm { other_resources(store, arm) } else { "res/app.rc".into() };
@@ -48,12 +49,37 @@ fn other_resources(store: bool, arm: bool) -> std::path::PathBuf {
 fn pack_languages() {
     let out = std::path::PathBuf::from(std::env::var_os("OUT_DIR").expect("OUT_DIR"));
     println!("cargo:rerun-if-changed=src/i18n/lang");
+    let keys_raw = std::fs::read_to_string("src/i18n/lang/keys.txt").expect("keys.txt");
+    let keys: Vec<&str> = keys_raw
+        .lines()
+        .map(|l| l.trim_end_matches('\r'))
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+        .collect();
+    std::fs::write(out.join("keys.packed"), pack(keys.join("\n").as_bytes())).expect("keys.packed");
+
     for file in std::fs::read_dir("src/i18n/lang").expect("the languages") {
         let file = file.expect("a language").path();
         println!("cargo:rerun-if-changed={}", file.display());
         let text = std::fs::read(&file).expect("a language");
         let name = file.with_extension("packed");
         std::fs::write(out.join(name.file_name().expect("its name")), pack(&text)).expect("a packed language");
+
+        if file.file_name().and_then(|n| n.to_str()) == Some("keys.txt") {
+            continue;
+        }
+        let s = std::str::from_utf8(&text).expect("utf-8 language file");
+        let map: std::collections::HashMap<&str, &str> = s
+            .strip_prefix('\u{FEFF}')
+            .unwrap_or(s)
+            .lines()
+            .filter_map(|l| l.trim_end_matches('\r').split_once('\t'))
+            .collect();
+        let vals: String = keys
+            .iter()
+            .map(|k| format!("{}\n", map.get(k).copied().unwrap_or("")))
+            .collect();
+        let stem = file.file_stem().and_then(|s| s.to_str()).expect("stem");
+        std::fs::write(out.join(format!("{stem}.vals.packed")), pack(vals.as_bytes())).expect("vals.packed");
     }
 }
 
