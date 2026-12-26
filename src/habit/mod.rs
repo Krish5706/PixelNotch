@@ -255,6 +255,9 @@ pub struct Habit {
     /// Weekday (0=Mon..=6=Sun) for `Frequency::Weekly` (defaults to creation weekday).
     #[serde(default)]
     pub weekly_day: Option<u8>,
+    /// Day of month (1..=31) for `Frequency::Monthly` (defaults to creation day or 1).
+    #[serde(default)]
+    pub monthly_day: Option<u8>,
     pub added_ms: u64,
 }
 
@@ -454,7 +457,9 @@ pub fn extract_time_meta(raw: &str) -> (String, Option<String>, Option<String>, 
 
 impl Habit {
     pub fn new(name: impl Into<String>, added_ms: u64) -> Self {
-        let weekly_day = (added_ms >= 86_400_000).then(|| ((added_ms / 86_400_000) as i64 + 3).rem_euclid(7) as u8);
+        let day_num = (added_ms >= 86_400_000).then(|| (added_ms / 86_400_000) as i64);
+        let weekly_day = day_num.map(|d| (d + 3).rem_euclid(7) as u8);
+        let monthly_day = day_num.map(|d| Day::from_number(d).day);
         Self {
             name: name.into(),
             description: String::new(),
@@ -478,12 +483,17 @@ impl Habit {
             paused: false,
             today_status: BTreeMap::new(),
             weekly_day,
+            monthly_day,
             added_ms,
         }
     }
 
     pub fn effective_weekly_day(&self) -> u8 {
         self.weekly_day.map(|d| d.min(6)).unwrap_or(3)
+    }
+
+    pub fn effective_monthly_day(&self) -> u8 {
+        self.monthly_day.map(|d| d.clamp(1, 31)).unwrap_or(1)
     }
 
     pub fn type_label(&self) -> &str {
@@ -640,7 +650,12 @@ impl Habit {
         match &self.frequency {
             Frequency::Daily | Frequency::TimeOfDay { .. } => true,
             Frequency::Weekly => ((day + 3).rem_euclid(7) as u8) == self.effective_weekly_day(),
-            Frequency::Monthly => Day::from_number(day).day == 1,
+            Frequency::Monthly => {
+                let d = Day::from_number(day);
+                let m = crate::calendar::dates::Month::of(d);
+                let last = (m.moved(1).first().number() - m.first().number()).clamp(28, 31) as u8;
+                d.day == self.effective_monthly_day().min(last)
+            }
             Frequency::Days { days } => {
                 // 1970-01-01 was a Thursday (weekday 3).
                 let wd = (day + 3).rem_euclid(7) as u8;
@@ -902,6 +917,23 @@ pub fn next_alarm_event(cfg: &crate::config::Config, now_min: i64) -> Option<(i6
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn monthly_habit_picks_date_and_clamps_short_months() {
+        let mut h = Habit::new("Bills", 1);
+        h.frequency = Frequency::Monthly;
+        h.monthly_day = Some(31);
+        // Jan 31 -> due
+        assert!(h.due_on(Day { year: 2026, month: 1, day: 31 }.number()));
+        assert!(!h.due_on(Day { year: 2026, month: 1, day: 30 }.number()));
+        // Feb 28 (non-leap) -> due
+        assert!(h.due_on(Day { year: 2026, month: 2, day: 28 }.number()));
+        // Feb 29 (leap 2024) -> due on 29, not 28
+        assert!(!h.due_on(Day { year: 2024, month: 2, day: 28 }.number()));
+        assert!(h.due_on(Day { year: 2024, month: 2, day: 29 }.number()));
+        // Apr 30 -> due
+        assert!(h.due_on(Day { year: 2026, month: 4, day: 30 }.number()));
+    }
 
     #[test]
     fn weekly_habit_uses_selected_or_creation_weekday() {

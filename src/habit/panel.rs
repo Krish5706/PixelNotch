@@ -57,6 +57,7 @@ pub enum HabitAction {
     CycleFrequency,
     SetFrequency(Frequency),
     SetWeeklyDay(u8),
+    AdjustMonthlyDay(i8),
     ToggleDay(u8),
     CycleIcon,
     CycleCategory,
@@ -479,7 +480,21 @@ impl HabitPanel {
         }
         y += row_h + 6.0;
 
-        if matches!(h.frequency, Frequency::Weekly) {
+        if matches!(h.frequency, Frequency::Monthly) {
+            let md = h.effective_monthly_day();
+            let mr = RectF { x: body.x, y, w: cw - 68.0, h: row_h };
+            p.round_rect(mr, 7.0, faint(theme.text, 0x12));
+            p.text(&format!("{}: {md}", tr("Monthly")), RectF { x: mr.x + 10.0, w: mr.w - 20.0, ..mr }, &TextStyle { size: 11.5, color: theme.text, ..TextStyle::default() });
+            let minus = RectF { x: mr.x + mr.w + 4.0, y, w: 30.0, h: row_h };
+            let plus = RectF { x: minus.x + 34.0, y, w: 30.0, h: row_h };
+            p.round_rect(minus, 7.0, faint(theme.text, 0x18));
+            p.text("-", minus, &TextStyle { size: 13.0, weight: 700, color: theme.text, align: Align::Center, ..TextStyle::default() });
+            push_hit(hits, minus, Action::Habit(HabitAction::AdjustMonthlyDay(-1)));
+            p.round_rect(plus, 7.0, faint(theme.text, 0x18));
+            p.text("+", plus, &TextStyle { size: 13.0, weight: 700, color: theme.text, align: Align::Center, ..TextStyle::default() });
+            push_hit(hits, plus, Action::Habit(HabitAction::AdjustMonthlyDay(1)));
+            y += row_h + 6.0;
+        } else if matches!(h.frequency, Frequency::Weekly) {
             const NAMES: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
             let sel = h.effective_weekly_day();
             let dw = (cw - 18.0) / 7.0;
@@ -963,12 +978,25 @@ impl Panel for HabitPanel {
                 self.selected = None;
             }
             HabitAction::SetFrequency(freq) => {
-                let wd = (today_day(self.rollover_hour) + 3).rem_euclid(7) as u8;
+                let today = today_day(self.rollover_hour);
+                let wd = (today + 3).rem_euclid(7) as u8;
+                let md = crate::calendar::dates::Day::from_number(today).day;
                 if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
                     h.frequency = freq.clone();
                     if matches!(freq, Frequency::Weekly) && h.weekly_day.is_none() {
                         h.weekly_day = Some(wd);
                     }
+                    if matches!(freq, Frequency::Monthly) && h.monthly_day.is_none() {
+                        h.monthly_day = Some(md);
+                    }
+                    self.save();
+                }
+            }
+            HabitAction::AdjustMonthlyDay(delta) => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    let cur = i16::from(h.effective_monthly_day());
+                    let next = ((cur - 1 + i16::from(delta)).rem_euclid(31) + 1) as u8;
+                    h.monthly_day = Some(next);
                     self.save();
                 }
             }
