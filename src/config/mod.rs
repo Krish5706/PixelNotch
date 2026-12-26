@@ -972,11 +972,18 @@ impl Default for PreviewCfg {
     }
 }
 
-/// Todo tab settings (off by default for status workflow).
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Default)]
+/// Todo tab settings (status workflow on by default).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct TodoCfg {
+    #[serde(default = "default_true")]
     pub statuses: bool,
+}
+
+impl Default for TodoCfg {
+    fn default() -> Self {
+        Self { statuses: true }
+    }
 }
 
 /// Habit tracker settings (on by default).
