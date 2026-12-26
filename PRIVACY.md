@@ -20,6 +20,9 @@ PC.
 | The link of each calendar you follow | to show its events | until you remove it, always encrypted for your Windows account; the events are not saved |
 | Files you put on the shelf | to drag them out again | only where they are, not the files |
 | Screenshots you take, wallpapers you pick | to show and use them | until you delete them |
+| Local OCR text capture | to copy text from an area using `Windows.Media.Ocr` | processed locally on your PC; temporary capture deleted immediately |
+| Meeting links in your calendars | to show a Join button for Meet, Teams or Zoom | validated locally (`https://`, exact host); never opened automatically |
+| Weekly review stats | to summarize completed tasks, habits and focus time | computed locally from your stored files |
 | The last things you opened from Search | to offer them again | the last 10 |
 
 All of it is in the app's own data folder on your PC, and so are your settings,

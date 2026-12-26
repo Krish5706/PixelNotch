@@ -3,6 +3,7 @@
 +{} more
 0 min
 1 event
+10 min
 30-Day
 7 days
 7-Day
@@ -23,6 +24,7 @@ Add a time, like 6pm or tomorrow
 Add alarm
 Add break time
 Add end time
+Add or remove music apps shown when nothing plays
 Add start time
 Add your own
 Afternoon
@@ -53,6 +55,7 @@ Auto
 Auto (Theme)
 Auto-hide
 Automatic
+Awake
 Background
 Backup
 Basics
@@ -88,6 +91,8 @@ Checking the link…
 Checklist
 Choose files
 City
+Classic
+Classic taskbar or centred floating macOS-style dock
 Clear
 Clear all
 Clear all?
@@ -115,7 +120,10 @@ Closed height
 Closed width
 Closing…
 Cloudy
+Color
+Color copied
 Color filters
+Color picker
 Colors
 Colours of the island
 Completed
@@ -161,6 +169,7 @@ Disconnect
 Disconnected
 Disk Management
 Display
+Done
 Down and up beside the icon, every second
 Drag all
 Drag over an area, or click a window  ·  Enter takes everything  ·  Esc
@@ -196,6 +205,7 @@ Find “Calendar Subscription URL” (or a project's “Project calendar feed”
 Fit
 Fitted to its apps, or along the whole edge like Windows' taskbar
 Floating
+Floating icon size
 Floating shape only
 Focus session length
 Fog
@@ -288,6 +298,9 @@ Items to keep
 Its level; a click opens the volume, the wheel over it turns it
 Its settings and history are gone too.
 Its settings are kept for the next time.
+Join
+Join meeting button
+Keep awake
 Keep on the shelf
 Keep password copies
 Keep pill
@@ -323,6 +336,7 @@ Low
 Lower shows more of what is behind the island and the dock
 Lyrics and colours while something plays
 Lyrics on closed island
+Magnification
 Magnifier
 Main screen
 Make it…
@@ -356,6 +370,7 @@ Mouse
 Move
 Multitasking
 Music
+Music apps
 Muted
 Muted apps
 NET
@@ -426,6 +441,9 @@ Notifications in the island
 Notifications need your permission
 Notifications: not set up yet: see the Notifications tab
 Notifications: set up
+OCR
+OCR copied
+OCR unavailable
 Ocean
 Of the words in the island, the dock and Settings
 Off
@@ -479,6 +497,7 @@ Paused · {}d
 Permission wasn't given
 Photos
 Pick an area or a window, from any app
+Pick any pixel on screen to copy #RRGGBB
 Pin to taskbar
 Pinned
 Pinned items are always kept
@@ -506,6 +525,7 @@ Popups
 Power and battery
 Power plans
 Press Enter to save
+Prevent sleep for 30 min, 1 hour or until turned off
 Preview files with Space
 Printers and scanners
 Priority
@@ -535,6 +555,7 @@ Rest the pointer on the island at the top of the screen to open it. It starts wi
 Restart
 Restore
 Restore and restart
+Review
 Right
 Rose
 Same as Windows
@@ -559,6 +580,8 @@ Search on the dock
 Search the web for “{}”
 Second screen only
 Secured
+Select an area to copy its text
+Select an area to copy its text locally with Windows OCR
 Set up
 Setting up
 Settings
@@ -567,8 +590,10 @@ Settings error
 Settings, notes, tasks and reminders in one file
 Shape
 Short break length
+Show 7-day summary of tasks, habits and focus time
 Show Windows taskbar
 Show Windows' taskbar
+Show a Join button on Meet, Teams or Zoom events
 Show desktop
 Show hidden icons
 Show installed AI apps
@@ -592,6 +617,7 @@ Sign-in options
 Size
 Skip
 Skipped
+Snoozed
 Snow
 Solid when closed
 Some files are still in use: {}
@@ -620,6 +646,7 @@ Sticky keys
 Sticky keys aren't available
 Stopped; the rest wasn't converted
 Storage
+Style
 Sunset
 Support PixelNotch
 Synced lyrics
@@ -750,6 +777,7 @@ Weather
 Website
 Weekday
 Weekly
+Weekly review
 What drops down from the island
 What the closed island shows
 What you copy, kept for later

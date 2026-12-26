@@ -1,0 +1,884 @@
++ Checklist step	+ ચેકલિસ્ટ પગલું
++{} background	+{} background
++{} more	+{} more
+0 min	0 min
+1 event	1 event
+10 min	10 મિનિટ
+30-Day	30-દિવસ
+7 days	7 days
+7-Day	7-દિવસ
+A note before events	A note before events
+A thin strip at the end of the dock	A thin strip at the end of the dock
+AI	AI
+AI apps on this PC, a website, or any program	AI apps on this PC, a website, or any program
+About this PC	About this PC
+Accent colour	Accent colour
+Accessibility	Accessibility
+Actions	ક્રિયાઓ
+Activation	Activation
+Add a habit, e.g. Drink water	આદત ઉમેરો, દા.ત. પાણી પીવું
+Add a reminder, e.g. Meeting 15:30	Add a reminder, e.g. Meeting 15:30
+Add a step	પગલું ઉમેરો
+Add a task, e.g. Pay rent friday	Add a task, e.g. Pay rent friday
+Add a time, like 6pm or tomorrow	Add a time, like 6pm or tomorrow
+Add alarm	એલાર્મ ઉમેરો
+Add break time	બ્રેક સમય ઉમેરો
+Add end time	સમાપ્તિ સમય ઉમેરો
+Add or remove music apps shown when nothing plays	જ્યારે કંઈ વાગતું ન હોય ત્યારે દેખાતી સંગીત એપ્સ ઉમેરો અથવા દૂર કરો
+Add start time	શરૂઆતનો સમય ઉમેરો
+Add your own	તમારી પોતાની ઉમેરો
+Afternoon	બપોર
+Airplane mode	Airplane mode
+Alarm	એલાર્મ
+All	બધા
+All apps	All apps
+All day	આખો દિવસ
+Allow it in Windows Settings › Privacy & security › Notifications	Allow it in Windows Settings › Privacy & security › Notifications
+Alt+Space	Alt+Space
+Alt+`	Alt+`
+Always	હંમેશા
+Always show clock in fullscreen	Always show clock in fullscreen
+Animation speed	Animation speed
+Anime	Anime
+Anytime	ગમે ત્યારે
+App	એપ
+App logo	એપ લોગો
+Appearance	દેખાવ
+Apps listed in the Task Manager tab	Apps listed in the Task Manager tab
+Apps not kept	Apps not kept
+Apps on each screen	Apps on each screen
+Apps show up here once they play something.	જ્યારે એપ્સ કંઈક વગાડશે ત્યારે અહીં દેખાશે.
+Apps, Windows settings and your files, by name	Apps, Windows settings and your files, by name
+Area	વિસ્તાર
+Assistants	સહાયકો
+Auto	Auto
+Auto (Theme)	ઓટો (થીમ)
+Auto-hide	Auto-hide
+Automatic	આપોઆપ
+Awake	જાગૃત
+Background	પૃષ્ઠભૂમિ
+Backup	બેકઅપ
+Basics	મૂળભૂત
+Battery opens	Battery opens
+Behaviour	Behaviour
+Black	Black
+Bluetooth	બ્લૂટૂથ
+Bluetooth and devices	Bluetooth and devices
+Bluetooth devices	Bluetooth devices
+Bluetooth devices disconnecting	Bluetooth devices disconnecting
+Bluetooth is off	Bluetooth is off
+Bottom	નીચે
+Break	બ્રેક
+Break time	બ્રેક સમય
+Brightness	તેજ
+Brightness can't be changed on this screen	Brightness can't be changed on this screen
+Built-in screen	Built-in screen
+Busy	Busy
+CPU	CPU
+Calendar	કેલેન્ડર
+Calm	Calm
+Camera	Camera
+Can't be read	Can't be read
+Cancel	રદ કરો
+Caps Lock	કેપ્સ લોક
+Cast	Cast
+Category	શ્રેણી
+Centred	Centred
+Change	Change
+Changing…	Changing…
+Check for updates	Check for updates
+Checking the link…	લિંક તપાસી રહ્યા છીએ…
+Checklist	ચેકલિસ્ટ
+Choose files	Choose files
+City	City
+Classic	ક્લાસિક
+Classic taskbar or centred floating macOS-style dock	ક્લાસિક ટાસ્કબાર અથવા મધ્યમાં ફ્લોટિંગ macOS-શૈલીનું ડોક
+Clear	સાફ કરો
+Clear all	Clear all
+Clear all?	Clear all?
+Clear sky	Clear sky
+Clear unpinned?	Clear unpinned?
+Clear?	Clear?
+Click	Click
+Click one to show or hide it in the AI tab	Click one to show or hide it in the AI tab
+Click to add	ઉમેરવા માટે ક્લિક કરો
+Clicking an item also pastes it where you were typing	Clicking an item also pastes it where you were typing
+Clipboard	ક્લિપબોર્ડ
+Clipboard history	Clipboard history
+Clipboard history, screenshots and wallpapers	Clipboard history, screenshots and wallpapers
+Clipboard settings	Clipboard settings
+Clock	ઘડિયાળ
+Clock on the dock	Clock on the dock
+Clock size	ઘડિયાળનું કદ
+Clock while music plays	સંગીત વાગતી વખતે ઘડિયાળ
+Close	બંધ કરો
+Close after leaving	Close after leaving
+Close all windows	Close all windows
+Close window	Close window
+Closed corners	Closed corners
+Closed height	બંધ ઊંચાઈ
+Closed width	બંધ પહોળાઈ
+Closing…	Closing…
+Cloudy	Cloudy
+Color	રંગ
+Color copied	રંગ કૉપિ થયો
+Color filters	Color filters
+Color picker	રંગ પિકર
+Colors	Colors
+Colours of the island	Colours of the island
+Completed	પૂર્ણ
+Connect	Connect
+Connected	જોડાયેલ
+Connected, secured	Connected, secured
+Convert	રૂપાંતરિત કરો
+Convert files	ફાઇલો રૂપાંતરિત કરો
+Converted	રૂપાંતરિત
+Copied, and kept in the Tools tab	Copied, and kept in the Tools tab
+Copy	કૉપિ કરો
+Copy screenshots	સ્ક્રીનશોટ કૉપિ કરો
+Copy text, links, pictures or files and they show up here	Copy text, links, pictures or files and they show up here
+Copy the ICS link, then press Paste link.	Copy the ICS link, then press Paste link.
+Copy the link, then press Paste link.	Copy the link, then press Paste link.
+Copy “Secret address in iCal format”, then press Paste link.	Copy “Secret address in iCal format”, then press Paste link.
+Couldn't be opened	Couldn't be opened
+Couldn't keep a copy of your own wallpaper, so nothing was changed	Couldn't keep a copy of your own wallpaper, so nothing was changed
+Couldn't save the picture	Couldn't save the picture
+Couldn't save the picture: {}	Couldn't save the picture: {}
+Counts an app's new notifications on its icon	Counts an app's new notifications on its icon
+Ctrl+Print Screen	Ctrl+Print Screen
+Ctrl+Shift+S	Ctrl+Shift+S
+Ctrl+Shift+Space	Ctrl+Shift+Space
+Ctrl+Space	Ctrl+Space
+DISK	DISK
+Daily	દૈનિક
+Data & about	ડેટા અને વિશે
+Data folder	Data folder
+Data usage	Data usage
+Date and time	Date and time
+Date on the island's clock	Date on the island's clock
+Day and month	Day and month
+Day rollover hour	દિવસ બદલાવાનો કલાક
+Days	દિવસો
+Default apps	Default apps
+Delete it?	Delete it?
+Delete settings and history too	Delete settings and history too
+Deleted · Undo	કાઢી નાખ્યું · પૂર્વવત્ કરો
+Desktop PCs only	Desktop PCs only
+Device Manager	Device Manager
+Disconnect	Disconnect
+Disconnected	જોડાણ તૂટ્યું
+Disk Management	Disk Management
+Display	Display
+Done	પૂર્ણ
+Down and up beside the icon, every second	Down and up beside the icon, every second
+Drag all	Drag all
+Drag over an area, or click a window  ·  Enter takes everything  ·  Esc	Drag over an area, or click a window  ·  Enter takes everything  ·  Esc
+Drive {}	Drive {}
+Drives	ડ્રાઇવ્સ
+Drizzle	Drizzle
+Drop files here	Drop files here
+Drop pictures, videos or documents here	Drop pictures, videos or documents here
+Due	બાકી
+Due date	નિયત તારીખ
+Duplicate	Duplicate
+Dynamic Island and dock	Dynamic Island and dock
+Edit step	પગલું સંપાદિત કરો
+Edit task text or date, Enter to save	કાર્ય અથવા તારીખ સંપાદિત કરો, સાચવવા માટે Enter દબાવો
+Empty pill	Empty pill
+End	અંત
+End task	End task
+End time	સમાપ્તિ સમય
+Energy saver	Energy saver
+Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes
+Environment variables	Environment variables
+Evening	સાંજ
+Events from the calendars you use	Events from the calendars you use
+Every N days	દર N દિવસે
+Every screen	Every screen
+Export	નિકાસ કરો
+Extend	Extend
+Fetched from LRCLIB using only the song title and artist	Fetched from LRCLIB using only the song title and artist
+File shelf	File shelf
+Files	ફાઇલો
+Find an app	Find an app
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	Find “Calendar Subscription URL” (or a project's “Project calendar feed”).
+Fit	Fit
+Fitted to its apps, or along the whole edge like Windows' taskbar	Fitted to its apps, or along the whole edge like Windows' taskbar
+Floating	ફ્લોટિંગ
+Floating icon size	ફ્લોટિંગ આઇકન કદ
+Floating shape only	Floating shape only
+Focus session length	ફોકસ સત્રની લંબાઈ
+Fog	Fog
+Folder	ફોલ્ડર
+Folder with 1 item	Folder with 1 item
+Folder with 10,000 items or more	Folder with 10,000 items or more
+Folder with {} items	Folder with {} items
+Follow mouse	Follow mouse
+Fonts	Fonts
+For the weather in the Widgets tab	For the weather in the Widgets tab
+Force end	Force end
+Forest	Forest
+Found 1 event in {} ✓	{} માં 1 ઇવેન્ટ મળી ✓
+Found {} events in {} ✓	{} ઇવેન્ટ્સ મળી ({}) ✓
+Frequency	આવર્તન
+Frequent	Frequent
+From the section you switch "Daily" on for in the Wallpapers tab	From the section you switch "Daily" on for in the Wallpapers tab
+From the top	From the top
+Full over maximised windows	Full over maximised windows
+Full width	Full width
+GPU	GPU
+Game Mode	Game Mode
+Games and videos get the whole screen	Games and videos get the whole screen
+Gap from edge	Gap from edge
+Gap from top	Gap from top
+General	સામાન્ય
+Get LibreOffice	Get LibreOffice
+Getting today's pictures…	Getting today's pictures…
+Ghibli	Ghibli
+GitHub couldn't be asked	GitHub couldn't be asked
+Glass	Glass
+Goal	લક્ષ્ય
+Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook or Todoist, by their secret link
+Graphite	Graphite
+Group Policy	Group Policy
+Habit	આદત
+Habit name	આદતનું નામ
+Habit tracker	આદત ટ્રેકર
+Hang from the edge like the notch, or float above it	Hang from the edge like the notch, or float above it
+Hanging	લટકતું
+Hanging joins the top edge like a laptop notch	Hanging joins the top edge like a laptop notch
+Heavy rain	Heavy rain
+Hidden	Hidden
+Hidden (password). Click to copy it again.	Hidden (password). Click to copy it again.
+Hidden on screen and encrypted for your Windows account	Hidden on screen and encrypted for your Windows account
+Hide in fullscreen	Hide in fullscreen
+Hide paused	રોકેલી છુપાવો
+Hide the dock	Hide the dock
+Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.
+High	ઉચ્ચ
+Hold it down and drag	Hold it down and drag
+Hour when a new habit day starts (0 = midnight)	નવો આદત દિવસ શરૂ થવાનો કલાક (0 = મધ્યરાત્રિ)
+Hover	હોવર
+How fast the dock moves	How fast the dock moves
+How large the app icons are	How large the app icons are
+How long the pointer rests before it opens	How long the pointer rests before it opens
+How long volume, caps lock… popups stay	How long volume, caps lock… popups stay
+How quickly the island opens and closes	How quickly the island opens and closes
+How thick the dock is	How thick the dock is
+How thick the line is over maximised windows	How thick the line is over maximised windows
+IME mode	IME mode
+Icon size	Icon size
+Icon zoom	Icon zoom
+Icons grow under the pointer	Icons grow under the pointer
+Icons on a side dock	Icons on a side dock
+Images	Images
+In Explorer and on the desktop; arrow keys go on, Space or Esc closes	In Explorer and on the desktop; arrow keys go on, Space or Esc closes
+In progress	પ્રગતિમાં
+In {} days	In {} days
+Install	ઇન્સ્ટોલ કરો
+Install and restart	Install and restart
+Install update	Install update
+Installed apps	Installed apps
+Installing. Windows asks for your permission for notifications…	Installing. Windows asks for your permission for notifications…
+Installing…	Installing…
+Into Word it needs Office or LibreOffice	Into Word it needs Office or LibreOffice
+Into another format	Into another format
+Island	આઇલેન્ડ
+Island (Dark)	આઇલેન્ડ (ડાર્ક)
+Island (Light)	આઇલેન્ડ (લાઇટ)
+Island in the music's colour	Island in the music's colour
+It couldn't be put in that folder: {}	It couldn't be put in that folder: {}
+It couldn't be saved	It couldn't be saved
+It couldn't be started: {}	It couldn't be started: {}
+It is in the AI tab already.	It is in the AI tab already.
+It is in {}	It is in {}
+It starts with Windows, for this account only.	It starts with Windows, for this account only.
+It stays on your PC. Off in Settings, Tabs.	It stays on your PC. Off in Settings, Tabs.
+Items to keep	Items to keep
+Its level; a click opens the volume, the wheel over it turns it	Its level; a click opens the volume, the wheel over it turns it
+Its settings and history are gone too.	Its settings and history are gone too.
+Its settings are kept for the next time.	Its settings are kept for the next time.
+Join	જોડાઓ
+Join meeting button	મીટિંગમાં જોડાઓ બટન
+Keep awake	જાગૃત રાખો
+Keep on the shelf	Keep on the shelf
+Keep password copies	Keep password copies
+Keep pill	Keep pill
+Keep room for the island	Keep room for the island
+Keep what you copy	Keep what you copy
+Keeps the clock pill visible even when a fullscreen app is open	Keeps the clock pill visible even when a fullscreen app is open
+Kept in the Tools tab	Kept in the Tools tab
+Keyboard language	Keyboard language
+Language	ભાષા
+Language and region	Language and region
+Last: {}	છેલ્લું: {}
+Last: {} · {}	છેલ્લું: {} · {}
+Left	ડાબું
+Length	લંબાઈ
+LibreOffice couldn't convert that file	LibreOffice couldn't convert that file
+LibreOffice isn't there any more	LibreOffice isn't there any more
+LibreOffice took too long	LibreOffice took too long
+Light	લાઇટ
+Line on Show desktop	Line on Show desktop
+Links	Links
+Live captions	Live captions
+Loading controls…	Loading controls…
+Local Security Policy	Local Security Policy
+Location	Location
+Lock screen	Lock screen
+Long break after 4 focus sessions	4 ફોકસ સત્રો પછી લાંબો બ્રેક
+Look for updates	Look for updates
+Looking for apps on this PC…	આ PC પર એપ્સ શોધી રહ્યા છીએ…
+Looking outside…	Looking outside…
+Looking…	Looking…
+Looking… Windows may ask for your location first	Looking… Windows may ask for your location first
+Low	ઓછું
+Lower shows more of what is behind the island and the dock	Lower shows more of what is behind the island and the dock
+Lyrics and colours while something plays	Lyrics and colours while something plays
+Lyrics on closed island	Lyrics on closed island
+Magnification	મેગ્નિફિકેશન
+Magnifier	Magnifier
+Main screen	Main screen
+Make it…	Make it…
+Make them… (one PDF for all)	Make them… (one PDF for all)
+Maximised and snapped windows stop below it	Maximised and snapped windows stop below it
+Measuring…	Measuring…
+Medium	મધ્યમ
+Memory	Memory
+Microphone	માઇક્રોફોન
+Microphone in use	Microphone in use
+Microphone is muted	Microphone is muted
+Microphone mute	Microphone mute
+Microphone on the dock	Microphone on the dock
+Minimal	Minimal
+Mirror Windows notifications in the island	Mirror Windows notifications in the island
+Missed {} — Mark skipped	{} ચૂક્યા — છોડેલ તરીકે ચિહ્નિત કરો
+Mobile hotspot	Mobile hotspot
+Mobile hotspot isn't available on this connection	Mobile hotspot isn't available on this connection
+Mono	Mono
+Mono audio	Mono audio
+Monthly	માસિક
+More Bluetooth settings	More Bluetooth settings
+More Wi-Fi settings	More Wi-Fi settings
+More accessibility settings	More accessibility settings
+More apps	More apps
+More display settings	More display settings
+More files	More files
+Morning	સવાર
+Mostly clear	Mostly clear
+Mouse	Mouse
+Move	Move
+Multitasking	Multitasking
+Music	સંગીત
+Music apps	સંગીત એપ્સ
+Muted	મ્યૂટ
+Muted apps	Muted apps
+NET	NET
+NPU	NPU
+Narrator	Narrator
+Nature	Nature
+Nearby sharing	Nearby sharing
+Needs Office or LibreOffice (free)	Needs Office or LibreOffice (free)
+Needs a password: opening Windows' Wi-Fi list	Needs a password: opening Windows' Wi-Fi list
+Network and internet	Network and internet
+Network connections	Network connections
+Network on the dock	Network on the dock
+Network speed always shown	Network speed always shown
+Never	ક્યારેય નહીં
+New note	New note
+New notifications drop down from the island	New notifications drop down from the island
+New notifications from your apps show up here	New notifications from your apps show up here
+New wallpaper every day	New wallpaper every day
+Next to the original, which is unchanged	Next to the original, which is unchanged
+Next: {}	Next: {}
+Night light	Night light
+Night light can't be changed on this Windows build	Night light can't be changed on this Windows build
+No AI apps found on this PC.	આ PC પર કોઈ AI એપ મળી નથી.
+No Wi-Fi adapter	No Wi-Fi adapter
+No app is playing sound	No app is playing sound
+No app matches	No app matches
+No date	તારીખ નથી
+No habits yet	હજુ સુધી કોઈ આદત નથી
+No lyrics for this track	આ ટ્રેક માટે કોઈ ગીતના બોલ નથી
+No matches	No matches
+No more fit	No more fit
+No networks found	No networks found
+No output device	No output device
+No paired devices	No paired devices
+No place by that name	No place by that name
+No screenshot	કોઈ સ્ક્રીનશોટ નથી
+No sound device	No sound device
+No tasks yet — try "Pay rent friday"	હજુ કોઈ કાર્ય નથી — "Pay rent friday" અજમાવો
+No wireless displays found	No wireless displays found
+None. Use the bell-off button on a notification to mute its app.	None. Use the bell-off button on a notification to mute its app.
+None. Use the button on a clipboard item to skip its app.	None. Use the button on a clipboard item to skip its app.
+Normal	સામાન્ય
+Not adjustable on this screen	Not adjustable on this screen
+Not all converted	Not all converted
+Not available	Not available
+Not connected	Not connected
+Not converted	રૂપાંતરિત થયું નથી
+Not converted: {}	Not converted: {}
+Not converted: {} and {} more	Not converted: {} and {} more
+Not read yet	Not read yet
+Not saved. PixelNotch can't write to its folder: {}	સાચવ્યું નથી. PixelNotch તેના ફોલ્ડરમાં લખી શકતું નથી: {}
+Not saved. There is a mistake in config.toml.	Not saved. There is a mistake in config.toml.
+Not set up	Not set up
+Not supported on this Windows build	Not supported on this Windows build
+Not there now	Not there now
+Notch	નોચ
+Notes	નોંધો
+Nothing came out of that file	Nothing came out of that file
+Nothing copied yet	Nothing copied yet
+Nothing counted here yet	Nothing counted here yet
+Nothing on this day	Nothing on this day
+Nothing playing	Nothing playing
+Notification access is off	Notification access is off
+Notifications	સૂચનાઓ
+Notifications aren't set up: {}. You can do it later in the Notifications tab.	Notifications aren't set up: {}. You can do it later in the Notifications tab.
+Notifications couldn't be set up: {}	Notifications couldn't be set up: {}
+Notifications in the island	Notifications in the island
+Notifications need your permission	Notifications need your permission
+Notifications: not set up yet: see the Notifications tab	Notifications: not set up yet: see the Notifications tab
+Notifications: set up	Notifications: set up
+OCR	OCR
+OCR copied	OCR ટેક્સ્ટ કૉપિ થયો
+OCR unavailable	OCR ઉપલબ્ધ નથી
+Ocean	Ocean
+Of the words in the island, the dock and Settings	Of the words in the island, the dock and Settings
+Off	બંધ
+Off: nothing is counted. It never leaves your PC.	Off: nothing is counted. It never leaves your PC.
+Off: the Windows key still opens Start	Off: the Windows key still opens Start
+Office couldn't be started	Office couldn't be started
+Office couldn't convert that file	Office couldn't convert that file
+Office took too long	Office took too long
+On	ચાલુ
+On GitHub, every hour; they are installed when you say so	On GitHub, every hour; they are installed when you say so
+On the closed island, between the cover and the bars	On the closed island, between the cover and the bars
+On the island, 10 minutes before each one starts	On the island, 10 minutes before each one starts
+On the left, under “Settings for my calendars”, pick a calendar.	On the left, under “Settings for my calendars”, pick a calendar.
+One moment	One moment
+Only icons on the buttons	Only icons on the buttons
+Only open apps	Only open apps
+Only read: PixelNotch never changes your calendar.	Only read: PixelNotch never changes your calendar.
+Only that screen's	Only that screen's
+Opacity	Opacity
+Open	ખોલો
+Open Google Calendar's settings with the button below.	Open Google Calendar's settings with the button below.
+Open Outlook's shared calendar settings with the button below.	Open Outlook's shared calendar settings with the button below.
+Open PixelNotch when you sign in	સાઇન ઇન કરતી વખતે PixelNotch ખોલો
+Open Todoist's integration settings with the button below.	Open Todoist's integration settings with the button below.
+Open after hovering	Open after hovering
+Open config file	Open config file
+Open corners	Open corners
+Open data folder	Open data folder
+Open height	ખુલ્લી ઊંચાઈ
+Open island	Open island
+Open island key	Open island key
+Open network	Open network
+Open width	ખુલ્લી પહોળાઈ
+Open {}	Open {}
+Opens Windows' search	Opens Windows' search
+Opens or closes the island from any app	Opens or closes the island from any app
+Opens the Search tab from any app	Opens the Search tab from any app
+Or copy a website's link or a program's path, then press Paste link.	Or copy a website's link or a program's path, then press Paste link.
+Other screen	Other screen
+Over maximised windows	Over maximised windows
+Overdue	મુદત વીતી
+Overdue alert	મુદત વીતી ચેતવણી
+PC screen only	PC screen only
+Paired	Paired
+Partly cloudy	Partly cloudy
+Paste link	લિંક પેસ્ટ કરો
+Paste on click	Paste on click
+Pause notch	Pause notch
+Paused	થોભાવેલ
+Paused · {}d	થોભાવેલ · {}દિ
+Permission wasn't given	Permission wasn't given
+Photos	Photos
+Pick an area or a window, from any app	Pick an area or a window, from any app
+Pick any pixel on screen to copy #RRGGBB	#RRGGBB કૉપિ કરવા માટે સ્ક્રીન પર કોઈપણ પિક્સેલ પસંદ કરો
+Pin to taskbar	Pin to taskbar
+Pinned	Pinned
+Pinned items are always kept	Pinned items are always kept
+PixelNotch Settings	PixelNotch સેટિંગ્સ
+PixelNotch Setup	PixelNotch સેટઅપ
+PixelNotch is removed	PixelNotch દૂર કરવામાં આવ્યું છે
+PixelNotch is running	PixelNotch ચાલી રહ્યું છે
+PixelNotch is still in use: {}	PixelNotch હજુ પણ ઉપયોગમાં છે: {}
+PixelNotch is still running and couldn't be closed: {}	PixelNotch હજુ ચાલી રહ્યું છે અને બંધ થઈ શક્યું નથી: {}
+PixelNotch isn't in that folder any more	PixelNotch હવે તે ફોલ્ડરમાં નથી
+PixelNotch needs Windows 11, or Windows 10 version 2004 or later.	PixelNotch ને Windows 11 અથવા Windows 10 વર્ઝન 2004 કે પછીનું જોઈએ છે.
+PixelNotch's controls on the island, or Windows' quick settings	આઇલેન્ડ પર PixelNotch ના નિયંત્રણો, અથવા Windows ના ઝડપી સેટિંગ્સ
+PixelNotch's own dock	PixelNotch નું પોતાનું ડોક
+Planned	આયોજિત
+Player doesn't report progress	Player doesn't report progress
+Player to follow	અનુસરવાનો પ્લેયર
+Point at the closed island, or click it	Point at the closed island, or click it
+Pomodoro auto-start	પોમોડોરો ઓટો-સ્ટાર્ટ
+Pomodoro focus	પોમોડોરો ફોકસ
+Pomodoro long break	પોમોડોરો લાંબો બ્રેક
+Pomodoro short break	પોમોડોરો ટૂંકો બ્રેક
+Pop up when Windows' banners are off	Pop up when Windows' banners are off
+Popup time	Popup time
+Popups	Popups
+Power and battery	Power and battery
+Power plans	Power plans
+Press Enter to save	Press Enter to save
+Prevent sleep for 30 min, 1 hour or until turned off	30 મિનિટ, 1 કલાક અથવા બંધ ન થાય ત્યાં સુધી સ્લીપ અટકાવો
+Preview files with Space	Preview files with Space
+Printers and scanners	Printers and scanners
+Priority	પ્રાથમિકતા
+Privacy and security	Privacy and security
+Programs and Features	Programs and Features
+Project	Project
+Project page	Project page
+Push the pointer against the edge to bring the dock back	Push the pointer against the edge to bring the dock back
+Quick	Quick
+Quick Controls	Quick Controls
+Quick settings	Quick settings
+Quick settings button	Quick settings button
+Quit	બહાર નીકળો
+RAM	RAM
+Rain	Rain
+Ready to paste; each one is saved in your Screenshots folder too	Ready to paste; each one is saved in your Screenshots folder too
+Recent	Recent
+Recovery	Recovery
+Reminder	Reminder
+Reminders	રિમાઇન્ડર્સ
+Remote Desktop	Remote Desktop
+Remove	દૂર કરો
+Remove PixelNotch	PixelNotch દૂર કરો
+Remove PixelNotch from this PC?	આ PC પરથી PixelNotch દૂર કરીએ?
+Removing. Windows may ask for your permission…	Removing. Windows may ask for your permission…
+Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.
+Restart	પુનઃપ્રારંભ કરો
+Restore	પુનઃસ્થાપિત કરો
+Restore and restart	Restore and restart
+Review	સમીક્ષા
+Right	જમણું
+Rose	Rose
+Same as Windows	Windows જેવું જ
+Saved	સાચવેલ
+Saved as {}	Saved as {}
+Saved just now	Saved just now
+Saved {} ago	Saved {} ago
+Saved. Anyone who has the file can read the notes in it.	Saved. Anyone who has the file can read the notes in it.
+Say Yes when Windows asks	Say Yes when Windows asks
+Schedule	સમયપત્રક
+Screen	સ્ક્રીન
+Screen time	સ્ક્રીન સમય
+Screen {}	Screen {}
+Screens	Screens
+Screenshot	સ્ક્રીનશોટ
+Screenshot key	Screenshot key
+Screenshot taken	સ્ક્રીનશોટ લેવાયો
+Scroll over the dock to turn the volume	Scroll over the dock to turn the volume
+Search	શોધો
+Search key	Search key
+Search on the dock	Search on the dock
+Search the web for “{}”	Search the web for “{}”
+Second screen only	Second screen only
+Secured	Secured
+Select an area to copy its text	ટેક્સ્ટ કૉપિ કરવા માટે વિસ્તાર પસંદ કરો
+Select an area to copy its text locally with Windows OCR	Windows OCR વડે સ્થાનિક રીતે ટેક્સ્ટ કૉપિ કરવા વિસ્તાર પસંદ કરો
+Set up	Set up
+Setting up	Setting up
+Settings	સેટિંગ્સ
+Settings and clipboard history live here	Settings and clipboard history live here
+Settings error	સેટિંગ્સ ભૂલ
+Settings, notes, tasks and reminders in one file	Settings, notes, tasks and reminders in one file
+Shape	આકાર
+Short break length	ટૂંકા બ્રેકની લંબાઈ
+Show 7-day summary of tasks, habits and focus time	કાર્યો, આદતો અને ફોકસ સમયનો 7-દિવસનો સારાંશ બતાવો
+Show Windows taskbar	Show Windows taskbar
+Show Windows' taskbar	Show Windows' taskbar
+Show a Join button on Meet, Teams or Zoom events	Meet, Teams અથવા Zoom ઇવેન્ટ્સ પર Join બટન બતાવો
+Show desktop	Show desktop
+Show hidden icons	Show hidden icons
+Show installed AI apps	ઇન્સ્ટોલ કરેલ AI એપ્સ બતાવો
+Show installed apps on this PC, or default players if none	આ PC પર ઇન્સ્ટોલ કરેલ સંગીત એપ્સ બતાવો, અથવા ડિફૉલ્ટ પ્લેયર્સ
+Show installed apps on this PC, or default web list if none	આ PC પર ઇન્સ્ટોલ કરેલ AI એપ્સ બતાવો, અથવા ડિફૉલ્ટ વેબ સૂચિ
+Show installed music apps	ઇન્સ્ટોલ કરેલ સંગીત એપ્સ બતાવો
+Show it	Show it
+Show notch	Show notch
+Show notifications	Show notifications
+Show paused	થોભાવેલ બતાવો
+Show the Habits tab in the island	આઇલેન્ડમાં આદત ટેબ બતાવો
+Show the current line on the closed island while playing	Show the current line on the closed island while playing
+Show tray icon	Show tray icon
+Showers	Showers
+Shown beside the time; Windows means your short date	Shown beside the time; Windows means your short date
+Shown when you have more than one; a click switches	Shown when you have more than one; a click switches
+Shows when it's muted or in use; a click opens its settings	Shows when it's muted or in use; a click opens its settings
+Shrink to a thin line so it never covers tabs	Shrink to a thin line so it never covers tabs
+Side	Side
+Sign-in options	Sign-in options
+Size	કદ
+Skip	છોડો
+Skipped	છોડેલ
+Snoozed	સ્નૂઝ કરેલ
+Snow	Snow
+Solid when closed	Solid when closed
+Some files are still in use: {}	Some files are still in use: {}
+Song title on the closed island	Song title on the closed island
+Sound	અવાજ
+Sound devices	Sound devices
+Sound on the dock	Sound on the dock
+Sound output	Sound output
+Space	Space
+Space between an island dock and the screen edge	Space between an island dock and the screen edge
+Spark	ચિનગારી
+Speakers	Speakers
+Start	શરૂ કરો
+Start at the top and add below, or centred along the side	Start at the top and add below, or centred along the side
+Start button	Start button
+Start on the dock	Start on the dock
+Start settings	Start settings
+Start the next focus or break phase automatically	આગલો ફોકસ અથવા બ્રેક તબક્કો આપમેળે શરૂ કરો
+Start time	શરૂઆતનો સમય
+Start with Windows	Start with Windows
+Startup apps	Startup apps
+Startup, updates and where the island shows	Startup, updates and where the island shows
+Status	સ્થિતિ
+Steady	સ્થિર
+Sticky keys	Sticky keys
+Sticky keys aren't available	Sticky keys aren't available
+Stopped; the rest wasn't converted	Stopped; the rest wasn't converted
+Storage	Storage
+Style	શૈલી
+Sunset	Sunset
+Support PixelNotch	PixelNotch ને સમર્થન આપો
+Synced lyrics	Synced lyrics
+System properties	System properties
+Tabs	ટેબ્સ
+Task	કાર્ય
+Task Manager	ટાસ્ક મેનેજર
+Task Manager order	Task Manager order
+Task Manager rows	Task Manager rows
+Task statuses	કાર્ય સ્થિતિઓ
+Task title	કાર્યનું શીર્ષક
+Taskbar	ટાસ્કબાર
+Taskbar settings	Taskbar settings
+Tasks	કાર્યો
+Temperature	તાપમાન
+Text	Text
+Text size	Text size
+That PDF can't be read	That PDF can't be read
+That calendar is here already.	That calendar is here already.
+That device can only be connected from Windows' Bluetooth settings	That device can only be connected from Windows' Bluetooth settings
+That didn't work	That didn't work
+That file can't be read	That file can't be read
+That file has a password	That file has a password
+That file has no name	That file has no name
+That folder can't be written to	That folder can't be written to
+That isn't a calendar link: copy the link first, then press Paste link.	That isn't a calendar link: copy the link first, then press Paste link.
+That kind of file can't be converted	That kind of file can't be converted
+That link gives a web page, not a calendar: copy the secret (iCal) address.	That link gives a web page, not a calendar: copy the secret (iCal) address.
+That picture couldn't be written	That picture couldn't be written
+That time is over	That time is over
+The AI tab is full: hide one to add another.	The AI tab is full: hide one to add another.
+The Windows logo in your accent colour, or in Windows' blue	The Windows logo in your accent colour, or in Windows' blue
+The backup couldn't be restored. Nothing was changed.	The backup couldn't be restored. Nothing was changed.
+The backup couldn't be saved.	The backup couldn't be saved.
+The clipboard has no link or program path.	The clipboard has no link or program path.
+The closed island stays a thin line; hover it to see the music	The closed island stays a thin line; hover it to see the music
+The dock sits in the middle of this edge	The dock sits in the middle of this edge
+The last ones show here	The last ones show here
+The link didn't answer: check the internet connection, or copy it again.	The link didn't answer: check the internet connection, or copy it again.
+The notch already shows the time when nothing is playing	The notch already shows the time when nothing is playing
+The one playing	The one playing
+The picture service didn't answer	The picture service didn't answer
+The shelf is full	The shelf is full
+The update couldn't be put in place. Nothing has changed.	The update couldn't be put in place. Nothing has changed.
+The update is being fetched again	The update is being fetched again
+The weather service didn't answer	The weather service didn't answer
+The window couldn't be opened.	The window couldn't be opened.
+Their copies stay out of the history	Their copies stay out of the history
+Theme	થીમ
+Theme, shape and size of the island	Theme, shape and size of the island
+Themes	Themes
+Themes without an accent of their own use it, and follow when it changes	Themes without an accent of their own use it, and follow when it changes
+Then go to another folder or app and drag them out again	Then go to another folder or app and drag them out again
+There is no room for the pictures	There is no room for the pictures
+There is no room to work in	There is no room to work in
+There is no update	There is no update
+There is no wallpaper of your own to go back to	There is no wallpaper of your own to go back to
+These never pop up	These never pop up
+Thin line	Thin line
+Thin line thickness	Thin line thickness
+Thin line while music plays	Thin line while music plays
+This file can't be made into that format	This file can't be made into that format
+This file can't be read: {}	This file can't be read: {}
+This file couldn't be converted	This file couldn't be converted
+This file isn't whole ({} names)	This file isn't whole ({} names)
+This is PixelNotch {}	આ PixelNotch {} છે
+This is no PixelNotch backup, or it is damaged.	આ PixelNotch બેકઅપ નથી, અથવા તે ક્ષતિગ્રસ્ત છે.
+This is the newest	This is the newest
+This needs Microsoft Office or LibreOffice	This needs Microsoft Office or LibreOffice
+This replaces your settings, notes, tasks and reminders.	This replaces your settings, notes, tasks and reminders.
+Thunderstorm	Thunderstorm
+Time of day	દિવસનો સમય
+Time's up	સમય સમાપ્ત
+Timer	ટાઇમર
+To drag out again anywhere	To drag out again anywhere
+To {}  ·  {}%	To {}  ·  {}%
+Today	આજે
+Today {} to {}	Today {} to {}
+Today {}/{}	આજે {}/{}
+Today's	Today's
+Tomorrow	આવતીકાલે
+Tools	સાધનો
+Top	ઉપર
+Touchpad	Touchpad
+Town or city	Town or city
+Tray icons	Tray icons
+Troubleshoot	Troubleshoot
+Try again	Try again
+Try another word, or another tab	Try another word, or another tab
+Turn auto-hide off	Turn auto-hide off
+Turn auto-hide on	Turn auto-hide on
+Turn off an app's banners in Windows to see it only here	Turn off an app's banners in Windows to see it only here
+Turn on location for desktop apps to see networks	Turn on location for desktop apps to see networks
+Turn on the color filter shortcut in Settings once	Turn on the color filter shortcut in Settings once
+Type	પ્રકાર
+Type date (e.g. tomorrow, friday 6pm)	તારીખ લખો (દા.ત. tomorrow, friday 6pm)
+Type your town to see it here	Type your town to see it here
+Typing	Typing
+Under the record: the apps' icons, without their names	Under the record: the apps' icons, without their names
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.
+Unknown title	Unknown title
+Unpin from taskbar	Unpin from taskbar
+Unread badges	Unread badges
+Until {}	Until {}
+Untitled window	Untitled window
+Up to 8 calendars can be followed.	Up to 8 calendars can be followed.
+Update	Update
+Update ready	Update ready
+Updated	Updated
+Updates	અપડેટ્સ
+Urgent	તાત્કાલિક
+Use PixelNotch's taskbar	PixelNotch નો ટાસ્કબાર વાપરો
+Use Planned, In Progress and Completed in Todo	ટુ-ડુમાં આયોજિત, પ્રગતિમાં અને પૂર્ણ વાપરો
+VPN	VPN
+Vector logo shown in Settings	સેટિંગ્સમાં દેખાતો વેક્ટર લોગો
+Version {}	Version {}
+Violet	Violet
+Voice access	Voice access
+Volume	વોલ્યુમ
+Volume mixer	Volume mixer
+Volume per app	Volume per app
+Volume with the wheel	Volume with the wheel
+Volume, Wi-Fi and more in one click	Volume, Wi-Fi and more in one click
+Wait for this one first	Wait for this one first
+Wallpaper	Wallpaper
+Wallpapers	વોલપેપર્સ
+Weather	હવામાન
+Website	વેબસાઇટ
+Weekday	Weekday
+Weekly	સાપ્તાહિક
+Weekly review	સાપ્તાહિક સમીક્ષા
+What drops down from the island	What drops down from the island
+What the closed island shows	What the closed island shows
+What you copy, kept for later	What you copy, kept for later
+Whatever you start shows up here	તમે જે પણ શરૂ કરશો તે અહીં દેખાશે
+When a network connects or disconnects	When a network connects or disconnects
+When nothing is playing	When nothing is playing
+When several apps have music, the island shows this one	When several apps have music, the island shows this one
+Where PixelNotch goes	PixelNotch ક્યાં ઇન્સ્ટોલ થાય
+Where things are kept, and the version	Where things are kept, and the version
+Whether a Chinese, Japanese or Korean keyboard types its own letters or English	Whether a Chinese, Japanese or Korean keyboard types its own letters or English
+Which assistants the AI tab shows	Which assistants the AI tab shows
+Which monitor shows the island	Which monitor shows the island
+Which one?	Which one?
+Which tabs the open island has, and their keys	Which tabs the open island has, and their keys
+While something plays	While something plays
+Wi-Fi	Wi-Fi
+Wi-Fi is off	Wi-Fi is off
+Wi-Fi or cable; a click shows how fast it is	Wi-Fi or cable; a click shows how fast it is
+Wider while music plays, with the title and artist beside the cover	Wider while music plays, with the title and artist beside the cover
+Widgets	વિજેટ્સ
+Window	વિન્ડો
+Windows	Windows
+Windows Security	Windows Security
+Windows Update	Windows Update
+Windows accent colour	Windows accent colour
+Windows asks for your permission once	Windows asks for your permission once
+Windows asks once; PixelNotch then restarts	Windows એક વાર પૂછશે; પછી PixelNotch ફરી શરૂ થશે
+Windows behind don't show through; music colours still do	Windows behind don't show through; music colours still do
+Windows blue	Windows blue
+Windows can't read that picture	Windows can't read that picture
+Windows couldn't join {}	Windows couldn't join {}
+Windows couldn't list Wi-Fi networks	Windows couldn't list Wi-Fi networks
+Windows couldn't switch the display mode	Windows couldn't switch the display mode
+Windows didn't allow it just now	Windows didn't allow it just now
+Windows didn't change the mobile hotspot	Windows didn't change the mobile hotspot
+Windows didn't take the certificate	Windows didn't take the certificate
+Windows didn't take the picture	Windows didn't take the picture
+Windows didn't turn {} on	Windows didn't turn {} on
+Windows features	Windows features
+Windows go under the dock	Windows go under the dock
+Windows has no support for this file's format	Windows has no support for this file's format
+Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.
+Windows kept {} on	Windows kept {} on
+Windows notifications in the island	Windows notifications in the island
+Windows refused the change	Windows refused the change
+Windows refused the change ({})	Windows refused the change ({})
+Windows tool	Windows tool
+Windows' folder wasn't found	Windows' folder wasn't found
+Windows' picture support is missing	Windows' picture support is missing
+Windows' search isn't running, so files are left out	Windows' search isn't running, so files are left out
+Wired	Wired
+With Auto-hide off: maximised windows fill the screen	With Auto-hide off: maximised windows fill the screen
+With Auto-hide on	With Auto-hide on
+With more than one screen	With more than one screen
+Without it, right-click the island for Settings and Quit	Without it, right-click the island for Settings and Quit
+Without it, the strip lights up only under the pointer	Without it, the strip lights up only under the pointer
+Working on it…	Working on it…
+Write something down…	Write something down…
+W{}	W{}
+Yest	ગઈકાલે
+Yesterday	Yesterday
+You're all caught up	You're all caught up
+Your calendars	Your calendars
+Your info	Your info
+Your {} minute timer	તમારું {} મિનિટનું ટાઇમર
+Yours	Yours
+admin	admin
+e.g. 15m, 1:30	દા.ત. 15m, 1:30
+e.g. 8:00 am, 20:30	દા.ત. 8:00 am, 20:30
+e.g. 9:30 am, 14:00	દા.ત. 9:30 am, 14:00
+min	min
+not on this PC yet	not on this PC yet
+now	now
+permission wasn't given	permission wasn't given
+there is no app to update	there is no app to update
+under 1 min	under 1 min
+{} PDFs	{} PDFs
+{} a day	{} a day
+{} bytes	{} bytes
+{} days ago	{} days ago
+{} documents	{} documents
+{} done	{} done
+{} events	{} events
+{} files saved	{} files saved
+{} free	{} free
+{} h	{} h
+{} h {} min	{} h {} min
+{} is out of range	{} is out of range
+{} is ready	{} is ready
+{} is taken by another app. Pick other keys in Settings.	{} is taken by another app. Pick other keys in Settings.
+{} min	{} min
+{} more, scroll here	{} more, scroll here
+{} on the shelf	{} on the shelf
+{} pictures	{} pictures
+{} presentations	{} presentations
+{} sound files	{} sound files
+{} spreadsheets	{} spreadsheets
+{} videos	{} videos
+{} — {} windows	{} — {} windows
+{}, feels like {}	{}, feels like {}
+{}: open the island and click Update	{}: open the island and click Update
+{}d	{}d
+{}h	{}h
+{}m	{}m

@@ -96,6 +96,8 @@ struct TodoWire {
     overdue_alert: bool,
     #[serde(default)]
     checklist: Vec<ChecklistItem>,
+    #[serde(default)]
+    completed_at: Option<i64>,
     added_ms: u64,
 }
 
@@ -136,6 +138,8 @@ pub struct Todo {
     pub overdue_alert: bool,
     #[serde(default)]
     pub checklist: Vec<ChecklistItem>,
+    #[serde(default)]
+    pub completed_at: Option<i64>,
     pub added_ms: u64,
 }
 
@@ -157,6 +161,7 @@ impl From<TodoWire> for Todo {
             alarm_sound: w.alarm_sound,
             overdue_alert: w.overdue_alert,
             checklist: w.checklist,
+            completed_at: w.completed_at,
             added_ms: w.added_ms,
         }
     }
@@ -247,6 +252,7 @@ mod tests {
             alarm_sound: AlarmSound::Default,
             overdue_alert: true,
             checklist: Vec::new(),
+            completed_at: None,
             added_ms,
         }
     }

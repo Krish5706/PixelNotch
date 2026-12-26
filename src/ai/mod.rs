@@ -123,16 +123,17 @@ pub fn reordered(saved: &[String], shown: &[String]) -> Vec<String> {
     out
 }
 
-const INSTALLED_APPS: [(&str, &str, &str); 5] = [
-    ("chatgpt", "ChatGPT", r"shell:AppsFolder\OpenAI.ChatGPT-Desktop_2p2nqsd0c76g0!ChatGPT"),
-    ("claude", "Claude", r"shell:AppsFolder\Claude_pzs8sxrjxfjjc!Claude"),
-    ("copilot", "Copilot", r"shell:AppsFolder\Microsoft.Copilot_8wekyb3d8bbwe!App"),
-    ("perplexity", "Perplexity", r"shell:AppsFolder\Perplexity.Perplexity_0s3130833840!App"),
-    ("jan", "Jan", r"shell:AppsFolder\Jan.Jan_8wekyb3d8bbwe!Jan"),
+/// Built-in AI apps with their Windows AppUserModelID fragments for `shell:AppsFolder` matching.
+const AI_ID_FRAGMENTS: [(&str, &[&str]); 5] = [
+    ("chatgpt", &["OpenAI.ChatGPT"]),
+    ("claude", &["Claude_"]),
+    ("copilot", &["Microsoft.Copilot"]),
+    ("perplexity", &["Perplexity.Perplexity"]),
+    ("jan", &["Jan.Jan"]),
 ];
 
 /// Matches an installed app's name to one of the built-in vector `Brand` icons.
-pub fn brand_for_name(name: &str) -> Option<( &'static str, Brand )> {
+pub fn brand_for_name(name: &str) -> Option<(&'static str, Brand)> {
     let n = name.to_lowercase();
     let edge = |c: Option<char>| c.is_none_or(|c| !c.is_alphanumeric());
     let has = |w: &str| n.match_indices(w).any(|(i, _)| edge(n[..i].chars().next_back()) && edge(n[i + w.len()..].chars().next()));
@@ -142,29 +143,44 @@ pub fn brand_for_name(name: &str) -> Option<( &'static str, Brand )> {
     LINKS.iter().find(|l| has(&l.name.to_lowercase())).map(|l| (l.id, l.brand))
 }
 
-fn is_ignored_shortcut(name: &str) -> bool {
-    let lower = name.to_ascii_lowercase();
-    ["uninstall", "updater", "setup", "installer", "documentation", "release notes"].iter().any(|w| lower.contains(w))
-}
-
 /// The tiles the AI tab shows: when `cfg.show_installed` is on, shows
-/// installed desktop AI apps (picking built-in brand icons when available,
-/// falling back to defaults if none are installed); otherwise shows built-in
-/// and user-added assistants in `cfg.order`.
+/// installed desktop AI apps matched via `shell:AppsFolder` (by ID fragment,
+/// then exact name, picking built-in brand icons when available, and falling
+/// back to defaults if none are installed); otherwise shows built-in and
+/// user-added assistants in `cfg.order`.
 pub fn tiles(cfg: &AiCfg) -> Vec<Tile> {
     let installed = if cfg.show_installed {
-        crate::search::shell::cached_apps().unwrap_or_default()
+        crate::installed::cached().unwrap_or_default()
     } else {
         Vec::new()
     };
     tiles_with(cfg, &installed, crate::taskbar::icons::opens)
 }
 
-pub fn tiles_with(cfg: &AiCfg, installed: &[(String, String)], app_exists: impl Fn(&str) -> bool) -> Vec<Tile> {
+pub fn tiles_with(cfg: &AiCfg, installed: &[(String, String)], _app_exists: impl Fn(&str) -> bool) -> Vec<Tile> {
     if cfg.show_installed {
         let mut inst: Vec<Tile> = Vec::new();
+        // 1. Match known built-in assistants by ID fragment, then exact name.
+        for link in LINKS {
+            if is_hidden(cfg, link.id) {
+                continue;
+            }
+            let frags = AI_ID_FRAGMENTS.iter().find(|(id, _)| *id == link.id).map_or(&[][..], |(_, f)| *f);
+            if let Some((name, id)) = crate::installed::match_app(installed, frags, link.name) {
+                let target = format!("{APPS_FOLDER}{id}");
+                if !inst.iter().any(|t| t.target.eq_ignore_ascii_case(&target)) {
+                    inst.push(Tile {
+                        key: link.id.into(),
+                        name: name.chars().take(MAX_NAME).collect(),
+                        target,
+                        face: Face::Brand(link.brand),
+                    });
+                }
+            }
+        }
+        // 2. Any other local AI assistants in `shell:AppsFolder`.
         for (name, id) in installed {
-            if !looks_like_assistant(name) || is_ignored_shortcut(name) {
+            if !looks_like_assistant(name) || crate::installed::is_ignored_shortcut(name) {
                 continue;
             }
             let target = format!("{APPS_FOLDER}{id}");
@@ -184,26 +200,17 @@ pub fn tiles_with(cfg: &AiCfg, installed: &[(String, String)], app_exists: impl 
                 face,
             });
         }
-        for (id, name, target) in INSTALLED_APPS {
-            if !is_hidden(cfg, id)
-                && !inst.iter().any(|t| t.name.eq_ignore_ascii_case(name) || t.target.eq_ignore_ascii_case(target))
-                && app_exists(target)
-            {
-                let face = brand_for_name(name).map_or_else(|| Face::App(target.into()), |(_, b)| Face::Brand(b));
-                inst.push(Tile {
-                    key: id.into(),
-                    name: name.into(),
-                    target: target.into(),
-                    face,
-                });
-            }
-        }
+        // 3. User-added apps in Settings always win.
         for app in &cfg.apps {
-            if opens(&app.target)
-                && !is_site(&app.target)
+            if !is_hidden(cfg, &app_order_key(&app.target))
+                && opens(&app.target)
                 && !inst.iter().any(|t| t.target.eq_ignore_ascii_case(&app.target))
             {
-                let face = brand_for_name(&app.name).map_or_else(|| Face::App(app.target.clone()), |(_, b)| Face::Brand(b));
+                let face = if is_site(&app.target) {
+                    Face::Site
+                } else {
+                    brand_for_name(&app.name).map_or_else(|| Face::App(app.target.clone()), |(_, b)| Face::Brand(b))
+                };
                 inst.push(Tile {
                     key: app_order_key(&app.target),
                     name: app.name.chars().take(MAX_NAME).collect(),

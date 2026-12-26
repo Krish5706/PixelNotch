@@ -75,6 +75,8 @@ pub enum CalAction {
     Write,
     /// The one at this time, with these words.
     Remove(i64, String),
+    /// Open a validated meeting link.
+    Join(String),
 }
 
 pub struct CalendarPanel {
@@ -98,6 +100,7 @@ pub struct CalendarPanel {
     /// The day's column as drawn last.
     day_area: RectF,
     popups: Vec<PopupKind>,
+    join_meeting: bool,
 }
 
 impl CalendarPanel {
@@ -118,6 +121,7 @@ impl CalendarPanel {
             over_day: false,
             day_area: RectF::default(),
             popups: Vec::new(),
+            join_meeting: false,
         }
     }
 
@@ -205,7 +209,12 @@ impl CalendarPanel {
                     p.icon(GLYPH_REMOVE, x, 9.0, theme.subtext);
                     hits.push(HitRegion { rect: x, action: Action::Cal(CalAction::Remove(one.at, one.what.clone())), drag: false });
                 }
-                Item::Event(colour, e) => draw_event(p, at, *colour, e, self.picked, row),
+                Item::Event(colour, e) => {
+                    let join = self.join_meeting
+                        .then(|| super::ics::meeting_joinable(e, remind::now()).map(str::to_string))
+                        .flatten();
+                    draw_event(p, at, *colour, e, self.picked, row, join.as_deref(), hits);
+                }
             }
             y += h;
         }
@@ -369,7 +378,7 @@ fn event_style(p: &Painter) -> TextStyle {
 }
 
 /// An event: its calendar's colour, when, and what; a long title goes below.
-fn draw_event(p: &mut Painter, r: RectF, colour: Rgba, e: &Event, day: Day, row: &Row) {
+fn draw_event(p: &mut Painter, r: RectF, colour: Rgba, e: &Event, day: Day, row: &Row, join_url: Option<&str>, hits: &mut Vec<HitRegion>) {
     let line = RectF { h: ROW_H, ..r };
     p.round_rect(RectF { x: r.x + 5.0, y: line.y + 6.0, w: 3.0, h: r.h - 12.0 }, 1.5, colour);
     let when = event_time(e, day);
@@ -379,8 +388,19 @@ fn draw_event(p: &mut Painter, r: RectF, colour: Rgba, e: &Event, day: Day, row:
     if row.draw_words(p, r, bold.color) {
         return;
     }
+    let join_w = if let Some(url) = join_url {
+        let bw = 44.0;
+        let br = RectF { x: r.x + r.w - bw - 2.0, y: line.y + (ROW_H - 20.0) / 2.0, w: bw, h: 20.0 };
+        let theme = p.theme.clone();
+        p.round_rect(br, 6.0, Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0xCC));
+        p.text(tr("Join"), br, &TextStyle { size: 10.5, weight: 600, color: theme.text, align: crate::ui::painter::Align::Center, ..TextStyle::default() });
+        hits.push(HitRegion { rect: br, action: Action::Cal(CalAction::Join(url.to_string())), drag: false });
+        bw + 6.0
+    } else {
+        0.0
+    };
     let x = r.x + 20.0 + tw + 7.0;
-    p.text(&e.title, RectF { x, w: r.x + r.w - x, ..line }, &TextStyle { weight: 400, ellipsis: true, ..bold });
+    p.text(&e.title, RectF { x, w: (r.x + r.w - join_w - x).max(20.0), ..line }, &TextStyle { weight: 400, ellipsis: true, ..bold });
 }
 
 /// Which of the rows show from `first` on in `room`, as (first, how many).
@@ -461,8 +481,9 @@ impl Panel for CalendarPanel {
         PanelId::Calendar
     }
 
-    fn on_open(&mut self, _ctx: &mut Ctx) {
+    fn on_open(&mut self, ctx: &mut Ctx) {
         self.week_starts = week_start();
+        self.join_meeting = ctx.cfg.calendar.join_meeting;
         self.wheel = 0;
         self.go_to(Day::today());
         self.reminders.see();
@@ -517,14 +538,23 @@ impl Panel for CalendarPanel {
             CalAction::Today => self.go_to(Day::today()),
             CalAction::Write => self.field.focus(ctx.hwnd),
             CalAction::Remove(at, what) => self.reminders.remove(*at, what),
+            CalAction::Join(url) => {
+                if super::ics::is_valid_meeting_url(url) {
+                    crate::controls::system::open_target(url);
+                }
+            }
         }
         true
     }
 
-    fn on_event(&mut self, e: &AppEvent, _ctx: &mut Ctx) -> bool {
+    fn on_event(&mut self, e: &AppEvent, ctx: &mut Ctx) -> bool {
         match e {
             AppEvent::ReminderDue => self.say_due(remind::now()),
             AppEvent::CalendarsChanged => true,
+            AppEvent::ConfigChanged => {
+                self.join_meeting = ctx.cfg.calendar.join_meeting;
+                true
+            }
             AppEvent::EventSoon { what, at } => {
                 self.popups.push(PopupKind::Reminder { what: what.clone(), when: when_text(*at, remind::now()) });
                 true
@@ -604,7 +634,7 @@ mod tests {
     fn an_event_says_when_it_is_on_the_day_shown() {
         let d = Day { year: 2026, month: 12, day: 10 };
         let midnight = d.number() * DAY_MIN;
-        let ev = |start: i64, end: i64, all_day| Event { title: "".into(), start, end, all_day };
+        let ev = |start: i64, end: i64, all_day| Event { title: "".into(), start, end, all_day, meeting_url: None };
         assert_eq!(event_time(&ev(midnight, midnight + DAY_MIN, true), d), "All day");
         assert_eq!(event_time(&ev(midnight + 570, midnight + 600, false), d), time_of(570));
         assert_eq!(event_time(&ev(midnight - 60, midnight + 90, false), d), format!("Until {}", time_of(90)));
@@ -612,7 +642,7 @@ mod tests {
 
     #[test]
     fn a_long_event_title_goes_on_below_its_time() {
-        let e = |title: &str| Item::Event(Rgba(0, 0, 0, 0xFF), Event { title: title.into(), start: 600, end: 660, all_day: false });
+        let e = |title: &str| Item::Event(Rgba(0, 0, 0, 0xFF), Event { title: title.into(), start: 600, end: 660, all_day: false, meeting_url: None });
         let mut heights = Vec::new();
         crate::ui::painter::shot::take("event-rows", 196, 60, |p| {
             heights = ["Stand-up", "Assignment 2: compare two sorting algorithms"].map(|t| e(t).row(p, DAY_W, Day::from_number(0)).h).to_vec();
@@ -714,7 +744,7 @@ mod tests {
         let mut c = CalendarPanel::bare();
         let today = Day::today().number() * DAY_MIN;
         c.reminders.add("Call Mum", today + 18 * 60);
-        let ev = |title: &str, start: i64, len: i64, all_day| Event { title: title.into(), start, end: start + len, all_day };
+        let ev = |title: &str, start: i64, len: i64, all_day| Event { title: title.into(), start, end: start + len, all_day, meeting_url: None };
         feeds::pretend(
             &["Work", "Todoist"],
             vec![

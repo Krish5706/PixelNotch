@@ -12,6 +12,7 @@ use std::mem::discriminant;
 use crate::i18n::{tr, trf};
 use crate::config::Rgba;
 use crate::layout::{RectF, SizeClass};
+use crate::ui::hit::{Action, HitRegion};
 use crate::ui::painter::{Align, Painter, TextStyle};
 
 #[derive(Clone, Debug, PartialEq)]
@@ -34,6 +35,8 @@ pub enum PopupKind {
     Notification { app: String, title: String, body: String, aumid: String },
     /// Something the Tools tab has done (or couldn't do).
     Note { glyph: char, title: String, detail: String },
+    /// Task or Habit alarm with Done / 10 min / Tomorrow actions.
+    Alarm { title: String, detail: String, target: crate::habit::AlarmTarget },
 }
 
 const ERROR_MS: u64 = 5000;
@@ -48,6 +51,7 @@ impl PopupKind {
             PopupKind::Error(_) => ERROR_MS,
             PopupKind::Timer { .. } => TIMER_MS,
             PopupKind::Reminder { .. } => REMINDER_MS,
+            PopupKind::Alarm { .. } => 15_000,
             PopupKind::Bluetooth { .. } | PopupKind::BluetoothGone { .. } | PopupKind::Wifi { .. } | PopupKind::Notification { .. } | PopupKind::Note { .. } => LONG_MS,
             _ => configured,
         }
@@ -57,7 +61,7 @@ impl PopupKind {
     pub fn size(&self) -> SizeClass {
         match self {
             PopupKind::Volume { .. } | PopupKind::Brightness(_) | PopupKind::Mic(_) | PopupKind::Caps(_) => SizeClass::Level,
-            PopupKind::Bluetooth { .. } | PopupKind::BluetoothGone { .. } | PopupKind::Wifi { .. } | PopupKind::Error(_) | PopupKind::Timer { .. } | PopupKind::Reminder { .. } | PopupKind::Notification { .. } | PopupKind::Note { .. } => {
+            PopupKind::Bluetooth { .. } | PopupKind::BluetoothGone { .. } | PopupKind::Wifi { .. } | PopupKind::Error(_) | PopupKind::Timer { .. } | PopupKind::Reminder { .. } | PopupKind::Notification { .. } | PopupKind::Note { .. } | PopupKind::Alarm { .. } => {
                 SizeClass::Popup
             },
         }
@@ -70,7 +74,7 @@ impl PopupKind {
 
     /// Waits until it can be seen, when the island is hidden or open.
     pub fn can_wait(&self) -> bool {
-        matches!(self, PopupKind::Reminder { .. })
+        matches!(self, PopupKind::Reminder { .. } | PopupKind::Alarm { .. })
     }
 
     /// `other` takes its place; two reminders both show.
@@ -196,6 +200,7 @@ pub fn popup_content(k: &PopupKind) -> PopupContent {
             ('\u{EA8F}', head, line, None)
         }
         PopupKind::Note { glyph, title, detail } => (*glyph, title.clone(), detail.clone(), None),
+        PopupKind::Alarm { title, detail, .. } => ('\u{EA8F}', title.clone(), detail.clone(), None),
     };
     let muted = matches!(k, PopupKind::Volume { muted: true, .. });
     PopupContent { glyph, title, detail, level, muted }
@@ -223,6 +228,12 @@ fn draw_small(p: &mut Painter, r: RectF, c: &PopupContent) {
 
 /// Draws a popup filling `r` (the island at the popup's size).
 pub fn draw(p: &mut Painter, r: RectF, k: &PopupKind) {
+    let mut hits = Vec::new();
+    draw_with_hits(p, r, k, &mut hits);
+}
+
+/// Draws a popup filling `r` and records interactive hit regions (for Alarm actions).
+pub fn draw_with_hits(p: &mut Painter, r: RectF, k: &PopupKind, hits: &mut Vec<HitRegion>) {
     let c = popup_content(k);
     if k.size() == SizeClass::Level {
         return draw_small(p, r, &c);
@@ -247,8 +258,33 @@ pub fn draw(p: &mut Painter, r: RectF, k: &PopupKind) {
     let text_w = r.x + r.w - 16.0 - text_x;
     let title = TextStyle { size: 13.0, weight: 600, color: theme.text, ..TextStyle::default() };
     let sub = TextStyle { size: 12.0, weight: 400, color: theme.subtext, ..TextStyle::default() };
-    p.text(&c.title, RectF { x: text_x, y: r.y + 10.0, w: text_w, h: 20.0 }, &title);
-    p.text(&c.detail, RectF { x: text_x, y: r.y + 30.0, w: text_w, h: 18.0 }, &sub);
+    if matches!(k, PopupKind::Alarm { .. }) {
+        use crate::habit::AlarmPopupAction;
+        let btn_w = 186.0;
+        let tw = (text_w - btn_w - 8.0).max(80.0);
+        p.text(&c.title, RectF { x: text_x, y: r.y + 10.0, w: tw, h: 20.0 }, &title);
+        p.text(&c.detail, RectF { x: text_x, y: r.y + 30.0, w: tw, h: 18.0 }, &sub);
+        let btns = [
+            (tr("Done"), AlarmPopupAction::Done, true),
+            (tr("10 min"), AlarmPopupAction::Snooze10, false),
+            (tr("Tomorrow"), AlarmPopupAction::Tomorrow, false),
+        ];
+        let mut bx = r.x + r.w - 12.0 - btn_w;
+        let by = r.y + (r.h - 26.0) / 2.0;
+        for (label, act, primary) in btns {
+            let bw = if primary { 52.0 } else { 62.0 };
+            let br = RectF { x: bx, y: by, w: bw, h: 26.0 };
+            let bg = if primary { Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0xCC) } else { Rgba(theme.text.0, theme.text.1, theme.text.2, 0x1A) };
+            p.round_rect(br, 6.0, bg);
+            let st = TextStyle { size: 10.5, weight: 600, color: theme.text, align: Align::Center, ..TextStyle::default() };
+            p.text(label, br, &st);
+            hits.push(HitRegion { rect: br, action: Action::AlarmPopup(act), drag: false });
+            bx += bw + 4.0;
+        }
+    } else {
+        p.text(&c.title, RectF { x: text_x, y: r.y + 10.0, w: text_w, h: 20.0 }, &title);
+        p.text(&c.detail, RectF { x: text_x, y: r.y + 30.0, w: text_w, h: 18.0 }, &sub);
+    }
 }
 
 #[cfg(test)]

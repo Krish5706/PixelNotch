@@ -104,6 +104,8 @@ const ACCENT_WAIT_MS: u32 = 300;
 const TIMER_LYRIC: usize = 18;
 /// One-shot timer for the earliest upcoming Task/Habit alarm.
 const TIMER_ALARM: usize = 19;
+/// One-shot timer for Keep Awake (30 min / 1 h).
+const TIMER_AWAKE: usize = 20;
 const WM_TIMECHANGE: u32 = 0x001E;
 /// The pointer moving over a scrolling tab wakes its bar this often at most (ms).
 const BAR_WAKE_MS: u64 = 500;
@@ -145,9 +147,33 @@ const FADE_OUT_MS: i64 = 90;
 const FADE_IN_MS: i64 = 160;
 const FADE_IN_DELAY_MS: i64 = 90;
 
+/// Enables Windows 11 EcoQoS (Efficiency-core scheduling, "Very low" power) when idle.
+fn set_eco_qos(eco: bool) {
+    use windows::Win32::System::Threading::{
+        GetCurrentProcess, PROCESS_POWER_THROTTLING_CURRENT_VERSION, PROCESS_POWER_THROTTLING_EXECUTION_SPEED,
+        PROCESS_POWER_THROTTLING_STATE, ProcessPowerThrottling, SetProcessInformation,
+    };
+    let state = PROCESS_POWER_THROTTLING_STATE {
+        Version: PROCESS_POWER_THROTTLING_CURRENT_VERSION,
+        ControlMask: PROCESS_POWER_THROTTLING_EXECUTION_SPEED,
+        StateMask: if eco { PROCESS_POWER_THROTTLING_EXECUTION_SPEED } else { 0 },
+    };
+    unsafe {
+        let _ = SetProcessInformation(
+            GetCurrentProcess(),
+            ProcessPowerThrottling,
+            (&raw const state).cast(),
+            size_of::<PROCESS_POWER_THROTTLING_STATE>() as u32,
+        );
+    }
+}
+
 pub struct App {
     pub cfg: ConfigHolder,
-    next_alarm: Option<(i64, String, String, crate::habit::AlarmSound)>,
+    next_alarm: Option<(i64, Vec<crate::habit::AlarmItem>)>,
+    last_alarm_fired: Option<i64>,
+    awake: crate::tools::awake::AwakeMode,
+    ocr_pending: bool,
     started: std::time::Instant,
     /// The graphics device is gone, and a new start waits for one.
     gpu_lost: bool,
@@ -517,6 +543,9 @@ impl App {
             gpu_lost: false,
             cfg: ConfigHolder { current: cfg },
             next_alarm: None,
+            last_alarm_fired: None,
+            awake: crate::tools::awake::AwakeMode::Off,
+            ocr_pending: false,
             config_text: read_config_text(),
             tx,
             rx,
@@ -771,11 +800,12 @@ impl App {
     /// Does nothing and holds no data when both tabs are disabled.
     fn arm_alarm(&mut self) {
         let now = crate::calendar::remind::now();
-        self.next_alarm = crate::habit::next_alarm_event(&self.cfg.current, now);
+        let secs = crate::calendar::remind::now_seconds();
+        let from_min = now.max(self.last_alarm_fired.map_or(now, |m| m + 1));
+        self.next_alarm = crate::habit::next_alarm_event(&self.cfg.current, from_min);
         unsafe {
             if let Some((at, ..)) = &self.next_alarm {
-                let mins = (*at - now).max(1) as u64;
-                let wait_ms = mins.saturating_mul(60_000).min(u32::MAX as u64) as u32;
+                let wait_ms = crate::habit::alarm_wait_ms(*at, now, secs);
                 SetTimer(Some(self.hwnd()), TIMER_ALARM, wait_ms, None);
             } else {
                 let _ = KillTimer(Some(self.hwnd()), TIMER_ALARM);
@@ -795,6 +825,19 @@ impl App {
                 }
             }
             News::Shot(Ok(s)) => {
+                if std::mem::take(&mut self.ocr_pending) {
+                    let _ = std::fs::remove_file(&s.file);
+                    match tools::ocr::recognize_png(&s.png) {
+                        Ok(text) => {
+                            let _ = crate::clipboard::watch::write_text(self.hwnd(), &text);
+                            self.note('\u{E8C1}', tr("OCR copied"), &text);
+                        }
+                        Err(why) => {
+                            self.note('\u{E8C1}', tr("OCR unavailable"), &why);
+                        }
+                    }
+                    return;
+                }
                 use crate::clipboard::watch::{Payload, write};
                 let copied = self.cfg.current.screenshots.copy
                     && write(self.hwnd(), Payload::Image { png: &s.png, dib: &s.dib }).inspect_err(|e| log::debug(&format!("screenshot copy failed: {e}"))).is_ok();
@@ -806,6 +849,34 @@ impl App {
                 self.note(tools::panel::GLYPH_TROUBLE, tr("No screenshot"), tr("It couldn't be saved"));
             }
             News::Shots(_) | News::Progress { .. } | News::Converted { .. } => {}
+            News::ColorPicked(hex) => {
+                let _ = crate::clipboard::watch::write_text(self.hwnd(), hex);
+                self.note('\u{EF3C}', tr("Color copied"), hex);
+            }
+            News::OcrCapture => {
+                self.ocr_pending = true;
+            }
+            News::Ocr(res) => match res {
+                Ok(text) => {
+                    let _ = crate::clipboard::watch::write_text(self.hwnd(), text);
+                    self.note('\u{E8C1}', tr("OCR copied"), text);
+                }
+                Err(why) => {
+                    self.note('\u{E8C1}', tr("OCR unavailable"), why);
+                }
+            },
+            News::Awake(mode) => {
+                self.awake = *mode;
+                crate::tools::awake::apply(mode.is_on());
+                unsafe {
+                    if let Some(ms) = mode.duration_ms() {
+                        SetTimer(Some(self.hwnd()), TIMER_AWAKE, ms, None);
+                    } else {
+                        let _ = KillTimer(Some(self.hwnd()), TIMER_AWAKE);
+                    }
+                }
+                self.redraw();
+            }
         }
     }
 
@@ -1078,7 +1149,8 @@ impl App {
         } else if !allow_region {
             true
         } else if self.size.is_popup() {
-            app_of_popup(self.popups.current(Self::now_ms())).is_none()
+            let cur = self.popups.current(Self::now_ms());
+            app_of_popup(cur).is_none() && !matches!(cur, Some(PopupKind::Alarm { .. }))
         } else {
             closed_click_through(self.cfg.current.island.open_on, false, self.idle_hidden())
         };
@@ -1148,12 +1220,12 @@ impl App {
                     }
                 }
                 SizeClass::Idle => {
-                    let dot = panels.iter().find_map(|p| p.strip_indicator());
+                    let dot = panels.iter().find_map(|p| p.strip_indicator()).or_else(|| self.awake.is_on().then_some(theme.accent));
                     draw_idle(p, full, &theme, date, dot, panels.iter().find_map(|p| p.countdown()), clock_scale);
                 }
                 SizeClass::Level | SizeClass::Popup if popup_kind.is_some() => {
                     if let Some(k) = &popup_kind {
-                        popup::draw(p, full, k);
+                        popup::draw_with_hits(p, full, k, &mut hits);
                     }
                 }
                 SizeClass::Collapsed | SizeClass::Music if live.is_some() => {
@@ -1726,7 +1798,6 @@ impl App {
             | AppEvent::Lyrics { .. }
             | AppEvent::Weather { .. }
             | AppEvent::Places { .. }
-            | AppEvent::TimerEnded(_)
             | AppEvent::ReminderDue
             | AppEvent::CalendarsChanged
             | AppEvent::EventSoon { .. }
@@ -1739,6 +1810,14 @@ impl App {
             | AppEvent::NotificationAccess(_)
             | AppEvent::Controls(_)
             | AppEvent::AppsScanned => self.route_to_panels(&e),
+            AppEvent::TimerEnded(minutes) => {
+                let f = crate::config::data_dir().join("focus_log.json");
+                let mut log = crate::kept::load::<Vec<(i64, u32)>>(&f);
+                log.push((crate::calendar::dates::Day::today().number(), (*minutes as u32).max(1)));
+                let _ = crate::kept::save(&f, &log);
+                self.route_to_panels(&e);
+            }
+            AppEvent::AlarmsChanged => self.arm_alarm(),
             AppEvent::Volume { .. }
             | AppEvent::MicMuted(_)
             | AppEvent::CapsLock(_)
@@ -1905,6 +1984,7 @@ impl App {
             return;
         }
         self.polling = on;
+        set_eco_qos(!on);
         unsafe {
             if on {
                 SetTimer(Some(self.hwnd()), TIMER_POLL, POLL_MS, None);
@@ -2420,11 +2500,33 @@ impl App {
                 unsafe {
                     let _ = KillTimer(Some(self.hwnd()), TIMER_ALARM);
                 }
-                if let Some((_, title, detail, sound)) = self.next_alarm.take() {
-                    crate::habit::play_alarm_sound(sound);
-                    self.note('\u{EA8F}', &title, &detail);
+                let now = crate::calendar::remind::now();
+                if let Some((at, items)) = self.next_alarm.take()
+                    && at <= now
+                    && now - at <= 2
+                {
+                    self.last_alarm_fired = Some(at.max(now));
+                    if let Some(first) = items.first() {
+                        crate::habit::play_alarm_sound(first.sound);
+                    }
+                    for item in items {
+                        self.push_popup(PopupKind::Alarm {
+                            title: item.title,
+                            detail: item.detail,
+                            target: item.target,
+                        });
+                    }
                 }
                 self.arm_alarm();
+                Some(LRESULT(0))
+            }
+            WM_TIMER if wparam.0 == TIMER_AWAKE => {
+                unsafe {
+                    let _ = KillTimer(Some(self.hwnd()), TIMER_AWAKE);
+                }
+                self.awake = crate::tools::awake::AwakeMode::Off;
+                crate::tools::awake::apply(false);
+                self.redraw();
                 Some(LRESULT(0))
             }
             WM_TIMECHANGE => {
@@ -2675,7 +2777,27 @@ impl App {
                 Some(LRESULT(1))
             }
             WM_LBUTTONUP if self.size.is_popup() => {
-                if let Some((id, name)) = app_of_popup(self.popups.current(Self::now_ms())) {
+                let (x, y) = self.island_px(lparam);
+                let px = x as f32 / self.monitor.scale;
+                let py = y as f32 / self.monitor.scale;
+                if let Some(PopupKind::Alarm { target, .. }) = self.popups.current(Self::now_ms()).cloned()
+                    && let Some(hit) = crate::ui::hit::hit_test(&self.hits, px, py)
+                    && let Action::AlarmPopup(act) = hit.action
+                {
+                    crate::habit::apply_alarm_action(
+                        act,
+                        &target,
+                        crate::calendar::remind::now(),
+                        self.cfg.current.habit.rollover_hour,
+                        &crate::config::data_dir(),
+                    );
+                    self.waiting.extend(self.popups.clear());
+                    unsafe {
+                        let _ = KillTimer(Some(self.hwnd()), TIMER_POPUP);
+                    }
+                    self.close_popup();
+                    self.arm_alarm();
+                } else if let Some((id, name)) = app_of_popup(self.popups.current(Self::now_ms())) {
                     // Checked and opened as a shell item, never as a command line.
                     crate::search::running::go_to(id, name);
                     self.waiting.extend(self.popups.clear());
@@ -2798,6 +2920,7 @@ impl App {
 
 impl Drop for App {
     fn drop(&mut self) {
+        crate::tools::awake::apply(false);
         taskbar::shutdown();
         tools::convert::end();
         foreground::stop();

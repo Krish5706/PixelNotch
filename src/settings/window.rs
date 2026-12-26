@@ -717,6 +717,27 @@ impl Win {
                 }
             }
             AppsHit::Player(id) => self.write("music", "player", &toml_string(&id)),
+            AppsHit::MusicHide(name, show) => {
+                let list: Vec<String> = if show {
+                    cfg.music.hidden.iter().filter(|h| !h.eq_ignore_ascii_case(&name)).cloned().collect()
+                } else {
+                    cfg.music.hidden.iter().cloned().chain([name]).collect()
+                };
+                self.write("music", "hidden", &toml_array(&list));
+            }
+            AppsHit::MusicRemove(i) => {
+                let list: Vec<config::AiApp> = cfg.music.apps.iter().enumerate().filter(|(j, _)| *j != i).map(|(_, a)| a.clone()).collect();
+                self.write("music", "apps", &crate::ai::apps_toml(&list));
+            }
+            AppsHit::MusicPaste => {
+                let text = crate::clipboard::watch::read_text(self.hwnd).unwrap_or_default();
+                if let Some(new) = crate::ai::from_paste(&text)
+                    && !cfg.music.apps.iter().any(|a| a.target.eq_ignore_ascii_case(&new.target))
+                {
+                    let list: Vec<config::AiApp> = cfg.music.apps.iter().cloned().chain([new]).collect();
+                    self.write("music", "apps", &crate::ai::apps_toml(&list));
+                }
+            }
         }
     }
 
@@ -986,11 +1007,12 @@ impl View {
                 calendars::draw(p, &self.ptr, r, self.provider, &mut cal);
                 hits.extend(cal.into_iter().map(|(r, h)| (r, Hit::Cal(h))));
             }
-            Control::AiAssistants | Control::AiAdd | Control::Player => {
+            Control::AiAssistants | Control::AiAdd | Control::Player | Control::MusicApps => {
                 let mut got = Vec::new();
                 match row.control {
                     Control::AiAssistants => apps::draw_assistants(p, &self.ptr, r, &self.cfg, &mut got),
                     Control::AiAdd => apps::draw_add(p, &self.ptr, r, &self.cfg, self.apps_said.map(tr), &mut got),
+                    Control::MusicApps => apps::draw_music_apps(p, &self.ptr, r, &self.cfg, &mut got),
                     _ => apps::draw_player(p, &self.ptr, r, &self.cfg, &mut got),
                 }
                 hits.extend(got.into_iter().map(|(r, h)| (r, Hit::Apps(h))));
@@ -1242,6 +1264,7 @@ fn row_height(r: &Row, w: f32, cfg: &Config) -> f32 {
         Control::AiAssistants => apps::assistants_height(cfg, w),
         Control::AiAdd => apps::add_height(cfg, w),
         Control::Player => apps::player_height(cfg, w),
+        Control::MusicApps => apps::music_apps_height(cfg, w),
         Control::Muted | Control::Skipped => 100.0,
         Control::DataFolder => 150.0,
         Control::Backup => if backup_words(&backup::state()).is_some() { 134.0 } else { 108.0 },

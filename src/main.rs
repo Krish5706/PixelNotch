@@ -12,6 +12,7 @@ mod calendar;
 mod clipboard;
 mod controls;
 mod habit;
+mod installed;
 mod notes;
 mod notifications;
 mod config;
@@ -59,6 +60,7 @@ fn main() {
         log::debug(&format!("fatal: {e}"));
         std::process::exit(1);
     }
+    std::process::exit(0);
 }
 
 /// What windows with glass need on their thread. Keep it while they are there.

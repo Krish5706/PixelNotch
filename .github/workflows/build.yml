@@ -61,3 +61,55 @@ jobs:
             PixelNotch-Setup*-x64.exe
             PixelNotch-Setup*-arm64.exe
           if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release (tag v*)
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download staged executables
+        uses: actions/download-artifact@v4
+        with:
+          name: pixelnotch-windows
+
+      - name: Sign update manifests and generate SHA-256 checksums
+        shell: pwsh
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        run: |
+          $ver = $env:GITHUB_REF_NAME.TrimStart('v')
+          $x64Tagged = "PixelNotch-Setup-$($env:GITHUB_REF_NAME)-x64.exe"
+          $armTagged = "PixelNotch-Setup-$($env:GITHUB_REF_NAME)-arm64.exe"
+          Copy-Item $x64Tagged "PixelNotch-Setup.exe" -Force
+          Copy-Item $armTagged "PixelNotch-Setup-arm64.exe" -Force
+
+          if ($env:UPDATE_SIGNING_KEY) {
+            $keyDir = Join-Path $env:RUNNER_TEMP "keys"
+            New-Item -ItemType Directory -Force -Path $keyDir | Out-Null
+            try {
+              [IO.File]::WriteAllText((Join-Path $keyDir "update-key.txt"), $env:UPDATE_SIGNING_KEY.Trim())
+              pwsh -ExecutionPolicy Bypass -File scripts/sign-update.ps1 -File "PixelNotch-Setup.exe" -Version $ver -Out "update.json" -Keys $keyDir | Out-Null
+              pwsh -ExecutionPolicy Bypass -File scripts/sign-update.ps1 -File "PixelNotch-Setup-arm64.exe" -Version $ver -Out "update-arm64.json" -Keys $keyDir | Out-Null
+            } finally {
+              Remove-Item $keyDir -Recurse -Force -ErrorAction SilentlyContinue
+            }
+          }
+
+          Get-ChildItem PixelNotch-Setup*.exe | ForEach-Object {
+            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $($_.Name)" | Out-File "$($_.FullName).sha256" -Encoding ascii
+          }
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            PixelNotch-Setup*.exe
+            PixelNotch-Setup*.exe.sha256
+            update.json
+            update-arm64.json

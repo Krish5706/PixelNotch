@@ -651,53 +651,242 @@ pub fn weekday_initial(day: i64) -> &'static str {
     LETTERS[(day + 3).rem_euclid(7) as usize]
 }
 
-/// Earliest upcoming task or habit alarm at or after `now_min`: `(fire_at_min, title, detail, sound)`.
+/// Which item an alarm belongs to, for Snooze / Done popup actions.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AlarmTarget {
+    Todo { text: String },
+    Habit { name: String },
+}
+
+/// User actions on an active alarm popup.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AlarmPopupAction {
+    Done,
+    Snooze10,
+    Tomorrow,
+}
+
+/// Persistent snooze / day-skip state in `data\snoozes.json` (never mutates streaks).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SnoozeEntry {
+    pub key: String,
+    #[serde(default)]
+    pub until_min: Option<i64>,
+    #[serde(default)]
+    pub skip_day: Option<i64>,
+}
+
+pub fn snooze_key(target: &AlarmTarget) -> String {
+    match target {
+        AlarmTarget::Todo { text } => format!("todo:{text}"),
+        AlarmTarget::Habit { name } => format!("habit:{name}"),
+    }
+}
+
+/// One alarm item due at a given minute.
+#[derive(Clone, Debug, PartialEq)]
+pub struct AlarmItem {
+    pub title: String,
+    pub detail: String,
+    pub sound: AlarmSound,
+    pub target: AlarmTarget,
+}
+
+/// Milliseconds to wait until `fire_at_min` from `(now_min, now_sec)`.
+pub fn alarm_wait_ms(fire_at_min: i64, now_min: i64, now_sec: u32) -> u32 {
+    let delta_secs = (fire_at_min - now_min).saturating_mul(60) - i64::from(now_sec.min(59));
+    (delta_secs.max(1) as u64).saturating_mul(1000).min(u32::MAX as u64) as u32
+}
+
+/// Pure alarm scheduler: returns `(fire_at_min, items)` for the earliest minute >= `now_min`
+/// where one or more tasks or habits have an active alarm.
+pub fn next_alarms_pure(
+    want_todo: bool,
+    want_habit: bool,
+    rollover_hour: u8,
+    tasks: &[crate::todo::Todo],
+    habits: &[Habit],
+    now_min: i64,
+) -> Option<(i64, Vec<AlarmItem>)> {
+    next_alarms_with_snoozes(want_todo, want_habit, rollover_hour, tasks, habits, &[], now_min)
+}
+
+pub fn next_alarms_with_snoozes(
+    want_todo: bool,
+    want_habit: bool,
+    rollover_hour: u8,
+    tasks: &[crate::todo::Todo],
+    habits: &[Habit],
+    snoozes: &[SnoozeEntry],
+    now_min: i64,
+) -> Option<(i64, Vec<AlarmItem>)> {
+    if !want_todo && !want_habit {
+        return None;
+    }
+    let today = now_min.div_euclid(DAY_MIN);
+    let now_tod = now_min.rem_euclid(DAY_MIN) as i32;
+    let mut best_at: Option<i64> = None;
+    let mut items: Vec<AlarmItem> = Vec::new();
+    let mut consider = |at: i64, title: String, detail: String, sound: AlarmSound, target: AlarmTarget| {
+        if at < now_min {
+            return;
+        }
+        match best_at {
+            Some(b) if at > b => {}
+            Some(b) if at == b => items.push(AlarmItem { title, detail, sound, target }),
+            _ => {
+                best_at = Some(at);
+                items.clear();
+                items.push(AlarmItem { title, detail, sound, target });
+            }
+        }
+    };
+    if want_todo {
+        for t in tasks {
+            if t.status.is_done() || t.alarm_paused {
+                continue;
+            }
+            let target = AlarmTarget::Todo { text: t.text.clone() };
+            let key = snooze_key(&target);
+            let sn = snoozes.iter().find(|s| s.key == key);
+            if let Some(until) = sn.and_then(|s| s.until_min)
+                && until >= now_min
+            {
+                consider(until, t.text.clone(), tr("Snoozed").into(), t.alarm_sound, target);
+                continue;
+            }
+            let Some(rem) = &t.reminder else { continue };
+            let Some(tod) = parse_hhmm(rem) else { continue };
+            let eff_today = effective_day(now_min, rollover_hour);
+            let mut day = match t.due {
+                Some(due_min) => {
+                    let due_day = due_min.div_euclid(DAY_MIN);
+                    if due_day > today {
+                        due_day
+                    } else if tod >= now_tod {
+                        today
+                    } else {
+                        today + 1
+                    }
+                }
+                None => {
+                    if tod >= now_tod {
+                        today
+                    } else {
+                        today + 1
+                    }
+                }
+            };
+            if sn.and_then(|s| s.skip_day) == Some(eff_today) && day == today {
+                day += 1;
+            }
+            let at = day * DAY_MIN + i64::from(tod);
+            consider(at, t.text.clone(), fmt_12h(rem), t.alarm_sound, target);
+        }
+    }
+    if want_habit {
+        for h in habits {
+            if h.paused || h.alarm_paused {
+                continue;
+            }
+            let target = AlarmTarget::Habit { name: h.name.clone() };
+            let key = snooze_key(&target);
+            let sn = snoozes.iter().find(|s| s.key == key);
+            if let Some(until) = sn.and_then(|s| s.until_min)
+                && until >= now_min
+            {
+                consider(until, h.name.clone(), tr("Snoozed").into(), h.alarm_sound, target);
+                continue;
+            }
+            let Some(rem) = &h.reminder else { continue };
+            let Some(tod) = parse_hhmm(rem) else { continue };
+            for d_off in 0..=35 {
+                let cand_day = today + d_off;
+                let cand_min = cand_day * DAY_MIN + i64::from(tod);
+                if cand_min < now_min {
+                    continue;
+                }
+                let eff_day = effective_day(cand_min, rollover_hour);
+                if sn.and_then(|s| s.skip_day) == Some(eff_day) {
+                    continue;
+                }
+                if h.is_due(eff_day) && !h.done_on(eff_day) && !h.skipped_on(eff_day) {
+                    consider(cand_min, h.name.clone(), fmt_12h(rem), h.alarm_sound, target);
+                    break;
+                }
+            }
+        }
+    }
+    best_at.map(|at| (at, items))
+}
+
+/// Applies Done / Snooze 10m / Tomorrow to `data_dir` without breaking habit streaks.
+pub fn apply_alarm_action(
+    action: AlarmPopupAction,
+    target: &AlarmTarget,
+    now_min: i64,
+    rollover_hour: u8,
+    dir: &std::path::Path,
+) {
+    let key = snooze_key(target);
+    let snooze_file = dir.join("snoozes.json");
+    let mut snoozes = crate::kept::load::<Vec<SnoozeEntry>>(&snooze_file);
+    snoozes.retain(|s| s.key != key);
+    match action {
+        AlarmPopupAction::Done => {
+            let eff_day = effective_day(now_min, rollover_hour);
+            match target {
+                AlarmTarget::Todo { text } => {
+                    let f = dir.join("todos.json");
+                    let mut tasks = crate::kept::load::<Vec<crate::todo::Todo>>(&f);
+                    if let Some(t) = tasks.iter_mut().find(|t| t.text == *text && !t.status.is_done()) {
+                        t.status = crate::todo::TaskStatus::Completed;
+                        let _ = crate::kept::save(&f, &tasks);
+                    }
+                }
+                AlarmTarget::Habit { name } => {
+                    let f = dir.join("habits.json");
+                    let mut habits = crate::kept::load::<Vec<Habit>>(&f);
+                    if let Some(h) = habits.iter_mut().find(|h| h.name == *name) {
+                        h.set_status_on(eff_day, crate::todo::TaskStatus::Completed);
+                        let _ = crate::kept::save(&f, &habits);
+                    }
+                }
+            }
+        }
+        AlarmPopupAction::Snooze10 => {
+            snoozes.push(SnoozeEntry { key, until_min: Some(now_min + 10), skip_day: None });
+        }
+        AlarmPopupAction::Tomorrow => {
+            let eff_day = effective_day(now_min, rollover_hour);
+            snoozes.push(SnoozeEntry { key, until_min: None, skip_day: Some(eff_day) });
+        }
+    }
+    let _ = crate::kept::save(&snooze_file, &snoozes);
+}
+
+/// Earliest upcoming task or habit alarm(s) at or after `now_min`.
 /// Returns `None` without touching disk if neither Task nor Habit tab is enabled.
-pub fn next_alarm_event(cfg: &crate::config::Config, now_min: i64) -> Option<(i64, String, String, AlarmSound)> {
+pub fn next_alarm_event(cfg: &crate::config::Config, now_min: i64) -> Option<(i64, Vec<AlarmItem>)> {
     let want_todo = cfg.panels.iter().any(|p| p.eq_ignore_ascii_case("todo"));
     let want_habit = cfg.panels.iter().any(|p| p.eq_ignore_ascii_case("habits"));
     if !want_todo && !want_habit {
         return None;
     }
     let dir = crate::config::data_dir();
-    let today = now_min.div_euclid(DAY_MIN);
-    let now_tod = now_min.rem_euclid(DAY_MIN) as i32;
-    let next_occ = |hhmm: &str| -> Option<i64> {
-        let m = parse_hhmm(hhmm)?;
-        let day = if m >= now_tod { today } else { today + 1 };
-        Some(day * DAY_MIN + i64::from(m))
+    let tasks = if want_todo {
+        crate::kept::load::<Vec<crate::todo::Todo>>(&dir.join("todos.json"))
+    } else {
+        Vec::new()
     };
-    let mut best: Option<(i64, String, String, AlarmSound)> = None;
-    let mut consider = |at: i64, title: String, detail: String, sound: AlarmSound| {
-        if best.as_ref().is_none_or(|(b, ..)| at < *b) {
-            best = Some((at, title, detail, sound));
-        }
+    let habits = if want_habit {
+        crate::kept::load::<Vec<Habit>>(&dir.join("habits.json"))
+    } else {
+        Vec::new()
     };
-    if want_todo {
-        let tasks = crate::kept::load::<Vec<crate::todo::Todo>>(&dir.join("todos.json"));
-        for t in tasks {
-            if !t.status.is_done()
-                && !t.alarm_paused
-                && let Some(rem) = &t.reminder
-                && let Some(at) = next_occ(rem)
-            {
-                consider(at, t.text, fmt_12h(rem), t.alarm_sound);
-            }
-        }
-    }
-    if want_habit {
-        let habits = crate::kept::load::<Vec<Habit>>(&dir.join("habits.json"));
-        for h in habits {
-            if !h.paused
-                && !h.alarm_paused
-                && let Some(rem) = &h.reminder
-                && let Some(at) = next_occ(rem)
-            {
-                consider(at, h.name, fmt_12h(rem), h.alarm_sound);
-            }
-        }
-    }
-    best
+    let snoozes = crate::kept::load::<Vec<SnoozeEntry>>(&dir.join("snoozes.json"));
+    next_alarms_with_snoozes(want_todo, want_habit, cfg.habit.rollover_hour, &tasks, &habits, &snoozes, now_min)
 }
 
 #[cfg(test)]
@@ -715,6 +904,114 @@ mod tests {
         assert_eq!(h.streak(100), 3);
         h.toggle_day(99);
         assert_eq!(h.streak(100), 1);
+    }
+
+    #[test]
+    fn alarm_scheduler_respects_due_dates_schedules_done_skipped_rollover_and_ties() {
+        use crate::todo::{TaskPriority, TaskStatus, Todo};
+        let make_task = |text: &str, due: Option<i64>, rem: &str, status: TaskStatus| Todo {
+            text: text.into(),
+            due,
+            status,
+            priority: TaskPriority::Medium,
+            category: "General".into(),
+            start_time: None,
+            end_time: None,
+            break_time: None,
+            time_of_day: TimeOfDay::Anytime,
+            reminder: Some(rem.into()),
+            alarm_paused: false,
+            alarm_sound: AlarmSound::Default,
+            overdue_alert: true,
+            checklist: Vec::new(),
+            completed_at: None,
+            added_ms: 0,
+        };
+
+        // Day 4 is Monday ((4 + 3) % 7 == 0).
+        let mon = 4 * DAY_MIN;
+        // 1. Future date: task due on day 6 (Wednesday) at 09:00 must not ring on day 4.
+        let future_task = make_task("Future", Some(6 * DAY_MIN), "09:00", TaskStatus::Planned);
+        let got = next_alarms_pure(true, false, 0, &[future_task.clone()], &[], mon + 8 * 60).unwrap();
+        assert_eq!(got.0, 6 * DAY_MIN + 9 * 60);
+
+        // Task with no due date rings at its next alarm time today.
+        let nodue_task = make_task("Anytime", None, "09:00", TaskStatus::Planned);
+        let got = next_alarms_pure(true, false, 0, &[nodue_task.clone()], &[], mon + 8 * 60).unwrap();
+        assert_eq!(got.0, mon + 9 * 60);
+
+        // 2. Unscheduled day: habit on Mon/Wed/Fri (0, 2, 4) skipped on Tuesday (day 5).
+        let mut h = Habit::new("Gym", 1);
+        h.frequency = Frequency::Days { days: vec![0, 2, 4] };
+        h.reminder = Some("08:00".into());
+        let tue = 5 * DAY_MIN;
+        let got = next_alarms_pure(false, true, 0, &[], &[h.clone()], tue + 7 * 60).unwrap();
+        assert_eq!(got.0, 6 * DAY_MIN + 8 * 60); // Wednesday
+
+        // 3. Done: habit done on Monday skips Monday and schedules Wednesday.
+        let mut h_done = h.clone();
+        h_done.toggle_day(4);
+        let got = next_alarms_pure(false, true, 0, &[], &[h_done], mon + 7 * 60).unwrap();
+        assert_eq!(got.0, 6 * DAY_MIN + 8 * 60);
+
+        // 4. Skipped: habit skipped on Monday skips Monday and schedules Wednesday.
+        let mut h_skip = h.clone();
+        h_skip.toggle_skip(4);
+        let got = next_alarms_pure(false, true, 0, &[], &[h_skip], mon + 7 * 60).unwrap();
+        assert_eq!(got.0, 6 * DAY_MIN + 8 * 60);
+
+        // 5. Two at once: task and habit due in the exact same minute both fire.
+        let t_tie = make_task("Standup", None, "09:00", TaskStatus::Planned);
+        let mut h_tie = Habit::new("Water", 2);
+        h_tie.reminder = Some("09:00".into());
+        let got = next_alarms_pure(true, true, 0, &[t_tie], &[h_tie.clone()], mon + 8 * 60 + 30).unwrap();
+        assert_eq!(got.0, mon + 9 * 60);
+        assert_eq!(got.1.len(), 2);
+
+        // 6. Repeat firing: after firing at mon + 9:00, searching from +1 finds next day.
+        let next = next_alarms_pure(false, true, 0, &[], &[h_tie], mon + 9 * 60 + 1).unwrap();
+        assert_eq!(next.0, 5 * DAY_MIN + 9 * 60);
+
+        // 7. Midnight + seconds wait: at 23:59:45, alarm at 00:00 waits 15_000 ms.
+        assert_eq!(alarm_wait_ms(mon + DAY_MIN, mon + DAY_MIN - 1, 45), 15_000);
+
+        // 8. Rollover: with rollover_hour = 4, at 02:00 on day 5 (eff_day == 4),
+        // if day 4 is already done, 02:30 does not ring for day 4; rings on day 5's effective day (day 6).
+        let mut h_roll = Habit::new("Late", 3);
+        h_roll.reminder = Some("02:30".into());
+        h_roll.toggle_day(4);
+        let got = next_alarms_pure(false, true, 4, &[], &[h_roll], 5 * DAY_MIN + 2 * 60).unwrap();
+        assert_eq!(got.0, 6 * DAY_MIN + 2 * 60 + 30);
+    }
+
+    #[test]
+    fn snooze_and_tomorrow_persist_without_breaking_habit_streaks() {
+        let dir = std::env::temp_dir().join(format!("np-snooze-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+
+        let mut h = Habit::new("Meditate", 1);
+        h.reminder = Some("08:00".into());
+        h.toggle_day(4); // Streak = 1 on day 4
+        crate::kept::save(&dir.join("habits.json"), &[h.clone()]).unwrap();
+
+        let day5 = 5 * DAY_MIN + 8 * 60;
+        let target = AlarmTarget::Habit { name: "Meditate".into() };
+        apply_alarm_action(AlarmPopupAction::Snooze10, &target, day5, 0, &dir);
+        let snoozes = crate::kept::load::<Vec<SnoozeEntry>>(&dir.join("snoozes.json"));
+        let habits_after = crate::kept::load::<Vec<Habit>>(&dir.join("habits.json"));
+        let next = next_alarms_with_snoozes(false, true, 0, &[], &habits_after, &snoozes, day5 + 1).unwrap();
+        assert_eq!(next.0, day5 + 10);
+
+        // Tomorrow suppresses day 5 without marking it skipped/missed or breaking streak.
+        apply_alarm_action(AlarmPopupAction::Tomorrow, &target, day5, 0, &dir);
+        let snoozes2 = crate::kept::load::<Vec<SnoozeEntry>>(&dir.join("snoozes.json"));
+        let habits_after2 = crate::kept::load::<Vec<Habit>>(&dir.join("habits.json"));
+        assert_eq!(habits_after2[0].streak(4), 1);
+        assert!(habits_after2[0].skipped.is_empty());
+        let next2 = next_alarms_with_snoozes(false, true, 0, &[], &habits_after2, &snoozes2, day5).unwrap();
+        assert_eq!(next2.0, 6 * DAY_MIN + 8 * 60);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

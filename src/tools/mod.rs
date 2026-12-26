@@ -1,16 +1,20 @@
 //! The Tools tab: screenshots, and files into other formats.
 
+pub mod awake;
 pub mod capture;
 pub mod choose;
+pub mod color;
 pub mod convert;
 pub mod documents;
 pub mod libre;
 pub mod media;
+pub mod ocr;
 pub mod office;
 pub mod pages;
 pub mod panel;
 pub mod pdf;
 pub mod picker;
+pub mod review;
 mod shade;
 
 use capture::{Saved, Thumb};
@@ -29,4 +33,12 @@ pub enum News {
     /// How far job number `job` is (0..=1).
     Progress { job: u64, part: f32 },
     Converted { job: u64, outcome: convert::Outcome },
+    /// A `#RRGGBB` color picked from the screen.
+    ColorPicked(String),
+    /// Keep-awake mode changed.
+    Awake(awake::AwakeMode),
+    /// Local OCR result from an area capture.
+    Ocr(Result<String, String>),
+    /// Next area capture should run OCR and delete the capture afterwards.
+    OcrCapture,
 }

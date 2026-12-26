@@ -1,15 +1,9 @@
-#
-# Don't translate PixelPerch, Windows, or names of other products.
-# Keep every {} : a number or a name goes there. You may move it within the sentence,
-# Lines starting with # are comments. Text with no line here shows in English.
-# One entry per line: the English text, exactly as in keys.txt, then ONE TAB, then the translation.
-# PixelPerch translations: Deutsch (German) (de)
-# or write {0}, {1}... to put the values in another order.
 + Checklist step	+ Checklisten-Schritt
 +{} background	+{} im Hintergrund
 +{} more	+{} weitere
 0 min	0 Min.
 1 event	1 Termin
+10 min	10 Min.
 30-Day	30 Tage
 7 days	7 Tage
 7-Day	7 Tage
@@ -30,6 +24,7 @@ Add a time, like 6pm or tomorrow	Uhrzeit angeben, z. B. 18:00 oder „tomorrow�
 Add alarm	Wecker hinzufügen
 Add break time	Pausenzeit hinzufügen
 Add end time	Endzeit hinzufügen
+Add or remove music apps shown when nothing plays	Add or remove music apps shown when nothing plays
 Add start time	Startzeit hinzufügen
 Add your own	Eigene hinzufügen
 Afternoon	Nachmittag
@@ -60,6 +55,7 @@ Auto	Auto
 Auto (Theme)	Auto (Design)
 Auto-hide	Automatisch ausblenden
 Automatic	Automatisch
+Awake	Awake
 Background	Hintergrund
 Backup	Sicherung
 Basics	Grundlagen
@@ -95,6 +91,8 @@ Checking the link…	Link wird geprüft…
 Checklist	Checkliste
 Choose files	Dateien auswählen
 City	Stadt
+Classic	Klassisch
+Classic taskbar or centred floating macOS-style dock	Classic taskbar or centred floating macOS-style dock
 Clear	Löschen
 Clear all	Alle löschen
 Clear all?	Alle löschen?
@@ -122,7 +120,10 @@ Closed height	Höhe (geschlossen)
 Closed width	Breite (geschlossen)
 Closing…	Wird geschlossen…
 Cloudy	Bewölkt
+Color	Color
+Color copied	Farbe kopiert
 Color filters	Farbfilter
+Color picker	Farbwähler
 Colors	Farben
 Colours of the island	Farben der Insel
 Completed	Erledigt
@@ -168,6 +169,7 @@ Disconnect	Trennen
 Disconnected	Getrennt
 Disk Management	Datenträgerverwaltung
 Display	Bildschirm
+Done	Done
 Down and up beside the icon, every second	Download und Upload neben dem Symbol, jede Sekunde
 Drag all	Alle ziehen
 Drag over an area, or click a window  ·  Enter takes everything  ·  Esc	Bereich aufziehen oder Fenster anklicken  ·  Eingabe nimmt alles  ·  Esc
@@ -203,6 +205,7 @@ Find “Calendar Subscription URL” (or a project's “Project calendar feed”
 Fit	Anpassen
 Fitted to its apps, or along the whole edge like Windows' taskbar	An die Apps angepasst oder über die ganze Kante wie die Windows-Taskleiste
 Floating	Schwebend
+Floating icon size	Floating icon size
 Floating shape only	Nur schwebende Form
 Focus session length	Länge der Fokus-Sitzung
 Fog	Nebel
@@ -295,6 +298,9 @@ Items to keep	Elemente behalten
 Its level; a click opens the volume, the wheel over it turns it	Zeigt die Lautstärke; ein Klick öffnet sie, das Mausrad darüber ändert sie
 Its settings and history are gone too.	Einstellungen und Verlauf wurden ebenfalls entfernt.
 Its settings are kept for the next time.	Die Einstellungen bleiben für das nächste Mal erhalten.
+Join	Beitreten
+Join meeting button	Beitreten-Schaltfläche
+Keep awake	Wach bleiben
 Keep on the shelf	In der Ablage behalten
 Keep password copies	Kopierte Kennwörter behalten
 Keep pill	Pille behalten
@@ -330,6 +336,7 @@ Low	Niedrig
 Lower shows more of what is behind the island and the dock	Niedriger zeigt mehr von dem, was hinter Insel und Dock liegt
 Lyrics and colours while something plays	Songtexte und Farben während der Wiedergabe
 Lyrics on closed island	Songtexte auf geschlossener Insel
+Magnification	Magnification
 Magnifier	Bildschirmlupe
 Main screen	Hauptbildschirm
 Make it…	Umwandeln in…
@@ -363,6 +370,7 @@ Mouse	Maus
 Move	Verschieben
 Multitasking	Multitasking
 Music	Musik
+Music apps	Music apps
 Muted	Stumm
 Muted apps	Stummgeschaltete Apps
 NET	NETZ
@@ -433,6 +441,9 @@ Notifications in the island	Benachrichtigungen in der Insel
 Notifications need your permission	Benachrichtigungen brauchen Ihre Erlaubnis
 Notifications: not set up yet: see the Notifications tab	Benachrichtigungen: noch nicht eingerichtet, siehe Tab „Benachrichtigungen“
 Notifications: set up	Benachrichtigungen: eingerichtet
+OCR	OCR
+OCR copied	OCR copied
+OCR unavailable	OCR unavailable
 Ocean	Ozean
 Of the words in the island, the dock and Settings	Der Texte in Insel, Dock und Einstellungen
 Off	Aus
@@ -486,6 +497,7 @@ Paused · {}d	Pausiert · {}T
 Permission wasn't given	Keine Erlaubnis erteilt
 Photos	Fotos
 Pick an area or a window, from any app	Bereich oder Fenster wählen, aus jeder App
+Pick any pixel on screen to copy #RRGGBB	Pick any pixel on screen to copy #RRGGBB
 Pin to taskbar	An Taskleiste anheften
 Pinned	Angeheftet
 Pinned items are always kept	Angeheftete Elemente bleiben immer erhalten
@@ -513,6 +525,7 @@ Popups	Popups
 Power and battery	Netzbetrieb und Akku
 Power plans	Energiesparpläne
 Press Enter to save	Zum Speichern Eingabe drücken
+Prevent sleep for 30 min, 1 hour or until turned off	Prevent sleep for 30 min, 1 hour or until turned off
 Preview files with Space	Dateivorschau mit Leertaste
 Printers and scanners	Drucker und Scanner
 Priority	Priorität
@@ -542,6 +555,7 @@ Rest the pointer on the island at the top of the screen to open it. It starts wi
 Restart	Neu starten
 Restore	Wiederherstellen
 Restore and restart	Wiederherstellen und neu starten
+Review	Review
 Right	Rechts
 Rose	Rosé
 Same as Windows	Wie Windows
@@ -566,6 +580,8 @@ Search on the dock	Suche im Dock
 Search the web for “{}”	Im Web nach „{}“ suchen
 Second screen only	Nur zweiter Bildschirm
 Secured	Gesichert
+Select an area to copy its text	Select an area to copy its text
+Select an area to copy its text locally with Windows OCR	Select an area to copy its text locally with Windows OCR
 Set up	Einrichten
 Setting up	Wird eingerichtet
 Settings	Einstellungen
@@ -574,8 +590,10 @@ Settings error	Einstellungsfehler
 Settings, notes, tasks and reminders in one file	Einstellungen, Notizen, Aufgaben und Erinnerungen in einer Datei
 Shape	Form
 Short break length	Länge der kurzen Pause
+Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
 Show Windows taskbar	Windows-Taskleiste anzeigen
 Show Windows' taskbar	Windows-Taskleiste anzeigen
+Show a Join button on Meet, Teams or Zoom events	Show a Join button on Meet, Teams or Zoom events
 Show desktop	Desktop anzeigen
 Show hidden icons	Ausgeblendete Symbole anzeigen
 Show installed AI apps	Installierte KI-Apps anzeigen
@@ -599,6 +617,7 @@ Sign-in options	Anmeldeoptionen
 Size	Größe
 Skip	Überspringen
 Skipped	Übersprungen
+Snoozed	Schlummern
 Snow	Schnee
 Solid when closed	Deckend, wenn geschlossen
 Some files are still in use: {}	Einige Dateien werden noch verwendet: {}
@@ -627,6 +646,7 @@ Sticky keys	Einrastfunktion
 Sticky keys aren't available	Einrastfunktion nicht verfügbar
 Stopped; the rest wasn't converted	Angehalten; der Rest wurde nicht konvertiert
 Storage	Speicher
+Style	Style
 Sunset	Abendrot
 Support PixelNotch	PixelNotch unterstützen
 Synced lyrics	Synchronisierte Songtexte
@@ -757,6 +777,7 @@ Weather	Wetter
 Website	Website
 Weekday	Wochentag
 Weekly	Wöchentlich
+Weekly review	Wochenrückblick
 What drops down from the island	Was aus der Insel herunterklappt
 What the closed island shows	Was die geschlossene Insel zeigt
 What you copy, kept for later	Was Sie kopieren, für später aufbewahrt

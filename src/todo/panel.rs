@@ -9,8 +9,8 @@ use crate::calendar::remind::{self, when_text};
 use crate::calendar::words::DAY_MIN;
 use crate::clipboard::panel::{now_unix_ms, tick_ms};
 use crate::config::{Rgba, data_dir};
-use crate::events::AppEvent;
-use crate::habit::{AlarmSound, ChecklistItem, TimeOfDay, TimeTarget, adjust_time, apply_detail_input, duration_text, extract_time_meta, flip_ampm, fmt_12h, fmt_hhmm, local_hhmm, next_end_time, next_time_slot, parse_hhmm, play_alarm_sound};
+use crate::events::{AppEvent, EventSender};
+use crate::habit::{AlarmSound, ChecklistItem, TimeOfDay, TimeTarget, adjust_time, apply_detail_input, duration_text, extract_time_meta, flip_ampm, fmt_12h, fmt_hhmm, next_end_time, next_time_slot, parse_hhmm, play_alarm_sound};
 use crate::i18n::{tr, trf};
 use crate::kept;
 use crate::layout::RectF;
@@ -144,7 +144,7 @@ pub struct TodoPanel {
     hovered_row: Option<usize>,
     row_rects: Vec<(usize, RectF)>,
     deleted: Option<(Todo, u64)>,
-    last_alarm_min: i64,
+    tx: Option<EventSender>,
 }
 
 fn faint(c: Rgba, a: u8) -> Rgba {
@@ -166,6 +166,8 @@ impl TodoPanel {
         let Some(file) = &self.file else { return };
         if let Err(e) = kept::save(file, &self.items) {
             log::debug(&format!("keeping the tasks failed: {e}"));
+        } else if let Some(tx) = &self.tx {
+            tx.send(AppEvent::AlarmsChanged);
         }
     }
 
@@ -190,6 +192,7 @@ impl TodoPanel {
             alarm_sound: AlarmSound::Default,
             overdue_alert: true,
             checklist: Vec::new(),
+            completed_at: None,
             added_ms,
         });
         self.changed();
@@ -205,6 +208,7 @@ impl TodoPanel {
         } else {
             TaskStatus::Completed
         };
+        t.completed_at = (t.status == TaskStatus::Completed).then(remind::now);
         self.changed();
     }
 
@@ -857,6 +861,7 @@ impl Panel for TodoPanel {
 
     fn on_open(&mut self, ctx: &mut Ctx) {
         self.statuses = ctx.cfg.todo.statuses;
+        self.tx = Some(ctx.tx.clone());
         if self.file.is_none() {
             self.load(data_dir().join("todos.json"));
         }
@@ -870,18 +875,11 @@ impl Panel for TodoPanel {
         self.items.clear();
         self.items.shrink_to_fit();
         self.file = None;
+        self.tx = None;
     }
 
     fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
         let now = remind::now();
-        if self.last_alarm_min != now {
-            let hhmm = local_hhmm(now);
-            let due = self.items.iter().find(|t| !t.status.is_done() && !t.alarm_paused && t.reminder.as_deref() == Some(hhmm.as_str())).map(|t| t.alarm_sound);
-            self.last_alarm_min = now;
-            if let Some(sound) = due {
-                play_alarm_sound(sound);
-            }
-        }
         if let Some(idx) = self.selected {
             self.draw_detail(p, area, idx, hits);
         } else {
@@ -1069,6 +1067,7 @@ impl Panel for TodoPanel {
             TodoAction::SetStatus(st) => {
                 if let Some(t) = self.selected.and_then(|i| self.items.get_mut(i)) {
                     t.status = *st;
+                    t.completed_at = (*st == TaskStatus::Completed).then(remind::now);
                     self.changed();
                 }
             }
@@ -1475,7 +1474,7 @@ mod tests {
     #[test]
     fn no_more_than_the_most_are_taken() {
         let mut t = TodoPanel::new();
-        t.items = (0..MOST).map(|i| Todo { text: i.to_string(), due: None, status: TaskStatus::Planned, priority: TaskPriority::Medium, category: "General".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, alarm_sound: AlarmSound::Default, overdue_alert: true, checklist: Vec::new(), added_ms: 0 }).collect();
+        t.items = (0..MOST).map(|i| Todo { text: i.to_string(), due: None, status: TaskStatus::Planned, priority: TaskPriority::Medium, category: "General".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, alarm_sound: AlarmSound::Default, overdue_alert: true, checklist: Vec::new(), completed_at: None, added_ms: 0 }).collect();
         assert!(!t.add("one too many", NOW));
     }
 
@@ -1487,11 +1486,11 @@ mod tests {
         t.statuses = true;
         let ms = now_unix_ms() as u64;
         t.items = ordered(&[
-            Todo { text: "Pay rent".into(), due: Some(now + 3 * DAY_MIN), status: TaskStatus::InProgress, priority: TaskPriority::High, category: "General".into(), start_time: Some("09:00".into()), end_time: Some("09:30".into()), break_time: None, time_of_day: TimeOfDay::Morning, reminder: Some("08:55".into()), alarm_paused: false, alarm_sound: AlarmSound::Default, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
-            Todo { text: "Call the dentist".into(), due: Some(now - 60), status: TaskStatus::Planned, priority: TaskPriority::Urgent, category: "Personal".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, alarm_sound: AlarmSound::Default, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
-            Todo { text: "Buy a birthday present for Mira".into(), due: None, status: TaskStatus::Planned, priority: TaskPriority::Medium, category: "Personal".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, alarm_sound: AlarmSound::Default, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
-            Todo { text: "Water the plants".into(), due: None, status: TaskStatus::Completed, priority: TaskPriority::Low, category: "General".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, alarm_sound: AlarmSound::Default, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
-            Todo { text: "Send the report".into(), due: None, status: TaskStatus::Completed, priority: TaskPriority::Medium, category: "Work".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, alarm_sound: AlarmSound::Default, overdue_alert: true, checklist: Vec::new(), added_ms: ms },
+            Todo { text: "Pay rent".into(), due: Some(now + 3 * DAY_MIN), status: TaskStatus::InProgress, priority: TaskPriority::High, category: "General".into(), start_time: Some("09:00".into()), end_time: Some("09:30".into()), break_time: None, time_of_day: TimeOfDay::Morning, reminder: Some("08:55".into()), alarm_paused: false, alarm_sound: AlarmSound::Default, overdue_alert: true, checklist: Vec::new(), completed_at: None, added_ms: ms },
+            Todo { text: "Call the dentist".into(), due: Some(now - 60), status: TaskStatus::Planned, priority: TaskPriority::Urgent, category: "Personal".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, alarm_sound: AlarmSound::Default, overdue_alert: true, checklist: Vec::new(), completed_at: None, added_ms: ms },
+            Todo { text: "Buy a birthday present for Mira".into(), due: None, status: TaskStatus::Planned, priority: TaskPriority::Medium, category: "Personal".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, alarm_sound: AlarmSound::Default, overdue_alert: true, checklist: Vec::new(), completed_at: None, added_ms: ms },
+            Todo { text: "Water the plants".into(), due: None, status: TaskStatus::Completed, priority: TaskPriority::Low, category: "General".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, alarm_sound: AlarmSound::Default, overdue_alert: true, checklist: Vec::new(), completed_at: None, added_ms: ms },
+            Todo { text: "Send the report".into(), due: None, status: TaskStatus::Completed, priority: TaskPriority::Medium, category: "Work".into(), start_time: None, end_time: None, break_time: None, time_of_day: TimeOfDay::Anytime, reminder: None, alarm_paused: false, alarm_sound: AlarmSound::Default, overdue_alert: true, checklist: Vec::new(), completed_at: None, added_ms: ms },
         ]);
         crate::ui::painter::shot::tab(PanelId::Todo, |p, area, hits| t.draw(p, area, hits));
     }

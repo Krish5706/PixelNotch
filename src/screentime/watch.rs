@@ -22,7 +22,7 @@ const EVERY: Duration = Duration::from_secs(5);
 /// What runs behind the front is looked for at every so many looks.
 const LOOKS: u32 = 6;
 /// A longer gap was sleep, not use.
-const MOST_MS: u64 = 10_000;
+const MOST_MS: u64 = 20_000;
 /// Nobody is there after this long without keys or mouse, unless something
 /// plays.
 const AWAY_MS: u32 = 2 * 60_000;
@@ -105,11 +105,13 @@ fn run(state: &Mutex<State>, file: &Path) {
     let mut finder = Finder::default();
     let mut last = unsafe { GetTickCount64() };
     let (mut running, mut looks) = (BTreeSet::new(), 0);
+    let mut was_away = false;
     loop {
-        std::thread::sleep(EVERY);
+        std::thread::sleep(if was_away { Duration::from_secs(15) } else { EVERY });
         let now = unsafe { GetTickCount64() };
         let ms = now - std::mem::replace(&mut last, now);
         let here = ms <= MOST_MS && present(idle_ms(), playing());
+        was_away = !here;
         let app = if here { finder.in_front() } else { None };
         if here {
             if looks % LOOKS == 0 {

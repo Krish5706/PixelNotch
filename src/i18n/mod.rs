@@ -62,6 +62,7 @@ pub enum Lang {
     Fr,
     De,
     Hi,
+    Gu,
     Ja,
     Ko,
     Ru,
@@ -71,7 +72,7 @@ pub enum Lang {
 }
 
 impl Lang {
-    pub const ALL: [Lang; 14] = [Lang::En, Lang::PtBr, Lang::ZhCn, Lang::ZhTw, Lang::Es, Lang::Fr, Lang::De, Lang::Hi, Lang::Ja, Lang::Ko, Lang::Ru, Lang::Vi, Lang::Tr, Lang::He];
+    pub const ALL: [Lang; 15] = [Lang::En, Lang::PtBr, Lang::ZhCn, Lang::ZhTw, Lang::Es, Lang::Fr, Lang::De, Lang::Hi, Lang::Gu, Lang::Ja, Lang::Ko, Lang::Ru, Lang::Vi, Lang::Tr, Lang::He];
 
     /// Its value for `general.language`.
     pub fn code(self) -> &'static str {
@@ -84,6 +85,7 @@ impl Lang {
             Lang::Fr => "fr",
             Lang::De => "de",
             Lang::Hi => "hi",
+            Lang::Gu => "gu",
             Lang::Ja => "ja",
             Lang::Ko => "ko",
             Lang::Ru => "ru",
@@ -104,6 +106,7 @@ impl Lang {
             Lang::Fr => "Français",
             Lang::De => "Deutsch",
             Lang::Hi => "हिन्दी",
+            Lang::Gu => "ગુજરાતી",
             Lang::Ja => "日本語",
             Lang::Ko => "한국어",
             Lang::Ru => "Русский",
@@ -125,6 +128,7 @@ impl Lang {
             Lang::Fr => "fr-FR",
             Lang::De => "de-DE",
             Lang::Hi => "hi-IN",
+            Lang::Gu => "gu-IN",
             Lang::Ja => "ja-JP",
             Lang::Ko => "ko-KR",
             Lang::Ru => "ru-RU",
@@ -150,6 +154,7 @@ impl Lang {
             Lang::Fr => include_bytes!(concat!(env!("OUT_DIR"), "/fr.packed")),
             Lang::De => include_bytes!(concat!(env!("OUT_DIR"), "/de.packed")),
             Lang::Hi => include_bytes!(concat!(env!("OUT_DIR"), "/hi.packed")),
+            Lang::Gu => include_bytes!(concat!(env!("OUT_DIR"), "/gu.packed")),
             Lang::Ja => include_bytes!(concat!(env!("OUT_DIR"), "/ja.packed")),
             Lang::Ko => include_bytes!(concat!(env!("OUT_DIR"), "/ko.packed")),
             Lang::Ru => include_bytes!(concat!(env!("OUT_DIR"), "/ru.packed")),
@@ -225,6 +230,7 @@ pub fn from_locale(name: &str) -> Option<Lang> {
         "fr" => Lang::Fr,
         "de" => Lang::De,
         "hi" => Lang::Hi,
+        "gu" => Lang::Gu,
         "ja" => Lang::Ja,
         "ko" => Lang::Ko,
         "ru" => Lang::Ru,
@@ -380,6 +386,7 @@ mod tests {
         assert_eq!(from_locale("vi"), Some(Lang::Vi));
         assert_eq!(from_locale("tr-TR"), Some(Lang::Tr));
         assert_eq!(from_locale("he-IL"), Some(Lang::He));
+        assert_eq!(from_locale("gu-IN"), Some(Lang::Gu));
         assert_eq!(from_locale("iw-IL"), Some(Lang::He));
         assert_eq!(from_locale("nl-NL"), None);
         assert_eq!(from_locale(""), None);

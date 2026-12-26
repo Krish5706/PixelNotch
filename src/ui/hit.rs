@@ -19,6 +19,7 @@ pub enum Action {
     Cal(crate::calendar::panel::CalAction),
     Todo(crate::todo::panel::TodoAction),
     Habit(crate::habit::panel::HabitAction),
+    AlarmPopup(crate::habit::AlarmPopupAction),
     Note(crate::notes::panel::NoteAction),
     Widget(crate::widgets::panel::WidgetAction),
     Wall(crate::wallpaper::panel::WallAction),

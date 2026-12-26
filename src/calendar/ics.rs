@@ -32,6 +32,50 @@ pub struct Event {
     pub end: i64,
     /// All day long: `start` is the day's midnight.
     pub all_day: bool,
+    /// Validated Meet / Teams / Zoom HTTPS link, if any.
+    pub meeting_url: Option<String>,
+}
+
+/// Validates that `url` is a safe `https://` Meet, Teams, or Zoom meeting link.
+pub fn is_valid_meeting_url(url: &str) -> bool {
+    let Some(rest) = url.strip_prefix("https://") else { return false };
+    if rest.is_empty() || url.chars().any(|c| c.is_control() || c.is_whitespace()) {
+        return false;
+    }
+    let authority = rest.split(['/', '?', '#']).next().unwrap_or("");
+    if authority.is_empty() || authority.contains('@') {
+        return false;
+    }
+    let host = authority.split(':').next().unwrap_or("").to_ascii_lowercase();
+    host == "meet.google.com"
+        || host == "teams.microsoft.com"
+        || host == "teams.live.com"
+        || host == "zoom.us"
+        || host.ends_with(".zoom.us")
+}
+
+/// Extracts the first valid Meet, Teams, or Zoom `https://` URL from event text.
+pub fn extract_meeting_url(text: &str) -> Option<String> {
+    let mut from = 0;
+    while let Some(idx) = text[from..].find("https://") {
+        let start = from + idx;
+        let tail = &text[start..];
+        let end = tail
+            .find(|c: char| c.is_whitespace() || matches!(c, '<' | '>' | '"' | '\'' | ')' | ']'))
+            .unwrap_or(tail.len());
+        let cand = tail[..end].trim_end_matches(['.', ',', ';']);
+        if is_valid_meeting_url(cand) {
+            return Some(cand.to_string());
+        }
+        from = start + 8;
+    }
+    None
+}
+
+/// Returns the meeting link when `now_min` is within 10 minutes before start until end.
+pub fn meeting_joinable(ev: &Event, now_min: i64) -> Option<&str> {
+    let url = ev.meeting_url.as_deref()?;
+    (now_min >= ev.start - 10 && now_min <= ev.end && is_valid_meeting_url(url)).then_some(url)
 }
 
 /// The events of `text` that touch `from..to` (local minutes), first ones
@@ -188,6 +232,7 @@ struct Raw {
     /// Which planned time of a repeating event this one replaces.
     recurrence_id: Option<When>,
     cancelled: bool,
+    meeting_url: Option<String>,
 }
 
 /// The events of the file, alarms and time zones left out.
@@ -218,6 +263,10 @@ impl Raw {
     fn of(props: Vec<Prop>) -> Option<Raw> {
         let find = |name: &str| props.iter().find(|p| p.name == name);
         let first = |name: &str| find(name).and_then(|p| p.times().into_iter().next());
+        let meeting_url = ["URL", "LOCATION", "DESCRIPTION"]
+            .into_iter()
+            .filter_map(|k| find(k))
+            .find_map(|p| extract_meeting_url(&unescape(&p.value)));
         Some(Raw {
             uid: find("UID").map(|p| p.value.clone()).unwrap_or_default(),
             title: find("SUMMARY").map(|p| unescape(&p.value)).filter(|t| !t.trim().is_empty()).map(Arc::from).unwrap_or_else(|| crate::i18n::tr(NAMELESS).into()),
@@ -228,6 +277,7 @@ impl Raw {
             skipped: props.iter().filter(|p| p.name == "EXDATE").flat_map(Prop::times).collect(),
             recurrence_id: first("RECURRENCE-ID"),
             cancelled: find("STATUS").is_some_and(|p| p.value.trim().eq_ignore_ascii_case("CANCELLED")),
+            meeting_url,
         })
     }
 
@@ -242,7 +292,7 @@ impl Raw {
         let length = self.length(local);
         let event = |w: When| {
             let start = w.local(local)?;
-            Some(Event { title: self.title.clone(), start, end: start.saturating_add(length), all_day: w.date })
+            Some(Event { title: self.title.clone(), start, end: start.saturating_add(length), all_day: w.date, meeting_url: self.meeting_url.clone() })
         };
         let starts = self.rule.as_deref().filter(|_| self.recurrence_id.is_none()).and_then(|r| self.repeats(r, from - length, to));
         match starts {
@@ -353,7 +403,7 @@ mod tests {
     #[test]
     fn a_meeting_comes_out_in_local_time() {
         let e = all(&cal("BEGIN:VEVENT\r\nUID:a\r\nSUMMARY:Stand-up\r\nDTSTART:20261210T093000Z\r\nDTEND:20261210T100000Z\r\nEND:VEVENT\r\n"));
-        assert_eq!(e, vec![Event { title: "Stand-up".into(), start: day(2026, 12, 10) + 9 * 60 + 30, end: day(2026, 12, 10) + 10 * 60, all_day: false }]);
+        assert_eq!(e, vec![Event { title: "Stand-up".into(), start: day(2026, 12, 10) + 9 * 60 + 30, end: day(2026, 12, 10) + 10 * 60, all_day: false, meeting_url: None }]);
         // In India it is five and a half hours later.
         let ist = |t: DateTime<Utc>| t.naive_utc() + chrono::Duration::minutes(330);
         let e = read(&cal("BEGIN:VEVENT\r\nUID:a\r\nSUMMARY:x\r\nDTSTART:20261210T093000Z\r\nEND:VEVENT\r\n"), 0, day(2030, 1, 1), &ist).unwrap();
@@ -383,7 +433,7 @@ mod tests {
     #[test]
     fn an_all_day_event_takes_its_day() {
         let e = all(&cal("BEGIN:VEVENT\r\nUID:a\r\nSUMMARY:Holiday\r\nDTSTART;VALUE=DATE:20261225\r\nEND:VEVENT\r\n"));
-        assert_eq!(e, vec![Event { title: "Holiday".into(), start: day(2026, 12, 25), end: day(2026, 12, 26), all_day: true }]);
+        assert_eq!(e, vec![Event { title: "Holiday".into(), start: day(2026, 12, 25), end: day(2026, 12, 26), all_day: true, meeting_url: None }]);
         let two = all(&cal("BEGIN:VEVENT\r\nUID:a\r\nSUMMARY:Trip\r\nDTSTART;VALUE=DATE:20261224\r\nDTEND;VALUE=DATE:20261226\r\nEND:VEVENT\r\n"));
         assert_eq!((two[0].start, two[0].end), (day(2026, 12, 24), day(2026, 12, 26)));
     }
@@ -498,5 +548,22 @@ mod tests {
     fn a_broken_rule_still_shows_the_event_once() {
         let e = all(&cal("BEGIN:VEVENT\r\nUID:a\r\nSUMMARY:x\r\nDTSTART:20261210T090000Z\r\nRRULE:FREQ=SOMETIMES\r\nEND:VEVENT\r\n"));
         assert_eq!(e.len(), 1);
+    }
+
+    #[test]
+    fn meeting_url_validates_exact_hosts_and_join_window() {
+        assert!(is_valid_meeting_url("https://meet.google.com/abc-defg-hij"));
+        assert!(is_valid_meeting_url("https://teams.microsoft.com/l/meetup-join/123"));
+        assert!(is_valid_meeting_url("https://us02web.zoom.us/j/123456"));
+        assert!(!is_valid_meeting_url("http://meet.google.com/abc"));
+        assert!(!is_valid_meeting_url("https://evil-zoom.us/j/123"));
+        assert!(!is_valid_meeting_url("https://zoom.us.evil.com/j/123"));
+        assert!(!is_valid_meeting_url("https://user@meet.google.com/abc"));
+        let e = all(&cal("BEGIN:VEVENT\r\nUID:m\r\nSUMMARY:Sync\r\nDTSTART:20261210T100000Z\r\nDTEND:20261210T103000Z\r\nLOCATION:https://meet.google.com/xyz-123\r\nEND:VEVENT\r\n"));
+        assert_eq!(e[0].meeting_url.as_deref(), Some("https://meet.google.com/xyz-123"));
+        assert!(meeting_joinable(&e[0], e[0].start - 11).is_none());
+        assert!(meeting_joinable(&e[0], e[0].start - 10).is_some());
+        assert!(meeting_joinable(&e[0], e[0].end).is_some());
+        assert!(meeting_joinable(&e[0], e[0].end + 1).is_none());
     }
 }

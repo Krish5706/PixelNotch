@@ -627,7 +627,7 @@ impl Panel for MusicPanel {
                 let tx = ctx.tx.clone();
                 crate::search::shell::refresh_apps(move || tx.send(AppEvent::AppsScanned));
             }
-            self.places = empty::places(ctx.dev, &ctx.cfg.music.player, ctx.cfg.taskbar.pinned.as_deref().unwrap_or_default(), ctx.cfg.music.icons_only, ctx.cfg.music.show_installed);
+            self.places = empty::places_for(&ctx.cfg.music, ctx.dev, ctx.cfg.taskbar.pinned.as_deref().unwrap_or_default());
         }
     }
 
@@ -751,7 +751,7 @@ impl Panel for MusicPanel {
                 let before = std::mem::replace(&mut self.snap, snap.clone());
                 if let (Some(s), None) = (before, snap) {
                     self.last = Some(empty::Last { title: s.title, artist: s.artist, art: self.art.clone() });
-                    self.places = empty::places(ctx.dev, &ctx.cfg.music.player, ctx.cfg.taskbar.pinned.as_deref().unwrap_or_default(), ctx.cfg.music.icons_only, ctx.cfg.music.show_installed);
+                    self.places = empty::places_for(&ctx.cfg.music, ctx.dev, ctx.cfg.taskbar.pinned.as_deref().unwrap_or_default());
                 }
                 self.update_art(ctx);
                 self.maybe_fetch_lyrics(ctx);
@@ -770,7 +770,7 @@ impl Panel for MusicPanel {
             }
             AppEvent::AppsScanned => {
                 if self.snap.is_none() {
-                    self.places = empty::places(ctx.dev, &ctx.cfg.music.player, ctx.cfg.taskbar.pinned.as_deref().unwrap_or_default(), ctx.cfg.music.icons_only, ctx.cfg.music.show_installed);
+                    self.places = empty::places_for(&ctx.cfg.music, ctx.dev, ctx.cfg.taskbar.pinned.as_deref().unwrap_or_default());
                     return true;
                 }
                 false
@@ -782,7 +782,7 @@ impl Panel for MusicPanel {
                         let tx = ctx.tx.clone();
                         crate::search::shell::refresh_apps(move || tx.send(AppEvent::AppsScanned));
                     }
-                    self.places = empty::places(ctx.dev, &ctx.cfg.music.player, ctx.cfg.taskbar.pinned.as_deref().unwrap_or_default(), ctx.cfg.music.icons_only, ctx.cfg.music.show_installed);
+                    self.places = empty::places_for(&ctx.cfg.music, ctx.dev, ctx.cfg.taskbar.pinned.as_deref().unwrap_or_default());
                     return true;
                 }
                 self.snap.is_some()

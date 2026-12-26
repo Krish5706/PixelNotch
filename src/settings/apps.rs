@@ -25,6 +25,12 @@ pub enum AppsHit {
     Paste,
     /// The player to follow; "" = the one playing.
     Player(String),
+    /// Hide or show a music app in the empty-state pills.
+    MusicHide(String, bool),
+    /// Remove a user-added music app.
+    MusicRemove(usize),
+    /// Paste a music app path or URL.
+    MusicPaste,
 }
 
 /// From the row's top to the first chip; chips' least width, height and gap.
@@ -233,6 +239,34 @@ pub fn draw_player(p: &mut Painter, ptr: &Pointer, r: RectF, cfg: &Config, hits:
     if list.is_empty() {
         note(p, r, top + CHIP_H + GAP, tr("Apps show up here once they play something."));
     }
+}
+
+const DEFAULT_MUSIC_NAMES: [&str; 3] = ["Spotify", "YouTube Music", "YouTube"];
+
+pub fn music_apps_height(cfg: &Config, w: f32) -> f32 {
+    let n = DEFAULT_MUSIC_NAMES.len() + cfg.music.apps.len();
+    TOP + grid_h(n, w) + GAP + BUTTON_H + BOTTOM
+}
+
+pub fn draw_music_apps(p: &mut Painter, ptr: &Pointer, r: RectF, cfg: &Config, hits: &mut Vec<(RectF, AppsHit)>) {
+    let top = r.y + TOP;
+    for (i, name) in DEFAULT_MUSIC_NAMES.iter().enumerate() {
+        let chip = chip_at(r, top, i);
+        let shown = !cfg.music.hidden.iter().any(|h| h.eq_ignore_ascii_case(name));
+        widgets::chip(p, ptr, chip, name, None, shown);
+        hits.push((chip, AppsHit::MusicHide((*name).into(), !shown)));
+    }
+    for (j, app) in cfg.music.apps.iter().enumerate() {
+        let chip = chip_at(r, top, DEFAULT_MUSIC_NAMES.len() + j);
+        let kind = if ai::is_site(&app.target) { tr("Website") } else { tr("App") };
+        widgets::own_chip(p, ptr, chip, &app.name, Some(kind));
+        let x = RectF { x: chip.x + chip.w - 30.0, w: 26.0, ..chip };
+        widgets::cross(p, ptr, x, 9.0);
+        hits.push((x, AppsHit::MusicRemove(j)));
+    }
+    let y = top + grid_h(DEFAULT_MUSIC_NAMES.len() + cfg.music.apps.len(), r.w) + GAP;
+    let b = widgets::button(p, ptr, r.x + INSET, y, tr("Paste link"));
+    hits.push((b, AppsHit::MusicPaste));
 }
 
 #[cfg(test)]

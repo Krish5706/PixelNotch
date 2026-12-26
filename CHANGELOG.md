@@ -15,7 +15,9 @@
 ### Tasks &amp; Habits
 - **Task Manager (`Task` tab, ON by default):** `Planned`, `In Progress`, `Completed`, `Skipped` statuses; Priority (`Low`–`Urgent`); Categories; Overdue alerts; visual **Calendar Date Picker** and **Hour/Minute/AM-PM Time Stepper**; full **Checklist CRUD**; and Task Alarms.
 - **Habit / Routine Tracker (`Habits` tab, ON by default):** `Build` / `Quit` / `Measure` types; `Daily` / `Weekly` / `Monthly` / `Days` / `Every N days` schedules; 7-day strip; Rollover hour (`0–6`); Vacation/Pause mode; Streak badges; Checklist CRUD; and Habit Alarms.
-- **Alarm Controls &amp; Sounds:** Edit, Start/Pause, and Cancel icons on alarms, plus built-in Windows system sound selection (`Default`, `Chime`, `Alert`, `Gentle`, `Silent`) with instant preview.
+- **Alarm Controls, Snooze &amp; Scheduling:** Edit, Start/Pause, and Cancel icons on alarms, built-in Windows system sound selection (`Default`, `Chime`, `Alert`, `Gentle`, `Silent`), seconds-accurate one-shot scheduling respecting due dates, habit schedules, rollover hour, Done/Skipped, and persistent **Done / 10 min / Tomorrow** popup actions without breaking streaks.
+- **Floating Dock Style:** Optional macOS-style **Floating** dock in **Settings → Taskbar** (`Classic` by default) with 12 px edge gap, 36–64 px icons (48 px default), up to 2.0× magnification (1.8× default), and hover name bubbles.
+- **Productivity Utilities (all OFF by default in Settings):** **Join meeting** button on validated Meet/Teams/Zoom calendar events, **Keep awake** (`30 min`, `1 h`, `Until off`, always released on exit), **Color picker** (`#RRGGBB` across mixed-DPI monitors), **Local OCR** (`Windows.Media.Ocr`, deletes capture afterwards), and **Weekly review** from stored local data. *(Screen recording omitted to preserve the `< 3.00 MB` x64 release binary budget.)*
 
 ### Timer, Screenshots, Music, AI &amp; Input
 - **Timer CRUD:** Custom duration input (`15m`, `1:30`, `90s`), Edit, Pause/Resume, and Cancel icons, plus Pomodoro with linked In-Progress task.

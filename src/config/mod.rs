@@ -422,6 +422,10 @@ pub struct MusicCfg {
     pub clock: bool,
     /// Show currently installed music apps (falls back to defaults if none).
     pub show_installed: bool,
+    /// Music app names/targets hidden by the user.
+    pub hidden: Vec<String>,
+    /// User-added music apps or links.
+    pub apps: Vec<AiApp>,
 }
 
 /// The AI tab (#27): which of the well-known assistants it shows, and the
@@ -452,11 +456,13 @@ pub struct AiApp {
 pub struct CalendarCfg {
     /// A note on the island shortly before a followed calendar's events.
     pub notes: bool,
+    /// Show a Join button on Meet, Teams, or Zoom events from 10m before until end.
+    pub join_meeting: bool,
 }
 
 impl Default for CalendarCfg {
     fn default() -> Self {
-        Self { notes: true }
+        Self { notes: true, join_meeting: false }
     }
 }
 
@@ -634,6 +640,14 @@ pub enum BarApps {
 /// How the dock meets its screen edge.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Deserialize, Default)]
 #[serde(rename_all = "lowercase")]
+pub enum DockStyle {
+    #[default]
+    Classic,
+    Floating,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Deserialize, Default)]
+#[serde(rename_all = "lowercase")]
 pub enum BarShape {
     /// Hangs flush from the edge with curved shoulders, like the island's notch.
     #[default]
@@ -686,6 +700,7 @@ pub struct TaskbarCfg {
     pub preview: bool,
     pub monitors: BarMonitors,
     pub shape: BarShape,
+    pub style: DockStyle,
     pub edge: BarEdge,
     /// Off: the dock stays, and maximised windows stop beside it.
     pub autohide: bool,
@@ -744,6 +759,10 @@ pub struct TaskbarCfg {
     pub gap: f32,
     /// The app icons' size in percent (100..=150).
     pub icons: f32,
+    /// Floating dock icon size in DIPs (36..=64).
+    pub icon_size: f32,
+    /// Floating dock hover magnification (1.0..=2.0).
+    pub magnification: f32,
     /// Pinned apps: paths or `shell:AppsFolder\<id>`. Absent until imported
     /// once from Windows' own pins.
     pub pinned: Option<Vec<String>>,
@@ -763,6 +782,7 @@ impl Default for TaskbarCfg {
             preview: false,
             monitors: BarMonitors::All,
             shape: BarShape::Notch,
+            style: DockStyle::Classic,
             edge: BarEdge::Auto,
             autohide: true,
             under: false,
@@ -792,6 +812,8 @@ impl Default for TaskbarCfg {
             height: 48.0,
             gap: 8.0,
             icons: 100.0,
+            icon_size: 48.0,
+            magnification: 1.8,
             pinned: None,
             windows_pins: None,
             tray_order: Vec::new(),
@@ -811,17 +833,48 @@ impl TaskbarCfg {
         if self.autohide { self.hide } else { BarHide::Off }
     }
 
+    pub fn is_floating(&self) -> bool {
+        self.style == DockStyle::Floating
+    }
+
+    pub fn effective_shape(&self) -> BarShape {
+        if self.is_floating() { BarShape::Island } else { self.shape }
+    }
+
+    pub fn floating_icon_px(&self) -> f32 {
+        self.icon_size.clamp(36.0, 64.0)
+    }
+
+    pub fn effective_growth(&self) -> f32 {
+        if self.is_floating() {
+            (self.magnification.clamp(1.0, 2.0) - 1.0).clamp(0.0, 1.0)
+        } else {
+            crate::taskbar::lens::GROWTH
+        }
+    }
+
     pub fn height_dip(&self) -> f32 {
-        self.height.clamp(32.0, 72.0)
+        if self.is_floating() {
+            (self.floating_icon_px() + 14.0).clamp(48.0, 78.0)
+        } else {
+            self.height.clamp(32.0, 72.0)
+        }
     }
 
     /// How much larger than usual the app icons are drawn (1..=1.5).
     pub fn icon_scale(&self) -> f32 {
-        self.icons.clamp(100.0, 150.0) / 100.0
+        if self.is_floating() {
+            (self.floating_icon_px() / 32.0).clamp(1.0, 2.0)
+        } else {
+            self.icons.clamp(100.0, 150.0) / 100.0
+        }
     }
 
     /// The space between the dock and its edge: none for a notch.
     pub fn gap_dip(&self) -> f32 {
+        if self.is_floating() {
+            return 12.0;
+        }
         match self.shape {
             BarShape::Notch => 0.0,
             BarShape::Island => self.gap.clamp(0.0, 24.0),
@@ -963,6 +1016,17 @@ impl Default for ScreenshotsCfg {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Deserialize, Default)]
+#[serde(default, deny_unknown_fields)]
+pub struct ToolsCfg {
+    pub keep_awake: bool,
+    pub color_picker: bool,
+    pub ocr: bool,
+    pub weekly_review: bool,
+    pub screen_record: bool,
+    pub record_audio: bool,
+}
+
 #[derive(Clone, Debug, PartialEq, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Config {
@@ -989,6 +1053,7 @@ pub struct Config {
     pub ai: AiCfg,
     pub todo: TodoCfg,
     pub habit: HabitCfg,
+    pub tools: ToolsCfg,
 }
 
 impl Default for Config {
@@ -1015,6 +1080,7 @@ impl Default for Config {
             ai: AiCfg::default(),
             todo: TodoCfg::default(),
             habit: HabitCfg::default(),
+            tools: ToolsCfg::default(),
         };
         c.add_builtin_themes();
         c

@@ -62,6 +62,14 @@ pub enum ToolAction {
     Clear,
     /// Where to get LibreOffice.
     GetLibre,
+    /// Pick a pixel color on screen.
+    ColorPicker,
+    /// Cycle Keep Awake (30 min, 1 h, Until off, Off).
+    ToggleAwake,
+    /// Capture an area and copy recognized text with local Windows OCR.
+    Ocr,
+    /// Show 7-day Weekly Review summary from stored local data.
+    WeeklyReview,
 }
 
 /// Where the converter is.
@@ -87,6 +95,11 @@ pub struct ToolsPanel {
     trouble: Option<String>,
     jobs: u64,
     popups: Vec<PopupKind>,
+    show_awake: bool,
+    show_color: bool,
+    show_ocr: bool,
+    show_review: bool,
+    awake: super::awake::AwakeMode,
 }
 
 fn faint(c: Rgba, a: u8) -> Rgba {
@@ -208,18 +221,41 @@ impl ToolsPanel {
         button(p, RectF { x: inner.x, y, w, h: BUTTON_H }, Some(GLYPH_AREA), tr("Area"), ToolAction::Area, hits);
         button(p, RectF { x: inner.x + w + 6.0, y, w, h: BUTTON_H }, Some(GLYPH_WINDOW), tr("Window"), ToolAction::Window, hits);
         button(p, RectF { x: inner.x + 2.0 * (w + 6.0), y, w, h: BUTTON_H }, Some(GLYPH_SCREEN), tr("Screen"), ToolAction::Screen, hits);
-        let row = RectF { y: y + BUTTON_H + 10.0, h: inner.y + inner.h - y - BUTTON_H - 10.0, ..inner };
+        let extra_h = if self.show_awake || self.show_color || self.show_ocr || self.show_review { BUTTON_H + 6.0 } else { 0.0 };
+        let row = RectF { y: y + BUTTON_H + 10.0, h: (inner.y + inner.h - y - BUTTON_H - 10.0 - extra_h).max(20.0), ..inner };
         if self.shots.is_empty() {
             let st = TextStyle { size: 12.0, align: Align::Center, ..st };
             p.text(tr("The last ones show here"), row, &st);
-            return;
+        } else {
+            let tw = (row.w - GAP * (SHOWN as f32 - 1.0)) / SHOWN as f32;
+            for (i, (_, bmp, size)) in self.shots.iter().enumerate() {
+                let cell = RectF { x: row.x + i as f32 * (tw + GAP), w: tw, ..row };
+                p.round_rect(cell, 8.0, faint(theme.text, TILE_ALPHA));
+                p.image(bmp, fitted(*size, cell.inset(3.0)), 5.0);
+                hits.push(HitRegion { rect: cell, action: Action::Tool(ToolAction::OpenShot(i)), drag: false });
+            }
         }
-        let tw = (row.w - GAP * (SHOWN as f32 - 1.0)) / SHOWN as f32;
-        for (i, (_, bmp, size)) in self.shots.iter().enumerate() {
-            let cell = RectF { x: row.x + i as f32 * (tw + GAP), w: tw, ..row };
-            p.round_rect(cell, 8.0, faint(theme.text, TILE_ALPHA));
-            p.image(bmp, fitted(*size, cell.inset(3.0)), 5.0);
-            hits.push(HitRegion { rect: cell, action: Action::Tool(ToolAction::OpenShot(i)), drag: false });
+        let count = usize::from(self.show_awake) + usize::from(self.show_color) + usize::from(self.show_ocr) + usize::from(self.show_review);
+        if count > 0 {
+            let ey = inner.y + inner.h - BUTTON_H;
+            let ew = (inner.w - 6.0 * (count - 1) as f32) / count as f32;
+            let mut ex = inner.x;
+            if self.show_color {
+                button(p, RectF { x: ex, y: ey, w: ew, h: BUTTON_H }, Some('\u{EF3C}'), tr("Color"), ToolAction::ColorPicker, hits);
+                ex += ew + 6.0;
+            }
+            if self.show_awake {
+                let lbl = if self.awake.is_on() { format!("{}: {}", tr("Awake"), tr(self.awake.label())) } else { tr("Keep awake").into() };
+                button(p, RectF { x: ex, y: ey, w: ew, h: BUTTON_H }, Some('\u{E706}'), &lbl, ToolAction::ToggleAwake, hits);
+                ex += ew + 6.0;
+            }
+            if self.show_ocr {
+                button(p, RectF { x: ex, y: ey, w: ew, h: BUTTON_H }, Some('\u{E8C1}'), tr("OCR"), ToolAction::Ocr, hits);
+                ex += ew + 6.0;
+            }
+            if self.show_review {
+                button(p, RectF { x: ex, y: ey, w: ew, h: BUTTON_H }, Some('\u{E9D2}'), tr("Review"), ToolAction::WeeklyReview, hits);
+            }
         }
     }
 
@@ -337,6 +373,10 @@ impl Panel for ToolsPanel {
     fn on_open(&mut self, ctx: &mut Ctx) {
         let key = ctx.cfg.screenshots.key;
         self.key = if key == Default::default() { String::new() } else { key.to_string() };
+        self.show_awake = ctx.cfg.tools.keep_awake;
+        self.show_color = ctx.cfg.tools.color_picker;
+        self.show_ocr = ctx.cfg.tools.ocr;
+        self.show_review = ctx.cfg.tools.weekly_review;
         capture::look(ctx.tx.clone());
         // An Office may have come since.
         if let Work::Ready { kind, .. } = &self.work {
@@ -398,6 +438,32 @@ impl Panel for ToolsPanel {
                 self.work = Work::Empty;
                 self.trouble = None;
             }
+            ToolAction::ColorPicker => super::color::pick(ctx.tx.clone()),
+            ToolAction::ToggleAwake => {
+                self.awake = self.awake.next();
+                ctx.tx.send(AppEvent::Tool(News::Awake(self.awake)));
+            }
+            ToolAction::Ocr => {
+                ctx.tx.send(AppEvent::Tool(News::OcrCapture));
+                ctx.tx.send(AppEvent::Screenshot(ShotMode::Area));
+                self.popups.push(PopupKind::Note {
+                    glyph: '\u{E8C1}',
+                    title: tr("OCR").into(),
+                    detail: tr("Select an area to copy its text").into(),
+                });
+            }
+            ToolAction::WeeklyReview => {
+                let stats = super::review::compute(
+                    &crate::config::data_dir(),
+                    crate::calendar::dates::Day::today().number(),
+                    ctx.cfg.habit.rollover_hour,
+                );
+                self.popups.push(PopupKind::Note {
+                    glyph: '\u{E9D2}',
+                    title: tr("Weekly review").into(),
+                    detail: stats.summary_line(),
+                });
+            }
         }
         true
     }
@@ -423,6 +489,7 @@ impl Panel for ToolsPanel {
             }
             News::Progress { job, part } => self.on_progress(*job, *part),
             News::Converted { job, outcome } => self.on_converted(*job, outcome),
+            News::ColorPicked(_) | News::Awake(_) | News::Ocr(_) | News::OcrCapture => false,
         }
     }
 
@@ -486,6 +553,20 @@ mod tests {
         let o = |failed: &[&str], stopped| rest_text(&Outcome { made: s(&["a"]), failed: s(failed), stopped, ..Default::default() });
         assert_eq!(o(&["D:\\x.png", "D:\\y.png"], false), "Not converted: x.png and 1 more");
         assert!(o(&[], true).starts_with("Stopped"));
+    }
+
+    #[test]
+    #[ignore = "a picture for the weekly review summary"]
+    fn picture_tools_utilities() {
+        let mut p = ToolsPanel::new();
+        p.show_color = true;
+        p.show_awake = true;
+        p.show_ocr = true;
+        p.show_review = true;
+        let mut hits = Vec::new();
+        crate::ui::painter::shot::take("tools-utilities", 660, 224, |pt| {
+            p.draw(pt, RectF { x: 0.0, y: 0.0, w: 660.0, h: 224.0 }, &mut hits)
+        });
     }
 
     #[test]

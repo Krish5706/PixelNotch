@@ -4,14 +4,14 @@
 use std::path::PathBuf;
 
 use super::{
-    ChecklistItem, Frequency, Habit, HabitType, ICONS, MOST, TimeOfDay, TimeTarget, adjust_time, apply_detail_input, duration_text, effective_day, extract_time_meta, flip_ampm, fmt_12h, fmt_hhmm, local_hhmm,
+    ChecklistItem, Frequency, Habit, HabitType, ICONS, MOST, TimeOfDay, TimeTarget, adjust_time, apply_detail_input, duration_text, effective_day, extract_time_meta, flip_ampm, fmt_12h, fmt_hhmm,
     next_end_time, next_time_slot, parse_hhmm, play_alarm_sound, weekday_initial,
 };
 use crate::todo::TaskStatus;
 use crate::calendar::remind;
 use crate::clipboard::panel::{now_unix_ms, tick_ms};
 use crate::config::{Rgba, data_dir};
-use crate::events::AppEvent;
+use crate::events::{AppEvent, EventSender};
 use crate::i18n::{tr, trf};
 use crate::kept;
 use crate::layout::RectF;
@@ -118,7 +118,7 @@ pub struct HabitPanel {
     scroll: f32,
     list: RectF,
     over_list: bool,
-    last_alarm_min: i64,
+    tx: Option<EventSender>,
 }
 
 fn faint(c: Rgba, a: u8) -> Rgba {
@@ -143,6 +143,8 @@ impl HabitPanel {
         let Some(file) = &self.file else { return };
         if let Err(e) = kept::save(file, &self.items) {
             log::debug(&format!("keeping habits failed: {e}"));
+        } else if let Some(tx) = &self.tx {
+            tx.send(AppEvent::AlarmsChanged);
         }
     }
 
@@ -706,6 +708,7 @@ impl Panel for HabitPanel {
 
     fn on_open(&mut self, ctx: &mut Ctx) {
         self.rollover_hour = ctx.cfg.habit.rollover_hour;
+        self.tx = Some(ctx.tx.clone());
         if self.file.is_none() {
             self.load(data_dir().join("habits.json"));
         }
@@ -719,18 +722,10 @@ impl Panel for HabitPanel {
         self.items.clear();
         self.items.shrink_to_fit();
         self.file = None;
+        self.tx = None;
     }
 
     fn draw(&mut self, p: &mut Painter, area: RectF, hits: &mut Vec<HitRegion>) {
-        let now = remind::now();
-        if self.last_alarm_min != now {
-            let hhmm = local_hhmm(now);
-            let due = self.items.iter().find(|h| !h.paused && !h.alarm_paused && h.reminder.as_deref() == Some(hhmm.as_str())).map(|h| h.alarm_sound);
-            self.last_alarm_min = now;
-            if let Some(sound) = due {
-                play_alarm_sound(sound);
-            }
-        }
         if let Some(idx) = self.selected {
             self.draw_detail(p, area, idx, hits);
         } else {

@@ -1,15 +1,9 @@
-#
-# Don't translate PixelPerch, Windows, or names of other products.
-# Keep every {} : a number or a name goes there. You may move it within the sentence,
-# Lines starting with # are comments. Text with no line here shows in English.
-# One entry per line: the English text, exactly as in keys.txt, then ONE TAB, then the translation.
-# PixelPerch translations: 한국어 (Korean) (ko)
-# or write {0}, {1}... to put the values in another order.
 + Checklist step	+ 체크리스트 단계
 +{} background	+{} 백그라운드
 +{} more	+{}개 더
 0 min	0분
 1 event	일정 1개
+10 min	10분
 30-Day	30일
 7 days	7일
 7-Day	7일
@@ -30,6 +24,7 @@ Add a time, like 6pm or tomorrow	시간을 추가하세요(예: 6pm, tomorrow)
 Add alarm	알람 추가
 Add break time	휴식 시간 추가
 Add end time	종료 시간 추가
+Add or remove music apps shown when nothing plays	Add or remove music apps shown when nothing plays
 Add start time	시작 시간 추가
 Add your own	직접 추가
 Afternoon	오후
@@ -60,6 +55,7 @@ Auto	자동
 Auto (Theme)	자동 (테마)
 Auto-hide	자동 숨기기
 Automatic	자동
+Awake	Awake
 Background	배경
 Backup	백업
 Basics	기본
@@ -95,6 +91,8 @@ Checking the link…	링크 확인 중…
 Checklist	체크리스트
 Choose files	파일 선택
 City	도시
+Classic	클래식
+Classic taskbar or centred floating macOS-style dock	Classic taskbar or centred floating macOS-style dock
 Clear	지우기
 Clear all	모두 지우기
 Clear all?	모두 지울까요?
@@ -122,7 +120,10 @@ Closed height	닫힘 상태 높이
 Closed width	닫힘 상태 너비
 Closing…	닫는 중…
 Cloudy	흐림
+Color	Color
+Color copied	색상 복사됨
 Color filters	색 필터
+Color picker	색상 선택기
 Colors	색
 Colours of the island	아일랜드 색상
 Completed	완료됨
@@ -168,6 +169,7 @@ Disconnect	연결 끊기
 Disconnected	연결 끊김
 Disk Management	디스크 관리
 Display	디스플레이
+Done	Done
 Down and up beside the icon, every second	아이콘 옆에 다운로드와 업로드를 매초 표시
 Drag all	모두 끌기
 Drag over an area, or click a window  ·  Enter takes everything  ·  Esc	영역을 드래그하거나 창을 클릭  ·  Enter: 전체 화면  ·  Esc
@@ -203,6 +205,7 @@ Find “Calendar Subscription URL” (or a project's “Project calendar feed”
 Fit	맞춤
 Fitted to its apps, or along the whole edge like Windows' taskbar	앱에 맞추거나 Windows 작업 표시줄처럼 가장자리 전체로
 Floating	띄우기
+Floating icon size	Floating icon size
 Floating shape only	띄우기 모양에만 적용
 Focus session length	집중 세션 길이
 Fog	안개
@@ -295,6 +298,9 @@ Items to keep	보관할 항목 수
 Its level; a click opens the volume, the wheel over it turns it	음량을 표시합니다. 클릭하면 음량이 열리고, 위에서 휠을 돌리면 바뀝니다
 Its settings and history are gone too.	설정과 기록도 삭제되었습니다.
 Its settings are kept for the next time.	설정은 다음에 사용할 수 있도록 보관됩니다.
+Join	참여
+Join meeting button	회의 참여 버튼
+Keep awake	화면 켜짐 유지
 Keep on the shelf	선반에 보관
 Keep password copies	복사한 암호 보관
 Keep pill	캡슐 유지
@@ -330,6 +336,7 @@ Low	낮음
 Lower shows more of what is behind the island and the dock	낮출수록 아일랜드와 독 뒤가 더 잘 보입니다
 Lyrics and colours while something plays	재생 중 가사와 색상
 Lyrics on closed island	닫힌 아일랜드에 가사 표시
+Magnification	Magnification
 Magnifier	돋보기
 Main screen	기본 화면
 Make it…	변환 형식…
@@ -363,6 +370,7 @@ Mouse	마우스
 Move	이동
 Multitasking	멀티태스킹
 Music	음악
+Music apps	Music apps
 Muted	음소거됨
 Muted apps	음소거된 앱
 NET	네트워크
@@ -433,6 +441,9 @@ Notifications in the island	아일랜드 알림
 Notifications need your permission	알림을 표시하려면 권한이 필요합니다
 Notifications: not set up yet: see the Notifications tab	알림: 아직 설정되지 않음: 알림 탭을 확인하세요
 Notifications: set up	알림: 설정됨
+OCR	OCR
+OCR copied	OCR copied
+OCR unavailable	OCR unavailable
 Ocean	바다
 Of the words in the island, the dock and Settings	아일랜드, 독, 설정에 표시되는 언어
 Off	끔
@@ -486,6 +497,7 @@ Paused · {}d	일시정지 · {}일
 Permission wasn't given	권한이 부여되지 않았습니다
 Photos	사진
 Pick an area or a window, from any app	어느 앱에서나 영역이나 창을 선택
+Pick any pixel on screen to copy #RRGGBB	Pick any pixel on screen to copy #RRGGBB
 Pin to taskbar	작업 표시줄에 고정
 Pinned	고정됨
 Pinned items are always kept	고정된 항목은 항상 보관됩니다
@@ -513,6 +525,7 @@ Popups	팝업
 Power and battery	전원 및 배터리
 Power plans	전원 관리 옵션
 Press Enter to save	Enter를 눌러 저장
+Prevent sleep for 30 min, 1 hour or until turned off	Prevent sleep for 30 min, 1 hour or until turned off
 Preview files with Space	Space로 파일 미리 보기
 Printers and scanners	프린터 및 스캐너
 Priority	우선순위
@@ -542,6 +555,7 @@ Rest the pointer on the island at the top of the screen to open it. It starts wi
 Restart	다시 시작
 Restore	복원
 Restore and restart	복원하고 다시 시작
+Review	Review
 Right	오른쪽
 Rose	로즈
 Same as Windows	Windows와 동일
@@ -566,6 +580,8 @@ Search on the dock	독에 검색 표시
 Search the web for “{}”	웹에서 “{}” 검색
 Second screen only	두 번째 화면만
 Secured	보안
+Select an area to copy its text	Select an area to copy its text
+Select an area to copy its text locally with Windows OCR	Select an area to copy its text locally with Windows OCR
 Set up	설정
 Setting up	설정 중
 Settings	설정
@@ -574,8 +590,10 @@ Settings error	설정 오류
 Settings, notes, tasks and reminders in one file	설정, 메모, 작업, 미리 알림을 파일 하나에
 Shape	모양
 Short break length	짧은 휴식 길이
+Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
 Show Windows taskbar	Windows 작업 표시줄 표시
 Show Windows' taskbar	Windows 작업 표시줄 표시
+Show a Join button on Meet, Teams or Zoom events	Show a Join button on Meet, Teams or Zoom events
 Show desktop	바탕 화면 보기
 Show hidden icons	숨겨진 아이콘 표시
 Show installed AI apps	설치된 AI 앱 표시
@@ -599,6 +617,7 @@ Sign-in options	로그인 옵션
 Size	크기
 Skip	건너뛰기
 Skipped	건너뜀
+Snoozed	다시 알림
 Snow	눈
 Solid when closed	닫혔을 때 불투명
 Some files are still in use: {}	일부 파일이 아직 사용 중입니다: {}
@@ -627,6 +646,7 @@ Sticky keys	고정 키
 Sticky keys aren't available	고정 키를 사용할 수 없습니다
 Stopped; the rest wasn't converted	중지됨. 나머지는 변환되지 않았습니다
 Storage	저장소
+Style	Style
 Sunset	노을
 Support PixelNotch	PixelNotch 후원
 Synced lyrics	동기화된 가사
@@ -757,6 +777,7 @@ Weather	날씨
 Website	웹사이트
 Weekday	요일
 Weekly	매주
+Weekly review	주간 요약
 What drops down from the island	아일랜드에서 내려오는 항목
 What the closed island shows	닫힌 아일랜드에 표시할 내용
 What you copy, kept for later	복사한 항목을 나중을 위해 보관

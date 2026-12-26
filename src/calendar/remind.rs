@@ -44,6 +44,12 @@ pub fn now() -> i64 {
     Day::today().number() * DAY_MIN + i64::from(t.wHour) * 60 + i64::from(t.wMinute)
 }
 
+/// Current local second (`0..=59`).
+pub fn now_seconds() -> u32 {
+    let t = unsafe { GetLocalTime() };
+    u32::from(t.wSecond).min(59)
+}
+
 /// Counts changes: a wait begun before the last one is over.
 static WAIT: AtomicU64 = AtomicU64::new(0);
 

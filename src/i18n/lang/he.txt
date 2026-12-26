@@ -1,16 +1,9 @@
-#
-# Don't translate PixelPerch, Windows, or names of other products.
-# Keep every {} : a number or a name goes there. You may move it within the sentence,
-# Lines starting with # are comments. Text with no line here shows in English.
-# One entry per line: the English text, exactly as in keys.txt, then ONE TAB, then the translation.
-# PixelPerch translations: עברית (Hebrew) (he)
-# Terms follow Windows 11 in Hebrew. The island is "האי", the dock is "תחנת העגינה".
-# or write {0}, {1}... to put the values in another order.
 + Checklist step	+ שלב ברשימה
 +{} background	+{} ברקע
 +{} more	+{} נוספים
 0 min	0 דק'
 1 event	אירוע אחד
+10 min	10 דק׳
 30-Day	30 יום
 7 days	7 ימים
 7-Day	7 ימים
@@ -31,6 +24,7 @@ Add a time, like 6pm or tomorrow	הוסף שעה, כמו 6pm או tomorrow
 Add alarm	הוסף התראה
 Add break time	הוסף זמן הפסקה
 Add end time	הוסף שעת סיום
+Add or remove music apps shown when nothing plays	Add or remove music apps shown when nothing plays
 Add start time	הוסף שעת התחלה
 Add your own	הוסף משלך
 Afternoon	אחר הצהריים
@@ -61,6 +55,7 @@ Auto	אוטומטי
 Auto (Theme)	אוטומטי (ערכת נושא)
 Auto-hide	הסתרה אוטומטית
 Automatic	אוטומטי
+Awake	Awake
 Background	רקע
 Backup	גיבוי
 Basics	בסיס
@@ -96,6 +91,8 @@ Checking the link…	בודק את הקישור…
 Checklist	רשימת משימות
 Choose files	בחר קבצים
 City	עיר
+Classic	קלאסי
+Classic taskbar or centred floating macOS-style dock	Classic taskbar or centred floating macOS-style dock
 Clear	נקה
 Clear all	נקה הכול
 Clear all?	לנקות הכול?
@@ -123,7 +120,10 @@ Closed height	גובה במצב סגור
 Closed width	רוחב במצב סגור
 Closing…	סוגר…
 Cloudy	מעונן
+Color	Color
+Color copied	הצבע הועתק
 Color filters	מסנני צבע
+Color picker	בוחר צבעים
 Colors	צבעים
 Colours of the island	צבעי האי
 Completed	הושלם
@@ -169,6 +169,7 @@ Disconnect	התנתק
 Disconnected	מנותק
 Disk Management	ניהול דיסקים
 Display	תצוגה
+Done	Done
 Down and up beside the icon, every second	הורדה והעלאה ליד הסמל, בכל שנייה
 Drag all	גרור הכול
 Drag over an area, or click a window  ·  Enter takes everything  ·  Esc	גרור על אזור או לחץ על חלון  ·  Enter מצלם הכול  ·  Esc
@@ -204,6 +205,7 @@ Find “Calendar Subscription URL” (or a project's “Project calendar feed”
 Fit	מותאם
 Fitted to its apps, or along the whole edge like Windows' taskbar	לפי היישומים, או לאורך כל הקצה כמו ב-Windows
 Floating	צף
+Floating icon size	Floating icon size
 Floating shape only	בצורה צפה בלבד
 Focus session length	אורך סבב מיקוד
 Fog	ערפל
@@ -296,6 +298,9 @@ Items to keep	פריטים לשמירה
 Its level; a click opens the volume, the wheel over it turns it	העוצמה; לחיצה פותחת את עוצמת הקול, גלגלת העכבר מעליו משנה אותה
 Its settings and history are gone too.	גם ההגדרות וההיסטוריה שלו נמחקו.
 Its settings are kept for the next time.	ההגדרות שלו נשמרות לפעם הבאה.
+Join	הצטרף
+Join meeting button	כפתור הצטרפות לפגישה
+Keep awake	השאר ער
 Keep on the shelf	שמור על המדף
 Keep password copies	שמור העתקות של סיסמאות
 Keep pill	השאר גלולה
@@ -331,6 +336,7 @@ Low	נמוכה
 Lower shows more of what is behind the island and the dock	ערך נמוך יותר מראה יותר ממה שמאחורי האי ותחנת העגינה
 Lyrics and colours while something plays	מילים וצבעים בזמן שמשהו מתנגן
 Lyrics on closed island	מילים באי הסגורה
+Magnification	Magnification
 Magnifier	זכוכית מגדלת
 Main screen	המסך הראשי
 Make it…	המר ל…
@@ -364,6 +370,7 @@ Mouse	עכבר
 Move	העבר
 Multitasking	ריבוי משימות
 Music	מוזיקה
+Music apps	Music apps
 Muted	מושתק
 Muted apps	יישומים מושתקים
 NET	רשת
@@ -434,6 +441,9 @@ Notifications in the island	הודעות באי
 Notifications need your permission	ההודעות זקוקות להרשאתך
 Notifications: not set up yet: see the Notifications tab	הודעות: עדיין לא הוגדרו: ראה את כרטיסיית ההודעות
 Notifications: set up	הודעות: הוגדרו
+OCR	OCR
+OCR copied	OCR copied
+OCR unavailable	OCR unavailable
 Ocean	אוקיינוס
 Of the words in the island, the dock and Settings	של המילים באי, בתחנת העגינה ובהגדרות
 Off	כבוי
@@ -487,6 +497,7 @@ Paused · {}d	מושהה · {}י׳
 Permission wasn't given	ההרשאה לא ניתנה
 Photos	תמונות
 Pick an area or a window, from any app	בחר אזור או חלון, מכל יישום
+Pick any pixel on screen to copy #RRGGBB	Pick any pixel on screen to copy #RRGGBB
 Pin to taskbar	הצמד לשורת המשימות
 Pinned	מוצמד
 Pinned items are always kept	פריטים מוצמדים נשמרים תמיד
@@ -514,6 +525,7 @@ Popups	חלונות קופצים
 Power and battery	צריכת חשמל וסוללה
 Power plans	תוכניות צריכת חשמל
 Press Enter to save	הקש Enter כדי לשמור
+Prevent sleep for 30 min, 1 hour or until turned off	Prevent sleep for 30 min, 1 hour or until turned off
 Preview files with Space	תצוגה מקדימה של קבצים עם רווח
 Printers and scanners	מדפסות וסורקים
 Priority	עדיפות
@@ -543,6 +555,7 @@ Rest the pointer on the island at the top of the screen to open it. It starts wi
 Restart	הפעל מחדש
 Restore	שחזור
 Restore and restart	שחזור והפעלה מחדש
+Review	Review
 Right	ימין
 Rose	ורד
 Same as Windows	כמו ב-Windows
@@ -567,6 +580,8 @@ Search on the dock	חיפוש בתחנת העגינה
 Search the web for “{}”	חפש באינטרנט את "{}"
 Second screen only	מסך שני בלבד
 Secured	מאובטח
+Select an area to copy its text	Select an area to copy its text
+Select an area to copy its text locally with Windows OCR	Select an area to copy its text locally with Windows OCR
 Set up	הגדר
 Setting up	מגדיר
 Settings	הגדרות
@@ -575,8 +590,10 @@ Settings error	שגיאה בהגדרות
 Settings, notes, tasks and reminders in one file	הגדרות, פתקים, משימות ותזכורות בקובץ אחד
 Shape	צורה
 Short break length	אורך הפסקה קצרה
+Show 7-day summary of tasks, habits and focus time	Show 7-day summary of tasks, habits and focus time
 Show Windows taskbar	הצג את שורת המשימות של Windows
 Show Windows' taskbar	הצג את שורת המשימות של Windows
+Show a Join button on Meet, Teams or Zoom events	Show a Join button on Meet, Teams or Zoom events
 Show desktop	הצג את שולחן העבודה
 Show hidden icons	הצג סמלים מוסתרים
 Show installed AI apps	הצג יישומי AI מותקנים
@@ -600,6 +617,7 @@ Sign-in options	אפשרויות כניסה
 Size	גודל
 Skip	דלג
 Skipped	דולג
+Snoozed	נודניק
 Snow	שלג
 Solid when closed	אטום במצב סגור
 Some files are still in use: {}	חלק מהקבצים עדיין בשימוש: {}
@@ -628,6 +646,7 @@ Sticky keys	מקשים דביקים
 Sticky keys aren't available	מקשים דביקים אינם זמינים
 Stopped; the rest wasn't converted	נעצר; השאר לא הומר
 Storage	אחסון
+Style	Style
 Sunset	שקיעה
 Support PixelNotch	תמוך ב-PixelNotch
 Synced lyrics	מילים מסונכרנות
@@ -758,6 +777,7 @@ Weather	מזג אוויר
 Website	אתר אינטרנט
 Weekday	יום בשבוע
 Weekly	שבועי
+Weekly review	סיכום שבועי
 What drops down from the island	מה יורד מהאי
 What the closed island shows	מה האי הסגור מציג
 What you copy, kept for later	מה שאתה מעתיק, שמור לאחר כך

@@ -120,6 +120,8 @@ pub enum AppEvent {
     TrayChanged,
     /// Installed apps in `shell:AppsFolder` finished scanning.
     AppsScanned,
+    /// Task or Habit alarms were edited; re-arm the one-shot alarm timer.
+    AlarmsChanged,
 }
 
 /// Cloneable, thread-safe handle for sending events to the UI thread.

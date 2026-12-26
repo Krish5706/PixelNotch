@@ -52,6 +52,8 @@ pub enum Control {
     AiAdd,
     /// The music player the island follows.
     Player,
+    /// Add or remove music apps shown when nothing plays.
+    MusicApps,
     /// The languages as chips (`general.language`).
     Language,
 }
@@ -92,6 +94,7 @@ impl Control {
                 | Control::AiAssistants
                 | Control::AiAdd
                 | Control::Player
+                | Control::MusicApps
         )
     }
 }
@@ -298,6 +301,21 @@ pub fn pages() -> Vec<Page> {
                 ),
                 row(k!("Solid when closed"), k!("Windows behind don't show through; music colours still do"), toggle("island", "solid", |c| c.island.solid)),
                 row(
+                    k!("Style"),
+                    k!("Classic taskbar or centred floating macOS-style dock"),
+                    Control::Choice {
+                        table: "taskbar",
+                        key: "style",
+                        options: &[("classic", k!("Classic")), ("floating", k!("Floating"))],
+                        get: |c| match c.taskbar.style {
+                            crate::config::DockStyle::Classic => "classic",
+                            crate::config::DockStyle::Floating => "floating",
+                        },
+                    },
+                ).apart(),
+                row(k!("Floating icon size"), "", slider("taskbar", "icon_size", 36.0, 64.0, 2.0, "", |c| c.taskbar.icon_size)),
+                row(k!("Magnification"), "", slider("taskbar", "magnification", 1.0, 2.0, 0.1, "x", |c| c.taskbar.magnification)),
+                row(
                     k!("Shape"),
                     k!("Hanging joins the top edge like a laptop notch"),
                     Control::Choice {
@@ -378,6 +396,21 @@ pub fn pages() -> Vec<Page> {
                     k!("Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar."),
                     toggle("taskbar", "enabled", |c| c.taskbar.enabled),
                 ),
+                row(
+                    k!("Style"),
+                    k!("Classic taskbar or centred floating macOS-style dock"),
+                    Control::Choice {
+                        table: "taskbar",
+                        key: "style",
+                        options: &[("classic", k!("Classic")), ("floating", k!("Floating"))],
+                        get: |c| match c.taskbar.style {
+                            crate::config::DockStyle::Classic => "classic",
+                            crate::config::DockStyle::Floating => "floating",
+                        },
+                    },
+                ).apart(),
+                row(k!("Floating icon size"), "", slider("taskbar", "icon_size", 36.0, 64.0, 2.0, "", |c| c.taskbar.icon_size)),
+                row(k!("Magnification"), "", slider("taskbar", "magnification", 1.0, 2.0, 0.1, "x", |c| c.taskbar.magnification)),
                 row(
                     k!("Shape"),
                     k!("Hang from the edge like the notch, or float above it"),
@@ -590,6 +623,10 @@ pub fn pages() -> Vec<Page> {
                         },
                     ),
                     row(k!("Copy screenshots"), k!("Ready to paste; each one is saved in your Screenshots folder too"), toggle("screenshots", "copy", |c| c.screenshots.copy)),
+                    row(k!("Keep awake"), k!("Prevent sleep for 30 min, 1 hour or until turned off"), toggle("tools", "keep_awake", |c| c.tools.keep_awake)),
+                    row(k!("Color picker"), k!("Pick any pixel on screen to copy #RRGGBB"), toggle("tools", "color_picker", |c| c.tools.color_picker)),
+                    row(k!("OCR"), k!("Select an area to copy its text locally with Windows OCR"), toggle("tools", "ocr", |c| c.tools.ocr)),
+                    row(k!("Weekly review"), k!("Show 7-day summary of tasks, habits and focus time"), toggle("tools", "weekly_review", |c| c.tools.weekly_review)),
                     row(k!("Preview files with Space"), k!("In Explorer and on the desktop; arrow keys go on, Space or Esc closes"), toggle("preview", "enabled", |c| c.preview.enabled)).apart(),
                     row(k!("New wallpaper every day"), k!("From the section you switch \"Daily\" on for in the Wallpapers tab"), toggle("wallpapers", "daily", |c| c.wallpapers.daily)),
                     row(
@@ -647,6 +684,7 @@ pub fn pages() -> Vec<Page> {
                 row(k!("Clock while music plays"), k!("On the closed island, between the cover and the bars"), toggle("music", "clock", |c| c.music.clock)),
                 row(k!("Only icons on the buttons"), k!("Under the record: the apps' icons, without their names"), toggle("music", "icons_only", |c| c.music.icons_only)),
                 row(k!("Show installed music apps"), k!("Show installed apps on this PC, or default players if none"), toggle("music", "show_installed", |c| c.music.show_installed)),
+                row(k!("Music apps"), k!("Add or remove music apps shown when nothing plays"), Control::MusicApps),
                 row(k!("Player to follow"), k!("When several apps have music, the island shows this one"), Control::Player),
             ],
         },
@@ -658,6 +696,7 @@ pub fn pages() -> Vec<Page> {
             rows: vec![
                 row(k!("Your calendars"), k!("Google Calendar, Outlook or Todoist, by their secret link"), Control::Calendars),
                 row(k!("A note before events"), k!("On the island, 10 minutes before each one starts"), toggle("calendar", "notes", |c| c.calendar.notes)),
+                row(k!("Join meeting button"), k!("Show a Join button on Meet, Teams or Zoom events"), toggle("calendar", "join_meeting", |c| c.calendar.join_meeting)),
             ],
         },
         Page {
@@ -794,7 +833,7 @@ mod tests {
             .collect();
         assert_eq!(
             keys,
-            ["enabled", "shape", "width", "edge", "vertical_align", "autohide", "hide", "under", "monitors", "apps", "tray", "badges", "start_logo", "start", "search", "mic", "network", "net_speed", "sound", "language", "ime", "battery", "quick", "clock", "wheel_volume", "desktop", "desktop_line", "zoom", "speed", "height", "icons", "gap"]
+            ["enabled", "style", "icon_size", "magnification", "shape", "width", "edge", "vertical_align", "autohide", "hide", "under", "monitors", "apps", "tray", "badges", "start_logo", "start", "search", "mic", "network", "net_speed", "sound", "language", "ime", "battery", "quick", "clock", "wheel_volume", "desktop", "desktop_line", "zoom", "speed", "height", "icons", "gap"]
         );
     }
 

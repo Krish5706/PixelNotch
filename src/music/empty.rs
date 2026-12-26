@@ -54,11 +54,6 @@ fn looks_like_music_app(name: &str) -> bool {
     MUSIC_APPS.iter().any(|w| word_match(name, w))
 }
 
-fn is_ignored_shortcut(name: &str) -> bool {
-    let lower = name.to_ascii_lowercase();
-    ["uninstall", "reset", "documentation", "website", "release notes", "skinned"].iter().any(|w| lower.contains(w))
-}
-
 /// Music apps, by the names Windows gives them.
 const APPS: [(&str, &str); 10] = [
     ("Spotify", r"shell:AppsFolder\SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify"),
@@ -128,7 +123,10 @@ fn choose_installed(
             out.push(f.clone());
         }
         for (name, id) in installed {
-            if looks_like_music_app(name) && !is_ignored_shortcut(name) && !out.iter().any(|(n, _)| n.eq_ignore_ascii_case(name)) {
+            if looks_like_music_app(name)
+                && !crate::installed::is_ignored_shortcut(name)
+                && !out.iter().any(|(n, _)| n.eq_ignore_ascii_case(name))
+            {
                 out.push((name.clone(), format!("{APPS_FOLDER}{id}")));
             }
             if out.len() >= INSTALLED_PILLS {
@@ -186,6 +184,49 @@ fn start_menu(player: &str) -> Option<String> {
     shortcut_in(["ProgramData", "APPDATA"].into_iter().filter_map(folder).collect(), player)
 }
 
+pub fn places_for(
+    cfg: &crate::config::MusicCfg,
+    dev: &RenderDevice,
+    pinned: &[String],
+) -> Vec<Place> {
+    let mut known = pinned.to_vec();
+    let mut player = cfg.player.as_str();
+    if player.is_empty() && !APPS.iter().any(|(n, t)| *n == "Spotify" && opens(t)) {
+        if let Some(link) = start_menu(SPOTIFY) {
+            known.push(link);
+            player = SPOTIFY;
+        }
+    } else if !player.is_empty() && player_target(player, &known, opens).is_none() {
+        known.extend(start_menu(player));
+    }
+    let installed = if cfg.show_installed {
+        crate::installed::cached().unwrap_or_default()
+    } else {
+        Vec::new()
+    };
+    let mut list = choose_installed(opens, player, &known, cfg.show_installed, &installed);
+    // User's choice wins: remove hidden apps, append user-added apps.
+    list.retain(|(name, target)| {
+        !cfg.hidden.iter().any(|h| h.eq_ignore_ascii_case(name) || h.eq_ignore_ascii_case(target))
+    });
+    for app in &cfg.apps {
+        if !cfg.hidden.iter().any(|h| h.eq_ignore_ascii_case(&app.name) || h.eq_ignore_ascii_case(&app.target))
+            && !list.iter().any(|(_, t)| t.eq_ignore_ascii_case(&app.target))
+            && (crate::ai::is_site(&app.target) || opens(&app.target))
+        {
+            list.push((app.name.clone(), app.target.clone()));
+        }
+    }
+    list.truncate(if cfg.show_installed { INSTALLED_PILLS } else { PILLS });
+    list.into_iter()
+        .map(|(name, target)| Place {
+            icon: if logo(&target).is_some() { None } else { shell_icon(dev, &target, ICON_PX).ok() },
+            name: (!cfg.icons_only).then_some(name),
+            target,
+        })
+        .collect()
+}
+
 pub fn places(dev: &RenderDevice, player: &str, pinned: &[String], icons_only: bool, show_installed: bool) -> Vec<Place> {
     let mut known = pinned.to_vec();
     let mut player = player;
@@ -200,7 +241,7 @@ pub fn places(dev: &RenderDevice, player: &str, pinned: &[String], icons_only: b
         known.extend(start_menu(player));
     }
     let installed = if show_installed {
-        crate::search::shell::cached_apps().unwrap_or_default()
+        crate::installed::cached().unwrap_or_default()
     } else {
         Vec::new()
     };

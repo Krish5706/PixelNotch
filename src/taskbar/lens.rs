@@ -23,12 +23,17 @@ pub struct Lens {
 impl Lens {
     /// How large the icon centred at `centre` is, buttons being `cell` long.
     pub fn scale(&self, centre: f32, cell: f32) -> f32 {
+        self.scale_with(centre, cell, GROWTH)
+    }
+
+    /// How large the icon centred at `centre` is with custom `growth`.
+    pub fn scale_with(&self, centre: f32, cell: f32, growth: f32) -> f32 {
         let d = ((centre - self.at) / cell).abs() / REACH;
         if d >= 1.0 || self.strength <= 0.0 {
             return 1.0;
         }
         let near = (d * std::f32::consts::FRAC_PI_2).cos();
-        1.0 + GROWTH * self.eased() * near * near
+        1.0 + growth * self.eased() * near * near
     }
 
     /// Starts and ends gently.

@@ -285,6 +285,7 @@ pub struct Bar {
     pub hits: Vec<(RectF, BarHit)>,
     /// The icons' growth under the pointer.
     pub lens: Lens,
+    growth: f32,
     /// What was last drawn, to draw again as the icons grow.
     scene: Option<BarScene>,
     /// The part the highlight is on, to keep it there as the parts move.
@@ -440,9 +441,9 @@ impl Bar {
     /// A dock on `side` of `mon`. It shows on its first draw.
     pub fn new(dev: &RenderDevice, mon: &MonitorInfo, cfg: &TaskbarCfg, side: Side) -> Result<Bar> {
         let (thick, gap) = (cfg.height_dip(), cfg.gap_dip());
-        let notch = cfg.shape == BarShape::Notch;
+        let notch = cfg.effective_shape() == BarShape::Notch;
         let hang = notch.then(|| edge_of(side));
-        let full = cfg.width == crate::config::BarWidth::Full;
+        let full = !cfg.is_floating() && cfg.width == crate::config::BarWidth::Full;
         let top = cfg.vertical_align == VerticalAlign::Top;
         let (edge, _) = flat(full, gap);
         let area = geometry::reserve_rect(mon.rect, mon.scale, thick + rest_swell(), edge, side);
@@ -468,6 +469,7 @@ impl Bar {
             hits: Vec::new(),
             hovered: None, moved: false,
             lens: Lens::default(),
+            growth: cfg.effective_growth(),
             scene: None,
             area,
             appbar: None,
@@ -1017,7 +1019,8 @@ impl Look<'_> {
     /// How much an icon in `cell` has grown: its size, and the pointer.
     fn zoom(&self, cell: RectF) -> f32 {
         let (centre, len) = if self.side.is_vertical() { (cell.y + cell.h / 2.0, cell.h) } else { (cell.x + cell.w / 2.0, cell.w) };
-        self.icons * self.lens.scale(centre, len)
+        let growth = if crate::ui::hover::animations_on() { self.growth } else { 0.0 };
+        self.icons * self.lens.scale_with(centre, len, growth)
     }
 }
 
@@ -1708,6 +1711,12 @@ mod tests {
     #[ignore = "a picture for the README"]
     fn picture_dock() {
         picture("dock", THICK, |_| Lens::default());
+    }
+
+    #[test]
+    #[ignore = "a picture for the floating macOS-style dock"]
+    fn picture_dock_floating() {
+        picture("dock-floating", 62.0, |w| Lens::full(w * 0.4));
     }
 
     /// The pointer going along the dock: from 0.08 to 0.68 of it.
