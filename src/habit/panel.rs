@@ -56,6 +56,7 @@ pub enum HabitAction {
     CycleTarget,
     CycleFrequency,
     SetFrequency(Frequency),
+    SetWeeklyDay(u8),
     ToggleDay(u8),
     CycleIcon,
     CycleCategory,
@@ -478,7 +479,19 @@ impl HabitPanel {
         }
         y += row_h + 6.0;
 
-        if let Frequency::Days { days } = &h.frequency {
+        if matches!(h.frequency, Frequency::Weekly) {
+            const NAMES: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+            let sel = h.effective_weekly_day();
+            let dw = (cw - 18.0) / 7.0;
+            for (wd, name) in NAMES.into_iter().enumerate() {
+                let on = sel == wd as u8;
+                let r = RectF { x: body.x + wd as f32 * (dw + 3.0), y, w: dw, h: 24.0 };
+                p.round_rect(r, 6.0, faint(if on { theme.accent } else { theme.text }, if on { 0x33 } else { 0x12 }));
+                p.text(name, r, &TextStyle { size: 10.5, weight: 600, color: if on { theme.accent } else { theme.subtext }, align: Align::Center, ..TextStyle::default() });
+                push_hit(hits, r, Action::Habit(HabitAction::SetWeeklyDay(wd as u8)));
+            }
+            y += 30.0;
+        } else if let Frequency::Days { days } = &h.frequency {
             const NAMES: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
             let dw = (cw - 18.0) / 7.0;
             for (wd, name) in NAMES.into_iter().enumerate() {
@@ -950,8 +963,18 @@ impl Panel for HabitPanel {
                 self.selected = None;
             }
             HabitAction::SetFrequency(freq) => {
+                let wd = (today_day(self.rollover_hour) + 3).rem_euclid(7) as u8;
                 if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
                     h.frequency = freq.clone();
+                    if matches!(freq, Frequency::Weekly) && h.weekly_day.is_none() {
+                        h.weekly_day = Some(wd);
+                    }
+                    self.save();
+                }
+            }
+            HabitAction::SetWeeklyDay(wd) => {
+                if let Some(h) = self.selected.and_then(|i| self.items.get_mut(i)) {
+                    h.weekly_day = Some(wd.min(6));
                     self.save();
                 }
             }

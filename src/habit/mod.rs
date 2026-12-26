@@ -252,6 +252,9 @@ pub struct Habit {
     /// Optional per-day status override (`Planned`, `InProgress`, `Completed`, `Skipped`).
     #[serde(default)]
     pub today_status: BTreeMap<i64, crate::todo::TaskStatus>,
+    /// Weekday (0=Mon..=6=Sun) for `Frequency::Weekly` (defaults to creation weekday).
+    #[serde(default)]
+    pub weekly_day: Option<u8>,
     pub added_ms: u64,
 }
 
@@ -451,6 +454,7 @@ pub fn extract_time_meta(raw: &str) -> (String, Option<String>, Option<String>, 
 
 impl Habit {
     pub fn new(name: impl Into<String>, added_ms: u64) -> Self {
+        let weekly_day = (added_ms >= 86_400_000).then(|| ((added_ms / 86_400_000) as i64 + 3).rem_euclid(7) as u8);
         Self {
             name: name.into(),
             description: String::new(),
@@ -473,8 +477,13 @@ impl Habit {
             skipped: Vec::new(),
             paused: false,
             today_status: BTreeMap::new(),
+            weekly_day,
             added_ms,
         }
+    }
+
+    pub fn effective_weekly_day(&self) -> u8 {
+        self.weekly_day.map(|d| d.min(6)).unwrap_or(3)
     }
 
     pub fn type_label(&self) -> &str {
@@ -630,7 +639,7 @@ impl Habit {
     pub fn due_on(&self, day: i64) -> bool {
         match &self.frequency {
             Frequency::Daily | Frequency::TimeOfDay { .. } => true,
-            Frequency::Weekly => day.rem_euclid(7) == 0,
+            Frequency::Weekly => ((day + 3).rem_euclid(7) as u8) == self.effective_weekly_day(),
             Frequency::Monthly => Day::from_number(day).day == 1,
             Frequency::Days { days } => {
                 // 1970-01-01 was a Thursday (weekday 3).
@@ -893,6 +902,22 @@ pub fn next_alarm_event(cfg: &crate::config::Config, now_min: i64) -> Option<(i6
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn weekly_habit_uses_selected_or_creation_weekday() {
+        // 2026-01-05 is a Monday (weekday 0).
+        let mon_day = Day { year: 2026, month: 1, day: 5 }.number();
+        let mut h = Habit::new("Review", (mon_day as u64) * 86_400_000);
+        h.frequency = Frequency::Weekly;
+        assert_eq!(h.effective_weekly_day(), 0);
+        assert!(h.due_on(mon_day));
+        assert!(!h.due_on(mon_day + 1));
+
+        // Changing to Friday (weekday 4) moves due day to Friday.
+        h.weekly_day = Some(4);
+        assert!(!h.due_on(mon_day));
+        assert!(h.due_on(mon_day + 4));
+    }
 
     #[test]
     fn disabled_habit_cfg_skips_habit_alarms_and_defaults_on() {
