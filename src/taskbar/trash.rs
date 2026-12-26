@@ -12,10 +12,11 @@ use windows::Win32::System::Com::{
 use windows::Win32::UI::Shell::Common::ITEMIDLIST;
 use windows::Win32::UI::Shell::{
     CSIDL_BITBUCKET, FOF_ALLOWUNDO, FOFX_RECYCLEONDELETE, FileOperation, IFileOperation, IShellItem,
-    SHCNE_CREATE, SHCNE_DELETE, SHCNE_RENAMEITEM, SHCNE_UPDATEITEM, SHCNF_IDLIST, SHChangeNotifyDeregister,
-    SHChangeNotifyEntry, SHChangeNotifyRegister, SHCreateItemFromParsingName, SHEmptyRecycleBinW,
-    SHGSI_ICON, SHGSI_LARGEICON, SHGetSpecialFolderLocation, SHGetStockIconInfo, SHQUERYRBINFO,
-    SHQueryRecycleBinW, SHSTOCKICONINFO, SIID_RECYCLER, SIID_RECYCLERFULL, ShellExecuteW,
+    SHCNE_CREATE, SHCNE_DELETE, SHCNE_RENAMEITEM, SHCNE_UPDATEITEM, SHCNRF_SOURCE,
+    SHChangeNotifyDeregister, SHChangeNotifyEntry, SHChangeNotifyRegister,
+    SHCreateItemFromParsingName, SHEmptyRecycleBinW, SHGSI_ICON, SHGSI_LARGEICON,
+    SHGetSpecialFolderLocation, SHGetStockIconInfo, SHQUERYRBINFO, SHQueryRecycleBinW,
+    SHSTOCKICONINFO, SIID_RECYCLER, SIID_RECYCLERFULL, ShellExecuteW,
 };
 use windows::Win32::UI::WindowsAndMessaging::{DestroyIcon, HICON, PostMessageW, SW_SHOWNORMAL};
 use windows::core::{HSTRING, PCWSTR, w};
@@ -55,19 +56,16 @@ pub struct Watch(u32);
 impl Watch {
     /// Registers `hwnd` to receive `WM_APP_TRASH` when the Recycle Bin changes.
     pub fn start(hwnd: HWND) -> Option<Self> {
-        let mut raw_pidl: *mut ITEMIDLIST = std::ptr::null_mut();
-        unsafe {
-            if SHGetSpecialFolderLocation(None, CSIDL_BITBUCKET as i32, &mut raw_pidl).is_err() {
-                return None;
-            }
-        }
+        let Ok(raw_pidl) = (unsafe { SHGetSpecialFolderLocation(None, CSIDL_BITBUCKET as i32) }) else {
+            return None;
+        };
         let pidl = Pidl(raw_pidl);
         let entry = SHChangeNotifyEntry { pidl: pidl.0, fRecursive: true.into() };
         let id = unsafe {
             SHChangeNotifyRegister(
                 hwnd,
-                SHCNF_IDLIST as i32,
-                (SHCNE_CREATE | SHCNE_DELETE | SHCNE_RENAMEITEM | SHCNE_UPDATEITEM) as i32,
+                SHCNRF_SOURCE(0x0003),
+                (SHCNE_CREATE.0 | SHCNE_DELETE.0 | SHCNE_RENAMEITEM.0 | SHCNE_UPDATEITEM.0) as i32,
                 WM_APP_TRASH,
                 1,
                 &entry,
@@ -94,7 +92,7 @@ pub fn bin_is_full(num_items: i64) -> bool {
 
 /// Operation flags used when recycling dropped files (never permanent delete).
 pub fn recycle_flags() -> u32 {
-    (FOF_ALLOWUNDO | FOFX_RECYCLEONDELETE) as u32
+    FOF_ALLOWUNDO.0 | FOFX_RECYCLEONDELETE.0
 }
 
 /// Queries whether the Recycle Bin currently contains at least one item.
@@ -185,7 +183,7 @@ mod tests {
     #[test]
     fn recycle_always_uses_undo_and_recycle_flags() {
         let flags = recycle_flags();
-        assert_ne!(flags & (FOF_ALLOWUNDO as u32), 0);
-        assert_ne!(flags & (FOFX_RECYCLEONDELETE as u32), 0);
+        assert_ne!(flags & FOF_ALLOWUNDO.0, 0);
+        assert_ne!(flags & FOFX_RECYCLEONDELETE.0, 0);
     }
 }

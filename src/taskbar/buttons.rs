@@ -786,7 +786,7 @@ impl Host {
 
     /// Opens a glass menu beside `anchor`, or closes it when it's already
     /// open (or only just closed).
-    fn toggle_menu(&mut self, i: usize, of: MenuOf, items: Vec<MenuItem>, anchor: Option<RectI>, width: f32) {
+    pub(super) fn toggle_menu(&mut self, i: usize, of: MenuOf, items: Vec<MenuItem>, anchor: Option<RectI>, width: f32) {
         let Some(anchor) = anchor else { return };
         let kind = FlyoutKind::Menu(of);
         if let Some(f) = self.flyout.as_ref().filter(|f| f.flyout.kind == kind) {

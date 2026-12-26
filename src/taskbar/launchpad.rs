@@ -17,7 +17,7 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{
 };
 use windows::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, DestroyWindow, GWLP_USERDATA, GetWindowLongPtrW,
-    HWND_TOPMOST, LWA_ALPHA, MSG, PostMessageW, RegisterClassExW, SWP_SHOWWINDOW,
+    HWND_TOPMOST, LWA_ALPHA, PostMessageW, RegisterClassExW, SWP_SHOWWINDOW,
     SetForegroundWindow, SetLayeredWindowAttributes, SetWindowLongPtrW, SetWindowPos,
     WA_INACTIVE, WM_ACTIVATE, WM_CHAR, WM_KEYDOWN, WM_LBUTTONUP, WM_MOUSEWHEEL, WM_RBUTTONUP,
     WNDCLASSEXW, WS_EX_LAYERED, WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW, WS_EX_TOPMOST,
@@ -25,8 +25,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 use windows::core::{BOOL, PCWSTR, Result, w};
 
-use super::flyout::pop_origin;
-use super::geometry::Side;
+use super::geometry::{self, Side};
 use super::icons;
 use crate::config::{Rgba, Theme};
 use crate::events::WM_APP_LAUNCHPAD;
@@ -194,9 +193,11 @@ impl Launchpad {
     ) -> Result<Self> {
         register_class();
         let hinst = GetModuleHandleW(None)?;
-        let (x, y) = pop_origin((PANEL_W, PANEL_H), anchor, mon.rect, mon.scale, side);
         let w = (PANEL_W * mon.scale).round() as i32;
         let h = (PANEL_H * mon.scale).round() as i32;
+        let gap = (8.0 * mon.scale).round() as i32;
+        let r = geometry::flyout_rect(anchor, w, h, mon.rect, gap, side);
+        let (x, y) = (r.left, r.top);
         let hwnd = unsafe {
             CreateWindowExW(
                 WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOREDIRECTIONBITMAP | WS_EX_LAYERED,
@@ -230,7 +231,7 @@ impl Launchpad {
             Vector2 { x: w as f32, y: h as f32 },
             Vector2 { x: 0.0, y: 0.0 },
             RADIUS * mon.scale,
-            0.0,
+            None,
             0.0,
             false,
         )?;

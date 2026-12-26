@@ -50,6 +50,9 @@ pub mod workarea;
 
 use std::cell::{Cell, RefCell};
 
+use buttons::MenuItem;
+use crate::i18n::tr;
+
 thread_local! {
     /// How long the dock's animations take next to the usual ones (see
     /// `BarSpeed`), for the popups it opens.
@@ -781,7 +784,7 @@ impl Host {
     }
 
     pub(super) fn open_stack(&mut self, i: usize, folder: String, anchor: RectI) {
-        if self.flyout.as_ref().is_some_and(|f| matches!(&f.of, flyout::MenuOf::Stack(p) if p == &folder)) {
+        if self.flyout.as_ref().is_some_and(|f| matches!(&f.flyout.kind, flyout::FlyoutKind::Menu(flyout::MenuOf::Stack(p)) if *p == folder)) {
             self.close_flyout();
             return;
         }
@@ -811,15 +814,15 @@ impl Host {
             stacks::StackView::Grid => tr("Grid"),
             stacks::StackView::List => tr("List"),
         };
-        menu_items.push(flyout::MenuItem::header(format!("{tag} · {}", std::path::Path::new(&folder).file_name().and_then(|n| n.to_str()).unwrap_or(&folder))));
+        menu_items.push(MenuItem::header(format!("{tag} · {}", std::path::Path::new(&folder).file_name().and_then(|n| n.to_str()).unwrap_or(&folder))));
         for it in items {
             let src = icons::file_icon_source(&it.path, 0);
             let icon = self.icons.get(&self.dev, &format!("stk:{}", it.path), &[src], icon_px);
             let glyph = if icon.is_none() { Some(if it.is_dir { '\u{E8B7}' } else { '\u{E8A5}' }) } else { None };
-            menu_items.push(flyout::MenuItem::item(it.name, glyph, icon, false, buttons::MenuCmd::OpenStackPath(it.path)));
+            menu_items.push(MenuItem::item(it.name, glyph, icon, false, buttons::MenuCmd::OpenStackPath(it.path)));
         }
-        menu_items.push(flyout::MenuItem::separator());
-        menu_items.push(flyout::MenuItem::item(tr("Open in Explorer").into(), Some('\u{E8E5}'), None, false, buttons::MenuCmd::OpenStackPath(folder.clone())));
+        menu_items.push(MenuItem::separator());
+        menu_items.push(MenuItem::item(tr("Open in Explorer").into(), Some('\u{E8E5}'), None, false, buttons::MenuCmd::OpenStackPath(folder.clone())));
         self.toggle_menu(i, flyout::MenuOf::Stack(folder), menu_items, Some(anchor), flyout::MENU_W);
     }
 
@@ -1104,7 +1107,7 @@ pub(super) fn lang_watch_needed(places: &[Place]) -> bool {
         let Some(b) = self.bars.first() else { return };
         let places: Vec<Place> = self.bars.iter().map(|bar| bar.hiding.place()).collect();
         unsafe {
-            if lang_watch_needed(&places) {
+            if Self::lang_watch_needed(&places) {
                 SetTimer(Some(b.hwnd), TIMER_LANG_WATCH, LANG_WATCH_MS, None);
             } else {
                 let _ = KillTimer(Some(b.hwnd), TIMER_LANG_WATCH);
@@ -1911,10 +1914,10 @@ mod tests {
         // Win+Space changes it without a reliable word from Windows (#37),
         // and it should show at once (#60).
         assert!(LANG_WATCH_MS <= 300);
-        assert!(!lang_watch_needed(&[]));
-        assert!(!lang_watch_needed(&[Place::Tucked, Place::Gone]));
-        assert!(lang_watch_needed(&[Place::Tucked, Place::Out]));
-        assert!(lang_watch_needed(&[Place::Out]));
+        assert!(!Host::lang_watch_needed(&[]));
+        assert!(!Host::lang_watch_needed(&[Place::Tucked, Place::Gone]));
+        assert!(Host::lang_watch_needed(&[Place::Tucked, Place::Out]));
+        assert!(Host::lang_watch_needed(&[Place::Out]));
     }
 
     #[test]
@@ -1932,11 +1935,11 @@ mod tests {
 
     #[test]
     fn right_click_on_start_opens_windows_quick_link_menu() {
-        assert_eq!(right_menu(Some(BarHit::Start)), RightMenu::WinX);
-        assert_eq!(right_menu(Some(BarHit::Task(2))), RightMenu::Task(2));
-        assert_eq!(right_menu(Some(BarHit::More)), RightMenu::Nothing);
-        assert_eq!(right_menu(None), RightMenu::Dock, "an empty part keeps the dock's menu");
-        assert_eq!(right_menu(Some(BarHit::Clock)), RightMenu::Dock);
+        assert_eq!(right_menu(Some(BarHit::Start), false), RightMenu::WinX);
+        assert_eq!(right_menu(Some(BarHit::Task(2)), false), RightMenu::Task(2));
+        assert_eq!(right_menu(Some(BarHit::More), false), RightMenu::Nothing);
+        assert_eq!(right_menu(None, false), RightMenu::Dock, "an empty part keeps the dock's menu");
+        assert_eq!(right_menu(Some(BarHit::Clock), false), RightMenu::Dock);
         assert_eq!(WIN_X, [VK_LWIN.0, b'X' as u16]);
     }
 

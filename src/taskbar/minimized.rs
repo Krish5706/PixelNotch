@@ -2,7 +2,6 @@
 //! with automatic fallback to the app icon when DWM returns a blank source size.
 
 use windows::Win32::Foundation::{HWND, RECT};
-use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
 
 use super::peek::Thumb;
 use crate::layout::RectF;
