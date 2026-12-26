@@ -979,13 +979,20 @@ pub struct TodoCfg {
     pub statuses: bool,
 }
 
-/// Habit tracker settings (off by default).
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Default)]
+/// Habit tracker settings (on by default).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct HabitCfg {
+    #[serde(default = "default_true")]
     pub enabled: bool,
-    /// Hour of the day (0..=12) when a new habit day begins.
+    /// Hour of the day (0..=6) when a new habit day begins.
     pub rollover_hour: u8,
+}
+
+impl Default for HabitCfg {
+    fn default() -> Self {
+        Self { enabled: true, rollover_hour: 0 }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Deserialize)]

@@ -495,6 +495,7 @@ fn panel_ids(cfg: &Config) -> Vec<PanelId> {
     let order: Vec<PanelId> = panel_order(&cfg.panels)
         .into_iter()
         .filter(|id| !(windows_quick && *id == PanelId::Controls))
+        .filter(|id| cfg.habit.enabled || *id != PanelId::Habits)
         .collect();
     if order.is_empty() { vec![PanelId::Music] } else { order }
 }

@@ -871,7 +871,7 @@ pub fn apply_alarm_action(
 /// Returns `None` without touching disk if neither Task nor Habit tab is enabled.
 pub fn next_alarm_event(cfg: &crate::config::Config, now_min: i64) -> Option<(i64, Vec<AlarmItem>)> {
     let want_todo = cfg.panels.iter().any(|p| p.eq_ignore_ascii_case("todo"));
-    let want_habit = cfg.panels.iter().any(|p| p.eq_ignore_ascii_case("habits"));
+    let want_habit = cfg.habit.enabled && cfg.panels.iter().any(|p| p.eq_ignore_ascii_case("habits"));
     if !want_todo && !want_habit {
         return None;
     }
@@ -893,6 +893,15 @@ pub fn next_alarm_event(cfg: &crate::config::Config, now_min: i64) -> Option<(i6
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn disabled_habit_cfg_skips_habit_alarms_and_defaults_on() {
+        let mut cfg = crate::config::Config::default();
+        assert!(cfg.habit.enabled);
+        cfg.panels = vec!["habits".into()];
+        cfg.habit.enabled = false;
+        assert_eq!(next_alarm_event(&cfg, 10 * DAY_MIN), None);
+    }
 
     #[test]
     fn streak_counts_consecutive_days() {
