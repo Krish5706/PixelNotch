@@ -157,10 +157,10 @@ pub fn tiles(cfg: &AiCfg) -> Vec<Tile> {
     } else {
         Vec::new()
     };
-    tiles_with(cfg, &installed)
+    tiles_with(cfg, &installed, crate::taskbar::icons::opens)
 }
 
-pub fn tiles_with(cfg: &AiCfg, installed: &[(String, String)]) -> Vec<Tile> {
+pub fn tiles_with(cfg: &AiCfg, installed: &[(String, String)], app_exists: impl Fn(&str) -> bool) -> Vec<Tile> {
     if cfg.show_installed {
         let mut inst: Vec<Tile> = Vec::new();
         for (name, id) in installed {
@@ -187,7 +187,7 @@ pub fn tiles_with(cfg: &AiCfg, installed: &[(String, String)]) -> Vec<Tile> {
         for (id, name, target) in INSTALLED_APPS {
             if !is_hidden(cfg, id)
                 && !inst.iter().any(|t| t.name.eq_ignore_ascii_case(name) || t.target.eq_ignore_ascii_case(target))
-                && opens(target)
+                && app_exists(target)
             {
                 let face = brand_for_name(name).map_or_else(|| Face::App(target.into()), |(_, b)| Face::Brand(b));
                 inst.push(Tile {
@@ -465,7 +465,7 @@ mod tests {
             ("Claude".into(), "Anthropic.Claude!App".into()),
             ("Ollama".into(), r"C:\Apps\Ollama\ollama.exe".into()),
         ];
-        let t = tiles_with(&cfg, &installed);
+        let t = tiles_with(&cfg, &installed, |_| false);
         assert_eq!(t.len(), 3);
         assert_eq!(t[0].face, Face::Brand(Brand::ChatGpt));
         assert_eq!(t[1].face, Face::Brand(Brand::Claude));
