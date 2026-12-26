@@ -19,11 +19,11 @@ pub fn recognize_png(png: &[u8]) -> Result<String, String> {
     let stream = InMemoryRandomAccessStream::new().map_err(|e| e.to_string())?;
     let writer = DataWriter::CreateDataWriter(&stream).map_err(|e| e.to_string())?;
     writer.WriteBytes(png).map_err(|e| e.to_string())?;
-    writer.StoreAsync().map_err(|e| e.to_string())?.get().map_err(|e| e.to_string())?;
-    writer.FlushAsync().map_err(|e| e.to_string())?.get().map_err(|e| e.to_string())?;
+    writer.StoreAsync().map_err(|e| e.to_string())?.join().map_err(|e| e.to_string())?;
+    writer.FlushAsync().map_err(|e| e.to_string())?.join().map_err(|e| e.to_string())?;
     stream.Seek(0).map_err(|e| e.to_string())?;
 
-    let decoder = BitmapDecoder::CreateAsync(&stream).map_err(|e| e.to_string())?.get().map_err(|e| e.to_string())?;
+    let decoder = BitmapDecoder::CreateAsync(&stream).map_err(|e| e.to_string())?.join().map_err(|e| e.to_string())?;
     let bmp = decoder
         .GetSoftwareBitmapTransformedAsync(
             BitmapPixelFormat::Bgra8,
@@ -33,10 +33,10 @@ pub fn recognize_png(png: &[u8]) -> Result<String, String> {
             windows::Graphics::Imaging::ColorManagementMode::DoNotColorManage,
         )
         .map_err(|e| e.to_string())?
-        .get()
+        .join()
         .map_err(|e| e.to_string())?;
 
-    let res = engine.RecognizeAsync(&bmp).map_err(|e| e.to_string())?.get().map_err(|e| e.to_string())?;
+    let res = engine.RecognizeAsync(&bmp).map_err(|e| e.to_string())?.join().map_err(|e| e.to_string())?;
     let text = res.Text().map_err(|e| e.to_string())?.to_string_lossy();
     let trimmed = text.trim().to_string();
     if trimmed.is_empty() {

@@ -9,6 +9,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::calendar::dates::Day;
 use crate::calendar::words::DAY_MIN;
+use crate::i18n::tr;
 
 pub const MOST: usize = 100;
 
@@ -811,7 +812,7 @@ pub fn next_alarms_with_snoozes(
                 if sn.and_then(|s| s.skip_day) == Some(eff_day) {
                     continue;
                 }
-                if h.is_due(eff_day) && !h.done_on(eff_day) && !h.skipped_on(eff_day) {
+                if h.due_on(eff_day) && !h.done_on(eff_day) && !h.skipped_on(eff_day) {
                     consider(cand_min, h.name.clone(), fmt_12h(rem), h.alarm_sound, target);
                     break;
                 }

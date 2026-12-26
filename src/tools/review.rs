@@ -63,7 +63,7 @@ pub fn compute_pure(
             continue;
         }
         for d in start_day..=today_day {
-            if h.is_due(d) && !h.skipped_on(d) {
+            if h.due_on(d) && !h.skipped_on(d) {
                 habit_due += 1;
                 if h.done_on(d) {
                     habit_done += 1;

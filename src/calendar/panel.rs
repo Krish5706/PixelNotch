@@ -540,7 +540,7 @@ impl Panel for CalendarPanel {
             CalAction::Remove(at, what) => self.reminders.remove(*at, what),
             CalAction::Join(url) => {
                 if super::ics::is_valid_meeting_url(url) {
-                    crate::controls::system::open_target(url);
+                    crate::controls::system::open(url);
                 }
             }
         }

@@ -829,7 +829,7 @@ impl App {
                     let _ = std::fs::remove_file(&s.file);
                     match tools::ocr::recognize_png(&s.png) {
                         Ok(text) => {
-                            let _ = crate::clipboard::watch::write_text(self.hwnd(), &text);
+                            let _ = crate::clipboard::watch::write(self.hwnd(), crate::clipboard::watch::Payload::Text(&text));
                             self.note('\u{E8C1}', tr("OCR copied"), &text);
                         }
                         Err(why) => {
@@ -850,7 +850,7 @@ impl App {
             }
             News::Shots(_) | News::Progress { .. } | News::Converted { .. } => {}
             News::ColorPicked(hex) => {
-                let _ = crate::clipboard::watch::write_text(self.hwnd(), hex);
+                let _ = crate::clipboard::watch::write(self.hwnd(), crate::clipboard::watch::Payload::Text(hex));
                 self.note('\u{EF3C}', tr("Color copied"), hex);
             }
             News::OcrCapture => {
@@ -858,7 +858,7 @@ impl App {
             }
             News::Ocr(res) => match res {
                 Ok(text) => {
-                    let _ = crate::clipboard::watch::write_text(self.hwnd(), text);
+                    let _ = crate::clipboard::watch::write(self.hwnd(), crate::clipboard::watch::Payload::Text(text));
                     self.note('\u{E8C1}', tr("OCR copied"), text);
                 }
                 Err(why) => {
@@ -1220,7 +1220,13 @@ impl App {
                     }
                 }
                 SizeClass::Idle => {
-                    let dot = panels.iter().find_map(|p| p.strip_indicator()).or_else(|| self.awake.is_on().then_some(theme.accent));
+                    let dot = panels.iter().find_map(|p| p.strip_indicator()).or_else(|| {
+                        self.awake.is_on().then_some(crate::panels::StripIndicator {
+                            glyph: '\u{E706}',
+                            color: theme.accent,
+                            badge: None,
+                        })
+                    });
                     draw_idle(p, full, &theme, date, dot, panels.iter().find_map(|p| p.countdown()), clock_scale);
                 }
                 SizeClass::Level | SizeClass::Popup if popup_kind.is_some() => {
@@ -1813,7 +1819,7 @@ impl App {
             AppEvent::TimerEnded(minutes) => {
                 let f = crate::config::data_dir().join("focus_log.json");
                 let mut log = crate::kept::load::<Vec<(i64, u32)>>(&f);
-                log.push((crate::calendar::dates::Day::today().number(), (*minutes as u32).max(1)));
+                log.push((crate::calendar::dates::Day::today().number(), (minutes as u32).max(1)));
                 let _ = crate::kept::save(&f, &log);
                 self.route_to_panels(&e);
             }
