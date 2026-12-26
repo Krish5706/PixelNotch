@@ -22,9 +22,13 @@ pub fn write(file: &Path, bytes: Vec<u8>) -> io::Result<()> {
 
 /// The same, never sealed: for what other programs or PCs read too.
 pub fn write_plain(file: &Path, bytes: &[u8]) -> io::Result<()> {
+    use std::io::Write;
     let mut new = file.as_os_str().to_owned();
     new.push(".tmp");
-    std::fs::write(&new, bytes)?;
+    let mut f = std::fs::File::create(&new)?;
+    f.write_all(bytes)?;
+    f.sync_all()?;
+    drop(f);
     std::fs::rename(&new, file)
 }
 
@@ -89,6 +93,12 @@ mod tests {
         assert_eq!(load::<Vec<String>>(&file), Vec::<String>::new());
         save(&file, &["চা", "b"]).unwrap();
         assert_eq!(load::<Vec<String>>(&file), ["চা", "b"]);
+        // Overwriting leaves no leftover .tmp file.
+        save(&file, &["updated"]).unwrap();
+        assert_eq!(load::<Vec<String>>(&file), ["updated"]);
+        let mut tmp = file.as_os_str().to_owned();
+        tmp.push(".tmp");
+        assert!(!Path::new(&tmp).exists());
         std::fs::write(&file, "[\"cut o").unwrap();
         assert_eq!(load::<Vec<String>>(&file), Vec::<String>::new());
         let bad = file.with_extension("bad");
