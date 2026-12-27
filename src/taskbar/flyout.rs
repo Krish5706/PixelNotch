@@ -350,7 +350,7 @@ impl Flyout {
         draw_on(self.visual.content_surface(), &dev.dwrite, text, theme, self.scale, |p| {
             let body = RectF { x: 0.0, y: 0.0, w: self.size.0, h: self.size.1 };
             if !crate::winver::is_11() {
-                p.round_rect(body, RADIUS, Rgba(theme.bg.0, theme.bg.1, theme.bg.2, 0xEC));
+                p.round_rect(body, RADIUS, Rgba(theme.tint.0, theme.tint.1, theme.tint.2, 0xEC));
             }
             p.sheen(body, RADIUS, theme.text, 0x16);
             p.round_rect_stroke(RectF { x: 0.5, y: 0.5, w: self.size.0 - 1.0, h: self.size.1 - 1.0 }, RADIUS, 1.0, Rgba(0xFF, 0xFF, 0xFF, 0x38));

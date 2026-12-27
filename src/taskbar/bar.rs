@@ -29,7 +29,7 @@ use windows::core::{BOOL, PCWSTR, Result, w};
 use super::geometry::{self, Side};
 use super::hide::{self, Hiding, Place};
 use super::drop;
-use super::layout::{BUTTON_W, Contents, DOCK_PAD, DockParts, TRAY_W, layout_dock, magnify_dock_parts, no_overlapping_cells, stretch};
+use super::layout::{BUTTON_W, Contents, DOCK_PAD, DockParts, TRAY_W, layout_dock, magnify_dock_parts, stretch};
 use super::lens::{GROWTH, Lens};
 use crate::config::{BarShape, Rgba, StartLogo, StatusItem, TaskbarCfg, Theme, VerticalAlign, resolved_status_order};
 use crate::controls::panel::{battery_color, battery_glyph};
@@ -1868,6 +1868,7 @@ mod tests {
     }
 
     fn picture_floating_mag(name: &str, at_frac: Option<f32>) {
+        use super::layout::no_overlapping_cells;
         use crate::ui::painter::shot;
         let contents = Contents {
             launchpad: true, search: true, tasks: 6, chevron: true, tray: 1,
