@@ -44,6 +44,7 @@ Anytime
 App
 App logo
 Appearance
+Applications
 Apps listed in the Task Manager tab
 Apps not kept
 Apps on each screen
@@ -146,6 +147,7 @@ Couldn't keep a copy of your own wallpaper, so nothing was changed
 Couldn't save the picture
 Couldn't save the picture: {}
 Counts an app's new notifications on its icon
+Creativity
 Ctrl+Print Screen
 Ctrl+Shift+S
 Ctrl+Shift+Space
@@ -165,6 +167,7 @@ Delete it?
 Delete settings and history too
 Deleted · Undo
 Desktop PCs only
+Developer
 Device Manager
 Disconnect
 Disconnected
@@ -233,6 +236,7 @@ Full over maximised windows
 Full width
 GPU
 Game Mode
+Games
 Games and videos get the whole screen
 Gap from edge
 Gap from top
@@ -551,6 +555,7 @@ Preview files with Space
 Printers and scanners
 Priority
 Privacy and security
+Productivity
 Programs and Features
 Project
 Project page
@@ -789,6 +794,7 @@ Updates
 Urgent
 Use PixelNotch's taskbar
 Use Planned, In Progress and Completed in Todo
+Utilities
 VPN
 Vector logo shown in Settings
 Version {}

@@ -911,3 +911,9 @@ under 1 min	dưới 1 phút
 {}m	{}p
 Focus	Tập trung
 Screen recording	Quay màn hình
+Applications	Ứng dụng
+Creativity	Sáng tạo
+Developer	Lập trình
+Games	Trò chơi
+Productivity	Năng suất
+Utilities	Tiện ích

@@ -911,3 +911,9 @@ under 1 min	פחות מדקה
 {}m	{} דק'
 Focus	מיקוד
 Screen recording	הקלטת מסך
+Applications	יישומים
+Creativity	יצירתיות
+Developer	פיתוח
+Games	משחקים
+Productivity	פרודוקטיביות
+Utilities	כלי עזר

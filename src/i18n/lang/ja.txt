@@ -911,3 +911,9 @@ under 1 min	1 分未満
 {}m	{}分
 Focus	集中
 Screen recording	画面収録
+Applications	アプリケーション
+Creativity	クリエイティブ
+Developer	開発
+Games	ゲーム
+Productivity	仕事効率化
+Utilities	ユーティリティ

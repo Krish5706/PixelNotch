@@ -911,3 +911,9 @@ under 1 min	1분 미만
 {}m	{}분
 Focus	집중
 Screen recording	화면 녹화
+Applications	응용 프로그램
+Creativity	창의성
+Developer	개발자
+Games	게임
+Productivity	생산성
+Utilities	유틸리티

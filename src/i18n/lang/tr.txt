@@ -911,3 +911,9 @@ under 1 min	1 dk'dan az
 {}m	{} dk
 Focus	Odak
 Screen recording	Ekran kaydı
+Applications	Uygulamalar
+Creativity	Yaratıcılık
+Developer	Geliştirici
+Games	Oyunlar
+Productivity	Üretkenlik
+Utilities	Araçlar

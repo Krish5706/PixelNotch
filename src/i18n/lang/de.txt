@@ -911,3 +911,9 @@ under 1 min	unter 1 Min.
 {}m	{} Min.
 Focus	Fokus
 Screen recording	Bildschirmaufnahme
+Applications	Anwendungen
+Creativity	Kreativität
+Developer	Entwicklung
+Games	Spiele
+Productivity	Produktivität
+Utilities	Dienstprogramme

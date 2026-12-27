@@ -911,3 +911,9 @@ under 1 min	不到 1 分鐘
 {}m	{}分鐘
 Focus	專注
 Screen recording	螢幕錄製
+Applications	應用程式
+Creativity	創意
+Developer	開發
+Games	遊戲
+Productivity	生產力
+Utilities	公用程式

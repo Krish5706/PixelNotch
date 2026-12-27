@@ -911,3 +911,9 @@ under 1 min	менее 1 мин
 {}m	{} мин
 Focus	Фокус
 Screen recording	Запись экрана
+Applications	Приложения
+Creativity	Творчество
+Developer	Разработка
+Games	Игры
+Productivity	Продуктивность
+Utilities	Утилиты

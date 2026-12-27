@@ -911,3 +911,9 @@ under 1 min	under 1 min
 {}m	{}m
 Focus	ફોકસ
 Screen recording	સ્ક્રીન રેકોર્ડિંગ
+Applications	એપ્લિકેશન્સ
+Creativity	સર્જનાત્મકતા
+Developer	ડેવલપર
+Games	રમતો
+Productivity	ઉત્પાદકતા
+Utilities	ઉપયોગિતાઓ
