@@ -1209,7 +1209,12 @@ fn task(p: &mut Painter, cell: RectF, t: &TaskCell, accent: Rgba, look: &Look) {
         None
     };
     let zoom = look.zoom(cell);
-    if let Some(c) = back {
+    if look.liquid_glass {
+        let tile = highlight_rect(cell, side, zoom);
+        let fill = back.unwrap_or(Rgba(theme.text.0, theme.text.1, theme.text.2, 0x14));
+        p.round_rect(tile, HIGHLIGHT_RADIUS * zoom, fill);
+        p.round_rect_stroke(tile, HIGHLIGHT_RADIUS * zoom, 0.8, Rgba(0xFF, 0xFF, 0xFF, 0x22));
+    } else if let Some(c) = back {
         p.round_rect(highlight_rect(cell, side, zoom), HIGHLIGHT_RADIUS * zoom, c);
     }
     let icon = centred(cell, ICON * zoom);

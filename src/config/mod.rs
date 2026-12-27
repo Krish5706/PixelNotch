@@ -792,6 +792,9 @@ pub struct TaskbarCfg {
     pub tray_order: Vec<String>,
     /// Items after the divider, before the Show desktop strip (#70).
     pub status_order: Vec<StatusItem>,
+    /// Floating Control Center tile order and column spans.
+    #[serde(default = "crate::controls::cc_layout::default_cc_tiles")]
+    pub control_center_tiles: Vec<crate::controls::cc_layout::ControlTileCfg>,
 }
 
 impl Default for TaskbarCfg {
@@ -844,6 +847,7 @@ impl Default for TaskbarCfg {
             windows_pins: None,
             tray_order: Vec::new(),
             status_order: Vec::new(),
+            control_center_tiles: crate::controls::cc_layout::default_cc_tiles(),
         }
     }
 }

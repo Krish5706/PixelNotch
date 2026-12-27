@@ -632,8 +632,10 @@ impl Painter<'_> {
     pub fn slider(&mut self, r: RectF, value: f32, c: Rgba) {
         let bar = RectF { y: r.y + r.h / 2.0 - 2.0, h: 4.0, ..r };
         self.progress(bar, value, c);
-        let x = r.x + r.w * value.clamp(0.0, 1.0);
-        self.circle(x, r.y + r.h / 2.0, (r.h / 2.0).min(8.0), self.theme.text);
+        let cx = r.x + r.w * value.clamp(0.0, 1.0);
+        let cy = r.y + r.h / 2.0;
+        let (pw, ph) = (14.0, (r.h * 0.72).clamp(8.0, 11.0));
+        self.round_rect(RectF { x: cx - pw / 2.0, y: cy - ph / 2.0, w: pw, h: ph }, ph / 2.0, self.theme.text);
     }
 }
 

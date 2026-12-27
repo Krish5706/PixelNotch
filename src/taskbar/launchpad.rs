@@ -50,17 +50,87 @@ const CELL_H: f32 = 78.0;
 const RADIUS: f32 = 16.0;
 const MAX_CACHED_ICONS: usize = 60;
 
-/// Pure filter: case-insensitive substring match, excluding hidden IDs, sorted by name.
+/// How well an app name matches `q` (lower is better): starts-with (0), word
+/// starts-with (1), initials like "vsc" (2), substring (3), or ordered typo span (4).
+pub fn app_rank(name: &str, q: &str) -> Option<u8> {
+    if q.is_empty() {
+        return Some(0);
+    }
+    let n = name.to_ascii_lowercase();
+    if n.starts_with(q) {
+        return Some(0);
+    }
+    if n.split(|c: char| !c.is_ascii_alphanumeric()).any(|w| w.starts_with(q)) {
+        return Some(1);
+    }
+    if q.chars().count() >= 2 && app_initials(name).starts_with(q) {
+        return Some(2);
+    }
+    if n.contains(q) {
+        return Some(3);
+    }
+    if q.chars().count() >= 3 && ordered_span(&n, q).is_some_and(|s| s <= q.chars().count() * 2) {
+        return Some(4);
+    }
+    None
+}
+
+fn app_initials(name: &str) -> String {
+    let mut out = String::new();
+    let mut prev: Option<char> = None;
+    for c in name.chars() {
+        let start = match prev {
+            None => c.is_ascii_alphanumeric(),
+            Some(p) => {
+                c.is_ascii_alphanumeric()
+                    && (!p.is_ascii_alphanumeric()
+                        || (c.is_ascii_uppercase() && p.is_ascii_lowercase())
+                        || (c.is_ascii_digit() && !p.is_ascii_digit()))
+            }
+        };
+        if start {
+            out.push(c.to_ascii_lowercase());
+        }
+        prev = Some(c);
+    }
+    out
+}
+
+fn ordered_span(n: &str, q: &str) -> Option<usize> {
+    let n: Vec<char> = n.chars().collect();
+    let q: Vec<char> = q.chars().collect();
+    let mut best: Option<usize> = None;
+    for start in 0..n.len() {
+        if n[start] != q[0] {
+            continue;
+        }
+        let (mut i, mut j) = (start, 0);
+        while i < n.len() && j < q.len() {
+            if n[i] == q[j] {
+                j += 1;
+            }
+            i += 1;
+        }
+        if j == q.len() {
+            let span = i - start;
+            best = Some(best.map_or(span, |b| b.min(span)));
+        }
+    }
+    best
+}
+
+/// Pure filter: smart-ranked match, excluding hidden IDs, sorted by rank then name.
 pub fn filter_apps(apps: &[AppItem], query: &str, hidden: &[String]) -> Vec<AppItem> {
     let q = query.trim().to_ascii_lowercase();
-    let mut out: Vec<AppItem> = apps
+    let mut ranked: Vec<(u8, AppItem)> = apps
         .iter()
         .filter(|a| !hidden.iter().any(|h| h.eq_ignore_ascii_case(&a.id)))
-        .filter(|a| q.is_empty() || a.name.to_ascii_lowercase().contains(&q))
-        .cloned()
+        .filter_map(|a| app_rank(&a.name, &q).map(|r| (r, a.clone())))
         .collect();
-    out.sort_by(|a, b| a.name.to_ascii_lowercase().cmp(&b.name.to_ascii_lowercase()));
-    out
+    ranked.sort_by(|(ra, a), (rb, b)| {
+        ra.cmp(rb).then_with(|| a.name.to_ascii_lowercase().cmp(&b.name.to_ascii_lowercase()))
+    });
+    ranked.into_iter().map(|(_, a)| a).collect()
 }
 
 /// Pure keyboard grid navigation (`Left`, `Right`, `Up`, `Down`).
@@ -518,6 +588,18 @@ mod tests {
         let out = filter_apps(&all, "", &hidden);
         assert_eq!(out.iter().map(|a| a.name.as_str()).collect::<Vec<_>>(), ["Alpha", "Calc"]);
         assert_eq!(filter_apps(&all, "alp", &hidden).len(), 1);
+    }
+
+    #[test]
+    fn smart_rank_prefers_starts_with_then_initials_then_substring() {
+        let all = vec![
+            item("Visual Studio Code", "vsc"),
+            item("VSCodium", "codium"),
+            item("My App", "my"),
+        ];
+        let vsc = filter_apps(&all, "vsc", &[]);
+        assert_eq!(vsc[0].name, "VSCodium");
+        assert_eq!(vsc[1].name, "Visual Studio Code");
     }
 
     #[test]

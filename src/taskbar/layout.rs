@@ -603,4 +603,23 @@ mod tests {
     fn zero_tasks_still_place_the_start_button() {
         assert_eq!(layout_dock(48.0, 1536.0, false, ENDS, BUTTON_W).start.w, 36.0);
     }
+
+    #[test]
+    fn reorder_status_item_moves_items_and_rejects_invalid_indices() {
+        let mut order = DEFAULT_STATUS_ORDER.to_vec();
+        assert!(reorder_status_item(&mut order, 0, 3));
+        assert_eq!(order[3], DEFAULT_STATUS_ORDER[0]);
+        assert!(!reorder_status_item(&mut order, 99, 0));
+        assert!(!reorder_status_item(&mut order, 2, 2));
+    }
+}
+
+/// Reorders a status item inside `order` when dragged on the dock or settings.
+pub fn reorder_status_item(order: &mut Vec<StatusItem>, from: usize, to: usize) -> bool {
+    if from >= order.len() || to >= order.len() || from == to {
+        return false;
+    }
+    let item = order.remove(from);
+    order.insert(to, item);
+    true
 }

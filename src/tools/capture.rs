@@ -312,4 +312,60 @@ mod tests {
         assert!(s.file.file_name().unwrap().to_string_lossy().starts_with("Screenshot 2"));
         let _ = std::fs::remove_dir_all(&dir);
     }
+
+    #[test]
+    fn preset_rect_centers_fixed_and_aspect_presets_inside_bounds() {
+        let screen = RectI { left: 0, top: 0, right: 1920, bottom: 1080 };
+        let hd = preset_rect(ShotPreset::Hd720, screen, None).unwrap();
+        assert_eq!((hd.width(), hd.height()), (1280, 720));
+        let sq = preset_rect(ShotPreset::Square1x1, screen, None).unwrap();
+        assert_eq!(sq.width(), sq.height());
+        let last = RectI { left: 10, top: 20, right: 210, bottom: 120 };
+        assert_eq!(preset_rect(ShotPreset::LastRegion, screen, Some(last)), Some(last));
+        assert_eq!(preset_rect(ShotPreset::LastRegion, screen, None), None);
+    }
+}
+
+/// Preset capture modes for the screenshot toolbar.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ShotPreset {
+    Window,
+    Free,
+    Hd720,
+    Fhd1080,
+    Ratio16x9,
+    Ratio4x3,
+    Square1x1,
+    LastRegion,
+}
+
+/// Computes a centered capture rectangle inside `bounds` for fixed-size or aspect presets.
+pub fn preset_rect(preset: ShotPreset, bounds: RectI, last_region: Option<RectI>) -> Option<RectI> {
+    let bw = bounds.width().max(1);
+    let bh = bounds.height().max(1);
+    let centered = |w: i32, h: i32| -> RectI {
+        let w = w.min(bw);
+        let h = h.min(bh);
+        let left = bounds.left + (bw - w) / 2;
+        let top = bounds.top + (bh - h) / 2;
+        RectI { left, top, right: left + w, bottom: top + h }
+    };
+    match preset {
+        ShotPreset::Window | ShotPreset::Free => None,
+        ShotPreset::Hd720 => Some(centered(1280, 720)),
+        ShotPreset::Fhd1080 => Some(centered(1920, 1080)),
+        ShotPreset::Ratio16x9 => {
+            let w = (bw * 3 / 4).min(bh * 16 / 9);
+            Some(centered(w, w * 9 / 16))
+        }
+        ShotPreset::Ratio4x3 => {
+            let h = (bh * 3 / 4).min(bw * 3 / 4);
+            Some(centered(h * 4 / 3, h))
+        }
+        ShotPreset::Square1x1 => {
+            let s = bw.min(bh) * 2 / 3;
+            Some(centered(s, s))
+        }
+        ShotPreset::LastRegion => last_region,
+    }
 }
