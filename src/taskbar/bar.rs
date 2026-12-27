@@ -1868,7 +1868,7 @@ mod tests {
     }
 
     fn picture_floating_mag(name: &str, at_frac: Option<f32>) {
-        use super::layout::no_overlapping_cells;
+        use crate::taskbar::layout::no_overlapping_cells;
         use crate::ui::painter::shot;
         let contents = Contents {
             launchpad: true, search: true, tasks: 6, chevron: true, tray: 1,
