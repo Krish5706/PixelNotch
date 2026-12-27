@@ -623,3 +623,185 @@ pub fn reorder_status_item(order: &mut Vec<StatusItem>, from: usize, to: usize) 
     order.insert(to, item);
     true
 }
+
+/// Applies cosine magnification from `resting` centres, moving neighbours apart
+/// and widening `parts.len` without ever overlapping adjacent cells.
+pub fn magnify_dock_parts(resting: &DockParts, lens: &super::lens::Lens, vertical: bool, growth: f32, max_len: f32) -> DockParts {
+    if lens.strength <= 0.0 || growth <= 0.0 {
+        return resting.clone();
+    }
+    let span_of = |r: RectF| if vertical { (r.y, r.h) } else { (r.x, r.w) };
+    let set_span = |r: RectF, start: f32, len: f32| {
+        if vertical { RectF { y: start, h: len, ..r } } else { RectF { x: start, w: len, ..r } }
+    };
+
+    #[derive(Clone, Copy)]
+    enum Slot {
+        Start,
+        Launchpad,
+        Search,
+        Task(usize),
+        More,
+        Divider,
+        Chevron,
+        Tray(usize),
+        Mic,
+        Lang,
+        Net,
+        Sound,
+        Quick,
+        Battery,
+        Clock,
+        MinThumb(usize),
+        Trash,
+        Desktop,
+    }
+
+    let mut entries: Vec<(Slot, RectF, bool)> = Vec::new();
+    let push_if = |v: &mut Vec<(Slot, RectF, bool)>, slot: Slot, r: RectF, mag: bool| {
+        if r.w > 0.0 && r.h > 0.0 {
+            v.push((slot, r, mag));
+        }
+    };
+    push_if(&mut entries, Slot::Start, resting.start, true);
+    if let Some(r) = resting.launchpad { push_if(&mut entries, Slot::Launchpad, r, true); }
+    if let Some(r) = resting.search { push_if(&mut entries, Slot::Search, r, true); }
+    for (i, &r) in resting.tasks.iter().enumerate() { push_if(&mut entries, Slot::Task(i), r, true); }
+    if let Some(r) = resting.more { push_if(&mut entries, Slot::More, r, false); }
+    push_if(&mut entries, Slot::Divider, resting.divider, false);
+    if let Some(r) = resting.chevron { push_if(&mut entries, Slot::Chevron, r, false); }
+    for (i, &r) in resting.tray.iter().enumerate() { push_if(&mut entries, Slot::Tray(i), r, false); }
+    if let Some(r) = resting.mic { push_if(&mut entries, Slot::Mic, r, false); }
+    if let Some(r) = resting.lang { push_if(&mut entries, Slot::Lang, r, false); }
+    if let Some(r) = resting.net { push_if(&mut entries, Slot::Net, r, false); }
+    if let Some(r) = resting.sound { push_if(&mut entries, Slot::Sound, r, false); }
+    if let Some(r) = resting.quick { push_if(&mut entries, Slot::Quick, r, false); }
+    if let Some(r) = resting.battery { push_if(&mut entries, Slot::Battery, r, false); }
+    if let Some(r) = resting.clock { push_if(&mut entries, Slot::Clock, r, false); }
+    for (i, &r) in resting.min_thumbs.iter().enumerate() { push_if(&mut entries, Slot::MinThumb(i), r, false); }
+    if let Some(r) = resting.trash { push_if(&mut entries, Slot::Trash, r, true); }
+    if let Some(r) = resting.desktop { push_if(&mut entries, Slot::Desktop, r, false); }
+
+    entries.sort_by(|a, b| span_of(a.1).0.total_cmp(&span_of(b.1).0));
+    if entries.is_empty() {
+        return resting.clone();
+    }
+
+    let raw_extras: Vec<f32> = entries
+        .iter()
+        .map(|(_, r, mag)| {
+            if !*mag {
+                return 0.0;
+            }
+            let (s, l) = span_of(*r);
+            let sc = lens.scale_with(s + l * 0.5, l.max(1.0), growth);
+            l * (sc - 1.0)
+        })
+        .collect();
+    let total_extra: f32 = raw_extras.iter().sum();
+    let avail_extra = (max_len - resting.len).max(0.0);
+    let fit = if total_extra > avail_extra && total_extra > 0.0 { avail_extra / total_extra } else { 1.0 };
+
+    let mut out = resting.clone();
+    let (first_s, _) = span_of(entries[0].1);
+    let mut cursor = first_s;
+    let mut prev_end = first_s;
+    for (idx, ((slot, r, _), extra)) in entries.iter().zip(raw_extras).enumerate() {
+        let (s, l) = span_of(*r);
+        let gap = if idx == 0 { 0.0 } else { (s - prev_end).max(0.0) };
+        cursor += gap;
+        let new_l = l + extra * fit;
+        let moved = set_span(*r, cursor, new_l);
+        match *slot {
+            Slot::Start => out.start = moved,
+            Slot::Launchpad => out.launchpad = Some(moved),
+            Slot::Search => out.search = Some(moved),
+            Slot::Task(i) => out.tasks[i] = moved,
+            Slot::More => out.more = Some(moved),
+            Slot::Divider => out.divider = moved,
+            Slot::Chevron => out.chevron = Some(moved),
+            Slot::Tray(i) => out.tray[i] = moved,
+            Slot::Mic => out.mic = Some(moved),
+            Slot::Lang => out.lang = Some(moved),
+            Slot::Net => out.net = Some(moved),
+            Slot::Sound => out.sound = Some(moved),
+            Slot::Quick => out.quick = Some(moved),
+            Slot::Battery => out.battery = Some(moved),
+            Slot::Clock => out.clock = Some(moved),
+            Slot::MinThumb(i) => out.min_thumbs[i] = moved,
+            Slot::Trash => out.trash = Some(moved),
+            Slot::Desktop => out.desktop = Some(moved),
+        }
+        cursor += new_l;
+        prev_end = s + l;
+    }
+    let Some((_, last_r, _)) = entries.last() else {
+        return resting.clone();
+    };
+    let last_orig_end = span_of(*last_r).0 + span_of(*last_r).1;
+    let trail = (resting.len - last_orig_end).max(0.0);
+    out.len = (cursor + trail).min(max_len);
+    out
+}
+
+/// Returns `true` when no two cells along the dock overlap.
+pub fn no_overlapping_cells(parts: &DockParts, vertical: bool) -> bool {
+    let span_of = |r: RectF| if vertical { (r.y, r.y + r.h) } else { (r.x, r.x + r.w) };
+    let mut spans: Vec<(f32, f32)> = Vec::new();
+    let mut push = |r: RectF| {
+        if r.w > 0.0 && r.h > 0.0 {
+            spans.push(span_of(r));
+        }
+    };
+    push(parts.start);
+    if let Some(r) = parts.launchpad { push(r); }
+    if let Some(r) = parts.search { push(r); }
+    for &r in &parts.tasks { push(r); }
+    if let Some(r) = parts.more { push(r); }
+    push(parts.divider);
+    if let Some(r) = parts.chevron { push(r); }
+    for &r in &parts.tray { push(r); }
+    if let Some(r) = parts.mic { push(r); }
+    if let Some(r) = parts.lang { push(r); }
+    if let Some(r) = parts.net { push(r); }
+    if let Some(r) = parts.sound { push(r); }
+    if let Some(r) = parts.quick { push(r); }
+    if let Some(r) = parts.battery { push(r); }
+    if let Some(r) = parts.clock { push(r); }
+    for &r in &parts.min_thumbs { push(r); }
+    if let Some(r) = parts.trash { push(r); }
+    if let Some(r) = parts.desktop { push(r); }
+    spans.sort_by(|a, b| a.0.total_cmp(&b.0));
+    spans.windows(2).all(|w| w[0].1 <= w[1].0 + 1e-3)
+}
+
+#[cfg(test)]
+mod phase1_tests {
+    use super::*;
+    use super::super::lens::Lens;
+
+    #[test]
+    fn magnification_moves_neighbours_apart_without_overlap_at_middle_and_ends() {
+        let contents = Contents {
+            launchpad: true,
+            search: true,
+            tasks: 6,
+            tray: 2,
+            chevron: true,
+            battery: true,
+            clock: true,
+            trash: true,
+            ..Contents::default()
+        };
+        let rest = layout_dock(56.0, 1920.0, false, contents, 44.0);
+        assert!(no_overlapping_cells(&rest, false));
+        let mid = rest.tasks[3].x + rest.tasks[3].w * 0.5;
+        let left = rest.start.x + rest.start.w * 0.5;
+        let right = rest.trash.unwrap().x + rest.trash.unwrap().w * 0.5;
+        for at in [mid, left, right] {
+            let mag = magnify_dock_parts(&rest, &Lens::full(at), false, 0.8, 1920.0);
+            assert!(mag.len > rest.len, "plate should widen at {at}");
+            assert!(no_overlapping_cells(&mag, false), "overlap detected at {at}");
+        }
+    }
+}

@@ -292,10 +292,16 @@ impl Flyout {
         let s = mon.scale;
         let (w, h) = ((size_dip.0 * s).round() as i32, (size_dip.1 * s).round() as i32);
         let gap = (GAP * s).round() as i32;
+        let inner = RectI {
+            left: mon.rect.left + gap,
+            top: mon.rect.top + gap,
+            right: mon.rect.right - gap,
+            bottom: mon.rect.bottom - gap,
+        };
         let r = if matches!(kind, FlyoutKind::Menu(MenuOf::Task(_))) {
             geometry::beside(anchor, w, h, mon.rect, gap, side)
         } else {
-            geometry::flyout_rect(anchor, w, h, mon.rect, gap, side)
+            geometry::flyout_rect(anchor, w, h, inner, gap, side)
         };
         let (ox, oy) = pop_origin(r, anchor);
         let hwnd = unsafe {
@@ -343,8 +349,11 @@ impl Flyout {
     pub fn draw(&self, dev: &RenderDevice, text: &TextCache, theme: &Theme, f: impl FnOnce(&mut Painter)) -> Result<()> {
         draw_on(self.visual.content_surface(), &dev.dwrite, text, theme, self.scale, |p| {
             let body = RectF { x: 0.0, y: 0.0, w: self.size.0, h: self.size.1 };
-            p.sheen(body, RADIUS, theme.text, 0x14);
-            p.round_rect_stroke(RectF { x: 0.5, y: 0.5, w: self.size.0 - 1.0, h: self.size.1 - 1.0 }, RADIUS, 1.0, crate::config::Rgba(0xFF, 0xFF, 0xFF, 0x2E));
+            if !crate::winver::is_11() {
+                p.round_rect(body, RADIUS, Rgba(theme.bg.0, theme.bg.1, theme.bg.2, 0xEC));
+            }
+            p.sheen(body, RADIUS, theme.text, 0x16);
+            p.round_rect_stroke(RectF { x: 0.5, y: 0.5, w: self.size.0 - 1.0, h: self.size.1 - 1.0 }, RADIUS, 1.0, Rgba(0xFF, 0xFF, 0xFF, 0x38));
             if crate::i18n::rtl() {
                 p.mirror(self.size.0);
             }

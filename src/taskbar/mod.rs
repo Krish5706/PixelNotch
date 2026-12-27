@@ -830,6 +830,7 @@ impl Host {
     }
 
     fn toggle_launchpad(&mut self, i: usize) {
+        self.tip.hide();
         if self.launchpad.is_some() || self.launchpad_was_open {
             self.launchpad = None;
             return;

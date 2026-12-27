@@ -29,7 +29,7 @@ use windows::core::{BOOL, PCWSTR, Result, w};
 use super::geometry::{self, Side};
 use super::hide::{self, Hiding, Place};
 use super::drop;
-use super::layout::{BUTTON_W, Contents, DOCK_PAD, DockParts, TRAY_W, layout_dock, stretch};
+use super::layout::{BUTTON_W, Contents, DOCK_PAD, DockParts, TRAY_W, layout_dock, magnify_dock_parts, no_overlapping_cells, stretch};
 use super::lens::{GROWTH, Lens};
 use crate::config::{BarShape, Rgba, StartLogo, StatusItem, TaskbarCfg, Theme, VerticalAlign, resolved_status_order};
 use crate::controls::panel::{battery_color, battery_glyph};
@@ -300,6 +300,7 @@ pub struct Bar {
     pub lens: Lens,
     growth: f32,
     liquid_glass: bool,
+    floating_features: bool,
     bounce: Option<(usize, std::time::Instant)>,
     live_thumbs: super::minimized::LiveThumbs,
     live_thumb_hwnds: Vec<isize>,
@@ -488,6 +489,7 @@ impl Bar {
             lens: Lens::default(),
             growth: cfg.effective_growth(),
             liquid_glass: cfg.liquid_glass,
+            floating_features: cfg.floating_features(),
             bounce: None,
             live_thumbs: super::minimized::LiveThumbs::default(),
             live_thumb_hwnds: Vec::new(),
@@ -809,6 +811,11 @@ impl Bar {
         let swell = rest_swell() + bump(&self.lens);
         let parts = layout_dock(self.thick + swell, span, vertical, contents, BUTTON_W * self.icons);
         let parts = if self.full { stretch(&parts, span, vertical, self.top) } else { parts };
+        let parts = if self.floating_features && self.lens.strength > 0.0 {
+            magnify_dock_parts(&parts, &self.lens, vertical, self.growth, span)
+        } else {
+            parts
+        };
         let dock = self.dock_for(parts.len, swell);
         let rest = self.dock_for(parts.len, rest_swell());
         self.rest = Some(rest);
@@ -865,7 +872,7 @@ impl Bar {
             let t = at.elapsed().as_secs_f32() / 0.45;
             (t < 1.0).then_some((idx, -((t * std::f32::consts::TAU).sin().abs() * (1.0 - t) * 10.0)))
         });
-        let look = Look { theme, side: self.side, lens: self.lens, hair: 1.0 / s, icons: self.icons, growth: self.growth, liquid_glass: self.liquid_glass, bounce, live_thumbs: &self.live_thumb_hwnds, radius: self.radius_dip() };
+        let look = Look { theme, side: self.side, lens: self.lens, hair: 1.0 / s, icons: self.icons, growth: self.growth, liquid_glass: self.liquid_glass, magnify_neighbours: self.floating_features, bounce, live_thumbs: &self.live_thumb_hwnds, radius: self.radius_dip() };
         let res = draw_on(self.visual.content_surface(), &dev.dwrite, text, theme, s, |p| paint(p, &self.parts, body, scene, &look));
         if let Err(e) = res {
             log::debug(&format!("taskbar draw failed: {e}"));
@@ -1058,6 +1065,7 @@ struct Look<'a> {
     icons: f32,
     growth: f32,
     liquid_glass: bool,
+    magnify_neighbours: bool,
     bounce: Option<(usize, f32)>,
     live_thumbs: &'a [isize],
     /// Its corners (DIP): square while it lies flat.
@@ -1067,7 +1075,15 @@ struct Look<'a> {
 impl Look<'_> {
     /// How much an icon in `cell` has grown: its size, and the pointer.
     fn zoom(&self, cell: RectF) -> f32 {
+        self.zoom_base(cell, BUTTON_W)
+    }
+
+    fn zoom_base(&self, cell: RectF, base_dip: f32) -> f32 {
         let (centre, len) = if self.side.is_vertical() { (cell.y + cell.h / 2.0, cell.h) } else { (cell.x + cell.w / 2.0, cell.w) };
+        if self.magnify_neighbours {
+            let base = (base_dip * self.icons).max(1.0);
+            return self.icons * (len / base).max(1.0);
+        }
         let growth = if crate::ui::hover::animations_on() { self.growth } else { 0.0 };
         self.icons * self.lens.scale_with(centre, len, growth)
     }
@@ -1113,16 +1129,6 @@ fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &BarScene, look
     }
     let faint = Rgba(theme.subtext.0, theme.subtext.1, theme.subtext.2, 0x50);
     let d = parts.divider;
-    if look.liquid_glass && d.w > 0.0 && d.h > 0.0 {
-        let pill = if side.is_vertical() {
-            RectF { x: body.x + 4.0, y: d.y + d.h + 2.0, w: body.w - 8.0, h: (body.y + body.h - 4.0 - (d.y + d.h + 2.0)).max(0.0) }
-        } else {
-            RectF { x: d.x + d.w + 2.0, y: body.y + 4.0, w: (body.x + body.w - 4.0 - (d.x + d.w + 2.0)).max(0.0), h: body.h - 8.0 }
-        };
-        if pill.w > 8.0 && pill.h > 8.0 {
-            p.round_rect(pill, (look.radius - 4.0).max(6.0), Rgba(theme.text.0, theme.text.1, theme.text.2, 0x16));
-        }
-    }
     let line = if side.is_vertical() {
         RectF { x: d.x + d.w * 0.3, y: d.y + d.h / 2.0, w: d.w * 0.4, h: 1.0 }
     } else {
@@ -1176,10 +1182,11 @@ fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &BarScene, look
         }
     }
     if let (Some(cell), Some(icon)) = (parts.trash, &scene.trash) {
-        let sz = (24.0 * look.icons * look.zoom(cell)).min(cell.w.min(cell.h) - 6.0).max(16.0);
+        let z = look.zoom_base(cell, TRAY_W);
+        let sz = (ICON * z).min(cell.w.min(cell.h) - 2.0).max(16.0);
         match icon {
             Some(bmp) => p.crisp_image(bmp, centred(cell, sz)),
-            None => p.icon('\u{E74D}', cell, MIC_ICON * look.icons * look.zoom(cell), theme.text),
+            None => p.icon('\u{E74D}', cell, ICON * 0.85 * z, theme.text),
         }
     }
     if let Some(cell) = parts.desktop.filter(|_| scene.desktop_line) {
@@ -1837,7 +1844,7 @@ mod tests {
                 desktop: true,
                 desktop_line: true,
             };
-            let look = Look { theme: &theme, side: Side::Bottom, lens, hair: 0.5, icons, growth, liquid_glass, bounce: None, live_thumbs: &[], radius: if liquid_glass { 18.0 } else { DOCK_RADIUS } };
+            let look = Look { theme: &theme, side: Side::Bottom, lens, hair: 0.5, icons, growth, liquid_glass, magnify_neighbours: false, bounce: None, live_thumbs: &[], radius: if liquid_glass { 18.0 } else { DOCK_RADIUS } };
             paint(p, &parts, RectF { x: 0.0, y: h - thick, w, h: thick }, &scene, &look);
         });
     }
@@ -1858,6 +1865,74 @@ mod tests {
     #[ignore = "a picture for the Liquid Glass floating dock"]
     fn picture_dock_liquid_glass() {
         picture_with("dock-liquid-glass", 62.0, true, 1.5, 0.8, |w| Lens::full(w * 0.4));
+    }
+
+    fn picture_floating_mag(name: &str, at_frac: Option<f32>) {
+        use crate::ui::painter::shot;
+        let contents = Contents {
+            launchpad: true, search: true, tasks: 6, chevron: true, tray: 1,
+            battery: true, clock: true, trash: true, ..Contents::default()
+        };
+        let rest = layout_dock(56.0, 1400.0, false, contents, BUTTON_W * 1.25);
+        let lens = at_frac.map(|f| Lens::full(rest.len * f)).unwrap_or_default();
+        let parts = magnify_dock_parts(&rest, &lens, false, 0.8, 1400.0);
+        assert!(no_overlapping_cells(&parts, false));
+        let h = 68.0 + lens.swell();
+        let parts = parts.moved(0.0, h - (56.0 + lens.swell()));
+        shot::clear(name, parts.len.ceil() as u32, h.ceil() as u32, |p| {
+            let app = |p: &mut Painter, glyph, c, (running, active)| TaskCell {
+                icon: Some(shot::app_icon(p, 40, glyph, c)),
+                large: Some(shot::app_icon(p, 80, glyph, c)),
+                badge: None, running, active, flashing: false,
+            };
+            let tasks = vec![
+                app(p, '\u{E8B7}', Rgba(0xEA, 0xB3, 0x08, 0xFF), (true, false)),
+                app(p, '\u{E774}', Rgba(0x3B, 0x82, 0xF6, 0xFF), (true, true)),
+                app(p, '\u{E715}', Rgba(0x0E, 0xA5, 0xA5, 0xFF), (true, false)),
+                app(p, '\u{E8D6}', Rgba(0xF9, 0x73, 0x55, 0xFF), (true, false)),
+                app(p, '\u{E91B}', Rgba(0xA8, 0x55, 0xF7, 0xFF), (false, false)),
+                app(p, '\u{E756}', Rgba(0x22, 0x2A, 0x3A, 0xFF), (true, false)),
+            ];
+            let theme = Theme::default();
+            let scene = BarScene {
+                clock: Some(super::super::clock::clock_text()), accent: theme.accent, hover: None,
+                launchpad: true, search: true, mic: None, lang: None, start_logo: StartLogo::Accent,
+                start: true, battery: Some((93, false)), net: None, net_rates: None, sound: None,
+                quick: false, tasks, tray: vec![None], chevron: Some(false), min_thumbs: Vec::new(),
+                trash: Some(None), desktop: false, desktop_line: false,
+            };
+            let look = Look {
+                theme: &theme, side: Side::Bottom, lens, hair: 0.5, icons: 1.25,
+                growth: 0.8, liquid_glass: true, magnify_neighbours: true,
+                bounce: None, live_thumbs: &[], radius: 18.0,
+            };
+            let body = RectF { x: 0.0, y: h - (56.0 + lens.swell()), w: parts.len, h: 56.0 + lens.swell() };
+            paint(p, &parts, body, &scene, &look);
+        });
+    }
+
+    #[test]
+    #[ignore = "Phase 1 floating dock at rest"]
+    fn picture_dock_floating_rest() {
+        picture_floating_mag("dock-floating-rest", None);
+    }
+
+    #[test]
+    #[ignore = "Phase 1 floating dock 1.8x over middle icon"]
+    fn picture_dock_floating_mag_middle() {
+        picture_floating_mag("dock-floating-mag-middle", Some(0.35));
+    }
+
+    #[test]
+    #[ignore = "Phase 1 floating dock 1.8x over left end icon"]
+    fn picture_dock_floating_mag_left() {
+        picture_floating_mag("dock-floating-mag-left", Some(0.05));
+    }
+
+    #[test]
+    #[ignore = "Phase 1 floating dock 1.8x over right end icon"]
+    fn picture_dock_floating_mag_right() {
+        picture_floating_mag("dock-floating-mag-right", Some(0.95));
     }
 
     /// The pointer going along the dock: from 0.08 to 0.68 of it.

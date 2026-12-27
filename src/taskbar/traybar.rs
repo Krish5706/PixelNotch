@@ -397,7 +397,7 @@ impl Host {
     pub(super) fn on_bar_hover(&mut self, i: usize) {
         let key = self.bars[i].hwnd.0 as isize;
         let Some(part) = self.hover.filter(|(h, _)| *h == key).map(|(_, p)| p) else { return };
-        if self.flyout.is_some() || self.press.is_some() {
+        if self.flyout.is_some() || self.launchpad.is_some() || self.press.is_some() {
             return;
         }
         if let BarHit::Task(g) = part
