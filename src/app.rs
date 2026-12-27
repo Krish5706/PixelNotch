@@ -1583,22 +1583,32 @@ impl App {
     /// The dock's battery was clicked: the notch's Quick Controls, or
     /// Windows' own quick settings when the notch can't show them.
     fn open_controls(&mut self) {
-        let tab = self.panels.iter().position(|p| p.id() == PanelId::Controls);
+        self.open_dock_tab(PanelId::Controls, Some(&[VK_LWIN.0, u16::from(b'A')]));
+    }
+
+    fn open_search(&mut self) {
+        self.open_dock_tab(PanelId::Search, None);
+    }
+
+    fn open_dock_tab(&mut self, id: PanelId, fallback_keys: Option<&[u16]>) {
+        let tab = self.panels.iter().position(|p| p.id() == id);
         let can = tab.is_some() && allows_island_action(self.paused, self.presence);
         let open = self.size == SizeClass::Expanded;
         match (controls_action(can), tab) {
-            // A second click closes it, like Windows' own quick settings.
             (ControlsAction::Notch, Some(idx)) if open && self.active == idx => self.collapse(),
-            (ControlsAction::Notch, Some(_)) if open => self.select_tab(PanelId::Controls),
+            (ControlsAction::Notch, Some(_)) if open => self.select_tab(id),
             (ControlsAction::Notch, Some(idx)) => {
-                // Collapsed: open straight onto the tab (expand opens it).
                 self.active = idx;
                 self.expand();
                 if self.size == SizeClass::Expanded {
                     self.held_until = Some(unsafe { GetTickCount64() } + DOCK_HOLD_MS);
                 }
             }
-            _ => crate::controls::system::send_keys(&[VK_LWIN.0, u16::from(b'A')]),
+            _ => {
+                if let Some(keys) = fallback_keys {
+                    crate::controls::system::send_keys(keys);
+                }
+            }
         }
     }
 
@@ -1767,6 +1777,7 @@ impl App {
             }
             AppEvent::Run(cmd) => self.run_tray(cmd),
             AppEvent::OpenControls => self.open_controls(),
+            AppEvent::OpenSearch => self.open_search(),
             AppEvent::CloseIsland => self.collapse(),
             AppEvent::Tool(n) => {
                 self.on_tool(&n);

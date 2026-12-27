@@ -107,6 +107,8 @@ pub enum AppEvent {
     Run(crate::window::tray::TrayCommand),
     /// The dock's battery was clicked: open the notch's Quick Controls.
     OpenControls,
+    /// The floating dock's Spotlight search button was clicked: open Search.
+    OpenSearch,
     /// Found by the Search tab's background threads.
     Search(crate::search::News),
     /// A file was loaded for the preview.

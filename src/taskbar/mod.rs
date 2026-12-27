@@ -1690,6 +1690,7 @@ pub(super) fn lang_watch_needed(places: &[Place]) -> bool {
                     Some(BarHit::Net) if !self.cfg.control_center_on() => self.toggle_speed(i),
                     Some(BarHit::Start) if self.start_was_open => winwatch::close_start(),
                     Some(BarHit::Launchpad) => self.toggle_launchpad(i),
+                    Some(BarHit::Search) if self.cfg.floating_features() => self.tx.send(AppEvent::OpenSearch),
                     Some(BarHit::Search) if self.search_was_open => winwatch::close_search(),
                     Some(h) => click(h, &self.tx, self.cfg.battery, self.quick_was_open),
                     None => {}

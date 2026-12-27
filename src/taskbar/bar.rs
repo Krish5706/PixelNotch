@@ -1080,6 +1080,7 @@ fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &BarScene, look
     let (lit, dark) = (rim_point(body, 0.0, 0.0, side), rim_point(body, look.radius, 0.0, side));
     if look.liquid_glass {
         p.sheen(body, look.radius, theme.text, 0x24);
+        p.round_rect_stroke(body, look.radius, hair, Rgba(0x00, 0x00, 0x00, 0x2A));
         p.fading_stroke(&rim_path(body, look.radius, hair * 1.2, side), hair * 1.5, Rgba(0xFF, 0xFF, 0xFF, 0x58), lit, dark);
     } else {
         p.fading_stroke(&rim_path(body, look.radius, hair / 2.0, side), hair, RIM, lit, dark);
